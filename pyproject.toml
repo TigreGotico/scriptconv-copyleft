@@ -15,12 +15,16 @@ license-files = [
     "scriptconv_copyleft/phonemizers/_vendored/kog2p/COPYING",
     "scriptconv_copyleft/phonemizers/_vendored/reginute/COPYING",
     "scriptconv_copyleft/phonemizers/_vendored/reginute/LICENSE",
+    "scriptconv_copyleft/phonemizers/_vendored/pawp/LICENSE",
+    "scriptconv_copyleft/phonemizers/_vendored/pawp/NOTICE",
+    "scriptconv_copyleft/phonemizers/_vendored/pawp/MODEL_LICENSE.md",
+    "scriptconv_copyleft/phonemizers/_vendored/pawp/data/LICENSE",
 ]
-dependencies = ["scriptconv[phonemizers]>=0.0.4a161"]
+dependencies = ["scriptconv[phonemizers]>=0.0.4a193"]
 authors = [
     { name = "TigreGotico", email = "contact@tigregotico.com" }
 ]
-keywords = ["g2p", "phonemizer", "tts", "scriptconv", "espeak", "cotovia", "ahotts", "kog2p", "misaki", "transphone", "lithuanian", "hebrew", "openjtalk", "tltk", "thai"]
+keywords = ["g2p", "phonemizer", "tts", "scriptconv", "espeak", "cotovia", "ahotts", "kog2p", "misaki", "transphone", "lithuanian", "hebrew", "openjtalk", "tltk", "thai", "pawp", "nepali"]
 classifiers = [
     "Development Status :: 3 - Alpha",
     "Intended Audience :: Developers",
@@ -59,6 +63,7 @@ version = {attr = "scriptconv_copyleft.version.__version__"}
 [tool.setuptools.package-data]
 "scriptconv_copyleft.phonemizers._vendored.kog2p" = ["rulebook.txt", "LICENSE.md", "COPYING"]
 "scriptconv_copyleft.phonemizers._vendored" = ["reginute/*"]
+"scriptconv_copyleft.phonemizers._vendored.pawp" = ["LICENSE", "NOTICE", "MODEL_LICENSE.md", "data/*"]
 
 [tool.pytest.ini_options]
 testpaths = ["tests"]

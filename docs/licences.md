@@ -49,7 +49,7 @@ These extras of this package install a copyleft distribution directly:
 
 | Backend | Dependency | Licence |
 | --- | --- | --- |
-| `espeak`, `espeak_lt_accent` | espyak, and the espeak-ng program when it is installed | GPL-3.0-or-later |
+| `espeak`, `espeak_lt_accent`, `pawp` | espyak, and the espeak-ng program when it is installed | GPL-3.0-or-later |
 | `cotovia` | pycotovia | GPL-3.0-or-later |
 | `ahotts` | ahotts-g2p | GPL-3.0-or-later |
 | `pykakasi` and the Japanese readings | pykakasi | GPL-3.0-or-later |
@@ -79,6 +79,9 @@ is Apache-2.0, with the notice in `LICENSE`, except these:
 | `scriptconv_copyleft/phonemizers/lt.py`, `scriptconv_copyleft/phonemizers/_vendored/reginute/lt_raides.tsv`, `scriptconv_copyleft/phonemizers/_vendored/reginute/lt_kreipiniai.tsv` | GPL-3.0-only | Ported or copied from Reginutė (RobertasTa/reginute), whose code is GPL-3.0-only. `COPYING` and `SOURCE` in `_vendored/reginute/`. |
 | `scriptconv_copyleft/phonemizers/_vendored/reginute/lt_kirciai.tsv` | CC-BY-4.0 AND GPL-3.0-only | `LICENSE`, `COPYING` and `SOURCE` in that directory. |
 | `scriptconv_copyleft/phonemizers/he.py`, `scriptconv_copyleft/phonemizers/ja_prosody.py`, `scriptconv_copyleft/phonemizers/th.py` | GPL-3.0-or-later | Ported from OHF-Voice/piper1-gpl. The GPL text is `_vendored/reginute/COPYING`. |
+| `scriptconv_copyleft/phonemizers/_vendored/pawp/` | Apache-2.0 | Vendored from PAWP-TTS (Firojpaudel/PAWP_TTS). `LICENSE` and `NOTICE` in that directory. |
+| `scriptconv_copyleft/phonemizers/_vendored/pawp/data/ne_lexicon.tsv.gz`, `scriptconv_copyleft/phonemizers/_vendored/pawp/data/ne_heteronyms.tsv.gz` | CC-BY-4.0 | `MODEL_LICENSE.md` in `_vendored/pawp/` and `LICENSE` in `_vendored/pawp/data/`. |
+| `scriptconv_copyleft/phonemizers/_vendored/pawp/data/en_fast_lexicon.json.gz` | GPL-3.0-or-later | espeak-ng output with no licence statement upstream. `LICENSE` in `_vendored/pawp/data/`. |
 
 The entries of the Lithuanian stress dictionary come from the LIEPA corpus
 annotation (Vilnius University) and the g2p-lt-lexicon of Arunas Smaliukas,
