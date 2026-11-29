@@ -38,7 +38,7 @@ These 18 members resolve to this package:
 >>> from scriptconv.phonemizers.registry import PHONEMIZER_REGISTRY
 >>> [m.value for m, (module, _, _) in PHONEMIZER_REGISTRY.items()
 ...  if module.startswith("scriptconv_copyleft.")]
-['espeak', 'espeak_lt_accent', 'transphone', 'misaki', 'misaki_en', 'misaki_ja', 'misaki_zh', 'misaki_ko', 'misaki_vi', 'cotovia', 'ahotts', 'hebrew_ipa', 'tltk', 'g2pfa', 'pykakasi', 'openjtalk_prosody', 'g2pk', 'kog2p']
+['espeak', 'espeak_lt_accent', 'pawp', 'transphone', 'misaki', 'misaki_en', 'misaki_ja', 'misaki_zh', 'misaki_ko', 'misaki_vi', 'cotovia', 'ahotts', 'hebrew_ipa', 'tltk', 'g2pfa', 'pykakasi', 'openjtalk_prosody', 'g2pk', 'kog2p']
 
 ```
 
