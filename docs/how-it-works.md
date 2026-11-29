@@ -32,7 +32,7 @@ False
 ```
 
 The first check shows that `import scriptconv` does not import this package.
-These 18 members resolve to this package:
+These 19 members resolve to this package:
 
 ```python
 >>> from scriptconv.phonemizers.registry import PHONEMIZER_REGISTRY
