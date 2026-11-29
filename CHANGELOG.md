@@ -1,5 +1,13 @@
 # Changelog
 
+## [0.5.0a1](https://github.com/TigreGotico/scriptconv-copyleft/tree/0.5.0a1) (2026-11-29)
+
+[Full Changelog](https://github.com/TigreGotico/scriptconv-copyleft/compare/0.4.1a1...0.5.0a1)
+
+**Merged pull requests:**
+
+- feat: pawp backend, the PAWP-TTS Nepali-English frontend [\#33](https://github.com/TigreGotico/scriptconv-copyleft/pull/33) ([openvoiceos-bot](https://github.com/openvoiceos-bot))
+
 ## [0.4.1a1](https://github.com/TigreGotico/scriptconv-copyleft/tree/0.4.1a1) (2026-11-29)
 
 [Full Changelog](https://github.com/TigreGotico/scriptconv-copyleft/compare/0.4.0a9...0.4.1a1)
