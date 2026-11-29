@@ -24,6 +24,7 @@ MOVED = {
     _P.PYKAKASI: (f"{_BASE}.ja", "PyKakasiPhonemizer", "ja-phonemizers"),
     _P.G2PK: (f"{_BASE}.ko", "G2PKPhonemizer", "ko"),
     _P.KOG2PK: (f"{_BASE}.ko", "KoG2PPhonemizer", "ko"),
+    _P.PAWP: (f"{_BASE}.pawp", "PawpPhonemizer", "espeak"),
 }
 
 

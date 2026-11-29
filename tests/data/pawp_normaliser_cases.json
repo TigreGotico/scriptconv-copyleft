@@ -1,0 +1,1817 @@
+{
+ "source": "PAWP-TTS https://github.com/Firojpaudel/PAWP_TTS at 4c61307ecefeb1ea42452f2575fc3f80514c5742 (Apache-2.0); each output is what the upstream function returns for the input",
+ "integer_to_nepali_words": [
+  [
+   0,
+   "शून्य"
+  ],
+  [
+   1,
+   "एक"
+  ],
+  [
+   2,
+   "दुई"
+  ],
+  [
+   3,
+   "तीन"
+  ],
+  [
+   4,
+   "चार"
+  ],
+  [
+   5,
+   "पाँच"
+  ],
+  [
+   6,
+   "छ"
+  ],
+  [
+   7,
+   "सात"
+  ],
+  [
+   8,
+   "आठ"
+  ],
+  [
+   9,
+   "नौ"
+  ],
+  [
+   10,
+   "दस"
+  ],
+  [
+   11,
+   "एघार"
+  ],
+  [
+   12,
+   "बाह्र"
+  ],
+  [
+   13,
+   "तेह्र"
+  ],
+  [
+   14,
+   "चौध"
+  ],
+  [
+   15,
+   "पन्ध्र"
+  ],
+  [
+   16,
+   "सोह्र"
+  ],
+  [
+   17,
+   "सत्र"
+  ],
+  [
+   18,
+   "अठार"
+  ],
+  [
+   19,
+   "उन्नाइस"
+  ],
+  [
+   20,
+   "बीस"
+  ],
+  [
+   21,
+   "एक्काइस"
+  ],
+  [
+   22,
+   "बाइस"
+  ],
+  [
+   23,
+   "तेइस"
+  ],
+  [
+   24,
+   "चौबिस"
+  ],
+  [
+   25,
+   "पच्चिस"
+  ],
+  [
+   26,
+   "छब्बिस"
+  ],
+  [
+   27,
+   "सत्ताइस"
+  ],
+  [
+   28,
+   "अठ्ठाइस"
+  ],
+  [
+   29,
+   "उनन्तिस"
+  ],
+  [
+   30,
+   "तीस"
+  ],
+  [
+   31,
+   "एकतिस"
+  ],
+  [
+   32,
+   "बत्तिस"
+  ],
+  [
+   33,
+   "तेत्तिस"
+  ],
+  [
+   34,
+   "चौँतिस"
+  ],
+  [
+   35,
+   "पैँतिस"
+  ],
+  [
+   36,
+   "छत्तिस"
+  ],
+  [
+   37,
+   "सैँतिस"
+  ],
+  [
+   38,
+   "अठतिस"
+  ],
+  [
+   39,
+   "उनन्चालिस"
+  ],
+  [
+   40,
+   "चालिस"
+  ],
+  [
+   41,
+   "एकचालिस"
+  ],
+  [
+   42,
+   "बयालिस"
+  ],
+  [
+   43,
+   "त्रिचालिस"
+  ],
+  [
+   44,
+   "चवालिस"
+  ],
+  [
+   45,
+   "पैँतालिस"
+  ],
+  [
+   46,
+   "छयालिस"
+  ],
+  [
+   47,
+   "सच्चालिस"
+  ],
+  [
+   48,
+   "अठचालिस"
+  ],
+  [
+   49,
+   "उनन्चास"
+  ],
+  [
+   50,
+   "पचास"
+  ],
+  [
+   51,
+   "एकाउन्न"
+  ],
+  [
+   52,
+   "बाउन्न"
+  ],
+  [
+   53,
+   "त्रिपन्न"
+  ],
+  [
+   54,
+   "चवन्न"
+  ],
+  [
+   55,
+   "पचपन्न"
+  ],
+  [
+   56,
+   "छपन्न"
+  ],
+  [
+   57,
+   "सन्ताउन्न"
+  ],
+  [
+   58,
+   "अन्ठाउन्न"
+  ],
+  [
+   59,
+   "उनन्साठी"
+  ],
+  [
+   60,
+   "साठी"
+  ],
+  [
+   61,
+   "एकसट्ठी"
+  ],
+  [
+   62,
+   "बैसट्ठी"
+  ],
+  [
+   63,
+   "त्रिसट्ठी"
+  ],
+  [
+   64,
+   "चौसट्ठी"
+  ],
+  [
+   65,
+   "पैँसट्ठी"
+  ],
+  [
+   66,
+   "छैसट्ठी"
+  ],
+  [
+   67,
+   "सतसट्ठी"
+  ],
+  [
+   68,
+   "अठसट्ठी"
+  ],
+  [
+   69,
+   "उनन्सत्तरी"
+  ],
+  [
+   70,
+   "सत्तरी"
+  ],
+  [
+   71,
+   "एकहत्तर"
+  ],
+  [
+   72,
+   "बहत्तर"
+  ],
+  [
+   73,
+   "त्रिहत्तर"
+  ],
+  [
+   74,
+   "चौहत्तर"
+  ],
+  [
+   75,
+   "पचहत्तर"
+  ],
+  [
+   76,
+   "छहत्तर"
+  ],
+  [
+   77,
+   "सतहत्तर"
+  ],
+  [
+   78,
+   "अठहत्तर"
+  ],
+  [
+   79,
+   "उनासी"
+  ],
+  [
+   80,
+   "असी"
+  ],
+  [
+   81,
+   "एकासी"
+  ],
+  [
+   82,
+   "बयासी"
+  ],
+  [
+   83,
+   "त्रियासी"
+  ],
+  [
+   84,
+   "चौरासी"
+  ],
+  [
+   85,
+   "पचासी"
+  ],
+  [
+   86,
+   "छयासी"
+  ],
+  [
+   87,
+   "सतासी"
+  ],
+  [
+   88,
+   "अठासी"
+  ],
+  [
+   89,
+   "उनान्नब्बे"
+  ],
+  [
+   90,
+   "नब्बे"
+  ],
+  [
+   91,
+   "एकानब्बे"
+  ],
+  [
+   92,
+   "बयानब्बे"
+  ],
+  [
+   93,
+   "त्रियानब्बे"
+  ],
+  [
+   94,
+   "चौरानब्बे"
+  ],
+  [
+   95,
+   "पन्चानब्बे"
+  ],
+  [
+   96,
+   "छयानब्बे"
+  ],
+  [
+   97,
+   "सन्तानब्बे"
+  ],
+  [
+   98,
+   "अन्ठानब्बे"
+  ],
+  [
+   99,
+   "उनान्सय"
+  ],
+  [
+   100,
+   "एक सय"
+  ],
+  [
+   101,
+   "एक सय एक"
+  ],
+  [
+   110,
+   "एक सय दस"
+  ],
+  [
+   125,
+   "एक सय पच्चिस"
+  ],
+  [
+   200,
+   "दुई सय"
+  ],
+  [
+   999,
+   "नौ सय उनान्सय"
+  ],
+  [
+   1000,
+   "एक हजार"
+  ],
+  [
+   1001,
+   "एक हजार एक"
+  ],
+  [
+   1500,
+   "एक हजार पाँच सय"
+  ],
+  [
+   2026,
+   "दुई हजार छब्बिस"
+  ],
+  [
+   9999,
+   "नौ हजार नौ सय उनान्सय"
+  ],
+  [
+   10000,
+   "दस हजार"
+  ],
+  [
+   25000,
+   "पच्चिस हजार"
+  ],
+  [
+   99999,
+   "उनान्सय हजार नौ सय उनान्सय"
+  ],
+  [
+   100000,
+   "एक लाख"
+  ],
+  [
+   150000,
+   "एक लाख पचास हजार"
+  ],
+  [
+   1000000,
+   "दस लाख"
+  ],
+  [
+   1234567,
+   "बाह्र लाख चौँतिस हजार पाँच सय सतसट्ठी"
+  ],
+  [
+   10000000,
+   "एक करोड"
+  ],
+  [
+   25000000,
+   "दुई करोड पचास लाख"
+  ],
+  [
+   100000000,
+   "दस करोड"
+  ],
+  [
+   1000000000,
+   "एक अर्ब"
+  ],
+  [
+   1234567890,
+   "एक अर्ब तेइस करोड पैँतालिस लाख सतसट्ठी हजार आठ सय नब्बे"
+  ],
+  [
+   100000000000,
+   "एक सय अर्ब"
+  ],
+  [
+   1000000000000,
+   "एक खर्ब"
+  ],
+  [
+   -5,
+   "माइनस पाँच"
+  ]
+ ],
+ "int_to_english": [
+  [
+   0,
+   "zero"
+  ],
+  [
+   1,
+   "one"
+  ],
+  [
+   2,
+   "two"
+  ],
+  [
+   3,
+   "three"
+  ],
+  [
+   4,
+   "four"
+  ],
+  [
+   5,
+   "five"
+  ],
+  [
+   6,
+   "six"
+  ],
+  [
+   7,
+   "seven"
+  ],
+  [
+   8,
+   "eight"
+  ],
+  [
+   9,
+   "nine"
+  ],
+  [
+   10,
+   "ten"
+  ],
+  [
+   11,
+   "eleven"
+  ],
+  [
+   12,
+   "twelve"
+  ],
+  [
+   13,
+   "thirteen"
+  ],
+  [
+   14,
+   "fourteen"
+  ],
+  [
+   15,
+   "fifteen"
+  ],
+  [
+   16,
+   "sixteen"
+  ],
+  [
+   17,
+   "seventeen"
+  ],
+  [
+   18,
+   "eighteen"
+  ],
+  [
+   19,
+   "nineteen"
+  ],
+  [
+   20,
+   "twenty"
+  ],
+  [
+   21,
+   "twenty one"
+  ],
+  [
+   22,
+   "twenty two"
+  ],
+  [
+   23,
+   "twenty three"
+  ],
+  [
+   24,
+   "twenty four"
+  ],
+  [
+   25,
+   "twenty five"
+  ],
+  [
+   26,
+   "twenty six"
+  ],
+  [
+   27,
+   "twenty seven"
+  ],
+  [
+   28,
+   "twenty eight"
+  ],
+  [
+   29,
+   "twenty nine"
+  ],
+  [
+   30,
+   "thirty"
+  ],
+  [
+   31,
+   "thirty one"
+  ],
+  [
+   32,
+   "thirty two"
+  ],
+  [
+   33,
+   "thirty three"
+  ],
+  [
+   34,
+   "thirty four"
+  ],
+  [
+   35,
+   "thirty five"
+  ],
+  [
+   36,
+   "thirty six"
+  ],
+  [
+   37,
+   "thirty seven"
+  ],
+  [
+   38,
+   "thirty eight"
+  ],
+  [
+   39,
+   "thirty nine"
+  ],
+  [
+   40,
+   "forty"
+  ],
+  [
+   41,
+   "forty one"
+  ],
+  [
+   42,
+   "forty two"
+  ],
+  [
+   43,
+   "forty three"
+  ],
+  [
+   44,
+   "forty four"
+  ],
+  [
+   45,
+   "forty five"
+  ],
+  [
+   46,
+   "forty six"
+  ],
+  [
+   47,
+   "forty seven"
+  ],
+  [
+   48,
+   "forty eight"
+  ],
+  [
+   49,
+   "forty nine"
+  ],
+  [
+   50,
+   "fifty"
+  ],
+  [
+   51,
+   "fifty one"
+  ],
+  [
+   52,
+   "fifty two"
+  ],
+  [
+   53,
+   "fifty three"
+  ],
+  [
+   54,
+   "fifty four"
+  ],
+  [
+   55,
+   "fifty five"
+  ],
+  [
+   56,
+   "fifty six"
+  ],
+  [
+   57,
+   "fifty seven"
+  ],
+  [
+   58,
+   "fifty eight"
+  ],
+  [
+   59,
+   "fifty nine"
+  ],
+  [
+   60,
+   "sixty"
+  ],
+  [
+   61,
+   "sixty one"
+  ],
+  [
+   62,
+   "sixty two"
+  ],
+  [
+   63,
+   "sixty three"
+  ],
+  [
+   64,
+   "sixty four"
+  ],
+  [
+   65,
+   "sixty five"
+  ],
+  [
+   66,
+   "sixty six"
+  ],
+  [
+   67,
+   "sixty seven"
+  ],
+  [
+   68,
+   "sixty eight"
+  ],
+  [
+   69,
+   "sixty nine"
+  ],
+  [
+   70,
+   "seventy"
+  ],
+  [
+   71,
+   "seventy one"
+  ],
+  [
+   72,
+   "seventy two"
+  ],
+  [
+   73,
+   "seventy three"
+  ],
+  [
+   74,
+   "seventy four"
+  ],
+  [
+   75,
+   "seventy five"
+  ],
+  [
+   76,
+   "seventy six"
+  ],
+  [
+   77,
+   "seventy seven"
+  ],
+  [
+   78,
+   "seventy eight"
+  ],
+  [
+   79,
+   "seventy nine"
+  ],
+  [
+   80,
+   "eighty"
+  ],
+  [
+   81,
+   "eighty one"
+  ],
+  [
+   82,
+   "eighty two"
+  ],
+  [
+   83,
+   "eighty three"
+  ],
+  [
+   84,
+   "eighty four"
+  ],
+  [
+   85,
+   "eighty five"
+  ],
+  [
+   86,
+   "eighty six"
+  ],
+  [
+   87,
+   "eighty seven"
+  ],
+  [
+   88,
+   "eighty eight"
+  ],
+  [
+   89,
+   "eighty nine"
+  ],
+  [
+   90,
+   "ninety"
+  ],
+  [
+   91,
+   "ninety one"
+  ],
+  [
+   92,
+   "ninety two"
+  ],
+  [
+   93,
+   "ninety three"
+  ],
+  [
+   94,
+   "ninety four"
+  ],
+  [
+   95,
+   "ninety five"
+  ],
+  [
+   96,
+   "ninety six"
+  ],
+  [
+   97,
+   "ninety seven"
+  ],
+  [
+   98,
+   "ninety eight"
+  ],
+  [
+   99,
+   "ninety nine"
+  ],
+  [
+   100,
+   "one hundred"
+  ],
+  [
+   101,
+   "one hundred one"
+  ],
+  [
+   110,
+   "one hundred ten"
+  ],
+  [
+   125,
+   "one hundred twenty five"
+  ],
+  [
+   200,
+   "two hundred"
+  ],
+  [
+   999,
+   "nine hundred ninety nine"
+  ],
+  [
+   1000,
+   "one thousand"
+  ],
+  [
+   1001,
+   "one thousand one"
+  ],
+  [
+   1500,
+   "one thousand five hundred"
+  ],
+  [
+   2026,
+   "two thousand twenty six"
+  ],
+  [
+   9999,
+   "nine thousand nine hundred ninety nine"
+  ],
+  [
+   10000,
+   "ten thousand"
+  ],
+  [
+   25000,
+   "twenty five thousand"
+  ],
+  [
+   99999,
+   "ninety nine thousand nine hundred ninety nine"
+  ],
+  [
+   100000,
+   "one hundred thousand"
+  ],
+  [
+   150000,
+   "one hundred fifty thousand"
+  ],
+  [
+   1000000,
+   "one million"
+  ],
+  [
+   1234567,
+   "one million two hundred thirty four thousand five hundred sixty seven"
+  ],
+  [
+   10000000,
+   "ten million"
+  ],
+  [
+   25000000,
+   "twenty five million"
+  ],
+  [
+   100000000,
+   "one hundred million"
+  ],
+  [
+   1000000000,
+   "one thousand million"
+  ],
+  [
+   1234567890,
+   "one thousand two hundred thirty four million five hundred sixty seven thousand eight hundred ninety"
+  ],
+  [
+   100000000000,
+   "one hundred thousand million"
+  ],
+  [
+   1000000000000,
+   "one million million"
+  ],
+  [
+   -5,
+   "minus five"
+  ]
+ ],
+ "normalize_nepali_text": [
+  [
+   "रु १२५ तिर्नुहोस्।",
+   "एक सय पच्चिस रुपैयाँ तिर्नुहोस् ."
+  ],
+  [
+   "मेरो 500 रुपैयाँ छ",
+   "मेरो पाँच सय रुपैयाँ छ"
+  ],
+  [
+   "रु. 2500",
+   "दुई हजार पाँच सय रुपैयाँ"
+  ],
+  [
+   "NPR 1000",
+   "एक हजार रुपैयाँ"
+  ],
+  [
+   "५०%",
+   "पचास प्रतिशत"
+  ],
+  [
+   "१२.५ प्रतिशत",
+   "बाह्र दशमलव पाँच प्रतिशत"
+  ],
+  [
+   "०.७५",
+   "शून्य दशमलव सात पाँच"
+  ],
+  [
+   "२०८२ साल",
+   "दुई हजार बयासी साल"
+  ],
+  [
+   "१,२५,०००",
+   "एक,पच्चिस,शून्य"
+  ],
+  [
+   "१२३४५६७",
+   "बाह्र लाख चौँतिस हजार पाँच सय सतसट्ठी"
+  ],
+  [
+   "३ बजे",
+   "तीन बजे"
+  ],
+  [
+   "१०० किलोमिटर",
+   "एक सय किलोमिटर"
+  ],
+  [
+   "दश हजार",
+   "दश हजार"
+  ],
+  [
+   "१ र २",
+   "एक र दुई"
+  ]
+ ],
+ "english_normalize": [
+  [
+   "pay 500 dollars",
+   "pay five hundred dollars"
+  ],
+  [
+   "50%",
+   "fifty percent"
+  ],
+  [
+   "12.5%",
+   "twelve point five percent"
+  ],
+  [
+   "$3",
+   "three dollars"
+  ],
+  [
+   "$3.50",
+   "three point five zero dollars"
+  ],
+  [
+   "24/7",
+   "twenty four seven"
+  ],
+  [
+   "10k",
+   "ten thousand"
+  ],
+  [
+   "2m",
+   "two million"
+  ],
+  [
+   "4G",
+   "four G"
+  ],
+  [
+   "5G",
+   "five G"
+  ],
+  [
+   "SMS",
+   "S M S"
+  ],
+  [
+   "KYC",
+   "K Y C"
+  ],
+  [
+   "GPU and CPU",
+   "GPU and CPU"
+  ],
+  [
+   "TTS",
+   "T T S"
+  ],
+  [
+   "0.75",
+   "zero point seven five"
+  ],
+  [
+   "3.14159",
+   "three point one four one five nine"
+  ],
+  [
+   "1999",
+   "one thousand nine hundred ninety nine"
+  ],
+  [
+   "2026",
+   "two thousand twenty six"
+  ],
+  [
+   "007",
+   "seven"
+  ],
+  [
+   "100 km",
+   "one hundred km"
+  ],
+  [
+   "7 am",
+   "seven am"
+  ]
+ ],
+ "utterance_normalized_text": [
+  [
+   "आज मेरो office मा important meeting छ।",
+   "आज मेरो office मा important meeting छ ."
+  ],
+  [
+   "कृपया यो document आजै email गरिदिनुहोस्।",
+   "कृपया यो document आजै email गरिदिनुहोस् ."
+  ],
+  [
+   "Team को weekly standup बिहान दस बजे start हुन्छ।",
+   "Team को weekly standup बिहान दस बजे start हुन्छ ."
+  ],
+  [
+   "मेरो laptop को battery चाँडै drain हुन्छ, charger सँगै बोक्नुपर्छ।",
+   "मेरो laptop को battery चाँडै drain हुन्छ , charger सँगै बोक्नुपर्छ ."
+  ],
+  [
+   "यो report को final draft review गरेर feedback दिनुहोस् न।",
+   "यो report को final draft review गरेर feedback दिनुहोस् न ."
+  ],
+  [
+   "आज traffic धेरै जाम थियो, त्यसैले office पुग्न अलि late भयो।",
+   "आज traffic धेरै जाम थियो , त्यसैले office पुग्न अलि late भयो ."
+  ],
+  [
+   "Manager ले project को deadline अर्को शुक्रबारसम्म extend गर्नुभएको छ।",
+   "Manager ले project को deadline अर्को शुक्रबारसम्म extend गर्नुभएको छ ."
+  ],
+  [
+   "हामीले client सँग Zoom मा आधा घण्टा call गर्यौँ।",
+   "हामीले client सँग Zoom मा आधा घण्टा call गर्यौँ ."
+  ],
+  [
+   "तपाईँको presentation slides एकदमै clear र well structured देखिन्छ।",
+   "तपाईँको presentation slides एकदमै clear र well structured देखिन्छ ."
+  ],
+  [
+   "मेरो desk मा राखेको notebook र blue pen कता हरायो?",
+   "मेरो desk मा राखेको notebook र blue pen कता हरायो ?"
+  ],
+  [
+   "Office को canteen मा आज lunch को menu के छ?",
+   "Office को canteen मा आज lunch को menu के छ ?"
+  ],
+  [
+   "नयाँ intern हरूको onboarding session दिउँसो दुई बजे सुरु हुन्छ।",
+   "नयाँ intern हरूको onboarding session दिउँसो दुई बजे सुरु हुन्छ ."
+  ],
+  [
+   "कृपया यो spreadsheet मा सबै sales figures update गरिदिनुहोस्।",
+   "कृपया यो spreadsheet मा सबै sales figures update गरिदिनुहोस् ."
+  ],
+  [
+   "हाम्रो HR department ले वार्षिक holiday calendar पठाइसकेको छ।",
+   "हाम्रो H R department ले वार्षिक holiday calendar पठाइसकेको छ ."
+  ],
+  [
+   "तपाईँको leave request approve भइसक्यो, आरामसँग छुट्टी मनाउनुहोस्।",
+   "तपाईँको leave request approve भइसक्यो , आरामसँग छुट्टी मनाउनुहोस् ."
+  ],
+  [
+   "आजको workshop मा time management र productivity बारे छलफल भयो।",
+   "आजको workshop मा time management र productivity बारे छलफल भयो ."
+  ],
+  [
+   "मेरो phone silent mode मा थियो, त्यसैले तपाईँको missed call देखिनँ।",
+   "मेरो phone silent mode मा थियो , त्यसैले तपाईँको missed call देखिनँ ."
+  ],
+  [
+   "कृपया meeting room को projector र microphone एकपटक check गर्नुहोस्।",
+   "कृपया meeting room को projector र microphone एकपटक check गर्नुहोस् ."
+  ],
+  [
+   "यो proposal submit गर्नुअघि एकचोटि grammar र formatting हेरौँ।",
+   "यो proposal submit गर्नुअघि एकचोटि grammar र formatting हेरौँ ."
+  ],
+  [
+   "बिहानै coffee पिएर काम सुरु गर्दा mood एकदमै fresh हुन्छ।",
+   "बिहानै coffee पिएर काम सुरु गर्दा mood एकदमै fresh हुन्छ ."
+  ],
+  [
+   "बाहिर weather एकदमै cold छ, न्यानो jacket लगाएर मात्र निस्कनुहोस्।",
+   "बाहिर weather एकदमै cold छ , न्यानो jacket लगाएर मात्र निस्कनुहोस् ."
+  ],
+  [
+   "Weekend मा साथीहरूसँग movie हेर्न जाने plan बनाएका छौँ।",
+   "Weekend मा साथीहरूसँग movie हेर्न जाने plan बनाएका छौँ ."
+  ],
+  [
+   "मेरो favourite playlist shuffle मा चलिरहेको छ।",
+   "मेरो favourite playlist shuffle मा चलिरहेको छ ."
+  ],
+  [
+   "बजारबाट fresh vegetables र milk लिएर फर्कनुहोला।",
+   "बजारबाट fresh vegetables र milk लिएर फर्कनुहोला ."
+  ],
+  [
+   "आज बेलुका gym जाने कि घरमै workout गर्ने सोचिरहेको छु।",
+   "आज बेलुका gym जाने कि घरमै workout गर्ने सोचिरहेको छु ."
+  ],
+  [
+   "तपाईँको नयाँ haircut साँच्चै smart देखिएको छ।",
+   "तपाईँको नयाँ haircut साँच्चै smart देखिएको छ ."
+  ],
+  [
+   "यो restaurant को momo र cold coffee दुवै एकदमै tasty छ।",
+   "यो restaurant को momo र cold coffee दुवै एकदमै tasty छ ."
+  ],
+  [
+   "मेरो bike को servicing गराउन आज workshop जानुपर्छ।",
+   "मेरो bike को servicing गराउन आज workshop जानुपर्छ ."
+  ],
+  [
+   "घरको wifi अलि slow चलिरहेको छ, router एकपटक restart गरौँ।",
+   "घरको wifi अलि slow चलिरहेको छ , router एकपटक restart गरौँ ."
+  ],
+  [
+   "राति अबेरसम्म mobile scroll गर्दा बिहान उठ्न गाह्रो हुन्छ।",
+   "राति अबेरसम्म mobile scroll गर्दा बिहान उठ्न गाह्रो हुन्छ ."
+  ],
+  [
+   "दिदीले मेरो birthday मा surprise party arrange गर्नुभएको रहेछ।",
+   "दिदीले मेरो birthday मा surprise party arrange गर्नुभएको रहेछ ."
+  ],
+  [
+   "पसलमा त्यो jacket को medium size out of stock रहेछ।",
+   "पसलमा त्यो jacket को medium size out of stock रहेछ ."
+  ],
+  [
+   "मेरो shoes को sole उक्किएछ, नयाँ pair किन्नुपर्ने भयो।",
+   "मेरो shoes को sole उक्किएछ , नयाँ pair किन्नुपर्ने भयो ."
+  ],
+  [
+   "आजको football match को second half एकदमै exciting थियो।",
+   "आजको football match को second half एकदमै exciting थियो ."
+  ],
+  [
+   "तपाईँले पठाउनुभएको photo gallery मा save भइसकेको छ।",
+   "तपाईँले पठाउनुभएको photo gallery मा save भइसकेको छ ."
+  ],
+  [
+   "यो novel को ending यति emotional थियो कि आँसु नै आयो।",
+   "यो novel को ending यति emotional थियो कि आँसु नै आयो ."
+  ],
+  [
+   "बिहानको alarm snooze गर्दागर्दै आज फेरि ढिलो भयो।",
+   "बिहानको alarm snooze गर्दागर्दै आज फेरि ढिलो भयो ."
+  ],
+  [
+   "मेरो backpack को zipper बिग्रियो, बाटोमै सामान झर्न लाग्यो।",
+   "मेरो backpack को zipper बिग्रियो , बाटोमै सामान झर्न लाग्यो ."
+  ],
+  [
+   "तिमीलाई त्यो recipe को YouTube link अहिले नै WhatsApp गरिदिन्छु।",
+   "तिमीलाई त्यो recipe को YouTube link अहिले नै WhatsApp गरिदिन्छु ."
+  ],
+  [
+   "चिसो मौसममा तातो soup र garlic bread खानुको मज्जा नै बेग्लै छ।",
+   "चिसो मौसममा तातो soup र garlic bread खानुको मज्जा नै बेग्लै छ ."
+  ],
+  [
+   "हाम्रो backend को REST API अहिले 200 OK response दिइरहेको छ।",
+   "हाम्रो backend को REST API अहिले दुई सय OK response दिइरहेको छ ."
+  ],
+  [
+   "नयाँ TTS model ले CPU मा पनि real-time audio generate गर्छ।",
+   "नयाँ T T S model ले CPU मा पनि real time audio generate गर्छ ."
+  ],
+  [
+   "कृपया यो JSON file को schema validate गरेर मात्र deploy गर्नुहोस्।",
+   "कृपया यो JSON file को schema validate गरेर मात्र deploy गर्नुहोस् ."
+  ],
+  [
+   "आज server को RAM र SSD usage अचानक धेरै बढ्यो।",
+   "आज server को RAM र S S D usage अचानक धेरै बढ्यो ."
+  ],
+  [
+   "GitHub मा नयाँ pull request open गरेको छु, एकपटक code review गरिदिनुस्।",
+   "GitHub मा नयाँ pull request open गरेको छु , एकपटक code review गरिदिनुस् ."
+  ],
+  [
+   "तपाईँको laptop मा GPU driver र CUDA version कुन install छ?",
+   "तपाईँको laptop मा GPU driver र CUDA version कुन install छ ?"
+  ],
+  [
+   "यो Docker container build हुन लगभग तीन मिनेट लाग्यो।",
+   "यो Docker container build हुन लगभग तीन मिनेट लाग्यो ."
+  ],
+  [
+   "Database को SQL query optimize गरेपछि latency आधा घट्यो।",
+   "Database को S Q L query optimize गरेपछि latency आधा घट्यो ."
+  ],
+  [
+   "कृपया यो PDF file को download URL मलाई Slack मा पठाइदिनुहोस्।",
+   "कृपया यो P D F file को download URL मलाई Slack मा पठाइदिनुहोस् ."
+  ],
+  [
+   "Security को लागि सधैँ VPN र SSH key प्रयोग गर्नु सुरक्षित हुन्छ।",
+   "Security को लागि सधैँ V P N र S S H key प्रयोग गर्नु सुरक्षित हुन्छ ."
+  ],
+  [
+   "हाम्रो mobile app को latest update Google Play Store मा live भइसक्यो।",
+   "हाम्रो mobile app को latest update Google Play Store मा live भइसक्यो ."
+  ],
+  [
+   "Browser मा WebAssembly र ONNX Runtime प्रयोग गरेर local inference चलायौँ।",
+   "Browser मा WebAssembly र ONNX Runtime प्रयोग गरेर local inference चलायौँ ."
+  ],
+  [
+   "यो Python script मा memory leak देखियो, profiler चलाएर debug गरौँ।",
+   "यो Python script मा memory leak देखियो , profiler चलाएर debug गरौँ ."
+  ],
+  [
+   "Cloud server को DNS record update हुन कहिलेकाहीँ एक घण्टा लाग्छ।",
+   "Cloud server को D N S record update हुन कहिलेकाहीँ एक घण्टा लाग्छ ."
+  ],
+  [
+   "हाम्रो AI team ले नयाँ ASR र NLP pipeline benchmark गर्दैछ।",
+   "हाम्रो AI team ले नयाँ ASR र N L P pipeline benchmark गर्दैछ ."
+  ],
+  [
+   "USB cable खराब भएको रहेछ, त्यसैले data transfer fail भइरह्यो।",
+   "USB cable खराब भएको रहेछ , त्यसैले data transfer fail भइरह्यो ."
+  ],
+  [
+   "यो frontend component को CSS layout mobile screen मा अलि बिग्रिएको छ।",
+   "यो frontend component को C S S layout mobile screen मा अलि बिग्रिएको छ ."
+  ],
+  [
+   "कृपया दुई चरणको OTP verification पूरा गरेर account login गर्नुहोस्।",
+   "कृपया दुई चरणको OTP verification पूरा गरेर account login गर्नुहोस् ."
+  ],
+  [
+   "नयाँ SDK documentation पढेर हामीले CLI tool सजिलै integrate गर्यौँ।",
+   "नयाँ S D K documentation पढेर हामीले CLI tool सजिलै integrate गर्यौँ ."
+  ],
+  [
+   "Production मा deploy गर्नुअघि सबै unit test र integration test pass हुनुपर्छ।",
+   "Production मा deploy गर्नुअघि सबै unit test र integration test pass हुनुपर्छ ."
+  ],
+  [
+   "HTTP request timeout भइरहेकाले retry logic थप्नुपर्ने देखियो।",
+   "H T T P request timeout भइरहेकाले retry logic थप्नुपर्ने देखियो ."
+  ],
+  [
+   "यो HTML template मा dark mode toggle थप्दा UI झन् सफा देखियो।",
+   "यो H T M L template मा dark mode toggle थप्दा UI झन् सफा देखियो ."
+  ],
+  [
+   "Model को checkpoint size जम्मा पाँच megabyte मात्र छ।",
+   "Model को checkpoint size जम्मा पाँच megabyte मात्र छ ."
+  ],
+  [
+   "WiFi router को firmware update गरेपछि connection stable भयो।",
+   "WiFi router को firmware update गरेपछि connection stable भयो ."
+  ],
+  [
+   "Linux terminal मा bash script चलाएर दैनिक backup automate गरेका छौँ।",
+   "Linux terminal मा bash script चलाएर दैनिक backup automate गरेका छौँ ."
+  ],
+  [
+   "यो dataset को train, validation र test split पूर्ण रूपमा अलग छन्।",
+   "यो dataset को train , validation र test split पूर्ण रूपमा अलग छन् ."
+  ],
+  [
+   "Streaming audio मा first chunk latency दस millisecond भन्दा कम छ।",
+   "Streaming audio मा first chunk latency दस millisecond भन्दा कम छ ."
+  ],
+  [
+   "Machine learning pipeline मा feature caching गर्दा training समय धेरै बच्यो।",
+   "Machine learning pipeline मा feature caching गर्दा training समय धेरै बच्यो ."
+  ],
+  [
+   "यो microservice ले प्रति सेकेन्ड पाँच सय request सजिलै handle गर्छ।",
+   "यो microservice ले प्रति सेकेन्ड पाँच सय request सजिलै handle गर्छ ."
+  ],
+  [
+   "API key कहिल्यै पनि public Git repository मा commit गर्नु हुँदैन।",
+   "API key कहिल्यै पनि public Git repository मा commit गर्नु हुँदैन ."
+  ],
+  [
+   "मेरो बैंक खातामा अहिले रु. 25,000 मात्र बाँकी छ।",
+   "मेरो बैंक खातामा अहिले रु . पच्चिस हजार मात्र बाँकी छ ."
+  ],
+  [
+   "यो अनलाइन sale मा सबै सामानमा 50% discount पाइन्छ।",
+   "यो अनलाइन sale मा सबै सामानमा fifty percent discount पाइन्छ ."
+  ],
+  [
+   "कृपया रु. 1,500 को bill QR code scan गरेर तिर्नुहोस्।",
+   "कृपया रु . एक हजार पाँच सय को bill Q R code scan गरेर तिर्नुहोस् ."
+  ],
+  [
+   "विदेशी website बाट subscription लिँदा महिनाको $12.50 लाग्छ।",
+   "विदेशी website बाट subscription लिँदा महिनाको twelve point five zero dollars लाग्छ ."
+  ],
+  [
+   "बैंकको ATM बाट पैसा निकाल्दा मेरो PIN तीन पटक गलत भयो।",
+   "बैंकको ATM बाट पैसा निकाल्दा मेरो PIN तीन पटक गलत भयो ."
+  ],
+  [
+   "यो घरको मासिक EMI रु. 45,000 पन्ध्र तारिखभित्र तिर्नुपर्छ।",
+   "यो घरको मासिक EMI रु . पैँतालिस हजार पन्ध्र तारिखभित्र तिर्नुपर्छ ."
+  ],
+  [
+   "कम्पनीको वार्षिक revenue यो वर्ष 18.5% ले वृद्धि भयो।",
+   "कम्पनीको वार्षिक revenue यो वर्ष अठार दशमलव पाँच प्रतिशत ले वृद्धि भयो ."
+  ],
+  [
+   "तपाईँको PAN number र KYC form बैंकमा update गराउनुभयो?",
+   "तपाईँको PAN number र K Y C form बैंकमा update गराउनुभयो ?"
+  ],
+  [
+   "यो invoice मा 13% VAT जोडेर कुल रकम रु. 11,300 पुगेको छ।",
+   "यो invoice मा thirteen percent VAT जोडेर कुल रकम रु . एघार हजार तीन सय पुगेको छ ."
+  ],
+  [
+   "Online payment fail भयो, तर मेरो account बाट रु. 2,000 कटिसक्यो।",
+   "Online payment fail भयो , तर मेरो account बाट रु . दुई हजार कटिसक्यो ."
+  ],
+  [
+   "यो क्रेडिट कार्डको limit रु. 150,000 सम्म बढाउन मिल्छ।",
+   "यो क्रेडिट कार्डको limit रु . एक लाख पचास हजार सम्म बढाउन मिल्छ ."
+  ],
+  [
+   "हाम्रो customer support service 24/7 खुला रहन्छ।",
+   "हाम्रो customer support service twenty four seven खुला रहन्छ ."
+  ],
+  [
+   "नयाँ laptop किन्न मैले $999.99 budget छुट्याएको छु।",
+   "नयाँ laptop किन्न मैले nine hundred ninety nine point nine nine dollars budget छुट्याएको छु ."
+  ],
+  [
+   "शेयर बजारमा आज NEPSE index 2.4% ले उकालो लाग्यो।",
+   "शेयर बजारमा आज NEPSE index दुई दशमलव चार प्रतिशत ले उकालो लाग्यो ."
+  ],
+  [
+   "कृपया तपाईँको SMS मा आएको 6-digit OTP कसैलाई नदिनुहोस्।",
+   "कृपया तपाईँको S M S मा आएको छ digit OTP कसैलाई नदिनुहोस् ."
+  ],
+  [
+   "यो startup ले seed round मा $500,000 funding उठाउन सफल भयो।",
+   "यो startup ले seed round मा five hundred thousand dollars funding उठाउन सफल भयो ."
+  ],
+  [
+   "पसलमा cash छैन भने mobile banking वा wallet बाट transfer गर्नुहोस्।",
+   "पसलमा cash छैन भने mobile banking वा wallet बाट transfer गर्नुहोस् ."
+  ],
+  [
+   "बिजुली र खानेपानीको bill मिलाएर यो महिना रु. 3,450 आयो।",
+   "बिजुली र खानेपानीको bill मिलाएर यो महिना रु . तीन हजार चार सय पचास आयो ."
+  ],
+  [
+   "यो कोर्समा 100% scholarship पाउन entrance exam मा top 10 भित्र पर्नुपर्छ।",
+   "यो कोर्समा one hundred percent scholarship पाउन entrance exam मा top दस भित्र पर्नुपर्छ ."
+  ],
+  [
+   "होटलको कोठा प्रति रात रु. 4,500 पर्छ, जसमा breakfast समावेश छ।",
+   "होटलको कोठा प्रति रात रु . चार हजार पाँच सय पर्छ , जसमा breakfast समावेश छ ."
+  ],
+  [
+   "तपाईँको salary slip र tax statement HR portal बाट download गर्नुहोस्।",
+   "तपाईँको salary slip र tax statement H R portal बाट download गर्नुहोस् ."
+  ],
+  [
+   "यो बीमा योजनामा वार्षिक रु. 18,000 premium तिर्नुपर्छ।",
+   "यो बीमा योजनामा वार्षिक रु . अठार हजार premium तिर्नुपर्छ ."
+  ],
+  [
+   "डलरको exchange rate आज रु. 134.50 पुगेको छ।",
+   "डलरको exchange rate आज रु . एक सय चौँतिस दशमलव पाँच शून्य पुगेको छ ."
+  ],
+  [
+   "यो पसलमा दुई हजारभन्दा माथिको किनमेलमा 10% cashback अफर छ।",
+   "यो पसलमा दुई हजारभन्दा माथिको किनमेलमा ten percent cashback अफर छ ."
+  ],
+  [
+   "मेरो wallet मा अहिले जम्मा रु. 750 छ, थप top-up गर्नुपर्छ।",
+   "मेरो wallet मा अहिले जम्मा रु . सात सय पचास छ , थप top up गर्नुपर्छ ."
+  ],
+  [
+   "अन्तर्राष्ट्रिय courier पठाउँदा तौल अनुसार $35 charge लाग्छ।",
+   "अन्तर्राष्ट्रिय courier पठाउँदा तौल अनुसार thirty five dollars charge लाग्छ ."
+  ],
+  [
+   "यो परियोजनाको कुल budget रु. 12,50,000 स्वीकृत भएको छ।",
+   "यो परियोजनाको कुल budget रु . बाह्र लाख पचास हजार स्वीकृत भएको छ ."
+  ],
+  [
+   "हामीले खर्च 25% घटाएर नाफा बढाउने लक्ष्य राखेका छौँ।",
+   "हामीले खर्च पच्चिस प्रतिशत घटाएर नाफा बढाउने लक्ष्य राखेका छौँ ."
+  ],
+  [
+   "कृपया receipt मा लेखिएको reference number सुरक्षित राख्नुहोस्।",
+   "कृपया receipt मा लेखिएको reference number सुरक्षित राख्नुहोस् ."
+  ],
+  [
+   "नयाँ bike को down payment रु. 80,000 बुझाइसकेको छु।",
+   "नयाँ bike को down payment रु . असी हजार बुझाइसकेको छु ."
+  ],
+  [
+   "हाम्रो Kathmandu देखि Pokhara को flight भोलि बिहान 7:30 AM मा छ।",
+   "हाम्रो Kathmandu देखि Pokhara को flight भोलि बिहान सात : thirty AM मा छ ."
+  ],
+  [
+   "Tribhuvan International Airport मा दुई घण्टा अगाडि नै check-in गर्नुपर्छ।",
+   "Tribhuvan International Airport मा दुई घण्टा अगाडि नै check in गर्नुपर्छ ."
+  ],
+  [
+   "कृपया तपाईँको boarding pass र passport हातमा तयार राख्नुहोस्।",
+   "कृपया तपाईँको boarding pass र passport हातमा तयार राख्नुहोस् ."
+  ],
+  [
+   "यो conference 2026 को November 15 मा Lalitpur मा आयोजना हुँदैछ।",
+   "यो conference दुई हजार छब्बिस को November पन्ध्र मा Lalitpur मा आयोजना हुँदैछ ."
+  ],
+  [
+   "२०८१ साल असार १५ गते बिहान 9 बजे हाम्रो office उद्घाटन छ।",
+   "दुई हजार एकासी साल असार पन्ध्र गते बिहान नौ बजे हाम्रो office उद्घाटन छ ."
+  ],
+  [
+   "Pokhara को Lakeside मा हामीले तीन रातको hotel book गरेका छौँ।",
+   "Pokhara को Lakeside मा हामीले तीन रातको hotel book गरेका छौँ ."
+  ],
+  [
+   "Bus park बाट Chitwan जाने tourist bus बिहान 7 बजे छुट्छ।",
+   "Bus park बाट Chitwan जाने tourist bus बिहान सात बजे छुट्छ ."
+  ],
+  [
+   "खराब मौसमका कारण Biratnagar को उडान 45 minutes delay भयो।",
+   "खराब मौसमका कारण Biratnagar को उडान पैँतालिस minutes delay भयो ."
+  ],
+  [
+   "Google Maps मा हेर्दा Bhaktapur पुग्न अहिले 35 minutes लाग्छ।",
+   "Google Maps मा हेर्दा Bhaktapur पुग्न अहिले पैँतिस minutes लाग्छ ."
+  ],
+  [
+   "मेरो flight ticket confirm भइसक्यो, seat number 14A परेको छ।",
+   "मेरो flight ticket confirm भइसक्यो , seat number fourteen A परेको छ ."
+  ],
+  [
+   "आगामी Friday बेलुका 5:30 PM भित्र सबै documents submit गर्नुपर्छ।",
+   "आगामी Friday बेलुका पाँच : thirty P M भित्र सबै documents submit गर्नुपर्छ ."
+  ],
+  [
+   "यो trekking route समुद्री सतहबाट 3,800 meters उचाइमा पर्छ।",
+   "यो trekking route समुद्री सतहबाट तीन हजार आठ सय meters उचाइमा पर्छ ."
+  ],
+  [
+   "Airport बाट hotel सम्मको taxi fare लगभग रु. 800 पर्छ।",
+   "Airport बाट hotel सम्मको taxi fare लगभग रु . आठ सय पर्छ ."
+  ],
+  [
+   "हाम्रो return flight Sunday दिउँसो 2:15 PM मा land हुन्छ।",
+   "हाम्रो return flight Sunday दिउँसो दुई : fifteen P M मा land हुन्छ ."
+  ],
+  [
+   "तपाईँको parcel अहिले delivery hub मा आइपुगेको छ, भोलि बिहान पुग्छ।",
+   "तपाईँको parcel अहिले delivery hub मा आइपुगेको छ , भोलि बिहान पुग्छ ."
+  ],
+  [
+   "यो पासपोर्ट 2030 को December 31 सम्म valid छ।",
+   "यो पासपोर्ट दुई हजार तीस को December एकतिस सम्म valid छ ."
+  ],
+  [
+   "Lumbini भ्रमणको itinerary र hotel voucher email मा पठाइसकेको छु।",
+   "Lumbini भ्रमणको itinerary र hotel voucher email मा पठाइसकेको छु ."
+  ],
+  [
+   "आज बेलुका 6 PM देखि 8 PM सम्म server maintenance हुँदैछ।",
+   "आज बेलुका six P M देखि eight P M सम्म server maintenance हुँदैछ ."
+  ],
+  [
+   "टिकट cancel गर्दा 20% cancellation fee काटिने नियम रहेछ।",
+   "टिकट cancel गर्दा twenty percent cancellation fee काटिने नियम रहेछ ."
+  ],
+  [
+   "हामीले Janakpur जाने train ticket online बाटै book गर्यौँ।",
+   "हामीले Janakpur जाने train ticket online बाटै book गर्यौँ ."
+  ],
+  [
+   "मेरो visa interview अर्को महिनाको 10th March मा तोकिएको छ।",
+   "मेरो visa interview अर्को महिनाको 10th March मा तोकिएको छ ."
+  ],
+  [
+   "यात्राको बेला power bank सधैँ cabin baggage मा राख्नुपर्छ।",
+   "यात्राको बेला power bank सधैँ cabin baggage मा राख्नुपर्छ ."
+  ],
+  [
+   "यो highway मर्मत भइरहेकोले यात्रा गर्न थप 1.5 hours लाग्न सक्छ।",
+   "यो highway मर्मत भइरहेकोले यात्रा गर्न थप एक दशमलव पाँच hours लाग्न सक्छ ."
+  ],
+  [
+   "Hotel को check-out time बिहान 11:00 AM सम्म मात्र छ।",
+   "Hotel को check out time बिहान एघार : zero AM सम्म मात्र छ ."
+  ],
+  [
+   "मेरो luggage को तौल 22 kg पुग्यो, limit जम्मा 20 kg मात्र छ।",
+   "मेरो luggage को तौल twenty two kg पुग्यो , limit जम्मा twenty kg मात्र छ ."
+  ],
+  [
+   "आइतबार बिहान 10 AM मा Patan Durbar Square मा भेटौँला।",
+   "आइतबार बिहान ten AM मा Patan Durbar Square मा भेटौँला ."
+  ],
+  [
+   "यो offer 2026-12-31 राति बाह्र बजेसम्म मात्र मान्य छ।",
+   "यो offer two zero two six one two three एक राति बाह्र बजेसम्म मात्र मान्य छ ."
+  ],
+  [
+   "नागढुङ्गा tunnel खुलेपछि यात्रा समय निकै छोटिने अपेक्षा छ।",
+   "नागढुङ्गा tunnel खुलेपछि यात्रा समय निकै छोटिने अपेक्षा छ ."
+  ],
+  [
+   "हाम्रो team अर्को हप्ता Butwal र Bhairahawa को field visit मा जाँदैछ।",
+   "हाम्रो team अर्को हप्ता Butwal र Bhairahawa को field visit मा जाँदैछ ."
+  ],
+  [
+   "Flight को departure gate परिवर्तन भएर Gate 4 मा सरेको छ।",
+   "Flight को departure gate परिवर्तन भएर Gate चार मा सरेको छ ."
+  ],
+  [
+   "Dr. Sharma ले भोलि बिहान 10 बजे OPD मा follow-up को लागि बोलाउनुभएको छ।",
+   "Dr . Sharma ले भोलि बिहान दस बजे OPD मा follow up को लागि बोलाउनुभएको छ ."
+  ],
+  [
+   "Ramesh र Sita दुवैजना Kathmandu University मा computer science पढ्छन्।",
+   "Ramesh र Sita दुवैजना Kathmandu University मा computer science पढ्छन् ."
+  ],
+  [
+   "अस्पतालमा blood test र ECG report आउन दुई घण्टा लाग्यो।",
+   "अस्पतालमा blood test र ECG report आउन दुई घण्टा लाग्यो ."
+  ],
+  [
+   "Anita ले LinkedIn बाट नयाँ software engineer को job offer पाइन्।",
+   "Anita ले LinkedIn बाट नयाँ software engineer को job offer पाइन् ."
+  ],
+  [
+   "डाक्टरको सल्लाह अनुसार यो antibiotic tablet पाँच दिनसम्म खानुपर्छ।",
+   "डाक्टरको सल्लाह अनुसार यो antibiotic tablet पाँच दिनसम्म खानुपर्छ ."
+  ],
+  [
+   "Bikash ले TU को entrance exam मा राम्रो rank ल्याएर नाम निकाल्यो।",
+   "Bikash ले TU को entrance exam मा राम्रो rank ल्याएर नाम निकाल्यो ."
+  ],
+  [
+   "मेरो हजुरबुबाको MRI र CT scan report आज बेलुका आउँदैछ।",
+   "मेरो हजुरबुबाको MRI र C T scan report आज बेलुका आउँदैछ ."
+  ],
+  [
+   "Sunita ले आफ्नो research paper arXiv मा upload गरिसकेकी छिन्।",
+   "Sunita ले आफ्नो research paper arXiv मा upload गरिसकेकी छिन् ."
+  ],
+  [
+   "यो विद्यालयमा SEE को तयारी कक्षा बिहान 6 बजेदेखि सुरु हुन्छ।",
+   "यो विद्यालयमा SEE को तयारी कक्षा बिहान छ बजेदेखि सुरु हुन्छ ."
+  ],
+  [
+   "Emergency ward बाट बिरामीलाई अहिले ICU मा shift गरिएको छ।",
+   "Emergency ward बाट बिरामीलाई अहिले ICU मा shift गरिएको छ ."
+  ],
+  [
+   "Prakash दाइले अमेरिकाबाट पठाएको parcel आज बल्ल आइपुग्यो।",
+   "Prakash दाइले अमेरिकाबाट पठाएको parcel आज बल्ल आइपुग्यो ."
+  ],
+  [
+   "यो online course मा 12 वटा video lecture र 4 वटा assignment छन्।",
+   "यो online course मा बाह्र वटा video lecture र चार वटा assignment छन् ."
+  ],
+  [
+   "मेरो blood pressure अहिले 120/80 छ, एकदमै normal देखियो।",
+   "मेरो blood pressure अहिले one hundred twenty/eighty छ , एकदमै normal देखियो ."
+  ],
+  [
+   "Nisha ले Google Scholar मा धेरै राम्रा reference paper हरू भेट्टाइन्।",
+   "Nisha ले Google Scholar मा धेरै राम्रा reference paper हरू भेट्टाइन् ."
+  ],
+  [
+   "बच्चाहरूलाई समयमै polio र BCG vaccine लगाउनु अत्यन्त जरुरी छ।",
+   "बच्चाहरूलाई समयमै polio र B C G vaccine लगाउनु अत्यन्त जरुरी छ ."
+  ],
+  [
+   "Suman ले आफ्नो final year project मा voice assistant बनाएको छ।",
+   "Suman ले आफ्नो final year project मा voice assistant बनाएको छ ."
+  ],
+  [
+   "यो pharmacy मा digital thermometer र oximeter दुवै उपलब्ध छ।",
+   "यो pharmacy मा digital thermometer र oximeter दुवै उपलब्ध छ ."
+  ],
+  [
+   "Kiran ले IELTS मा 7.5 band score ल्याएर scholarship पायो।",
+   "Kiran ले IELTS मा सात दशमलव पाँच band score ल्याएर scholarship पायो ."
+  ],
+  [
+   "आजको lecture मा Professor Joshi ले neural network को math बुझाउनुभयो।",
+   "आजको lecture मा Professor Joshi ले neural network को math बुझाउनुभयो ."
+  ],
+  [
+   "नियमित yoga र meditation गर्दा mental health धेरै राम्रो हुन्छ।",
+   "नियमित yoga र meditation गर्दा mental health धेरै राम्रो हुन्छ ."
+  ],
+  [
+   "Dipak ले YouTube मा नेपाली coding tutorial channel सुरु गरेको छ।",
+   "Dipak ले YouTube मा नेपाली coding tutorial channel सुरु गरेको छ ."
+  ],
+  [
+   "यो अस्पतालमा 24-hour emergency र ambulance सेवा उपलब्ध छ।",
+   "यो अस्पतालमा चौबिस hour emergency र ambulance सेवा उपलब्ध छ ."
+  ],
+  [
+   "Puja ले आफ्नो thesis defense सफलतापूर्वक सम्पन्न गरिन्।",
+   "Puja ले आफ्नो thesis defense सफलतापूर्वक सम्पन्न गरिन् ."
+  ],
+  [
+   "डाक्टरले दिनको कम्तीमा 3 liters पानी पिउन र पर्याप्त sleep लिन भन्नुभयो।",
+   "डाक्टरले दिनको कम्तीमा तीन liters पानी पिउन र पर्याप्त sleep लिन भन्नुभयो ."
+  ],
+  [
+   "Arjun ले नयाँ startup को pitch deck investors हरूलाई पठाइसक्यो।",
+   "Arjun ले नयाँ startup को pitch deck investors हरूलाई पठाइसक्यो ."
+  ],
+  [
+   "यो lab मा X-ray र ultrasound को सुविधा एउटै तलामा छ।",
+   "यो lab मा X ray र ultrasound को सुविधा एउटै तलामा छ ."
+  ],
+  [
+   "Manisha ले Python र PyTorch सिकेर डेटा विज्ञानमा काम सुरु गरिन्।",
+   "Manisha ले Python र PyTorch सिकेर डेटा विज्ञानमा काम सुरु गरिन् ."
+  ],
+  [
+   "आज school को science exhibition मा robotics model प्रथम भयो।",
+   "आज school को science exhibition मा robotics model प्रथम भयो ."
+  ],
+  [
+   "Sagar ले मेरो guitar को string फेरिदियो, अहिले sound एकदमै मिठो छ।",
+   "Sagar ले मेरो guitar को string फेरिदियो , अहिले sound एकदमै मिठो छ ."
+  ],
+  [
+   "स्वास्थ्य बीमा card देखाउँदा अस्पतालको धेरैजसो शुल्कमा छुट पाइन्छ।",
+   "स्वास्थ्य बीमा card देखाउँदा अस्पतालको धेरैजसो शुल्कमा छुट पाइन्छ ."
+  ],
+  [
+   "मेरो 500 रुपैयाँ छ",
+   "मेरो पाँच सय रुपैयाँ छ"
+  ],
+  [
+   "pay 500 dollars",
+   "pay five hundred dollars"
+  ],
+  [
+   "तिम्रो 25,000 SMS र 4G छ",
+   "तिम्रो पच्चिस हजार S M S र four G छ"
+  ],
+  [
+   "रु १२५ तिर्नुहोस्।",
+   "एक सय पच्चिस रुपैयाँ तिर्नुहोस् ."
+  ]
+ ]
+}

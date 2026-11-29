@@ -1,0 +1,22 @@
+The data in this directory comes from PAWP-TTS by Firoj Paudel,
+https://github.com/Firojpaudel/PAWP_TTS at commit
+4c61307ecefeb1ea42452f2575fc3f80514c5742. Each file is gzip-compressed.
+
+ne_lexicon.tsv.gz
+  Source: data/lexicon/ne_lexicon_v1/ne_lexicon.tsv (105,868 entries).
+  Changed: only the word and ipa columns are kept.
+  Licence: CC-BY-4.0 (MODEL_LICENSE.md in the parent directory).
+
+ne_heteronyms.tsv.gz
+  Source: data/lexicon/ne_lexicon_v1/ne_heteronyms.tsv (152 rows, 76 words), unchanged.
+  Licence: CC-BY-4.0 (MODEL_LICENSE.md in the parent directory).
+
+en_fast_lexicon.json.gz
+  Source: data/lexicon/en_fast_lexicon.json, unchanged.
+  Licence: upstream states no licence for this file. Its entries are the
+  output of espeak-ng (en-us voice), which is GPL-3.0-or-later, after the
+  PAWP cleanup rules. This package treats the file as derived from espeak-ng
+  and distributes it under GPL-3.0-or-later.
+
+Credit: Firoj Paudel. PAWP-TTS (2026). https://github.com/Firojpaudel/PAWP_TTS
+CC-BY-4.0 legal code: https://creativecommons.org/licenses/by/4.0/legalcode

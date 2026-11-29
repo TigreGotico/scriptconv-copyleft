@@ -34,8 +34,8 @@ through the install, the alphabets and the engine identity.
 ## Backends
 
 The package holds the `espeak`, `transphone`, `misaki`, `cotovia`, `ahotts`,
-`hebrew_ipa`, `tltk`, `g2pfa`, `pykakasi`, `openjtalk_prosody`, `g2pk` and
-`kog2p` backends, and the Japanese kanji-to-kana readings.
+`hebrew_ipa`, `tltk`, `pawp`, `g2pfa`, `pykakasi`, `openjtalk_prosody`, `g2pk`
+and `kog2p` backends, and the Japanese kanji-to-kana readings.
 
 ## Licence
 

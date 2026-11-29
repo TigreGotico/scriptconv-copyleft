@@ -24,6 +24,7 @@ dependencies of the backend.
 | --- | --- | --- | --- | --- |
 | `espeak` | `EspeakPhonemizer` | `scriptconv_copyleft.phonemizers.mul` | `espeak` | the 137 espeak-ng voices in `ESPEAK_LANGS` |
 | `espeak_lt_accent` | `EspeakLithuanianAccentPhonemizer` | `scriptconv_copyleft.phonemizers.lt` | `espeak` | `lt` |
+| `pawp` | `PawpPhonemizer` | `scriptconv_copyleft.phonemizers.pawp` | `espeak` | `ne`, `en` |
 | `transphone` | `TransphonePhonemizer` | `scriptconv_copyleft.phonemizers.mul` | `transphone` | the 7,416 ISO 639-3 codes in `TRANSPHONE_LANGS` |
 | `misaki` | `MisakiPhonemizer` | `scriptconv_copyleft.phonemizers.mul` | `misaki` | `en-US`, `en-GB`, `ja`, `zh`, `ko`, `vi` |
 | `misaki_en` | `MisakiEnPhonemizer` | `scriptconv_copyleft.phonemizers.mul` | `misaki` | `en-US`, `en-GB` |
@@ -99,6 +100,42 @@ The code and data come from Reginutė by Robertas Tarasevičius
 (github.com/RobertasTa/reginute, commit 328d98d). Licence: the module and the
 letter and vocative files are GPL-3.0-only. The stress dictionary is
 CC-BY-4.0 AND GPL-3.0-only. Downloads: none; the data is in this package.
+
+## pawp
+
+`PawpPhonemizer` gives the Nepali and English IPA of the PAWP-TTS frontend,
+for code-mixed Nepali-English text. The backend cuts the text into English,
+Nepali and punctuation spans by script. An English word comes from the PAWP
+English lexicon, or else from espeak-ng en-us with the PAWP cleanup rules. A
+Nepali word comes from the heteronym context rules, the Nepali lexicon of
+105,868 words, or the PAWP Nepali rules, in that order. The lexicons load on
+first use.
+
+```python
+>>> from scriptconv.phonemizers import Phonemizer, get_phonemizer
+>>> pawp = get_phonemizer(Phonemizer.PAWP)
+>>> pawp.phonemize_string("आज मेरो officeमा meeting छ।", "ne")
+'adzʌ mero ˈɑfɪsma mˈiɾɪŋ tsʰʌ.'
+>>> pawp.phonemize_tokens("officeमा", "ne")[1]
+PawpToken(phone='ɑ', lang='en', stress=1, is_word_start=True, is_word_end=False, is_syllable_start=True, is_phrase_break=False)
+
+```
+
+`phonemize_tokens` gives the PAWP token records, from `<bos>` to `<eos>`, with
+`<wb>` at each word boundary. Each record holds the phone, its language
+(`en`, `ne` or `shared`), its stress (0, 1 primary, 2 secondary) and four
+flags: word start, word end, syllable start and phrase break. A clitic
+written against an English word, as in `officeमा`, takes no word boundary.
+
+The text must be normalised: the backend does not read digits or spell out
+abbreviations. The vocabulary ids of the PAWP model are not part of the
+backend.
+
+The code comes from PAWP-TTS by Firoj Paudel
+(github.com/Firojpaudel/PAWP_TTS, commit 4c61307). Licence: the code is
+Apache-2.0. The Nepali lexicon and heteronym table are CC-BY-4.0. The English
+lexicon is espeak-ng output, so this package treats it as GPL-3.0-or-later.
+Downloads: none; the data is in this package.
 
 ## transphone
 
