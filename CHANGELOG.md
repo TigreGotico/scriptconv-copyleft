@@ -1,5 +1,13 @@
 # Changelog
 
+## [0.5.1a1](https://github.com/TigreGotico/scriptconv-copyleft/tree/0.5.1a1) (2026-11-30)
+
+[Full Changelog](https://github.com/TigreGotico/scriptconv-copyleft/compare/0.5.0a1...0.5.1a1)
+
+**Merged pull requests:**
+
+- fix\(espeak\): a NUL byte reads as a space on the espyak path too [\#36](https://github.com/TigreGotico/scriptconv-copyleft/pull/36) ([openvoiceos-bot](https://github.com/openvoiceos-bot))
+
 ## [0.5.0a1](https://github.com/TigreGotico/scriptconv-copyleft/tree/0.5.0a1) (2026-11-29)
 
 [Full Changelog](https://github.com/TigreGotico/scriptconv-copyleft/compare/0.4.1a1...0.5.0a1)
