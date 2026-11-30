@@ -412,7 +412,7 @@ class EspeakPhonemizer(BasePhonemizer):
 
     def phonemize_string(self, text: str, lang: str) -> str:
         lang = self.get_lang(lang)
-        text = _respell_for_espeak(text, lang)
+        text = _respell_for_espeak(text.replace("\x00", " "), lang)
         if self.prefer_espyak or not self._has_binary():
             try:
                 return self._espyak_phonemize(text, lang)
