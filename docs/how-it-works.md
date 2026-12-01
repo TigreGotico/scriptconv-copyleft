@@ -32,13 +32,13 @@ False
 ```
 
 The first check shows that `import scriptconv` does not import this package.
-These 19 members resolve to this package:
+These 20 members resolve to this package:
 
 ```python
 >>> from scriptconv.phonemizers.registry import PHONEMIZER_REGISTRY
 >>> [m.value for m, (module, _, _) in PHONEMIZER_REGISTRY.items()
 ...  if module.startswith("scriptconv_copyleft.")]
-['espeak', 'espeak_lt_accent', 'pawp', 'transphone', 'misaki', 'misaki_en', 'misaki_ja', 'misaki_zh', 'misaki_ko', 'misaki_vi', 'cotovia', 'ahotts', 'hebrew_ipa', 'tltk', 'g2pfa', 'pykakasi', 'openjtalk_prosody', 'g2pk', 'kog2p']
+['espeak', 'espeak_lt_accent', 'pawp', 'tiny_vanya', 'transphone', 'misaki', 'misaki_en', 'misaki_ja', 'misaki_zh', 'misaki_ko', 'misaki_vi', 'cotovia', 'ahotts', 'hebrew_ipa', 'tltk', 'g2pfa', 'pykakasi', 'openjtalk_prosody', 'g2pk', 'kog2p']
 
 ```
 
