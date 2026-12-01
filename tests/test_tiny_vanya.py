@@ -116,3 +116,22 @@ def test_without_tokens_the_segments_are_ipa():
     segments = list(vanya.phonemize_segments("Привет! Как дела?", "ru"))
     assert ["".join(s.phonemes) for s in segments] == ["prʲivʲˈet", "kˈɑk dʲiɭˈɑ"]
     assert not any(s.bounded for s in segments)
+
+
+def test_tokens_mode_last_clause_ends_a_sentence():
+    segments = list(TinyVanyaPhonemizer(tokens=True).phonemize_segments("Привет,", "ru"))
+    assert [(s.mark, s.ends_sentence) for s in segments] == [(",", True)]
+
+
+def test_tokens_mode_mark_is_the_first_of_the_run():
+    segments = list(TinyVanyaPhonemizer(tokens=True).phonemize_segments("Ну... да?!", "ru"))
+    assert segments[-1].mark == "?"
+
+
+def test_tokens_mode_is_in_the_revision_arguments():
+    assert TinyVanyaPhonemizer(tokens=True)._revision_arguments() == {"tokens": True}
+    assert TinyVanyaPhonemizer()._revision_arguments() == {"tokens": False}
+
+
+def test_tokens_mode_marks_only_give_no_segment():
+    assert list(TinyVanyaPhonemizer(tokens=True).phonemize_segments("?!", "ru")) == []

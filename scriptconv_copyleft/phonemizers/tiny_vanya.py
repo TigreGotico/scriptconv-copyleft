@@ -43,7 +43,7 @@ from scriptconv.phonemizers.base import CLAUSE_PUNCTUATION, BasePhonemizer, Segm
 from scriptconv.phonemizers.enums import Alphabet
 
 from scriptconv_copyleft.phonemizers._vendored.tiny_vanya import bilingual, text
-from scriptconv_copyleft.phonemizers._vendored.tiny_vanya.text import Phonemized
+from scriptconv_copyleft.phonemizers._vendored.tiny_vanya.text import NothingToPronounce, Phonemized
 
 __all__ = ["TinyVanyaPhonemizer", "Phonemized", "SYMBOLS"]
 
@@ -107,42 +107,46 @@ class TinyVanyaPhonemizer(BasePhonemizer):
             "".join(_STRESS_MARK.get(tokens.stress[i], "") + tokens.symbols[i] for i in range(start, end))
             for start, end in tokens.words)
 
+    def _revision_arguments(self) -> dict:
+        return {"tokens": self.tokens_mode}
+
     def phonemize_segments(self, text: str, lang: str) -> Iterator[Segment]:
         """The segments of *text*; with ``tokens=True``, the tokens of each clause.
 
-        A clause ends after a run of ``, . ? ! ; :`` and ends a sentence when
-        the run holds ``.``, ``?`` or ``!``. The text is read whole once.
+        A clause ends after a run of ``, . ? ! ; :``. Its mark is the first
+        mark of the run, and it ends a sentence when the run holds ``.``,
+        ``?`` or ``!``. The last clause ends a sentence. The text is read
+        whole once; text with no word to read gives no segment.
         """
         if not self.tokens_mode:
             yield from super().phonemize_segments(text, lang)
             return
-        if not text.strip():
+        try:
+            whole = self.phonemize_tokens(text, lang)
+        except NothingToPronounce:
             return
-        whole = self.phonemize_tokens(text, lang)
         symbols = whole.symbols
         last = len(symbols) - 1
-        start = 1
-        for i in range(1, last):
-            if symbols[i] in _CLAUSE_MARKS and symbols[i + 1] not in _CLAUSE_MARKS:
-                yield self._clause(whole, start, i + 1)
-                start = i + 1
-                if symbols[start] == "<sp>":
-                    start += 1
+        start = index = 1
+        clauses = []
+        while index < last:
+            if symbols[index] in _CLAUSE_MARKS:
+                end = index
+                while end < last and symbols[end] in _CLAUSE_MARKS:
+                    end += 1
+                clauses.append([start, end, symbols[index], bool(_SENTENCE_MARKS.intersection(symbols[index:end]))])
+                start = index = end + (end < last and symbols[end] == "<sp>")
+                continue
+            index += 1
         if start < last:
-            yield self._clause(whole, start, last)
-
-    @staticmethod
-    def _clause(whole: Phonemized, start: int, end: int) -> Segment:
-        run = []
-        for symbol in reversed(whole.symbols[start:end]):
-            if symbol not in _CLAUSE_MARKS:
-                break
-            run.append(symbol)
-        return Segment((whole.symbols[0], *whole.symbols[start:end], whole.symbols[-1]),
-                       run[0] if run else None, bool(_SENTENCE_MARKS.intersection(run)) or not run,
-                       {"ids": (whole.ids[0], *whole.ids[start:end], whole.ids[-1]),
-                        "stress": (0, *whole.stress[start:end], 0)},
-                       bounded=True)
+            clauses.append([start, last, None, True])
+        if clauses:
+            clauses[-1][3] = True
+        for start, end, mark, ends_sentence in clauses:
+            yield Segment((symbols[0], *symbols[start:end], symbols[-1]), mark, ends_sentence,
+                          {"ids": (whole.ids[0], *whole.ids[start:end], whole.ids[-1]),
+                           "stress": (0, *whole.stress[start:end], 0)},
+                          bounded=True)
 
     def word_break(self) -> Segment:
         """``<sp>`` with its id with ``tokens=True``, else a space."""
