@@ -156,7 +156,7 @@ letter names, and a Roman numeral of I, V, X and L becomes digits.
 'ˈon ʌtkrˈyɭ zamˈok kɭʲu"tʃʲˈom'
 >>> tokens = vanya.phonemize_tokens("Мама мыла раму.", "ru")
 >>> tokens.symbols[:6], tokens.ids[:6], tokens.stress[:6]
-(('<bos>', 'm', 'ɑ', 'm', 'a', '<sp>'), (1, 30, 70, 30, 69, 3), (0, 0, 1, 0, 0, 0))
+(('<bos>', 'm', 'ɑ', 'm', 'a', '<sp>'), (1, 30, 71, 30, 70, 3), (0, 0, 1, 0, 0, 0))
 
 ```
 
