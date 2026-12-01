@@ -81,3 +81,59 @@ def test_without_numpy_english_falls_back_to_espyak(monkeypatch):
     assert tokens.symbols[0] == "<bos>" and tokens.symbols[-1] == "<eos>"
     assert "<unk>" not in tokens.symbols
     assert "w" in tokens.symbols
+
+
+def _parity_row(text):
+    return next(row for row in ROWS if row["text"] == text)
+
+
+def test_tokens_mode_yields_the_tiny_vanya_ids_and_stress():
+    row = _parity_row("Привет, как дела?")
+    whole = TinyVanyaPhonemizer().phonemize_tokens(row["text"], "ru")
+    segments = list(TinyVanyaPhonemizer(tokens=True).phonemize_segments(row["text"], "ru"))
+    bos, eos = row["ids"][0], row["ids"][-1]
+    cut = row["ids"].index(SYMBOLS.index(",")) + 1
+    assert [s.streams["ids"] for s in segments] == [
+        (bos, *row["ids"][1:cut], eos), (bos, *row["ids"][cut:-1], eos)]
+    assert [s.streams["stress"] for s in segments] == [
+        (0, *row["stress"][1:cut], 0), (0, *row["stress"][cut:-1], 0)]
+    assert [i for s in segments for i in s.streams["ids"][1:-1]] == list(whole.ids[1:-1])
+    assert [s.phonemes for s in segments] == [tuple(SYMBOLS[i] for i in s.streams["ids"]) for s in segments]
+
+
+def test_tokens_mode_frames_each_clause():
+    segments = list(TinyVanyaPhonemizer(tokens=True).phonemize_segments("Да, конечно. Нет", "ru"))
+    assert [s.phonemes[0] for s in segments] == ["<bos>"] * 3
+    assert [s.phonemes[-1] for s in segments] == ["<eos>"] * 3
+    assert [s.mark for s in segments] == [",", ".", None]
+    assert [s.ends_sentence for s in segments] == [False, True, True]
+    assert all(s.bounded for s in segments)
+    assert [s.phonemes[-2] for s in segments[:2]] == [",", "."]
+
+
+def test_without_tokens_the_segments_are_ipa():
+    vanya = TinyVanyaPhonemizer()
+    segments = list(vanya.phonemize_segments("Привет! Как дела?", "ru"))
+    assert ["".join(s.phonemes) for s in segments] == ["prʲivʲˈet", "kˈɑk dʲiɭˈɑ"]
+    assert not any(s.bounded for s in segments)
+
+
+def test_tokens_mode_last_clause_ends_a_sentence():
+    segments = list(TinyVanyaPhonemizer(tokens=True).phonemize_segments("Привет,", "ru"))
+    assert [(s.mark, s.ends_sentence) for s in segments] == [(",", True)]
+
+
+def test_tokens_mode_mark_is_the_first_of_the_run():
+    segments = list(TinyVanyaPhonemizer(tokens=True).phonemize_segments("Ну... да?!", "ru"))
+    assert segments[-1].mark == "?"
+
+
+def test_tokens_mode_marks_only_give_no_segment():
+    assert list(TinyVanyaPhonemizer(tokens=True).phonemize_segments("?!", "ru")) == []
+
+
+@pytest.mark.parametrize("text, marks", [("! Привет", [None]), ("— Привет, мир!", [",", "!"])])
+def test_tokens_mode_leading_marks_stay_with_the_next_clause(text, marks):
+    segments = list(TinyVanyaPhonemizer(tokens=True).phonemize_segments(text, "ru"))
+    assert [s.mark for s in segments] == marks
+    assert all("p" in s.phonemes or "mʲ" in s.phonemes for s in segments)
