@@ -22,6 +22,7 @@ license-files = [
     "scriptconv_copyleft/phonemizers/_vendored/tiny_vanya/LICENSE",
     "scriptconv_copyleft/phonemizers/_vendored/tiny_vanya/NOTICE",
     "scriptconv_copyleft/phonemizers/_vendored/tiny_vanya/data/LICENSE",
+    "scriptconv_copyleft/phonemizers/_vendored/tiny_vanya/data/LICENSE.ruaccent",
 ]
 dependencies = ["scriptconv[phonemizers]>=0.0.4a193"]
 authors = [

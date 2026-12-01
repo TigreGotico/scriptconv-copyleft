@@ -170,7 +170,9 @@ the default is the table of `onnx/m1.json`.
 
 The text must be normalised: the backend does not spell out digits in their
 Russian case, and eSpeak NG reads a digit as a nominative cardinal. The
-English path needs numpy, as the dizione backend of scriptconv does.
+English path needs numpy, as the dizione backend of scriptconv does. Without
+numpy, espyak en-us reads the English runs, the phones map to the nearest
+model symbols, and a warning tells that the output differs from Tiny Vanya.
 
 The code comes from Tiny Vanya 0.4.11 by region23
 (huggingface.co/region23/tiny-vanya, revision 7addfd5). Licence: the code is

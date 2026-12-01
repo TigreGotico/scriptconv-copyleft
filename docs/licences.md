@@ -84,7 +84,7 @@ is Apache-2.0, with the notice in `LICENSE`, except these:
 | `scriptconv_copyleft/phonemizers/_vendored/pawp/data/en_fast_lexicon.json.gz` | GPL-3.0-or-later | espeak-ng output with no licence statement upstream. `LICENSE` in `_vendored/pawp/data/`. |
 | `scriptconv_copyleft/phonemizers/_vendored/tiny_vanya/` | Apache-2.0 | Vendored from Tiny Vanya 0.4.11 (huggingface.co/region23/tiny-vanya). `LICENSE` and `NOTICE` in that directory. |
 | `scriptconv_copyleft/phonemizers/_vendored/tiny_vanya/data/pronunciations.json.gz`, `stress_forms.json.gz`, `stress_variants.json.gz` in the same directory | GPL-3.0-or-later | eSpeak NG ru output. `LICENSE` in `_vendored/tiny_vanya/data/`. |
-| `scriptconv_copyleft/phonemizers/_vendored/tiny_vanya/data/yo_words.json.gz` | MIT | From RUAccent's yo_words. `LICENSE` in `_vendored/tiny_vanya/data/`. |
+| `scriptconv_copyleft/phonemizers/_vendored/tiny_vanya/data/yo_words.json.gz` | MIT | From RUAccent's yo_words (Copyright 2026 Denis Petrov). `LICENSE.ruaccent` in `_vendored/tiny_vanya/data/`. |
 
 The entries of the Lithuanian stress dictionary come from the LIEPA corpus
 annotation (Vilnius University) and the g2p-lt-lexicon of Arunas Smaliukas,

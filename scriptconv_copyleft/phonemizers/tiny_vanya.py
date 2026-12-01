@@ -18,7 +18,9 @@ The input must be normalised text: this backend does not spell out digits in
 their Russian case, and eSpeak NG reads them as nominative cardinals. Digits
 are the job of text2spoken.
 
-The English path needs numpy, as :mod:`scriptconv.phonemizers.dizione` does.
+The English path uses dizione, which needs numpy. Without numpy, English runs
+are read by espyak en-us, mapped to the model symbols, with one warning: that
+output is not the Tiny Vanya output.
 
 Data in ``_vendored/tiny_vanya/data``, read on first use:
 

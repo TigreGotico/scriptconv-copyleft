@@ -13,9 +13,10 @@ import json
 from pathlib import Path
 import re
 from threading import Lock
+import warnings
 
 from .text import (BILINGUAL_PHONE_SET, BILINGUAL_SYMBOL_TO_ID, BOS, EOS, SP, UNK, NothingToPronounce, Phonemized,
-                   _phonemize_v2, _v2_merge_accents, chunks, normalize_text)
+                   _phonemize_v2, _v2_merge_accents, chunks, normalize_text, FALLBACK, SEPARATOR, _FLAG, _SPEAKABLE, _STRESS)
 
 
 # A full stop right after a Latin word stays with it, so dizione reads "vs.", "etc.", "Mr." and "e.g." as words and
@@ -28,9 +29,45 @@ _SPOKEN = BILINGUAL_PHONE_SET | {UNK}
 _LOCK = Lock()
 
 
+class _EspeakEnglish:
+    """English runs through espyak en-us when dizione cannot load (it needs numpy).
+
+    Tiny Vanya has no such path. A phone outside the model symbols takes the
+    Tiny Vanya fallback or the nearest Russian phones (``_SPEAKABLE``), else ``<unk>``.
+    """
+
+    def __init__(self):
+        from espyak import G2P
+        self._g2p = G2P("en-us")
+
+    def _word(self, raw):
+        out = []
+        for unit in raw.split(SEPARATOR):
+            level = next((_STRESS[c] for c in unit if c in _STRESS), 0)
+            phone = "".join(c for c in unit if c not in _STRESS)
+            if not phone:
+                continue
+            mapped = (phone,) if phone in BILINGUAL_PHONE_SET else FALLBACK.get(phone) or _SPEAKABLE.get(phone) or (phone,)
+            out.extend((p, level if i == 0 else 0) for i, p in enumerate(mapped))
+        return out
+
+    def pieces(self, text):
+        for punct, piece in chunks(text):
+            if punct:
+                yield True, piece
+            else:
+                raw = _FLAG.sub("", self._g2p.phonemize(piece, separator=SEPARATOR))
+                yield False, [self._word(word) for word in raw.split()]
+
+
 @lru_cache(maxsize=1)
 def _english_backend():
-    from scriptconv.phonemizers.dizione import DATA_DIR, DizioneEngine
+    try:
+        from scriptconv.phonemizers.dizione import DATA_DIR, DizioneEngine
+    except ImportError as error:
+        warnings.warn(f"dizione cannot load ({error}); English words are read by espyak en-us, "
+                      "which differs from the Tiny Vanya front end", stacklevel=2)
+        return _EspeakEnglish()
     return DizioneEngine(DATA_DIR, join_phrases=False)
 
 

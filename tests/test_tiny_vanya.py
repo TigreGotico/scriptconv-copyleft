@@ -53,3 +53,31 @@ def test_an_english_word_is_read_by_dizione(vanya):
 
 def test_only_russian():
     assert TinyVanyaPhonemizer.get_lang("ru-RU") == "ru"
+
+
+def test_without_numpy_english_falls_back_to_espyak(monkeypatch):
+    import builtins
+    import warnings
+
+    from scriptconv_copyleft.phonemizers._vendored.tiny_vanya import bilingual
+
+    real_import = builtins.__import__
+
+    def no_dizione(name, *args, **kwargs):
+        if name == "scriptconv.phonemizers.dizione":
+            raise ImportError("numpy is required for the dizione phonemizer")
+        return real_import(name, *args, **kwargs)
+
+    monkeypatch.setattr(builtins, "__import__", no_dizione)
+    bilingual._english_backend.cache_clear()
+    try:
+        with warnings.catch_warnings(record=True) as caught:
+            warnings.simplefilter("always")
+            tokens = TinyVanyaPhonemizer().phonemize_tokens("Я установил Windows и Spotify.", "ru")
+        assert sum("espyak en-us" in str(w.message) for w in caught) == 1
+    finally:
+        bilingual._english_backend.cache_clear()
+    assert all(0 <= i < len(SYMBOLS) for i in tokens.ids)
+    assert tokens.symbols[0] == "<bos>" and tokens.symbols[-1] == "<eos>"
+    assert "<unk>" not in tokens.symbols
+    assert "w" in tokens.symbols
