@@ -8,7 +8,7 @@ dynamic = ["version"]
 description = "scriptconv phonemizer backends whose code or dependencies are copyleft (GPL, LGPL, AGPL)"
 readme = "README.md"
 requires-python = ">=3.11"
-license = "Apache-2.0 AND GPL-3.0-only AND GPL-3.0-or-later AND CC-BY-4.0"
+license = "Apache-2.0 AND GPL-3.0-only AND GPL-3.0-or-later AND CC-BY-4.0 AND MIT"
 license-files = [
     "LICENSE",
     "scriptconv_copyleft/phonemizers/_vendored/kog2p/LICENSE.md",
@@ -19,12 +19,15 @@ license-files = [
     "scriptconv_copyleft/phonemizers/_vendored/pawp/NOTICE",
     "scriptconv_copyleft/phonemizers/_vendored/pawp/MODEL_LICENSE.md",
     "scriptconv_copyleft/phonemizers/_vendored/pawp/data/LICENSE",
+    "scriptconv_copyleft/phonemizers/_vendored/tiny_vanya/LICENSE",
+    "scriptconv_copyleft/phonemizers/_vendored/tiny_vanya/NOTICE",
+    "scriptconv_copyleft/phonemizers/_vendored/tiny_vanya/data/LICENSE",
 ]
 dependencies = ["scriptconv[phonemizers]>=0.0.4a193"]
 authors = [
     { name = "TigreGotico", email = "contact@tigregotico.com" }
 ]
-keywords = ["g2p", "phonemizer", "tts", "scriptconv", "espeak", "cotovia", "ahotts", "kog2p", "misaki", "transphone", "lithuanian", "hebrew", "openjtalk", "tltk", "thai", "pawp", "nepali"]
+keywords = ["g2p", "phonemizer", "tts", "scriptconv", "espeak", "cotovia", "ahotts", "kog2p", "misaki", "transphone", "lithuanian", "hebrew", "openjtalk", "tltk", "thai", "pawp", "nepali", "tiny-vanya", "russian"]
 classifiers = [
     "Development Status :: 3 - Alpha",
     "Intended Audience :: Developers",
@@ -64,6 +67,7 @@ version = {attr = "scriptconv_copyleft.version.__version__"}
 "scriptconv_copyleft.phonemizers._vendored.kog2p" = ["rulebook.txt", "LICENSE.md", "COPYING"]
 "scriptconv_copyleft.phonemizers._vendored" = ["reginute/*"]
 "scriptconv_copyleft.phonemizers._vendored.pawp" = ["LICENSE", "NOTICE", "MODEL_LICENSE.md", "data/*"]
+"scriptconv_copyleft.phonemizers._vendored.tiny_vanya" = ["LICENSE", "NOTICE", "data/*"]
 
 [tool.pytest.ini_options]
 testpaths = ["tests"]

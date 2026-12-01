@@ -49,7 +49,7 @@ These extras of this package install a copyleft distribution directly:
 
 | Backend | Dependency | Licence |
 | --- | --- | --- |
-| `espeak`, `espeak_lt_accent`, `pawp` | espyak, and the espeak-ng program when it is installed | GPL-3.0-or-later |
+| `espeak`, `espeak_lt_accent`, `pawp`, `TinyVanyaPhonemizer` | espyak, and the espeak-ng program when it is installed | GPL-3.0-or-later |
 | `cotovia` | pycotovia | GPL-3.0-or-later |
 | `ahotts` | ahotts-g2p | GPL-3.0-or-later |
 | `pykakasi` and the Japanese readings | pykakasi | GPL-3.0-or-later |
@@ -70,7 +70,7 @@ and 0.11.
 ## The files of this package
 
 The SPDX expression of the package is
-`Apache-2.0 AND GPL-3.0-only AND GPL-3.0-or-later AND CC-BY-4.0`. Every file
+`Apache-2.0 AND GPL-3.0-only AND GPL-3.0-or-later AND CC-BY-4.0 AND MIT`. Every file
 is Apache-2.0, with the notice in `LICENSE`, except these:
 
 | Files | Licence | Notice |
@@ -82,6 +82,9 @@ is Apache-2.0, with the notice in `LICENSE`, except these:
 | `scriptconv_copyleft/phonemizers/_vendored/pawp/` | Apache-2.0 | Vendored from PAWP-TTS (Firojpaudel/PAWP_TTS). `LICENSE` and `NOTICE` in that directory. |
 | `scriptconv_copyleft/phonemizers/_vendored/pawp/data/ne_lexicon.tsv.gz`, `scriptconv_copyleft/phonemizers/_vendored/pawp/data/ne_heteronyms.tsv.gz` | CC-BY-4.0 | `MODEL_LICENSE.md` in `_vendored/pawp/` and `LICENSE` in `_vendored/pawp/data/`. |
 | `scriptconv_copyleft/phonemizers/_vendored/pawp/data/en_fast_lexicon.json.gz` | GPL-3.0-or-later | espeak-ng output with no licence statement upstream. `LICENSE` in `_vendored/pawp/data/`. |
+| `scriptconv_copyleft/phonemizers/_vendored/tiny_vanya/` | Apache-2.0 | Vendored from Tiny Vanya 0.4.11 (huggingface.co/region23/tiny-vanya). `LICENSE` and `NOTICE` in that directory. |
+| `scriptconv_copyleft/phonemizers/_vendored/tiny_vanya/data/pronunciations.json.gz`, `stress_forms.json.gz`, `stress_variants.json.gz` in the same directory | GPL-3.0-or-later | eSpeak NG ru output. `LICENSE` in `_vendored/tiny_vanya/data/`. |
+| `scriptconv_copyleft/phonemizers/_vendored/tiny_vanya/data/yo_words.json.gz` | MIT | From RUAccent's yo_words. `LICENSE` in `_vendored/tiny_vanya/data/`. |
 
 The entries of the Lithuanian stress dictionary come from the LIEPA corpus
 annotation (Vilnius University) and the g2p-lt-lexicon of Arunas Smaliukas,

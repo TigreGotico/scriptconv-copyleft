@@ -14,7 +14,8 @@ registry imports on first use.
 | `scriptconv_copyleft/phonemizers/he.py`, `ja_prosody.py`, `th.py` | `hebrew_ipa`, `openjtalk_prosody`, `tltk`, ported from Piper (GPL-3.0-or-later) |
 | `scriptconv_copyleft/phonemizers/gl.py`, `eu.py`, `fa.py`, `ja.py`, `ko.py` | Cotovía, AhoTTS, g2pfa, pykakasi, g2pk and KoG2P |
 | `scriptconv_copyleft/phonemizers/pawp.py` | `pawp`, the PAWP-TTS Nepali-English frontend (Apache-2.0 code, vendored) |
-| `scriptconv_copyleft/phonemizers/_vendored/` | KoG2P, the Reginutė data and the PAWP-TTS code and lexicons, each with its licence notice |
+| `scriptconv_copyleft/phonemizers/tiny_vanya.py` | `TinyVanyaPhonemizer`, the Tiny Vanya Russian frontend `espeak-ru-dizione-v1` (Apache-2.0 code, vendored); no `Phonemizer` value yet |
+| `scriptconv_copyleft/phonemizers/_vendored/` | KoG2P, the Reginutė data and the PAWP-TTS code and lexicons, the Tiny Vanya code and stress data, each with its licence notice |
 | `scriptconv_copyleft/readings.py` | The Japanese kanji-to-kana readings |
 | `tests/data/` | The Piper parity references |
 | `docs/` | The documentation. [docs/index.md](docs/index.md) gives the reading order |
