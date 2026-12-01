@@ -1,0 +1,27 @@
+The data in this directory comes from Tiny Vanya 0.4.11 by region23,
+https://huggingface.co/region23/tiny-vanya at revision
+7addfd545a8c4f17204cdf704f64538ededd68fa. Each file is gzip-compressed JSON.
+
+pronunciations.json.gz
+  Source: the "defaults" and "variants" of "pronunciations" in onnx/m1.json
+  (44,745 defaults, 47,990 variants). The other keys are not kept.
+  Licence: the entries are eSpeak NG ru output (eSpeak NG 1.52.0), which is
+  GPL-3.0-or-later. This package distributes the file under GPL-3.0-or-later.
+
+stress_forms.json.gz, stress_variants.json.gz
+  Source: tiny_vanya/stress_forms.json and tiny_vanya/stress_variants.json of
+  the wheel code/tiny_vanya-0.4.11-py3-none-any.whl, unchanged.
+  Licence: the entries are eSpeak NG ru output. This package distributes the
+  files under GPL-3.0-or-later.
+
+homograph_model.json.gz, homograph_defaults.json.gz, caps_words.json.gz
+  Source: the files of the same name in tiny_vanya/ of the wheel, unchanged.
+  Licence: Apache-2.0 (LICENSE and NOTICE in the parent directory).
+
+yo_words.json.gz
+  Source: tiny_vanya/yo_words.json of the wheel, unchanged. Tiny Vanya takes
+  it from RUAccent's yo_words (https://huggingface.co/ruaccent/accentuator).
+  Licence: MIT, Copyright 2026 Denis Petrov. The licence text is LICENSE.ruaccent
+  in this directory, from github.com/Den4ikAI/ruaccent.
+
+Credit: region23. Tiny Vanya (2026). https://huggingface.co/region23/tiny-vanya

@@ -137,6 +137,49 @@ Apache-2.0. The Nepali lexicon and heteronym table are CC-BY-4.0. The English
 lexicon is espeak-ng output, so this package treats it as GPL-3.0-or-later.
 Downloads: none; the data is in this package.
 
+## Tiny Vanya
+
+`TinyVanyaPhonemizer` in `scriptconv_copyleft.phonemizers.tiny_vanya` gives
+the input of the Tiny Vanya Russian voices: the front end
+`espeak-ru-dizione-v1`. It has no `Phonemizer` value in scriptconv yet, so
+make it from its class. A Russian span is read by eSpeak NG ru through
+espyak. Then the Tiny Vanya pronunciation table, the context classifier for
+homographs, the restored ё and the list of forms with a wrong eSpeak NG stress
+correct the stress. A run of Latin words is read by dizione, the copy in
+scriptconv. An all-caps acronym in a Russian sentence becomes its Russian
+letter names, and a Roman numeral of I, V, X and L becomes digits.
+
+```python
+>>> from scriptconv_copyleft.phonemizers.tiny_vanya import TinyVanyaPhonemizer
+>>> vanya = TinyVanyaPhonemizer()
+>>> vanya.phonemize_string("Он открыл замок ключом.", "ru")
+'ˈon ʌtkrˈyɭ zamˈok kɭʲu"tʃʲˈom'
+>>> tokens = vanya.phonemize_tokens("Мама мыла раму.", "ru")
+>>> tokens.symbols[:6], tokens.ids[:6], tokens.stress[:6]
+(('<bos>', 'm', 'ɑ', 'm', 'a', '<sp>'), (1, 30, 71, 30, 70, 3), (0, 0, 1, 0, 0, 0))
+
+```
+
+`phonemize_tokens` gives the symbols from `<bos>` to `<eos>`, their ids in
+the 116 symbols of the Tiny Vanya models (`SYMBOLS`), and the stress of each
+symbol (0, 1 primary, 2 secondary). `phonemize_string` writes the phones of
+each word with a stress mark before the stressed phone. The phones are the
+model labels, so `u"` and `ɪ^` are eSpeak NG names, not IPA. The
+`pronunciations` parameter takes the pronunciation table of a model config;
+the default is the table of `onnx/m1.json`.
+
+The text must be normalised: the backend does not spell out digits in their
+Russian case, and eSpeak NG reads a digit as a nominative cardinal. The
+English path needs numpy, as the dizione backend of scriptconv does. Without
+numpy, espyak en-us reads the English runs, the phones map to the nearest
+model symbols, and a warning tells that the output differs from Tiny Vanya.
+
+The code comes from Tiny Vanya 0.4.11 by region23
+(huggingface.co/region23/tiny-vanya, revision 7addfd5). Licence: the code is
+Apache-2.0. The pronunciation table and the stress forms are eSpeak NG
+output, so this package treats them as GPL-3.0-or-later. The ё list is MIT.
+Downloads: none; the data is in this package.
+
 ## transphone
 
 `TransphonePhonemizer` gives approximate IPA for the ISO 639-3 codes of
