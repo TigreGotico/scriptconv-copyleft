@@ -107,13 +107,10 @@ class TinyVanyaPhonemizer(BasePhonemizer):
             "".join(_STRESS_MARK.get(tokens.stress[i], "") + tokens.symbols[i] for i in range(start, end))
             for start, end in tokens.words)
 
-    def _revision_arguments(self) -> dict:
-        return {"tokens": self.tokens_mode}
-
     def phonemize_segments(self, text: str, lang: str) -> Iterator[Segment]:
         """The segments of *text*; with ``tokens=True``, the tokens of each clause.
 
-        A clause ends after a run of ``, . ? ! ; :``. Its mark is the first
+        A clause ends after a run of ``, . ? ! ; :`` that follows a sound. Its mark is the first
         mark of the run, and it ends a sentence when the run holds ``.``,
         ``?`` or ``!``. The last clause ends a sentence. The text is read
         whole once; text with no word to read gives no segment.
@@ -128,14 +125,18 @@ class TinyVanyaPhonemizer(BasePhonemizer):
         symbols = whole.symbols
         last = len(symbols) - 1
         start = index = 1
+        sound = False
         clauses = []
         while index < last:
-            if symbols[index] in _CLAUSE_MARKS:
+            if symbols[index] == "<unk>" or symbols[index][0] != "<" and any(c.isalpha() for c in symbols[index]):
+                sound = True
+            elif sound and symbols[index] in _CLAUSE_MARKS:
                 end = index
                 while end < last and symbols[end] in _CLAUSE_MARKS:
                     end += 1
                 clauses.append([start, end, symbols[index], bool(_SENTENCE_MARKS.intersection(symbols[index:end]))])
                 start = index = end + (end < last and symbols[end] == "<sp>")
+                sound = False
                 continue
             index += 1
         if start < last:

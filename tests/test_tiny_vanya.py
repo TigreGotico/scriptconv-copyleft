@@ -128,10 +128,12 @@ def test_tokens_mode_mark_is_the_first_of_the_run():
     assert segments[-1].mark == "?"
 
 
-def test_tokens_mode_is_in_the_revision_arguments():
-    assert TinyVanyaPhonemizer(tokens=True)._revision_arguments() == {"tokens": True}
-    assert TinyVanyaPhonemizer()._revision_arguments() == {"tokens": False}
-
-
 def test_tokens_mode_marks_only_give_no_segment():
     assert list(TinyVanyaPhonemizer(tokens=True).phonemize_segments("?!", "ru")) == []
+
+
+@pytest.mark.parametrize("text, marks", [("! Привет", [None]), ("— Привет, мир!", [",", "!"])])
+def test_tokens_mode_leading_marks_stay_with_the_next_clause(text, marks):
+    segments = list(TinyVanyaPhonemizer(tokens=True).phonemize_segments(text, "ru"))
+    assert [s.mark for s in segments] == marks
+    assert all("p" in s.phonemes or "mʲ" in s.phonemes for s in segments)
