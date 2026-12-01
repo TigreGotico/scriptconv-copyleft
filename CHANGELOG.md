@@ -1,5 +1,13 @@
 # Changelog
 
+## [0.7.0a1](https://github.com/TigreGotico/scriptconv-copyleft/tree/0.7.0a1) (2026-12-01)
+
+[Full Changelog](https://github.com/TigreGotico/scriptconv-copyleft/compare/0.6.0a1...0.7.0a1)
+
+**Merged pull requests:**
+
+- feat: tokens mode for TinyVanyaPhonemizer [\#39](https://github.com/TigreGotico/scriptconv-copyleft/pull/39) ([openvoiceos-bot](https://github.com/openvoiceos-bot))
+
 ## [0.6.0a1](https://github.com/TigreGotico/scriptconv-copyleft/tree/0.6.0a1) (2026-12-01)
 
 [Full Changelog](https://github.com/TigreGotico/scriptconv-copyleft/compare/0.5.1a1...0.6.0a1)
