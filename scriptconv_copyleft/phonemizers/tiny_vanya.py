@@ -37,8 +37,9 @@ Data in ``_vendored/tiny_vanya/data``, read on first use:
 from __future__ import annotations
 
 from functools import cached_property
+from typing import Iterator
 
-from scriptconv.phonemizers.base import BasePhonemizer, _check_alphabet
+from scriptconv.phonemizers.base import CLAUSE_PUNCTUATION, BasePhonemizer, Segment, _check_alphabet
 from scriptconv.phonemizers.enums import Alphabet
 
 from scriptconv_copyleft.phonemizers._vendored.tiny_vanya import bilingual, text
@@ -50,6 +51,8 @@ SYMBOLS = text.BILINGUAL_SYMBOLS
 """The 116 symbols of the Tiny Vanya models, in id order."""
 
 _STRESS_MARK = {1: "ˈ", 2: "ˌ"}
+_CLAUSE_MARKS = frozenset(CLAUSE_PUNCTUATION.values())
+_SENTENCE_MARKS = frozenset(".?!")
 
 
 class TinyVanyaPhonemizer(BasePhonemizer):
@@ -65,13 +68,19 @@ class TinyVanyaPhonemizer(BasePhonemizer):
         pronunciations: a pronunciation table ``{"defaults": ..., "variants": ...}``,
             as in the ``pronunciations`` of a Tiny Vanya model config. ``None``
             reads the table of ``onnx/m1.json`` that ships with this package.
+        tokens: :meth:`phonemize_segments` yields the Tiny Vanya tokens, not
+            IPA: one bounded segment per clause, from ``<bos>`` to ``<eos>``,
+            with ``ids`` and ``stress`` streams. The stress is 0 (none),
+            1 (primary) or 2 (secondary) for each symbol.
     """
 
     engine_distribution = "espyak"
 
-    def __init__(self, alphabet: Alphabet = Alphabet.IPA, pronunciations: dict | None = None):
+    def __init__(self, alphabet: Alphabet = Alphabet.IPA, pronunciations: dict | None = None,
+                 tokens: bool = False):
         _check_alphabet(self, alphabet, [Alphabet.IPA])
         super().__init__(alphabet)
+        self.tokens_mode = tokens
         if pronunciations is not None:
             self.pronunciations = pronunciations
 
@@ -97,3 +106,46 @@ class TinyVanyaPhonemizer(BasePhonemizer):
         return " ".join(
             "".join(_STRESS_MARK.get(tokens.stress[i], "") + tokens.symbols[i] for i in range(start, end))
             for start, end in tokens.words)
+
+    def phonemize_segments(self, text: str, lang: str) -> Iterator[Segment]:
+        """The segments of *text*; with ``tokens=True``, the tokens of each clause.
+
+        A clause ends after a run of ``, . ? ! ; :`` and ends a sentence when
+        the run holds ``.``, ``?`` or ``!``. The text is read whole once.
+        """
+        if not self.tokens_mode:
+            yield from super().phonemize_segments(text, lang)
+            return
+        if not text.strip():
+            return
+        whole = self.phonemize_tokens(text, lang)
+        symbols = whole.symbols
+        last = len(symbols) - 1
+        start = 1
+        for i in range(1, last):
+            if symbols[i] in _CLAUSE_MARKS and symbols[i + 1] not in _CLAUSE_MARKS:
+                yield self._clause(whole, start, i + 1)
+                start = i + 1
+                if symbols[start] == "<sp>":
+                    start += 1
+        if start < last:
+            yield self._clause(whole, start, last)
+
+    @staticmethod
+    def _clause(whole: Phonemized, start: int, end: int) -> Segment:
+        run = []
+        for symbol in reversed(whole.symbols[start:end]):
+            if symbol not in _CLAUSE_MARKS:
+                break
+            run.append(symbol)
+        return Segment((whole.symbols[0], *whole.symbols[start:end], whole.symbols[-1]),
+                       run[0] if run else None, bool(_SENTENCE_MARKS.intersection(run)) or not run,
+                       {"ids": (whole.ids[0], *whole.ids[start:end], whole.ids[-1]),
+                        "stress": (0, *whole.stress[start:end], 0)},
+                       bounded=True)
+
+    def word_break(self) -> Segment:
+        """``<sp>`` with its id with ``tokens=True``, else a space."""
+        if self.tokens_mode:
+            return Segment(("<sp>",), streams={"ids": (SYMBOLS.index("<sp>"),), "stress": (0,)})
+        return super().word_break()
