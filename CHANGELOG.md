@@ -1,5 +1,13 @@
 # Changelog
 
+## [0.6.0a1](https://github.com/TigreGotico/scriptconv-copyleft/tree/0.6.0a1) (2026-12-01)
+
+[Full Changelog](https://github.com/TigreGotico/scriptconv-copyleft/compare/0.5.1a1...0.6.0a1)
+
+**Merged pull requests:**
+
+- feat: Tiny Vanya Russian frontend \(espeak-ru-dizione-v1\) [\#37](https://github.com/TigreGotico/scriptconv-copyleft/pull/37) ([openvoiceos-bot](https://github.com/openvoiceos-bot))
+
 ## [0.5.1a1](https://github.com/TigreGotico/scriptconv-copyleft/tree/0.5.1a1) (2026-11-30)
 
 [Full Changelog](https://github.com/TigreGotico/scriptconv-copyleft/compare/0.5.0a1...0.5.1a1)
