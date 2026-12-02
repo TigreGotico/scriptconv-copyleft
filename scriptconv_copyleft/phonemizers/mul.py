@@ -1,5 +1,6 @@
 """multilingual phonemizers"""
 
+import json
 import os
 import re
 import subprocess
@@ -18,6 +19,12 @@ _HK_CANTONESE = frozenset({
     "yue-hk", "yue-mo", "yue-hant", "yue-hant-hk", "yue-hant-mo",
     "zh-hk", "zh-mo", "zh-hant-hk", "zh-hant-mo",
 })
+
+
+with open(os.path.join(os.path.dirname(__file__), "espeak_es_419.json"), encoding="utf-8") as _f:
+    _ES_419 = json.load(_f)
+# Spanish of the Americas reads with the seseo voice es-419; plain es is Castilian.
+_ESPEAK_ES_419 = frozenset(f"es-{r.lower()}" for r in _ES_419["regions"])
 
 
 def _is_hk_cantonese(lang: str) -> bool:
@@ -287,6 +294,8 @@ class EspeakPhonemizer(BasePhonemizer):
         tag = target_lang.lower().replace("_", "-")
         if tag in ZH_ALIASES:
             return ZH_ALIASES[tag]
+        if tag in _ESPEAK_ES_419:
+            return _ES_419["voice"]
         if tag in cls.ESPEAK_LANGS:
             return tag
         if tag.split("-")[0] in cls.ESPEAK_LANGS:

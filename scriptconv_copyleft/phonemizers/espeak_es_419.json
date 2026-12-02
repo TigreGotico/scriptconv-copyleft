@@ -1,0 +1,11 @@
+{
+ "source": "UN M.49 Standard country or area codes for statistical use, region 419 Latin America and the Caribbean (https://unstats.un.org/unsd/methodology/m49/), plus US for es-US",
+ "voice": "es-419",
+ "regions": [
+  "AI", "AG", "AW", "BS", "BB", "BQ", "VG", "KY", "CU", "CW", "DM", "DO", "GD", "GP", "HT", "JM",
+  "MQ", "MS", "PR", "BL", "KN", "LC", "MF", "VC", "SX", "TT", "TC", "VI",
+  "BZ", "CR", "SV", "GT", "HN", "MX", "NI", "PA",
+  "AR", "BO", "BV", "BR", "CL", "CO", "EC", "FK", "GF", "GY", "PY", "PE", "GS", "SR", "UY", "VE",
+  "US"
+ ]
+}
