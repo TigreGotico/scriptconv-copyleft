@@ -1,5 +1,13 @@
 # Changelog
 
+## [0.7.1a2](https://github.com/TigreGotico/scriptconv-copyleft/tree/0.7.1a2) (2026-12-02)
+
+[Full Changelog](https://github.com/TigreGotico/scriptconv-copyleft/compare/0.7.1a1...0.7.1a2)
+
+**Merged pull requests:**
+
+- test: check the es-419 region list against CLDR containment [\#41](https://github.com/TigreGotico/scriptconv-copyleft/pull/41) ([openvoiceos-bot](https://github.com/openvoiceos-bot))
+
 ## [0.7.1a1](https://github.com/TigreGotico/scriptconv-copyleft/tree/0.7.1a1) (2026-12-02)
 
 [Full Changelog](https://github.com/TigreGotico/scriptconv-copyleft/compare/0.7.0a1...0.7.1a1)
