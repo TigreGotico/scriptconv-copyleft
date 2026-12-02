@@ -1,5 +1,13 @@
 # Changelog
 
+## [0.7.1a1](https://github.com/TigreGotico/scriptconv-copyleft/tree/0.7.1a1) (2026-12-02)
+
+[Full Changelog](https://github.com/TigreGotico/scriptconv-copyleft/compare/0.7.0a1...0.7.1a1)
+
+**Merged pull requests:**
+
+- fix: espeak reads Spanish of the Americas with es-419 [\#40](https://github.com/TigreGotico/scriptconv-copyleft/pull/40) ([openvoiceos-bot](https://github.com/openvoiceos-bot))
+
 ## [0.7.0a1](https://github.com/TigreGotico/scriptconv-copyleft/tree/0.7.0a1) (2026-12-01)
 
 [Full Changelog](https://github.com/TigreGotico/scriptconv-copyleft/compare/0.6.0a1...0.7.0a1)
