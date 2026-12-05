@@ -8,7 +8,7 @@ verify: diff <(ls docs/*.md | xargs -n1 basename | grep -v '^index.md$' | sort) 
 see: README.md, AGENTS.md
 -->
 
-`scriptconv-copyleft` holds the 18 scriptconv phonemizer backends that have a
+`scriptconv-copyleft` holds the 20 scriptconv phonemizer backends that have a
 copyleft licence (GPL, LGPL or AGPL) in their code or their dependencies. You
 call them through scriptconv as usual.
 
@@ -35,8 +35,9 @@ which licence each one carries.
    its scriptconv extra, phonemize a text, see which engine ran, and import a
    class directly.
 2. **[how-it-works.md](how-it-works.md)**: the scriptconv registry rows that
-   point to this package, the import on first use, the language defaults, the
-   deprecated import paths, and `identity()`.
+   point to this package, the import on first use, the language defaults,
+   importing a class, and
+   `identity()`.
 3. **[backends.md](backends.md)**: every backend with its extra, languages,
    alphabets, parameters, licence and first-use downloads, and the Japanese
    readings.
