@@ -2,7 +2,7 @@
 
 <!-- agent-hint
 covers: how scriptconv finds, imports, picks and reports the classes of this package
-source: scriptconv/phonemizers/registry.py and scriptconv/phonemizers/_moved.py in scriptconv, scriptconv_copyleft/__init__.py, scriptconv_copyleft/phonemizers/__init__.py
+source: scriptconv/phonemizers/registry.py in scriptconv, scriptconv_copyleft/__init__.py, scriptconv_copyleft/phonemizers/__init__.py
 generated: no
 verify: python -m doctest docs/how-it-works.md
 see: docs/backends.md, docs/phonemizers.md in scriptconv
@@ -93,20 +93,19 @@ espeak, except Arabic, which never leaves its own row. So espeak is the last
 resort for most languages, and `scriptconv[espeak]` is the extra to install
 for it.
 
-## Deprecated import paths in scriptconv
+## Import a class
 
-scriptconv also gives each class of this package at a deprecated path in
-scriptconv, for example `scriptconv.phonemizers.mul.EspeakPhonemizer`. The first use
-of such a path warns with a `DeprecationWarning`:
+Import a class from this package, or load it through the scriptconv registry:
 
 ```python
-from scriptconv.phonemizers.mul import EspeakPhonemizer
-# DeprecationWarning: scriptconv.phonemizers.mul.EspeakPhonemizer is deprecated and will be removed in scriptconv 0.1.0; import it from scriptconv_copyleft.phonemizers.mul (`pip install scriptconv[espeak]`)
+from scriptconv_copyleft.phonemizers.mul import EspeakPhonemizer
+
+from scriptconv.phonemizers import Phonemizer, get_phonemizer
+phonemizer = get_phonemizer(Phonemizer.ESPEAK)
 ```
 
-`scriptconv.phonemizers._moved.REMOVAL_VERSION` names the scriptconv release
-that removes these paths. Import from `scriptconv_copyleft.phonemizers` or call
-`get_phonemizer`.
+The registry call is the stable way to get a backend: it picks the language
+default and imports this package on first use.
 
 ## The identity of a backend
 

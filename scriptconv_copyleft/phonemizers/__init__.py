@@ -1,7 +1,7 @@
-"""Phonemizer wrappers moved out of scriptconv for their copyleft licences.
+"""Phonemizer wrappers for backends with a copyleft licence.
 
-Each module mirrors the scriptconv module it came from
-(``scriptconv.phonemizers.mul``, ``.gl``, ``.eu``, ``.fa``, ``.ko``, ``.ja``).
-The classes subclass :class:`scriptconv.phonemizers.base.BasePhonemizer`, and
-scriptconv's registry imports them lazily.
+The modules are ``mul``, ``lt``, ``pawp``, ``tiny_vanya``, ``gl``, ``eu``,
+``he``, ``th``, ``fa``, ``ja``, ``ja_prosody`` and ``ko``. The classes subclass
+:class:`scriptconv.phonemizers.base.BasePhonemizer`, and scriptconv's registry
+imports them lazily.
 """
