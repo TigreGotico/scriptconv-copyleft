@@ -1,5 +1,13 @@
 # Changelog
 
+## [0.7.1a3](https://github.com/TigreGotico/scriptconv-copyleft/tree/0.7.1a3) (2026-12-05)
+
+[Full Changelog](https://github.com/TigreGotico/scriptconv-copyleft/compare/0.7.1a2...0.7.1a3)
+
+**Merged pull requests:**
+
+- docs: import paths of this package, page footers and index [\#42](https://github.com/TigreGotico/scriptconv-copyleft/pull/42) ([openvoiceos-bot](https://github.com/openvoiceos-bot))
+
 ## [0.7.1a2](https://github.com/TigreGotico/scriptconv-copyleft/tree/0.7.1a2) (2026-12-02)
 
 [Full Changelog](https://github.com/TigreGotico/scriptconv-copyleft/compare/0.7.1a1...0.7.1a2)
