@@ -17,9 +17,12 @@ from scriptconv.phonemizers.registry import get_phonemizer
 @unittest.skipIf(sys.version_info >= (3, 13), "misaki declares Requires-Python <3.13")
 class TestMisakiVietnamese(unittest.TestCase):
     def test_misaki_vi_gives_the_phonemes_of_misaki(self):
+        # The wrapper loads first: on torch 2.16 a bare VIG2P() cannot load spaCy
+        # (tests/test_misaki_spacy_without_torchscript.py).
+        got = get_phonemizer(Phonemizer.MISAKI_VI).phonemize_string("xin chào", "vi")
         from misaki.vi import VIG2P
         expected, _ = VIG2P()("xin chào")
-        self.assertEqual(get_phonemizer(Phonemizer.MISAKI_VI).phonemize_string("xin chào", "vi"), expected)
+        self.assertEqual(got, expected)
 
 
 if __name__ == "__main__":
