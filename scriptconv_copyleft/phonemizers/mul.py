@@ -440,6 +440,33 @@ class EspeakPhonemizer(BasePhonemizer):
         )
 
 
+def _import_curated_transformers_without_torchscript():
+    """Let spacy.load work on a torch that has no ``torch.jit.script``.
+
+    misaki's en G2P (also inside the vi G2P) calls ``spacy.load``. spaCy imports
+    every ``spacy_factories`` entry point, so it imports spacy-curated-transformers,
+    which misaki[en] installs. curated-transformers 0.1.x decorates the class
+    ``PyTorchTransformerOutput`` with ``@torch.jit.script`` at import, and torch
+    2.16 removes ``torch.jit.script``. The decorator only compiles the class; as
+    plain Python it behaves the same. This function imports that module once with
+    an identity decorator and then removes the decorator again, so the module stays
+    in ``sys.modules`` and torch stays as it was.
+    """
+    try:
+        import torch.jit
+    except ImportError:
+        return
+    if hasattr(torch.jit, "script"):
+        return
+    torch.jit.script = lambda obj, *args, **kwargs: obj
+    try:
+        import curated_transformers.models.output  # noqa: F401
+    except ImportError:
+        pass
+    finally:
+        del torch.jit.script
+
+
 class MisakiPhonemizer(BasePhonemizer):
     """
     https://github.com/hexgrad/misaki
@@ -498,6 +525,7 @@ class MisakiPhonemizer(BasePhonemizer):
             elif lang == "vi":
                 if self.g2p_vi is None:
                     from misaki.vi import VIG2P
+                    _import_curated_transformers_without_torchscript()
                     self.g2p_vi = VIG2P()
                 return self.g2p_vi
             elif lang == "ja":
@@ -513,11 +541,13 @@ class MisakiPhonemizer(BasePhonemizer):
                 # built, so the variety is a constructor argument.
                 if self.g2p_en_gb is None:
                     from misaki import en
+                    _import_curated_transformers_without_torchscript()
                     self.g2p_en_gb = en.G2P(british=True)
                 return self.g2p_en_gb
             else:
                 if self.g2p_en is None:
                     from misaki import en
+                    _import_curated_transformers_without_torchscript()
                     self.g2p_en = en.G2P(british=False)
                 return self.g2p_en
         except ImportError as e:
