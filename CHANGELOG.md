@@ -1,5 +1,13 @@
 # Changelog
 
+## [0.7.2a1](https://github.com/TigreGotico/scriptconv-copyleft/tree/0.7.2a1) (2026-12-22)
+
+[Full Changelog](https://github.com/TigreGotico/scriptconv-copyleft/compare/0.7.1a3...0.7.2a1)
+
+**Merged pull requests:**
+
+- fix\(misaki\): load spaCy for en and vi on torch without torch.jit.script [\#43](https://github.com/TigreGotico/scriptconv-copyleft/pull/43) ([openvoiceos-bot](https://github.com/openvoiceos-bot))
+
 ## [0.7.1a3](https://github.com/TigreGotico/scriptconv-copyleft/tree/0.7.1a3) (2026-12-05)
 
 [Full Changelog](https://github.com/TigreGotico/scriptconv-copyleft/compare/0.7.1a2...0.7.1a3)
