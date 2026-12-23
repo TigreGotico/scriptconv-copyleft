@@ -198,6 +198,8 @@ class EspeakPhonemizer(BasePhonemizer):
     # The acute after a vowel becomes an espeak-ng stress position only in these
     # languages, and only on the binary path (see reads_stress_mark).
     stress_mark_langs = _ACUTE_STRESS_LANGS
+    # espeak-ng reads a run of capitals that is no word by its letter names, with one main stress.
+    spells_initialisms = True
     ESPEAK_LANGS = ['es-419', 'ca', 'qya', 'ga', 'et', 'ky', 'io', 'fa-latn', 'en-gb', 'fo', 'haw', 'kl',
                     'ta', 'ml', 'gd', 'sd', 'es', 'hy', 'ur', 'ro', 'hi', 'or', 'ti', 'ca-va', 'om', 'tr', 'pa',
                     'smj', 'mk', 'bg', 'cv', "fr", 'fi', 'en-gb-x-rp', 'ru', 'mt', 'an', 'mr', 'pap', 'vi', 'id',
