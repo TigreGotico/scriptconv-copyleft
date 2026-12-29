@@ -38,6 +38,7 @@ def test_a_misread_word_gets_its_dictionary_reading(text, expected):
 
 @needs_espeak
 @pytest.mark.parametrize("text, expected", [
+    ("les portes ouvertes", "le pɔʁtz uvɛʁt"), ("ils les aiment", "il lez ɛm"), ("elles arrivent", "ɛlz aʁiv"),
     ("allez-y", "alezi"), ("vas-y", "vazi"), ("cent ans", "sɑ̃ tɑ̃"), ("cent euros", "sɑ̃ tøʁo"),
     ("comment allez-vous", "kɔmɑ̃ talevu"), ("un léger accent", "œ̃ leʒɛʁ aksɑ̃"), ("Saint-Étienne", "sɛ̃tetjɛn"),
     ("les Champs-Élysées", "le ʃɑ̃zelize"),
@@ -54,6 +55,8 @@ def test_an_obligatory_liaison_is_made(text, expected):
     ("Ont-ils un chien", "ɔ̃til œ̃ ʃjɛ̃"), ("le premier est arrivé", "lə pʁəmje ɛt aʁive"),
     ("un pays immense", "œ̃ pɛi imɑ̃s"), ("le bras est cassé", "lə bʁa ɛ kase"), ("Thomas a faim", "toma a fɛ̃"),
     ("mesdames et messieurs", "medam e mesjø"), ("les garçons ont faim", "le ɡaʁsɔ̃ ɔ̃ fɛ̃"),
+    ("les portes ouvrent", "le pɔʁt uvʁ"), ("les magasins ouvrent à neuf heures", "le maɡazɛ̃ uvʁ a nœv œʁ"),
+    ("les voisins arrivent", "le vwazɛ̃ aʁiv"), ("les choses avancent", "le ʃɔz avɑ̃s"),
     ("cent onze", "sɑ̃ ɔ̃z"), ("cent un ans", "sɑ̃ œ̃n ɑ̃"), ("pour cent en tout", "puʁ sɑ̃ ɑ̃ tu"),
     ("c'est bon à savoir", "sɛ bɔ̃ a savwaʁ"), ("Quelqu'un est venu", "kɛlkœ̃ ɛ vəny"),
 ])
