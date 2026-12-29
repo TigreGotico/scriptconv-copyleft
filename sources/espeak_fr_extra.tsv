@@ -382,7 +382,7 @@ Besnard	benaR
 Best Buy	bEstbaj
 Betty	beti
 Beverly	bevERli
-Beyoncé	bijOnse
+Beyoncé	bijOnse	biillonnsé
 Bezos	bezOs
 Bianchi	bjanki
 Biden	bajd°n
@@ -813,7 +813,7 @@ Irenée	iRene
 Isis	izis
 Ismail	ismail
 Ivy	ivi
-Iyed	ijEd
+Iyed	ijEd	iillède
 Jackson	dZaksOn
 Jaden	dZEdEn
 Jan	jan
@@ -1209,7 +1209,7 @@ Nelya	nelja
 Nesrine	nEsRin
 Netatmo	netatmo
 Neyla	nEjla
-Nguyen	ng8ijEn
+Nguyen	ng8ijEn	nguillène
 Niels	nils
 Nike	najk
 Nissan	nisan
@@ -1702,7 +1702,7 @@ OVH	oveaS
 PME	peEm2	péèmeu
 QLED	kylEd
 REER	ReER
-RER	ER2ER	èreueuère
+RER	ER2ER	èreuère
 RSE	EREs2	èresseu
 SPCA	Espesea
 TER	te2ER	téheuère
@@ -1787,3 +1787,14 @@ Vientiane	vj5tjan
 Wendake	wEndake
 Westmount	wEstmaunt	ouèste-maou-nnte
 Winnipeg	winipEg
+# A sound [ij] that the search of the build spells as a double [j]
+chantilly	S@tiji	chantiilli
+cuiller	k8ijER	cuillère
+cuillers	k8ijER	cuillère
+lobbying	lObijiG	lobiinng
+postillon	pOstij§	postiillon
+postillons	pOstij§	postiillon
+postillonnant	pOstijOn@	postiillonnan
+postillonne	pOstijOn	postiillonne
+postillonnent	pOstijOn	postiillonne
+has been	azbin	azebine

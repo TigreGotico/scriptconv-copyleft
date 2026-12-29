@@ -149,11 +149,20 @@ def test_a_long_run_of_spaces_is_read_fast():
     ("iPhone", "ajfɔn"), ("Facebook", "fɛsbuk"), ("Sonos", "sɔnɔs"), ("Boeing", "boiŋ"),
     ("Mitsubishi", "mitsybiʃi"), ("Netflix", "nɛtfliks"), ("Tim Hortons", "timɔʁtɔns"),
     # abbreviations that people spell out
-    ("la TPE", "la tepeø"), ("le TER", "lə teøɛʁ"), ("une PME", "yn peɛmø"), ("l'UE", "lyø"), ("l'EPA", "løpea"),
+    ("la TPE", "la tepeø"), ("le TER", "lə teøɛʁ"), ("le RER", "lə ɛʁøɛʁ"), ("une PME", "yn peɛmø"), ("l'UE", "lyø"), ("l'EPA", "løpea"),
     # places
     ("Anvers", "ɑ̃vɛʁs"), ("Damas", "damas"), ("Boston", "bɔstɔn"), ("La Haye", "laɛ"),
 ])
 def test_names_brands_and_places_sound_as_people_say_them(text, expected):
+    assert phonemes(text) == expected
+
+
+@needs_espeak
+@pytest.mark.parametrize("text, expected", [
+    ("Beyoncé", "bijɔnse"), ("Nguyen", "nɡijɛn"), ("un postillon", "œ̃ pɔstijɔ̃"), ("une cuiller", "yn kyijɛʁ"),
+    ("la chantilly", "la ʃɑ̃tiji"), ("il faut osciller", "il fot ɔsile"),
+])
+def test_no_y_sound_is_doubled(text, expected):
     assert phonemes(text) == expected
 
 

@@ -113,7 +113,7 @@ def _spellings(code: str, i: int) -> List[str]:
         "5": ["im", "ain"] if labial else ["in", "ain", "ein", "ym"], "1": ["un", "in"],
         "@": ["am", "em"] if labial else ["an", "ant", "ent"] if last else ["an", "en"],
         "§": ["om"] if labial else ["on"],
-        "j": ["ille", "il", "ye", "y", "ï", "lle", "hille", "llye"] if last else ["y", "i", "ill", "ï"],
+        "j": ["ille", "il", "ye", "y", "ï", "lle", "hille", "llye"] if last else ["ill", "y"] if before == "i" else ["y", "i", "ill", "ï"],
         "w": ["OI", "ou", "w"] if after == "a" else ["ou", "w"],
         "k": ["que"] if last else ["qu", "k"] if front else ["c", "k", "qu"],
         "g": ["gue"] if last else ["gu", "g"] if front else ["g"],
@@ -153,7 +153,8 @@ def respellings(readings: Dict[str, str], given: Dict[str, str], rounds: int = 8
     for n in range(rounds):
         todo = [w for w in readings if best.get(w, (9, ""))[0] and n < len(options[w])]
         for word, ipa in zip(todo, espeak([options[w][n] for w in todo])):
-            if "(en)" in ipa:
+            # plain() writes a double sound once, and "iy" before a vowel is [jj].
+            if "(en)" in ipa or re.search("j[ˈˌ]?j", ipa):
                 continue
             read = plain(ipa)
             miss = 0 if read == exact[word] else 1 if broad(read) == broad(exact[word]) else 9
