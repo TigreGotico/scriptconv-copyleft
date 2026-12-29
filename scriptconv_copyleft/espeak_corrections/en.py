@@ -1,0 +1,236 @@
+"""English that espeak-ng misreads: homographs, and words with a wrong sound or stress.
+
+espeak-ng picks the reading of a homograph from the word before it. So it
+reads "to close the door" right, and "Close the door", "She read a book" and
+"Excuse me" wrong. It also has a wrong sound in common words ("husband" with
+[s], "coup" with [p]) and a wrong stress in others ("multiply", "trustee").
+
+- :func:`respell_english` changes the text before espeak-ng reads it. It gives
+  a homograph the spelling that espeak-ng reads in the right way ("cloze the
+  door"), and it changes no other word.
+- :func:`correct_english` changes the phonemes after. No spelling moves a
+  stress in espeak-ng, so ``en_words.tsv`` has the phonemes that
+  espeak-ng gives for a word and the right ones, for ``en-us`` and for
+  ``en-gb-x-rp``. A reading that is not in the table is left alone.
+
+Both keep to the phoneme inventory that espeak-ng voices were trained on. The
+habits that espeak-ng has in every word of a kind stay as they are, for the
+same reason: [z] in "Mike's", [d] in "faced".
+"""
+import functools
+import re
+from importlib import resources
+from typing import Callable, Dict, List, Tuple, Union
+
+_THE = r"(?:the|an?|my|your|his|her|its|our|their|this|that|these|those)"
+_OBJECT = (r"(?:the|an?|my|your|his|her|its|our|their|this|that|these|those|it|them|him|us|me|all|each|every|both|"
+           r"some|any|one|two|three)\b")
+_PRONOUN = r"(?:I|you|he|she|it|we|they|who)"
+_BE = r"(?:am|are|is|was|were|be|been|being|['’](?:m|re|s))"
+# The start of a clause, where a homograph with an object is an order: "Close the door", "please close it".
+_ORDER = (r"((?:^|[.!?;:,\n(\"“]\s*|\b(?:please|then|and|or|just|also|always|never|now|not|let['’]?s|kindly|simply|"
+          r"\w+n['’]t|first|next)\s+)[\"“'‘]?)")
+# The noun and adjective words that a homograph follows when it is a noun: "an advocate".
+_A = r"\b((?:an?|the|this|that|each|one|no|any|every|another|my|your|his|her|its|our|their|\w+['’]s)\s+(?:[\w-]+\s+)?)"
+_ADVOCATE_KINDS = (r"(?:strong|vocal|tireless|passionate|leading|outspoken|staunch|fierce|great|best|patient|victims?|"
+                   r"consumer|privacy|safety|health|rights|housing|education|legal|student|children['’]s|devil['’]s)")
+_METAL = r"(?:mercury|zinc|arsenic|copper|cadmium|tin|iron|nickel|chromium|silver)"
+_PERSON = (r"(?:people|father|mother|dad|mom|mum|parents?|grandfather|grandmother|grandparents?|uncle|aunt|brothers?|"
+           r"sisters?|sons?|daughters?|husband|wife|friends?|boss|teacher|boys?|girls?|m[ae]n|wom[ae]n|kids?|children|"
+           r"famil(?:y|ies)|dogs?|cats?|neighbou?rs?|there|always|never|also|really|once)")
+# The words that start a sentence with a capital before the plain form or the participle of read.
+_NO_NAME = (r"Please|Just|Now|Then|Next|First|Never|Always|Also|Maybe|Both|To|We|You|They|I|Having|Have|Do|Did|Can|Could|"
+            r"Will|Would|Should|Must|May|Might|Let|And|Or|But|If|So|People|Children|Kindly|Only|Often|Sight|Beneath|Most|Many|"
+            r"All|Few|Not|Don|Go|Carefully|Quickly|Slowly|Quietly|Aloud|Help|When|Who|What|How|Why|Where|Well|Be|Being|Been|"
+            r"Was|Were|Is|Are|Has|Had|The|A|An|Women|Men|Someone|Everyone")
+_PAST_TIME = r"(?:yesterday|last\s+(?:night|week|month|year|summer|winter|spring|fall|autumn|time|\w+day)|ago|earlier\s+today)"
+# After one of these the verb has its plain form: "did he read", "let her read".
+_PLAIN_AFTER = frozenset("""do does did don't doesn't didn't can can't cannot could couldn't will won't would wouldn't
+shall shan't should shouldn't may might must mustn't let make makes made help helps helped see sees saw hear hears heard
+watch watched have has had having suggest suggests suggested recommend recommends recommended insist insists insisted
+""".split())
+
+
+def _keep_case(pattern: str) -> "re.Pattern[str]":
+    return re.compile(pattern, re.IGNORECASE)
+
+
+def _read_in_the_past(match: "re.Match[str]") -> str:
+    """"red" for the past tense of read, or the text as it is after an auxiliary verb."""
+    before = re.findall(r"[\w'’]+|[.!?;:]", match.string[:match.start()].lower().replace("’", "'"))
+    if before and before[-1] in _PLAIN_AFTER:
+        return match.group()
+    return match.group(1) + "red"
+
+
+_Rule = Tuple["re.Pattern[str]", Union[str, Callable[["re.Match[str]"], str]]]
+
+
+def _orders(words: str) -> List[_Rule]:
+    """One rule for each ``word=spelling`` of *words*: the verb at the start of a clause and before an object."""
+    pairs = (pair.split("=") for pair in words.split())
+    return [(_keep_case(_ORDER + word + r"(?=\s+" + _OBJECT + ")"), r"\1" + spelling) for word, spelling in pairs]
+
+
+_CONTEXT_RULES: Tuple[_Rule, ...] = (
+    # Orders. espeak-ng reads the noun or the adjective in each of these.
+    *_orders("close=cloze present=presentt perfect=perfectt record=recorde contract=contractt separate=separaite "
+             "estimate=estimaite coordinate=coordinaite moderate=moderaite increase=inkreece house=howze "
+             "transfer=transferr insult=insultt wind=weind"),
+    # close: "the shops close at nine".
+    (_keep_case(r"\b((?:shops|stores|banks|offices|schools|markets|doors|gates|bars|restaurants|pubs|museums|libraries|"
+                r"borders|polls|windows|eyes)\s+)close\b(?!\s+(?:to|by|together|enough)\b)"), r"\1cloze"),
+    (_keep_case(r"\b((?:when|what\s+time|how\s+(?:late|early))\s+(?:do|does|did|will|would|should|can)\s+[^.?!;]*?)\bclose"
+                r"(?=\s*(?:$|[?.!])|\s+(?:today|tonight|tomorrow|on|at|for|in|down)\b)"), r"\1cloze"),
+    # use: a verb before an object, and at the start of a sentence unless "of" or a verb comes next.
+    (_keep_case(r"(?<!\bthe )(?<!\ban )(?<!\ba )(?<!\bno )(?<!\bin )(?<!\bof )(?<!\bany )(?<!\bits )(?<!\bthis )"
+                r"(?<!\bfor )(?<!\bmuch )(?<!\bgood )(?<!\bbest )(?<!\bmake )(?<!-)\buse(?=\s+" + _OBJECT + ")"), "uze"),
+    (_keep_case(r"((?:^|[.!?]\s+|\b(?:please|only|n['’]t|not|always|never|also|often|people|users|customers)\s+)[\"“]?)use"
+                r"(?=\s+(?!of\b|is\b|was\b|has\b|cases?\b|by\b|and\b|or\b|in\b|cars?\b|to\b)\w)"), r"\1uze"),
+    # "used to" is [juːst] for a habit and after be, get and become, and [juːzd] for a thing that serves to do something.
+    (_keep_case(r"\b((?:get|gets|got|gotten|getting|become|becomes|became|grow|grew|grown)\s+(?:(?:quite|so|very|more|really|pretty)\s+)?)used(?=\s+to\b)"), r"\1yoost"),
+    (_keep_case(r"((?:\b|(?<=\w))" + _BE + r"\s+(?:(?:not|so|very|quite|more|now|already|still|just|well|yet|also|all|\w+ly)\s+){0,3})used"
+                r"(?=\s+to(?:\s*(?:[.,;!?]|$)|\s+(?:it|this|that|these|those|the|an?|my|your|his|her|their|our|him|them|you|me|us|such|"
+                r"(?!(?:br|s|r|str|sw|st|cl|spr|wr|fl)ing\b)\w+ing)\b))"), r"\1yoost"),
+    (_keep_case(r"\b((?:" + _PRONOUN + "|" + _PERSON + r")\s+)used(?=\s+to\b)"), r"\1yoost"),
+    (_keep_case(r"(?<!\bis )(?<!\bare )(?<!\bwas )(?<!\bwere )(?<!\bbe )(?<!\bbeen )(?<!\bbeing )(?<!['’]s )(?<!['’]re )\bused"
+                r"(?=\s+to\s+(?:be|have|live|like|love|hate|think|want|know|belong|contain|believe)\b)"), "yoost"),
+    (re.compile(r"((?:[a-z,]\s+[A-Z][a-z]+|\b(?:Tom|Mary|John|[A-Z][a-z]*[aeiy]))\s+)used(?=\s+to\s+(?!make\b)[a-z])"), r"\1yoost"),
+    (re.compile(r"\b([A-Z][a-z]+\s+)used(?=\s+to\s+(?:work|go|play|say|get|come|do|eat|drink|smoke|teach|swim|sing|study|own|"
+                r"visit|ask|hang|ride|give|walk|call|run|tell|buy|write|help|date|dance|cook|drive|sleep|wear|sit|spend|feel|"
+                r"see|read|speak|watch|travel|wait|call|take)\b)"), r"\1yoost"),
+    (_keep_case(r"\b((?:had|has|have)\s+to\s+)use(?=\s+(?!of\b|by\b|in\b|as\b)\w)"), r"\1uze"),
+    # excuse, the verb.
+    (_keep_case(r"((?:^|[.!?,]\s+|\b(?:please|to|you|we|I|they|not|will|would|can|could|must|should|may|might|n['’]t)\s+|n['’]t\s+)"
+                r"[\"“]?)excuse(?=\s+(?:me|us|it|him|her|them|my|your|the|our|his|their|this|that|\w+sel(?:f|ves))\b)"),
+     r"\1exkuze"),
+    # read, the past tense. Only the third person or a word for a past time shows it.
+    (_keep_case(r"\b((?:he|she)\s+(?:(?:also|then|once|just|only|never|quickly|slowly|carefully)\s+)?)read\b"),
+     _read_in_the_past),
+    (re.compile(r"\b((?!(?:" + _NO_NAME + r")\b)[A-Z][a-z]*[a-rt-z]\s+)read(?=\s+(?:the|an?|his|her|this|that|it|my|their|all|"
+                r"some|about|in)\b)"), _read_in_the_past),
+    (_keep_case(r"\b((?:I|you|we|they|it|who|[a-z]+)\s+)read(?=\s[^.!?;]*\b" + _PAST_TIME + r"\b)"), _read_in_the_past),
+    (_keep_case(r"\b((?:I|we|they)\s+just\s+)read\b"), _read_in_the_past),
+    (_keep_case(r"\b((?:I|we)\s+)read(?=\s+(?:somewhere|that\s+(?:he|she|it|they|the|you|a|there)|in\s+the\s+(?:news)?papers?)\b)"),
+     _read_in_the_past),
+    # A verb in -ate after a plural noun: "experts estimate that", "students graduate in June".
+    (_keep_case(r"\b([a-z]+[^s\W]s\s+)(?<!\bthis )(?<!\bis )(?<!\bwas )estimate(?=\s+(?:that|the|it|there|a)\b)"), r"\1estimaite"),
+    (_keep_case(r"((?:^|\b(?:please|people|[a-z]+[^s\W]s)\s+)(?<!\bthis )(?<!\bis )(?<!\bwas )(?<!['’]s ))graduate"
+                r"(?=\s+(?:from|in|with|this|next|at|on|early|every)\b)"), r"\1grajooate"),
+    # The nouns and adjectives in -ate that espeak-ng reads as a verb.
+    (_keep_case(_A + r"(?<!to )advocate(?!d?\s+" + _OBJECT + r")\b"), r"\1advoket"),
+    (_keep_case(r"\b(" + _ADVOCATE_KINDS + r"\s+)advocate(s?)\b"), r"\1advoket\2"),
+    (_keep_case(r"\badvocates(?=\s+(?:say|said|argue|argued|are|were|have|had|claim|believe|who|warn|hope|want)\b)"), "advokets"),
+    (_keep_case(r"\b((?:an?|the|this|each|one|every|another)\s+)(du|de)(plic|leg)ate(?!\s+" + _OBJECT + r")\b"),
+     lambda m: m.group(1) + (m.group(2) + m.group(3)).replace("deleg", "delleg") + ("ket" if m.group(2).lower() == "du" else "et")),
+    (_keep_case(r"\b((?:the|these|those|many|some|all|\d+)\s+)delegates\b"), r"\1dellegets"),
+    # produce, the food.
+    (_keep_case(r"\b((?:fresh|organic|local|locally\s+grown|farm|garden|seasonal|agricultural|raw|home-?grown)\s+)produce\b"
+                r"(?!\s+" + _OBJECT + ")"), r"\1prohdooce"),
+    # refuse, the waste.
+    (_keep_case(r"\brefuse(?=\s+(?:collect(?:ion|ors?)|bins?|trucks?|dumps?|disposal|sacks?|heaps?|containers?)\b)"), "reffuce"),
+    # lead, the metal.
+    (_keep_case(r"\blead(?=(?:\s+(?:pipes?|paints?|poisoning|pencils?|acetate|bullets?|crystal|weights?|solder|oxide|ions?|"
+                r"levels|contamination|exposure|content|mines?|ore)|-(?:acid|free|based|lined))\b)"), "led"),
+    (_keep_case(r"\b((?:" + _METAL + r"(?:\s+and|\s+or|,(?:\s+and|\s+or)?)|contain(?:s|ed|ing)?|made\s+of|traces\s+of|levels\s+of|"
+                r"melted|molten)\s+)lead\b(?!\s+(?:the|to|a)\b)"), r"\1led"),
+    (_keep_case(r"\blead(?=(?:,|\s+and|\s+or)\s+(?:" + _METAL + r"|gold)\b)"), "led"),
+    # wind and wound, to turn.
+    (_keep_case(r"\b((?:" + _PRONOUN + r"|to|will|would|can|could|might|may|['’]ll|['’]d)\s+)wind(s?)(?=\s+(?:up|down)\b)"),
+     r"\1weind\2"),
+    (_keep_case(r"\b((?:he|she|they|we|I|it|who|and)\s+)wound(?=\s+(?:up|down|around|round|through)\b)"), r"\1wownd"),
+    (_keep_case(r"\b((?:he|she)\s+)wound(?=\s+(?:the|its|his|her|their|a|it)\b)"), r"\1wownd"),
+    (_keep_case(r"(?<!\bthe )(?<!\ba )(?<!\bthis )(?<!\bhis )(?<!\bher )\bwound(?=\s+up\s+(?:in|on|at|with|being|\w+ing|dead)\b)"),
+     "wownd"),
+    # tear, to rip. The drop in the eye is the default, and so is "tear up", to weep.
+    (_keep_case(r"(?<!\ba )(?<!\bthe )(?<!\bsingle )(?<!\bone )\btear(?=\s+(?:up\s+(?!a\s+(?:little|bit|lot)\b))?"
+                r"(?:every(?:body|one|thing)|" + _OBJECT + "))"), "teir"),
+    (_keep_case(r"\btear(?=\s+(?:down|off|apart|open|out|it|them)\b|(?:\s+in\s+(?:the|an?|my|your|his|her)\s+"
+                r"(?:fabric|cloth|muscle|ligament|tendon|meniscus|paper|sail|skin|curtain|shirt|dress|trousers|pants|jeans)\b))"),
+     "teir"),
+    (_keep_case(r"\b((?:wear\s+and|wear\s*&|muscle|ligament|tendon|meniscus|retinal|ACL)\s+)tear\b"), r"\1teir"),
+    (_keep_case(r"\b((?:he|she|it|who)\s+)tears(?=\s+(?:" + _OBJECT + r"|up|down|off|apart|open|out)\b)"), r"\1teirs"),
+    # bow, to bend: "take a bow". The weapon and the ribbon are the default.
+    (_keep_case(r"\b(t(?:ake|akes|ook|aking)\s+(?:an?|his|her|their|your|my|one\s+last)\s+(?:final\s+|last\s+)?)bow\b(?!\s+(?:and|tie)\b)"),
+     r"\1bhow"),
+    (_keep_case(r"\b((?:polite|deep|slight|respectful|courteous|stiff|formal|low)\s+)bow\b(?!\s+(?:and|tie)\b)"), r"\1bhow"),
+    (_keep_case(r"\bbow(s?)(?=\s+(?:(?:his|her|their|your|my|our)\s+heads?|down)\b)"), r"bhow\1"),
+    (_keep_case(r"\bbow(?=\s+of\s+(?:the|a|his|her|our)\s+(?:ship|boat|vessel|canoe|yacht|submarine)\b|\s+(?:and|to)\s+stern\b)"), "bhow"),
+    # dove, the American past of dive.
+    (_keep_case(r"(?<!\ba )(?<!\bthe )(?<!\bwhite )(?<!\bthis )\bdove(?=\s+(?:into|headfirst|head\s+first|under|down|off|for\s+cover|"
+                r"right\s+in|straight|deep|in\s+(?:to|after|and)|from\s+the)\b)"), "dohve"),
+    # minute, very small.
+    (_keep_case(r"(?<!-)(?<!last )(?<!\d )(?<!five )(?<!ten )\bminute(?=\s+(?:details?|amounts?|quantit(?:y|ies)|particles?|differences?|traces?|fractions?|changes?|"
+                r"variations?|scale)\b)"), "my-newt"),
+    # content, pleased.
+    (_keep_case(r"\b((?:am|are|is|was|were|be|been|feel|feels|felt|seem|seems|seemed|perfectly|quite|very|not|fairly|more)\s+)"
+                r"content(?=\s+(?:with|to|just|enough)\b)"), r"\1contente"),
+    (_keep_case(r"(['’](?:m|re)\s+)content\b(?!\s+(?:creat|market))"), r"\1contente"),
+    (_keep_case(r"((?:^|[.!?,]\s*))content(?=\s+with\b)"), r"\1contente"),
+    # object, to protest.
+    (_keep_case(r"((?:^|[.!?]\s+|\b(?:please|not|never|always|n['’]t)\s+|n['’]t\s+)[\"“]?)object(?=\s+to\b)"), r"\1abjekt"),
+    # Polish at the start of a sentence is the verb before an object. The nail polish is no nationality either.
+    (re.compile(r"\bPolish(?=\s+(?:the|your|my|it|up|his|her|their|its|them)\b)"), "polish"),
+    (re.compile(r"\b((?:[Nn]ail|[Ss]hoe|[Ff]loor|[Ff]urniture|[Ss]ilver|[Cc]ar)\s+)Polish\b"), r"\1polish"),
+    # resume, the document.
+    (_keep_case(r"\b((?:my|your|his|her|an?|their|our|\w+['’]s)\s+(?:(?:new|updated|current|old|impressive|good)\s+)?)resume"
+                r"(?=\s*(?:$|[.,;:!?)])|\s+(?:and|or|for|is|was|with|that|to|on|in|at|by)\b)"), r"\1résumé"),
+    # bass, the fish.
+    (_keep_case(r"\b((?:sea|striped|largemouth|smallmouth|black|grilled|fried)\s+)bass\b"), r"\1bhass"),
+    (_keep_case(r"\b((?:catch(?:es|ing)?|caught)\s+(?:(?:a|an|the|some|two|three|very|big|huge|giant|large|small|\w+-pound)\s+)*)bass\b"
+                r"(?!\s+(?:player|guitar|line|drum|note|clef|sound|solo))"), r"\1bhass"),
+    (_keep_case(r"\bbass(?=\s+(?:fish(?:ing|erman|ermen)|boats?|lures?)\b)"), "bhass"),
+    # upbringing has no stress at all after "the" and "my", and the wrong one alone.
+    (_keep_case(r"\bupbringing\b"), "uppbringing"),
+    # Nice, the city.
+    (re.compile(r"\b((?:in|to|from|near|of|at|around|via|through|visit(?:ed)?|and)\s+)Nice\b(?!\s+[A-Z])"), r"\1Neece"),
+    (re.compile(r"\bNice(?=,\s+France\b)"), "Neece"),
+)
+"""Each rule is a pattern and its replacement. They run in this order."""
+
+_WORD = re.compile(r"[^\W\d_]+")
+
+
+def respell_english(text: str) -> str:
+    """*text* with each homograph that espeak-ng misreads in a spelling that it reads right."""
+    for pattern, replacement in _CONTEXT_RULES:
+        text = pattern.sub(replacement, text)
+    return text
+
+
+@functools.lru_cache(maxsize=None)
+def _readings(lang: str) -> Dict[str, Tuple["re.Pattern[str]", str]]:
+    """For each word of the table, the pattern of the reading that espeak-ng gives and the right reading."""
+    column = {"en-us": 1, "en-gb-x-rp": 3}.get(lang)
+    if column is None:
+        return {}
+    text = resources.files(__package__).joinpath("en_words.tsv").read_text(encoding="utf-8")
+    rows = (line.split("\t") for line in text.splitlines() if line and not line.startswith("#"))
+    # A linking r, the ending of a possessive or a clause symbol can follow the word. Before it, en-gb-x-rp has [ə] for a final [ɐ].
+    return {row[0]: (re.compile(r"(?<!\S)" + re.sub("ɐ$", "[ɐə]", row[column]) + r"(?=(?:[szɹ]|[ᵻɪ]z)?(?![^\s,;:.!?]))"),
+                     row[column + 1])
+            for row in rows if len(row) > column}
+
+
+def correct_english(text: str, phonemes: str, lang: str) -> str:
+    """*phonemes*, which espeak-ng gave for *text*, with the right reading of the words of the table.
+
+    Another word can sound like the wrong reading, as "bee" sounds like espeak-ng's "bae". So the reading that
+    changes is the one nearest to the place of the word in the text.
+    """
+    readings = _readings(lang.lower())
+    if not readings:
+        return phonemes
+    words = [word.lower() for word in _WORD.findall(text)]
+    for position, word in enumerate(words):
+        if word not in readings:
+            continue
+        pattern, right = readings[word]
+        found = list(pattern.finditer(phonemes))
+        if found:
+            place = position / len(words) * len(phonemes)
+            nearest = min(found, key=lambda match: abs(match.start() - place))
+            if right.endswith("ɐ") and nearest.group().endswith("ə"):
+                right = right[:-1] + "ə"
+            phonemes = phonemes[:nearest.start()] + right + phonemes[nearest.end():]
+    return phonemes

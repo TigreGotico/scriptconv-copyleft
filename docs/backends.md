@@ -82,6 +82,29 @@ a homograph or a liaison. To correct a word, add a row to
 `Lexique383.tsv` from http://www.lexique.org and the espeak-ng program. The
 script writes a pair only when espeak-ng gives the reading asked for.
 
+### English
+
+espeak-ng picks the reading of a homograph from the word before it, so it
+misreads "Close the door", "She read a book" and "Excuse me". `respell` gives
+these another spelling. espeak-ng also has a wrong sound in words such as
+"husband" and "coup", and a wrong stress in words such as "multiply" and
+"trustee". No spelling moves a stress, so `correct` changes the phonemes of
+the words in `en_words.tsv`. It knows `en-us` and `en-gb-x-rp`, the voice that
+`en-GB` finds.
+
+```python
+>>> from scriptconv_copyleft.espeak_corrections import correct, respell
+>>> respell("Close the door. The shop is close to here.", "en-us")
+'cloze the door. The shop is close to here.'
+>>> correct("my husband", "maɪ hˈʌsbənd", "en-us")
+'maɪ hˈʌzbənd'
+
+```
+
+To correct a word, add a row to `en_words.tsv`: the word, then the reading of
+espeak-ng and the right one for each accent. The tests check that espeak-ng
+still gives the readings of the table.
+
 ## Downloads on first use
 
 Three backends download files the first time they run. The others use data

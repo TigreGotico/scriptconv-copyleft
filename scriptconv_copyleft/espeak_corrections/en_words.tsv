@@ -1,0 +1,466 @@
+# The words that espeak-ng 1.52 reads with a wrong sound or a wrong stress. Five columns, with a tab between them:
+# the word, the en-us reading of espeak-ng, the right one, the en-gb-x-rp reading of espeak-ng, the right one.
+# An accent with no entry is read right, or in a way that its speakers use too.
+abysmal	ɐbˈɪsməl	ɐbˈɪzməl	ɐbˈɪsməl	ɐbˈɪzməl
+acosta	ˈækɔstə	ɐkˈɔstə	ˈækɒstɐ	ɐkˈɒstɐ
+acquisition	ɐkwɪsˈɪʃən	ˌækwɪzˈɪʃən	ɐkwɪsˈɪʃən	ˌækwɪzˈɪʃən
+acquisitions	ɐkwɪsˈɪʃənz	ˌækwɪzˈɪʃənz	ɐkwɪsˈɪʃənz	ˌækwɪzˈɪʃənz
+alejandro	ɐlɪdʒˈændɹoʊ	ˌɑːlɐhˈɑːndɹoʊ	ɐlɪdʒˈændɹəʊ	ˌɑːlɐhˈɑːndɹəʊ
+algae	ˈælɡiː	ˈældʒiː	ˈælɡiː	ˈældʒiː
+algorithm	ˈælɡɚɹˌɪθəm	ˈælɡɚɹˌɪðəm	ˈælɡəɹˌɪθəm	ˈælɡəɹˌɪðəm
+algorithms	ˈælɡɚɹˌɪθəmz	ˈælɡɚɹˌɪðəmz	ˈælɡəɹˌɪθəmz	ˈælɡəɹˌɪðəmz
+alternate	ɔːltˈɜːnət	ˈɔːltɚnət
+amex	ˈeɪmɛks	ˈæmɛks	ˈeɪmɛks	ˈæmɛks
+anaconda	ˈænɐkˌɑːndə	ˌænəkˈɑːndə	ˈænɐkˌɒndɐ	ˌænəkˈɒndɐ
+anecdotal	ˈænɪkdˌoʊɾəl	ˌænəkdˈoʊɾəl	ˈænɪkdˌəʊtəl	ˌænəkdˈəʊtəl
+angelo	ændʒˈiːloʊ	ˈændʒəlˌoʊ	ændʒˈiːləʊ	ˈændʒəlˌəʊ
+apnea	ɐpnˈiə	ˈæpniə	ɐpnˈiə	ˈæpniɐ
+aquinas	ˈækwɪnəz	ɐkwˈaɪnəs	ˈækwɪnəz	ɐkwˈaɪnəs
+archangel	ˌɑːɹtʃˈeɪndʒəl	ˈɑːɹkeɪndʒəl	ˌɑːtʃˈeɪndʒəl	ˈɑːkeɪndʒəl
+archdiocese	ˌɑːɹtʃdɪoʊsˈiːz	ˌɑːɹtʃdˈaɪəsˌiːs	ˌɑːtʃdɪəʊsˈiːz	ˌɑːtʃdˈaɪəsˌiːs
+archival	ˈɑːɹkaɪvəl	ɑːɹkˈaɪvəl	ˈɑːkaɪvəl	ɑːkˈaɪvəl
+artisan	ˈɑːɹɾɪsən	ˈɑːɹɾɪzən
+artisans	ˈɑːɹɾɪsənz	ˈɑːɹɾɪzənz
+arturo	ˈɑːɹtʃɚɹˌoʊ	ɑːɹtˈʊɹoʊ	ˈɑːtʃəɹˌəʊ	ɑːtˈʊəɹəʊ
+ascot	ɐskˈɑːt	ˈæskɑːt	ɐskˈɒt	ˈæskət
+aston	ɐstˈɑːn	ˈæstən	ɐstˈɒn	ˈæstən
+augustus	ˈɔːɡʌstəs	ɔːɡˈʌstəs	ˈɔːɡʌstəs	ɔːɡˈʌstəs
+autographs	ˈɔːɾəɡɹˌæfz	ˈɔːɾəɡɹˌæfs	ˈɔːtəɡɹˌæfz	ˈɔːtəɡɹˌɑːfs
+automata	ˌɔːɾəmˈɑːɾə	ɔːtˈɑːməɾə	ˌɔːtəmˈɑːtɐ	ɔːtˈɒmətɐ
+autopilot	ˌɔːɾoʊpˈaɪlət	ˈɔːɾoʊpˌaɪlət	ˌɔːtəʊpˈaɪlət	ˈɔːtəʊpˌaɪlət
+ava	ˈɑːvə	ˈeɪvə	ˈɑːvɐ	ˈeɪvɐ
+aviv	ˈævaɪv	ɑːvˈiːv	ˈævaɪv	ɑːvˈiːv
+bae	bˈiː	bˈeɪ	bˈiː	bˈeɪ
+banger	bˈæŋɡɚ	bˈæŋɚ	bˈæŋɡɐ	bˈæŋɐ
+barista	bˈɑːɹɹɪstə	bᵻɹˈɪstə	bˈɑːɹɪstɐ	bɪɹˈɪstɐ
+barnett	bˈɑːɹnɪt	bɑːɹnˈɛt	bˈɑːnɪt	bɑːnˈɛt
+bayesian	beɪˈiːʒən	bˈeɪʒən	beɪˈiːziən	bˈeɪʒən
+benz	bˈɛnts	bˈɛnz	bˈɛnts	bˈɛnz
+bereaved	bˈɛɹiːvd	bᵻɹˈiːvd	bˈɛɹiːvd	bɪɹˈiːvd
+bereavement	bˈɛɹiːvmənt	bᵻɹˈiːvmənt	bˈɛɹiːvmənt	bɪɹˈiːvmənt
+bergen	bˈɜːdʒən	bˈɜːɡən	bˈɜːdʒən	bˈɜːɡən
+berger	bˈɜːdʒɚ	bˈɜːɡɚ	bˈɜːdʒɐ	bˈɜːɡɐ
+bernardo	bˈɜːnɚdˌoʊ	bɜːnˈɑːɹdoʊ	bˈɜːnədˌəʊ	bɜːnˈɑːdəʊ
+bernice	bˈɜːnɪs	bɚnˈiːs	bˈɜːnɪs	bənˈiːs
+beyonce	bˈeɪɑːns	biˈɑːnseɪ	bˈeɪɒns	biˈɒnseɪ
+bianchi	bˈaɪəntʃi	biˈɑːŋki	bˈaɪəntʃɪ	biˈɑːŋkɪ
+biopic	bˌaɪoʊpˈɪk	bˈaɪoʊpˌɪk	bˌaɪəʊpˈɪk	bˈaɪəʊpˌɪk
+bloomberg	blˈuːmɜːɡ	blˈuːmbɜːɡ	blˈuːmɜːɡ	blˈuːmbɜːɡ
+bonaparte	bˈɑːnɐpˌɑːɹt	bˈoʊnɐpˌɑːɹt	bˈɒnɐpˌɑːt	bˈəʊnɐpˌɑːt
+bordeaux	bˈɔːɹdoʊ	bɔːɹdˈoʊ	bˈɔːdəʊ	bɔːdˈəʊ
+bosnia	bˈɑːsniə	bˈɑːzniə	bˈɒsnɪɐ	bˈɒzniɐ
+bosnian	bˈɑːsniən	bˈɑːzniən	bˈɒsniən	bˈɒzniən
+botox	bˈɑːɾɑːks	bˈoʊɾɑːks	bˈɒtɒks	bˈəʊtɒks
+brisbane	bɹˈɪsbən	bɹˈɪzbeɪn
+brochure	bɹoʊʃˈʊɹr	bɹoʊʃˈʊɹ
+brochures	bɹoʊʃˈʊɹrz	bɹoʊʃˈʊɹz
+bueno	bjˈuːənˌoʊ	bwˈeɪnoʊ	bjˈuːənˌəʊ	bwˈeɪnəʊ
+burnett	bˈɜːnɪt	bɜːnˈɛt	bˈɜːnɪt	bɜːnˈɛt
+busch	bˈʌʃ	bˈʊʃ	bˈʌʃ	bˈʊʃ
+butte	bˈʌt	bjˈuːt
+byrne	bˈaɪən	bˈɜːn	bˈaɪən	bˈɜːn
+cabrera	kˈæbɹɚɹə	kɑːbɹˈɛɹə	kˈæbɹəɹɐ	kɑːbɹˈɛɹɐ
+caleb	kˈælɛb	kˈeɪləb	kˈælɛb	kˈeɪləb
+calhoun	kˈælhaʊn	kælhˈuːn	kˈælhaʊn	kælhˈuːn
+cardiologist	kˌɑːɹdɪˈoʊlədʒˌɪst	kˌɑːɹdiˈɑːlədʒˌɪst	kˌɑːdɪˈəʊlədʒˌɪst	kˌɑːdɪˈɒlədʒˌɪst
+cardiology	kˌɑːɹdɪˈoʊlədʒi	kˌɑːɹdiˈɑːlədʒi	kˌɑːdɪˈəʊlədʒɪ	kˌɑːdɪˈɒlədʒɪ
+carlos	kˈɑːɹloʊz	kˈɑːɹloʊs	kˈɑːləʊz	kˈɑːlɒs
+catechism	kˈæɾɪtʃˌɪzəm	kˈæɾɪkˌɪzəm	kˈætɪtʃˌɪzəm	kˈætɪkˌɪzəm
+causation	kɔːsˈeɪʃən	kɔːzˈeɪʃən	kɔːsˈeɪʃən	kɔːzˈeɪʃən
+cecil	sˈɛsəl	sˈiːsəl
+celeb	sˈɛlɛb	səlˈɛb	sˈɛlɛb	səlˈɛb
+celebs	sˈɛlɛbz	səlˈɛbz	sˈɛlɛbz	səlˈɛbz
+celine	sˈɛlaɪn	səlˈiːn	sˈɛlaɪn	səlˈiːn
+chao	kˈeɪoʊ	tʃˈaʊ	kˈeɪəʊ	tʃˈaʊ
+charisma	kɚɹˈɪsmə	kɚɹˈɪzmə	kəɹˈɪsmɐ	kəɹˈɪzmɐ
+charismatic	kˌæɹɪsmˈæɾɪk	kˌæɹɪzmˈæɾɪk	kˌæɹɪsmˈætɪk	kˌæɹɪzmˈætɪk
+charlene	tʃˈɑːɹliːn	ʃɑːɹlˈiːn	tʃˈɑːliːn	ʃɑːlˈiːn
+chateau	ʃˈæɾoʊ	ʃætˈoʊ
+chattanooga	tʃˈætɐnˌuːɡə	tʃˌæɾənˈuːɡə
+cheesy	tʃˈiːsi	tʃˈiːzi	tʃˈiːsɪ	tʃˈiːzɪ
+chopin	tʃˈɑːpɪn	ʃˈoʊpæn	tʃˈɒpɪn	ʃˈəʊpæn
+christchurch	kɹˈɪsttʃɜːtʃ	kɹˈaɪstʃɜːtʃ	kɹˈɪsttʃɜːtʃ	kɹˈaɪstʃɜːtʃ
+christophe	kɹˈɪstəfi	kɹɪstˈɔf	kɹˈɪstəfɪ	kɹɪstˈɒf
+cicero	sˈaɪsɹoʊ	sˈɪsɚɹˌoʊ	sˈaɪsɹəʊ	sˈɪsəɹˌəʊ
+circumcision	sˈɜːkəmsˌɪʒən	sˌɜːkəmsˈɪʒən	sˈɜːkəmsˌɪʒən	sˌɜːkəmsˈɪʒən
+colonialism	kˈɑːloʊnˌɪəlˌɪzəm	kəlˈoʊniəlˌɪzəm	kˈɒləʊnˌɪəlˌɪzəm	kəlˈəʊniəlˌɪzəm
+como	kəmˈoʊ	kˈoʊmoʊ	kəmˈəʊ	kˈəʊməʊ
+coney	kənˈaɪ	kˈoʊni	kənˈaɪ	kˈəʊnɪ
+conley	kənlˈaɪ	kˈɑːnli	kənlˈaɪ	kˈɒnlɪ
+contemplative	kəntˈəmplətˌɪv	kəntˈɛmplətˌɪv	kəntˈəmplətˌɪv	kəntˈɛmplətˌɪv
+contraband	kˌɑːntɹəbˈænd	kˈɑːntɹəbˌænd	kˌɒntɹəbˈænd	kˈɒntɹəbˌænd
+cosby	kˈɑːsbi	kˈɑːzbi	kˈɒsbɪ	kˈɒzbɪ
+coup	kˈuːp	kˈuː	kˈuːp	kˈuː
+coups	kˈuːps	kˈuːz	kˈuːps	kˈuːz
+covent	kˈɑːvɛnt	kˈʌvənt
+covington	kˈoʊvɪŋtən	kˈʌvɪŋtən	kˈəʊvɪŋtən	kˈʌvɪŋtən
+crimea	kɹˈaɪmiə	kɹaɪmˈiə	kɹˈaɪmiə	kɹaɪmˈiɐ
+crimson	kɹˈɪmsən	kɹˈɪmzən	kɹˈɪmsən	kɹˈɪmzən
+crosby	kɹˈɑːsbi	kɹˈɑːzbi	kɹˈɒsbɪ	kɹˈɒzbɪ
+crucifixion	kɹˈuːsɪfˌɪkʃən	kɹˌuːsɪfˈɪkʃən	kɹˈuːsɪfˌɪkʃən	kɹˌuːsɪfˈɪkʃən
+cupboard	kˈʌbəd	kˈʌbɚd
+cupboards	kˈʌbədz	kˈʌbɚdz
+daly	dˈɑːli	dˈeɪli	dˈɑːlɪ	dˈeɪlɪ
+damon	dˈæmən	dˈeɪmən	dˈæmən	dˈeɪmən
+damsel	dˈæmsəl	dˈæmzəl	dˈæmsəl	dˈæmzəl
+darfur	dˈɑːɹfɜː	dɑːɹfˈʊɹ	dˈɑːfɜː	dɑːfˈʊə
+davos	dˈɑːvoʊz	dˈɑːvoʊs	dˈɑːvəʊz	dˈɑːvɒs
+decadent	dᵻkˈædənt	dˈɛkɪdənt	dɪkˈædənt	dˈɛkɪdənt
+denis	dˈɛniz	dˈɛnɪs	dˈɛnɪz	dˈɛnɪs
+descartes	dᵻskˈɑːɹts	deɪkˈɑːɹt	dɪskˈɑːts	deɪkˈɑːt
+dewitt	dˈuːɪt	dᵻwˈɪt	djˈuːɪt	dɪwˈɪt
+dietrich	dˈaɪətɹɪtʃ	dˈiːtɹɪk	dˈaɪətɹɪtʃ	dˈiːtɹɪk
+diocesan	dɪˈoʊssən	daɪˈɑːsəsən	dɪˈəʊssən	daɪˈɒsɪsən
+diocese	dɪoʊsˈiːz	dˈaɪəsˌiːs	dɪəʊsˈiːz	dˈaɪəsˌiːs
+disneyland	dɪsnˈɪlænd	dˈɪznilˌænd	dɪsnˈɪlænd	dˈɪznilˌænd
+dissolve	dɪsˈɑːlv	dɪzˈɑːlv	dɪsˈɒlv	dɪzˈɒlv
+dissolved	dɪsˈɑːlvd	dɪzˈɑːlvd	dɪsˈɒlvd	dɪzˈɒlvd
+dissolves	dɪsˈɑːlvz	dɪzˈɑːlvz	dɪsˈɒlvz	dɪzˈɒlvz
+dissolving	dɪsˈɑːlvɪŋ	dɪzˈɑːlvɪŋ	dɪsˈɒlvɪŋ	dɪzˈɒlvɪŋ
+distal	dɪstˈæl	dˈɪstəl	dɪstˈæl	dˈɪstəl
+distribute	dˈɪstɹɪbjˌuːt	dᵻstɹˈɪbjuːt	dˈɪstɹɪbjˌuːt	dɪstɹˈɪbjuːt
+distributed	dˈɪstɹɪbjˌuːɾᵻd	dᵻstɹˈɪbjuːɾᵻd	dˈɪstɹɪbjˌuːtɪd	dɪstɹˈɪbjuːtɪd
+distributes	dˈɪstɹɪbjˌuːts	dᵻstɹˈɪbjuːts	dˈɪstɹɪbjˌuːts	dɪstɹˈɪbjuːts
+distributing	dˈɪstɹɪbjˌuːɾɪŋ	dᵻstɹˈɪbjuːɾɪŋ	dˈɪstɹɪbjˌuːtɪŋ	dɪstɹˈɪbjuːtɪŋ
+dolan	dˈɑːlæn	dˈoʊlən	dˈɒlæn	dˈəʊlən
+dolce	dˈɑːltʃeɪ	dˈoʊltʃeɪ
+dougie	dˈuːdʒi	dˈuːɡi	dˈuːdʒɪ	dˈuːɡɪ
+douglas	dˈʌɡləz	dˈʌɡləs	dˈʌɡləz	dˈʌɡləs
+dubai	dˈuːbaɪ	duːbˈaɪ	djˈuːbaɪ	duːbˈaɪ
+duluth	dˈuːlʌθ	dᵻlˈuːθ	djˈʊlʌθ	dɪlˈuːθ
+dumbledore	dˈʌməldˌɔːɹ	dˈʌmbəldˌɔːɹ	dˈʌməldˌɔː	dˈʌmbəldˌɔː
+edema	ˈɛdᵻmə	ᵻdˈiːmə	ˈɛdɪmɐ	ɪdˈiːmɐ
+eileen	ˈaɪliːn	aɪlˈiːn	ˈaɪliːn	aɪlˈiːn
+eleanor	ᵻlˈiːnɚ	ˈɛlənɚ	ɪlˈiːnɐ	ˈɛlənɐ
+eli	ᵻlˈi	ˈiːlaɪ	ɪlˈɪ	ˈiːlaɪ
+elise	ᵻlˈiːz	ᵻlˈiːs	ɪlˈiːz	ɪlˈiːs
+elongated	ˈiːlˌɑːŋɡeɪɾᵻd	ᵻlˈɑːŋɡeɪɾᵻd
+emo	ɪmˈoʊ	ˈiːmoʊ	ɪmˈəʊ	ˈiːməʊ
+endgame	ɛndɡˈeɪm	ˈɛndɡˌeɪm	ɛndɡˈeɪm	ˈɛndɡˌeɪm
+endpoint	ɛndpˈɔɪnt	ˈɛndpɔɪnt	ɛndpˈɔɪnt	ˈɛndpɔɪnt
+endpoints	ɛndpˈɔɪnts	ˈɛndpɔɪnts	ɛndpˈɔɪnts	ˈɛndpɔɪnts
+ennis	ɛnˈiz	ˈɛnɪs	ɛnˈɪz	ˈɛnɪs
+erich	ˈɛɹɪtʃ	ˈɛɹɪk	ˈɛɹɪtʃ	ˈɛɹɪk
+ethos	ˈiːθoʊz	ˈiːθoʊs	ˈiːθəʊz	ˈiːθɒs
+eucalyptus	jˈuːkɐlˌɪptəs	jˌuːkɐlˈɪptəs	jˈuːkɐlˌɪptəs	jˌuːkɐlˈɪptəs
+evanston	ɪvˈænstən	ˈɛvənstən	ɪvˈænstən	ˈɛvənstən
+evelyn	ˈiːvlɪn	ˈɛvəlˌɪn
+excused	ɛkskjˈuːst	ɛkskjˈuːzd	ɪkskjˈuːst	ɪkskjˈuːzd
+fallon	fˈɔːlən	fˈælən	fˈɔːlən	fˈælən
+faust	fˈɔːst	fˈaʊst	fˈɔːst	fˈaʊst
+favre	fˈævɚ	fˈɑːɹv	fˈævɐ	fˈɑːv
+fecal	fˈɛkəl	fˈiːkəl	fˈɛkəl	fˈiːkəl
+federico	fˈɛdɚɹɪkˌoʊ	fˌɛdɚɹˈiːkoʊ	fˈɛdəɹɪkˌəʊ	fˌɛdəɹˈiːkəʊ
+feinstein	fˈeɪnstaɪn	fˈaɪnstaɪn	fˈeɪnstaɪn	fˈaɪnstaɪn
+fema	fˈɛmə	fˈiːmə	fˈɛmɐ	fˈiːmɐ
+fergie	fˈɜːdʒi	fˈɜːɡi	fˈɜːdʒɪ	fˈɜːɡɪ
+fibrous	fˈɪbɹəs	fˈaɪbɹəs	fˈɪbɹəs	fˈaɪbɹəs
+financier	faɪnˈænsiɚ	fˌɪnɐnsˈɪɹ
+flamboyant	flˈæmbɔɪənt	flæmbˈɔɪənt	flˈæmbɔɪənt	flæmbˈɔɪənt
+fontaine	fˈɔnteɪn	fɑːntˈeɪn	fˈɒnteɪn	fɒntˈeɪn
+fourier	fˈɔːɹiɚ	fˈʊɹiˌeɪ	fˈɔːɹɪɐ	fˈʊəɹɪˌeɪ
+francesca	fɹˈæntʃɛskə	fɹæntʃˈɛskə	fɹˈɑːntʃɛskɐ	fɹæntʃˈɛskɐ
+francois	fɹˈænswɑː	fɹænswˈɑː
+fraser	fɹˈeɪsɚ	fɹˈeɪzɚ	fɹˈeɪsɐ	fɹˈeɪzɐ
+fresno	fɹˈɛsnoʊ	fɹˈɛznoʊ	fɹˈɛsnəʊ	fɹˈɛznəʊ
+friedrich	fɹˈiːdɹɪtʃ	fɹˈiːdɹɪk	fɹˈiːdɹɪtʃ	fɹˈiːdɹɪk
+gabriel	ɡˈæbɹiːəl	ɡˈeɪbɹiəl	ɡˈæbɹiːəl	ɡˈeɪbɹiəl
+galapagos	ɡˌælɐpˈeɪɡoʊz	ɡəlˈɑːpəɡoʊz	ɡˌælɐpˈeɪɡəʊz	ɡəlˈɑːpəɡəʊz
+gatorade	ɡˈeɪɾɚɹˌeɪd	ɡˈæɾɚɹˌeɪd	ɡˈeɪtəɹˌeɪd	ɡˈætəɹˌeɪd
+geiger	dʒˈaɪɡɚ	ɡˈaɪɡɚ	dʒˈaɪɡɐ	ɡˈaɪɡɐ
+geller	dʒˈɛlɚ	ɡˈɛlɚ	dʒˈɛlɐ	ɡˈɛlɐ
+genus	dʒˈɛnəs	dʒˈiːnəs	dʒˈɛnəs	dʒˈiːnəs
+gervais	dʒˈɜːvaɪz	dʒɚvˈeɪz	dʒˈɜːvaɪz	dʒəvˈeɪz
+gestapo	dʒɛstˈɑːpoʊ	ɡəstˈɑːpoʊ	dʒɛstˈɑːpəʊ	ɡəstˈɑːpəʊ
+gingrich	dʒˈɪŋɡɹɪtʃ	ɡˈɪŋɡɹɪtʃ	dʒˈɪŋɡɹɪtʃ	ɡˈɪŋɡɹɪtʃ
+giuliani	dʒɪjˈuːliəni	dʒˌuːliˈɑːni	dʒɪjˈuːliənɪ	dʒˌuːliˈɑːnɪ
+gopro	ɡˈɑːpɹoʊ	ɡˈoʊpɹoʊ	ɡˈɒpɹəʊ	ɡˈəʊpɹəʊ
+gough	ɡˈoʊ	ɡˈɔf	ɡˈəʊ	ɡˈɔf
+graduated	ɡɹˈædjuːˌeɪɾᵻd	ɡɹˈædʒuːˌeɪɾᵻd
+graduating	ɡɹˈædjuːˌeɪɾɪŋ	ɡɹˈædʒuːˌeɪɾɪŋ
+graphs	ɡɹˈæfz	ɡɹˈæfs	ɡɹˈɑːfz	ɡɹˈɑːfs
+grenoble	ɡɹˈɛnoʊbəl	ɡɹənˈoʊbəl	ɡɹˈɛnəʊbəl	ɡɹənˈəʊbəl
+guernsey	ɡˈɜːnsi	ɡˈɜːnzi	ɡˈɜːnsɪ	ɡˈɜːnzɪ
+guillermo	ɡˈɪlɚmˌoʊ	ɡiˈɛɹmoʊ	ɡˈɪləmˌəʊ	ɡiˈeəməʊ
+gymnasium	dʒɪmnˈeɪsiəm	dʒɪmnˈeɪziəm	dʒɪmnˈeɪsiəm	dʒɪmnˈeɪziəm
+handkerchief	hˈændkɚtʃˌiːf	hˈæŋkɚtʃˌɪf	hˈændkətʃˌiːf	hˈæŋkətʃˌɪf
+handsome	hˈændsʌm	hˈænsəm	hˈændsʌm	hˈænsəm
+hangar	hˈæŋɡɚ	hˈæŋɚ
+hangars	hˈæŋɡɚz	hˈæŋɚz
+hasbro	hˈæsbɹoʊ	hˈæzbɹoʊ	hˈæsbɹəʊ	hˈæzbɹəʊ
+haute	hˈɔːt	ˈoʊt	hˈɔːt	ˈəʊt
+heinrich	hˈaɪnɹɪtʃ	hˈaɪnɹɪk	hˈaɪnɹɪtʃ	hˈaɪnɹɪk
+hexagonal	hˈɛksɐɡənəl	hɛksˈæɡənəl	hˈɛksɐɡənəl	hɛksˈæɡənəl
+hippocampus	hˈɪpəkˌæmpəs	hˌɪpəkˈæmpəs	hˈɪpəkˌæmpəs	hˌɪpəkˈæmpəs
+hoboken	hˈɑːboʊkən	hˈoʊboʊkən	hˈɒbəʊkən	hˈəʊbəʊkən
+hollis	hˈɑːliz	hˈɑːlɪs	hˈɒlɪz	hˈɒlɪs
+husband	hˈʌsbənd	hˈʌzbənd	hˈʌsbənd	hˈʌzbənd
+husbandry	hˈʌsbəndɹi	hˈʌzbəndɹi	hˈʌsbəndɹɪ	hˈʌzbəndɹɪ
+husbands	hˈʌsbəndz	hˈʌzbəndz	hˈʌsbəndz	hˈʌzbəndz
+hussain	hˈʌseɪn	huːsˈeɪn	hˈʌseɪn	huːsˈeɪn
+hussein	hˈʌsiːn	huːsˈeɪn	hˈʌsiːn	huːsˈeɪn
+hydrocarbons	hˈaɪdɹəkˌɑːɹbənz	hˌaɪdɹəkˈɑːɹbənz	hˈaɪdɹəkˌɑːbənz	hˌaɪdɹəkˈɑːbənz
+ibiza	ˈaɪbɪzə	ᵻbˈiːzə	ˈaɪbɪzɐ	ɪbˈiːzɐ
+ignatius	ɪɡnˈeɪɾɪəs	ɪɡnˈeɪʃəs	ɪɡnˈeɪtɪəs	ɪɡnˈeɪʃəs
+illustrative	ˈɪləstɹətˌɪv	ɪlˈʌstɹətˌɪv
+imax	ɪmˈæks	ˈaɪmæks	ɪmˈæks	ˈaɪmæks
+improv	ɪmpɹˈɑːv	ˈɪmpɹɑːv	ɪmpɹˈɒv	ˈɪmpɹɒv
+indus	ɪndˈʌs	ˈɪndəs	ɪndˈʌs	ˈɪndəs
+inexcusable	ˌɪnɛkskjˈuːsəbəl	ˌɪnɛkskjˈuːzəbəl	ˌɪnɪkskjˈuːsəbəl	ˌɪnɪkskjˈuːzəbəl
+inquisition	ˌɪŋkwɪsˈɪʃən	ˌɪŋkwɪzˈɪʃən	ˌɪŋkwɪsˈɪʃən	ˌɪŋkwɪzˈɪʃən
+interfere	ˌɪntəfˈɪɹ	ˌɪntɚfˈɪɹ
+interfered	ˌɪntəfˈɪɹd	ˌɪntɚfˈɪɹd
+interference	ˌɪntəfˈɪɹəns	ˌɪntɚfˈɪɹəns
+interferes	ˌɪntəfˈɪɹz	ˌɪntɚfˈɪɹz
+interfering	ˌɪntəfˈɪɹɪŋ	ˌɪntɚfˈɪɹɪŋ
+internship	ɪntˈɜːnʃɪp	ˈɪntɚnʃˌɪp	ɪntˈɜːnʃɪp	ˈɪntənʃˌɪp
+internships	ɪntˈɜːnʃɪps	ˈɪntɚnʃˌɪps	ɪntˈɜːnʃɪps	ˈɪntənʃˌɪps
+interrupt	ˈɪntɚɹˌʌpt	ˌɪntɚɹˈʌpt	ˈɪntəɹˌʌpt	ˌɪntəɹˈʌpt
+interrupts	ˈɪntɚɹˌʌpts	ˌɪntɚɹˈʌpts	ˈɪntəɹˌʌpts	ˌɪntəɹˈʌpts
+irene	ˈaɪɹiːn	aɪɹˈiːn	ˈaɪɹiːn	aɪɹˈiːn
+isaac	ˈaɪsək	ˈaɪzək	ˈaɪsək	ˈaɪzək
+isaacs	ˈaɪsəks	ˈaɪzəks	ˈaɪsəks	ˈaɪzəks
+isabella	ˌɪseɪbˈɛlə	ˌɪzɐbˈɛlə	ˌɪseɪbˈɛlɐ	ˌɪzɐbˈɛlɐ
+isabelle	ˌɪseɪbˈɛl	ˈɪzəbˌɛl	ˌɪseɪbˈɛl	ˈɪzəbˌɛl
+islamic	ɪslˈɑːmɪk	ɪzlˈɑːmɪk	ɪslˈɑːmɪk	ɪzlˈɑːmɪk
+islamist	ɪslˈɑːmɪst	ˈɪsləmˌɪst	ɪslˈɑːmɪst	ˈɪsləmˌɪst
+islamists	ɪslˈɑːmɪsts	ˈɪsləmˌɪsts	ɪslˈɑːmɪsts	ˈɪsləmˌɪsts
+jamieson	dʒˈæmɪsən	dʒˈeɪmɪsən	dʒˈæmɪsən	dʒˈeɪmɪsən
+janis	dʒˈæniz	dʒˈænɪs	dʒˈænɪz	dʒˈænɪs
+janus	dʒˈænəs	dʒˈeɪnəs	dʒˈænəs	dʒˈeɪnəs
+jerome	dʒˈɛɹoʊm	dʒɚɹˈoʊm	dʒˈɛɹəʊm	dʒəɹˈəʊm
+jersey	dʒˈɜːsi	dʒˈɜːzi	dʒˈɜːsɪ	dʒˈɜːzɪ
+jerseys	dʒˈɜːsiz	dʒˈɜːziz	dʒˈɜːsɪz	dʒˈɜːzɪz
+jeter	dʒˈɛɾɚ	dʒˈiːɾɚ	dʒˈɛtɐ	dʒˈiːtɐ
+joaquin	dʒˈoʊkwɪn	wɑːkˈiːn	dʒˈəʊkwɪn	wɑːkˈiːn
+jonas	dʒˈoʊnəz	dʒˈoʊnəs	dʒˈəʊnəz	dʒˈəʊnəs
+josie	dʒˈoʊsi	dʒˈoʊzi	dʒˈəʊsɪ	dʒˈəʊzɪ
+judas	dʒˈuːdəz	dʒˈuːdəs	dʒˈuːdəz	dʒˈuːdəs
+kangaroo	kˈæŋɡɐɹˌuː	kˌæŋɡɚɹˈuː	kˈæŋɡɐɹˌuː	kˌæŋɡəɹˈuː
+kangaroos	kˈæŋɡɐɹˌuːz	kˌæŋɡɚɹˈuːz	kˈæŋɡɐɹˌuːz	kˌæŋɡəɹˈuːz
+keynes	kˈiːnz	kˈeɪnz	kˈiːnz	kˈeɪnz
+khalifa	kˈɑːlɪfə	kəlˈiːfə	kˈɑːlɪfɐ	kəlˈiːfɐ
+kinase	kˈɪneɪs	kˈaɪneɪs
+kissinger	kˈɪsɪŋɚ	kˈɪsɪndʒɚ	kˈɪsɪŋɐ	kˈɪsɪndʒɐ
+kubrick	kˈʌbɹɪk	kjˈuːbɹɪk	kˈʌbɹɪk	kjˈuːbɹɪk
+kudos	kjˈuːdoʊz	kjˈuːdoʊs	kjˈuːdəʊz	kjˈuːdɒs
+laos	lˈaʊz	lˈaʊs	lˈaʊz	lˈaʊs
+levi	lˈɛvi	lˈiːvaɪ	lˈɛvɪ	lˈiːvaɪ
+licensee	lˈaɪsənsˌiː	lˌaɪsənsˈiː	lˈaɪsənsˌiː	lˌaɪsənsˈiː
+linus	lˈɪnəs	lˈaɪnəs	lˈɪnəs	lˈaɪnəs
+loomis	lˈuːmiz	lˈuːmɪs	lˈuːmɪz	lˈuːmɪs
+louisa	lˈuːɪsə	luːˈiːzə	lˈuːɪsɐ	luːˈiːzɐ
+louisville	lˈuːizvˌɪl	lˈuːivˌɪl
+lousy	lˈaʊsi	lˈaʊzi	lˈaʊsɪ	lˈaʊzɪ
+lucas	lˈuːkəz	lˈuːkəs	lˈuːkəz	lˈuːkəs
+luis	lˈuːɪs	luːˈiːs	lˈuːɪs	luːˈiːs
+luther	lˈuːðɚ	lˈuːθɚ	lˈuːðɐ	lˈuːθɐ
+macarthur	mˈækɑːɹθɚ	məkˈɑːɹθɚ	mˈækɑːθɐ	məkˈɑːθɐ
+macau	mˈækaʊ	məkˈaʊ	mˈækaʊ	məkˈaʊ
+macfarlane	mˈækfɑːɹlˌeɪn	məkfˈɑːɹlɪn	mˈækfɑːlˌeɪn	məkfˈɑːlɪn
+macho	mˈætʃoʊ	mˈɑːtʃoʊ
+macpherson	mˈækfɚsən	məkfˈɜːsən	mˈækfəsən	məkfˈɜːsən
+madeira	mˈædɛɹə	mədˈɪɹə	mˈædeəɹɐ	mədˈiəɹɐ
+mae	mˈiː	mˈeɪ	mˈiː	mˈeɪ
+mahatma	mˈæhætmə	məhˈɑːtmə	mˈæhætmɐ	məhˈɑːtmɐ
+mahoney	mˈæhoʊni	məhˈoʊni	mˈæhəʊnɪ	məhˈəʊnɪ
+maloney	mˈæloʊni	məlˈoʊni	mˈæləʊnɪ	məlˈəʊnɪ
+mantis	mˈæntiz	mˈæntɪs	mˈɑːntɪz	mˈæntɪs
+marcelo	mɑːɹsˈiːloʊ	mɑːɹtʃˈɛloʊ	mɑːsˈiːləʊ	mɑːtʃˈɛləʊ
+marcos	mˈɑːɹkoʊz	mˈɑːɹkoʊs	mˈɑːkəʊz	mˈɑːkɒs
+margot	mˈɑːɹɡət	mˈɑːɹɡoʊ	mˈɑːɡət	mˈɑːɡəʊ
+marisa	mˈæɹɪsə	məɹˈɪsə	mˈæɹɪsɐ	məɹˈɪsɐ
+maureen	mˈɔːɹiːn	mɔːɹˈiːn	mˈɔːɹiːn	mɔːɹˈiːn
+maven	mˈævən	mˈeɪvən	mˈævən	mˈeɪvən
+mccarthy	məkˈɑːɹði	məkˈɑːɹθi	məkˈɑːðɪ	məkˈɑːθɪ
+mcgee	mədʒˈiː	məɡˈiː	mədʒˈiː	məɡˈiː
+mclaughlin	məklˈæflɪn	məklˈɑːklɪn	məklˈɑːflɪn	məklˈɒklɪn
+mcmahon	məkmˈæhɑːn	məkmˈæn	məkmˈæhɒn	məkmˈæn
+medici	mˈɛdɪsˌaɪ	mˈɛdɪtʃi	mˈɛdɪsˌaɪ	mˈɛdɪtʃɪ
+medina	mˈɛdɪnə	mɪdˈiːnə	mˈɛdɪnɐ	mɛdˈiːnɐ
+mendes	mˈɛndz	mˈɛndɛz	mˈɛndz	mˈɛndɛz
+meyer	mˈeɪɚ	mˈaɪɚ	mˈeɪɐ	mˈaɪɐ
+meyers	mˈeɪɚz	mˈaɪɚz	mˈeɪəz	mˈaɪəz
+michelin	mˈɪtʃɪlˌɪn	mˈɪʃɪlˌɪn	mˈɪtʃɪlˌɪn	mˈɪʃɪlˌɪn
+microscopy	mˈaɪkɹəskəpi	maɪkɹˈɑːskəpi	mˈaɪkɹəskəpɪ	maɪkɹˈɒskəpɪ
+midas	mˈiːdəz	mˈaɪdəs	mˈiːdəz	mˈaɪdəs
+montgomery	mɑːntɡˈɑːmɚɹi	mɑːntɡˈʌmɚɹi	mɒntɡˈɒməɹɪ	məntɡˈʌməɹɪ
+mosaic	məsˈeɪɪk	moʊzˈeɪɪk	məsˈeɪɪk	məʊzˈeɪɪk
+moses	mˈoʊsᵻz	mˈoʊzᵻz	mˈəʊsɪz	mˈəʊzɪz
+mosley	mˈɑːsli	mˈoʊzli	mˈɒslɪ	mˈəʊzlɪ
+mugabe	mjˈuːɡeɪb	muːɡˈɑːbi	mjˈuːɡeɪb	muːɡˈɑːbɪ
+multiplied	mˌʌltɪplˈaɪd	mˈʌltɪplˌaɪd	mˌʌltɪplˈaɪd	mˈʌltɪplˌaɪd
+multiplier	mˌʌltɪplˈaɪɚ	mˈʌltɪplˌaɪɚ	mˌʌltɪplˈaɪə	mˈʌltɪplˌaɪə
+multiply	mˌʌltɪplˈaɪ	mˈʌltɪplˌaɪ	mˌʌltɪplˈaɪ	mˈʌltɪplˌaɪ
+multiplying	mˌʌltɪplˈaɪɪŋ	mˈʌltɪplˌaɪɪŋ	mˌʌltɪplˈaɪɪŋ	mˈʌltɪplˌaɪɪŋ
+nadal	nˈeɪdəl	nɑːdˈæl	nˈeɪdəl	nɑːdˈæl
+nausea	nˈɔːsɪə	nˈɔːzɪə	nˈɔːsɪɐ	nˈɔːzɪɐ
+nauseous	nˈɔːsɪəs	nˈɔːʃəs	nˈɔːsɪəs	nˈɔːzɪəs
+neoliberal	nˈiːoʊlˌɪbɚɹəl	nˌiːoʊlˈɪbɚɹəl	nˈiːəʊlˌɪbəɹəl	nˌiːəʊlˈɪbəɹəl
+neonatal	nˈiːoʊnˌeɪɾəl	nˌiːoʊnˈeɪɾəl	nˈiːəʊnˌeɪtəl	nˌiːəʊnˈeɪtəl
+nicholls	nˈɪʃɑːlz	nˈɪkəlz	nˈɪʃɒlz	nˈɪkəlz
+nicolas	nˈɪkələz	nˈɪkələs	nˈɪkələz	nˈɪkələs
+nolan	nˈɑːlæn	nˈoʊlən	nˈɒlæn	nˈəʊlən
+nonpartisan	nˌɑːnpˈɑːɹɾɪsən	nˌɑːnpˈɑːɹɾɪzən
+notre	nˈɑːɾɚ	nˈoʊtɹə	nˈɒtɐ	nˈəʊtɹɐ
+nouveau	nˈuːvoʊ	nuːvˈoʊ
+nuremberg	njʊɹɹˈɛmbɜːɡ	nˈʊɹəmbˌɜːɡ	njɔːɹˈɛmbɜːɡ	njˈʊəɹəmbˌɜːɡ
+obese	oʊbˈiːz	oʊbˈiːs	əʊbˈiːz	əʊbˈiːs
+odessa	ˈoʊdɛsə	oʊdˈɛsə	ˈəʊdɛsɐ	əʊdˈɛsɐ
+olga	ˈɑːlɡə	ˈoʊlɡə	ˈɒlɡɐ	ˈəʊlɡɐ
+olivier	ˈɑːlɪviɚ	oʊlˈɪviˌeɪ	ˈɒlɪvɪɐ	əʊlˈɪviˌeɪ
+openers	oʊpənˈɜːz	ˈoʊpənɚz	əʊpənˈɜːz	ˈəʊpənəz
+oprah	ˈɑːpɹə	ˈoʊpɹə	ˈɒpɹɐ	ˈəʊpɹɐ
+orchestral	ˈɔːɹkᵻstɹəl	ɔːɹkˈɛstɹəl	ˈɔːkɪstɹəl	ɔːkˈɛstɹəl
+ortega	ˈɔːɹɾɛɡə	ɔːɹtˈeɪɡə	ˈɔːtɛɡɐ	ɔːtˈeɪɡɐ
+outgoing	aʊtɡˈoʊɪŋ	ˈaʊtɡˌoʊɪŋ	aʊtɡˈəʊɪŋ	ˈaʊtɡˌəʊɪŋ
+paisley	pˈeɪsli	pˈeɪzli	pˈeɪslɪ	pˈeɪzlɪ
+palermo	pˈælɚmˌoʊ	pəlˈɛɹmoʊ	pˈæləmˌəʊ	pəlˈeəməʊ
+papacy	pˈæpəsi	pˈeɪpəsi	pˈæpəsɪ	pˈeɪpəsɪ
+paprika	pˈæpɹɪkə	pəpɹˈiːkə
+paragraphs	pˈæɹəɡɹˌæfz	pˈæɹəɡɹˌæfs	pˈæɹəɡɹˌɑːfz	pˈæɹəɡɹˌɑːfs
+parishioners	pˈæɹɪʃənɚz	pəɹˈɪʃənɚz	pˈæɹɪʃənəz	pəɹˈɪʃənəz
+partisan	pˈɑːɹɾɪsən	pˈɑːɹɾɪzən
+partisans	pˈɑːɹɾɪsənz	pˈɑːɹɾɪzənz
+patagonia	pætˈæɡənˌiə	pˌæɾəɡˈoʊniə	pætˈæɡənˌiə	pˌætəɡˈəʊniɐ
+pauline	pˈɔːlɪn	pɔːlˈiːn	pˈɔːlɪn	pɔːlˈiːn
+pedagogy	pˈɛdɐɡˌɑːɡi	pˈɛdɐɡˌɑːdʒi	pˈɛdɐɡˌɒɡɪ	pˈɛdɐɡˌɒdʒɪ
+phenotype	fˈɛnətˌaɪp	fˈiːnətˌaɪp	fˈɛnətˌaɪp	fˈiːnətˌaɪp
+phenotypes	fˈɛnətˌaɪps	fˈiːnətˌaɪps	fˈɛnətˌaɪps	fˈiːnətˌaɪps
+phineas	fˈɪniəz	fˈɪniəs	fˈɪniəz	fˈɪniəs
+photographs	fˈoʊɾəɡɹˌæfz	fˈoʊɾəɡɹˌæfs	fˈəʊtəɡɹˌɑːfz	fˈəʊtəɡɹˌɑːfs
+phyllis	fˈɪliz	fˈɪlɪs	fˈɪlɪz	fˈɪlɪs
+piazza	pˈaɪəzə	piˈætsə	pˈaɪəzɐ	piˈætsɐ
+picard	pˈɪkɑːɹd	pɪkˈɑːɹd	pˈɪkɑːd	pɪkˈɑːd
+pietro	pˈaɪətɹoʊ	piˈɛtɹoʊ	pˈaɪətɹəʊ	piˈɛtɹəʊ
+pilates	pˈɪleɪts	pᵻlˈɑːɾiz	pˈɪleɪts	pɪlˈɑːtiːz
+pinocchio	pɪnˈɑːkɪˌoʊ	pɪnˈoʊkɪˌoʊ	pɪnˈɒkɪˌəʊ	pɪnˈəʊkɪˌəʊ
+plato	plˈɑːɾoʊ	plˈeɪɾoʊ	plˈɑːtəʊ	plˈeɪtəʊ
+pleistocene	plˈɛstoʊsˌiːn	plˈaɪstəsˌiːn	plˈɛstəʊsˌiːn	plˈaɪstəsˌiːn
+polk	pˈɑːlk	pˈoʊlk	pˈɒlk	pˈəʊlk
+polygamy	pˌɑːlɪɡˈæmi	pəlˈɪɡəmi	pˌɒlɪɡˈæmɪ	pəlˈɪɡəmɪ
+polymerase	pˌɑːlɪmɚɹˈeɪz	pəlˈɪmɚɹˌeɪz	pˌɒlɪməɹˈeɪz	pˈɒlɪməɹˌeɪz
+postdoctoral	pˈoʊstdəktɚɹəl	pˌoʊstdˈɑːktɚɹəl	pˈəʊstdəktəɹəl	pˌəʊstdˈɒktəɹəl
+posthumous	pˈoʊsthjuːməs	pˈɑːstʃəməs	pˈəʊsthjuːməs	pˈɒstjʊməs
+postmodern	pˈoʊstmɑːdɚn	pˌoʊstmˈɑːdɚn	pˈəʊstmɒdən	pˌəʊstmˈɒdən
+preferable	pɹɪfˈɜːɹəbəl	pɹˈɛfɚɹəbəl	pɹɪfˈɜːɹəbəl	pɹˈɛfəɹəbəl
+preside	pɹɪsˈaɪd	pɹɪzˈaɪd	pɹɪsˈaɪd	pɹɪzˈaɪd
+presided	pɹɪsˈaɪdᵻd	pɹɪzˈaɪdᵻd	pɹɪsˈaɪdɪd	pɹɪzˈaɪdɪd
+presiding	pɹɪsˈaɪdɪŋ	pɹɪzˈaɪdɪŋ	pɹɪsˈaɪdɪŋ	pɹɪzˈaɪdɪŋ
+prius	pɹˈɪəs	pɹˈaɪəs	pɹˈɪəs	pɹˈaɪəs
+profusely	pɹəfjˈuːzli	pɹəfjˈuːsli	pɹəfjˈuːzlɪ	pɹəfjˈuːslɪ
+protagonist	pɹˈoʊɾɐɡənˌɪst	pɹətˈæɡənˌɪst	pɹˈəʊtɐɡənˌɪst	pɹəʊtˈæɡənˌɪst
+protagonists	pɹˈoʊɾɐɡənˌɪsts	pɹoʊtˈæɡənˌɪsts	pɹˈəʊtɐɡənˌɪsts	pɹəʊtˈæɡənˌɪsts
+provenance	pɹˈuːvnəns	pɹˈɑːvənəns	pɹˈuːvnəns	pɹˈɒvənəns
+pugh	pˈʌɡ	pjˈuː	pˈʌɡ	pjˈuː
+purdue	pˈɜːduː	pɚdˈuː	pˈɜːdjuː	pədˈuː
+ramos	ɹˈɑːmoʊz	ɹˈɑːmoʊs	ɹˈɑːməʊz	ɹˈɑːmɒs
+raquel	ɹˈækwəl	ɹɪkˈɛl	ɹˈækwəl	ɹɪkˈɛl
+raspberries	ɹˈæsbɛɹiz	ɹˈæzbɛɹiz	ɹˈɑːsbəɹɪz	ɹˈɑːzbəɹɪz
+raspberry	ɹˈæsbɛɹi	ɹˈæzbɛɹi	ɹˈɑːsbəɹɪ	ɹˈɑːzbəɹɪ
+regan	ɹᵻɡˈæn	ɹˈiːɡən	ɹɪɡˈæn	ɹˈiːɡən
+rehab	ɹᵻhˈæb	ɹˈiːhæb	ɹɪhˈæb	ɹˈiːhæb
+rembrandt	ɹᵻmbɹˈænt	ɹˈɛmbɹænt	ɹɪmbɹˈænt	ɹˈɛmbɹænt
+remy	ɹᵻmˈaɪ	ɹˈɛmi	ɹɪmˈaɪ	ɹˈɛmɪ
+rene	ɹᵻnˈɛ	ɹᵻnˈeɪ	ɹɪnˈɛ	ɹɪnˈeɪ
+reside	ɹᵻsˈaɪd	ɹᵻzˈaɪd	ɹɪsˈaɪd	ɹɪzˈaɪd
+resided	ɹᵻsˈaɪdᵻd	ɹᵻzˈaɪdᵻd	ɹɪsˈaɪdɪd	ɹɪzˈaɪdɪd
+resides	ɹᵻsˈaɪdz	ɹᵻzˈaɪdz	ɹɪsˈaɪdz	ɹɪzˈaɪdz
+residing	ɹᵻsˈaɪdɪŋ	ɹᵻzˈaɪdɪŋ	ɹɪsˈaɪdɪŋ	ɹɪzˈaɪdɪŋ
+residue	ɹˈɛsɪdˌuː	ɹˈɛzɪdˌuː	ɹˈɛsɪdjˌuː	ɹˈɛzɪdjˌuː
+residues	ɹˈɛsɪdˌuːz	ɹˈɛzɪdˌuːz	ɹˈɛsɪdjˌuːz	ɹˈɛzɪdjˌuːz
+resilience	ɹᵻsˈɪliəns	ɹᵻzˈɪliəns	ɹɪsˈɪliəns	ɹɪzˈɪliəns
+resilient	ɹᵻsˈɪliənt	ɹᵻzˈɪliənt	ɹɪsˈɪliənt	ɹɪzˈɪliənt
+resistance	ɹᵻsˈɪstəns	ɹᵻzˈɪstəns	ɹɪsˈɪstəns	ɹɪzˈɪstəns
+resistant	ɹᵻsˈɪstənt	ɹᵻzˈɪstənt	ɹɪsˈɪstənt	ɹɪzˈɪstənt
+resistor	ɹᵻsˈɪstɚ	ɹᵻzˈɪstɚ	ɹɪsˈɪstɐ	ɹɪzˈɪstɐ
+resurrected	ɹᵻsɚɹˈɛktᵻd	ɹˌɛzɚɹˈɛktᵻd	ɹɪsəɹˈɛktɪd	ɹˌɛzəɹˈɛktɪd
+reza	ɹᵻzˈæ	ɹˈɛzə	ɹɪzˈæ	ɹˈɛzɐ
+rican	ɹˈɪkən	ɹˈiːkən	ɹˈɪkən	ɹˈiːkən
+rios	ɹˈiːoʊz	ɹˈiːoʊs	ɹˈiːəʊz	ɹˈiːɒs
+roberto	ɹˈɑːbɚtˌoʊ	ɹoʊbˈɛɹɾoʊ	ɹˈɒbətˌəʊ	ɹəʊbˈeətəʊ
+rodrigo	ɹˈɑːdɹɪɡˌoʊ	ɹədɹˈiːɡoʊ	ɹˈɒdɹɪɡˌəʊ	ɹədɹˈiːɡəʊ
+ronaldo	ɹɑːnˈældoʊ	ɹoʊnˈɑːldoʊ	ɹɒnˈældəʊ	ɹəʊnˈɑːldəʊ
+rosa	ɹˈoʊsə	ɹˈoʊzə	ɹˈəʊsɐ	ɹˈəʊzɐ
+rosie	ɹˈoʊsi	ɹˈoʊzi	ɹˈəʊsɪ	ɹˈəʊzɪ
+rothschild	ɹˈɑːθskaɪld	ɹˈɑːθstʃaɪld	ɹˈɒθskaɪld	ɹˈɒθstʃaɪld
+rousseau	ɹˈaʊsoʊ	ɹuːsˈoʊ	ɹˈaʊsəʊ	ɹuːsˈəʊ
+rudy	ɹˈʌdi	ɹˈuːdi	ɹˈʌdɪ	ɹˈuːdɪ
+rupee	ɹˈuːpiː	ɹuːpˈiː	ɹˈuːpiː	ɹuːpˈiː
+rupees	ɹˈuːpiːz	ɹuːpˈiːz	ɹˈuːpiːz	ɹuːpˈiːz
+russo	ɹˈʌsoʊ	ɹˈuːsoʊ	ɹˈʌsəʊ	ɹˈuːsəʊ
+rutgers	ɹˈʌtdʒɚz	ɹˈʌtɡɚz	ɹˈʌtdʒəz	ɹˈʌtɡəz
+saleh	sˈeɪl	sˈɑːlə	sˈeɪl	sˈɑːlɐ
+samoan	sˈæmoʊn	səmˈoʊən	sˈæməʊn	səmˈəʊən
+santos	sˈæntoʊz	sˈæntoʊs	sˈɑːntəʊz	sˈæntɒs
+schaefer	ʃˈiːfɚ	ʃˈeɪfɚ	ʃˈiːfɐ	ʃˈeɪfɐ
+schiff	skˈɪf	ʃˈɪf	skˈɪf	ʃˈɪf
+schneider	ʃnˈeɪdɚ	ʃnˈaɪdɚ	ʃnˈeɪdɐ	ʃnˈaɪdɐ
+schultz	ʃˈʌlts	ʃˈʊlts	ʃˈʌlts	ʃˈʊlts
+schuster	ʃˈʌstɚ	ʃˈuːstɚ	ʃˈʌstɐ	ʃˈuːstɐ
+scissor	sˈɪsɚ	sˈɪzɚ	sˈɪsɐ	sˈɪzɐ
+scissors	sˈɪsɚz	sˈɪzɚz	sˈɪsəz	sˈɪzəz
+seinfeld	sˈeɪnfɛld	sˈaɪnfɛld	sˈeɪnfɛld	sˈaɪnfɛld
+sephora	sˈɛfɔːɹə	sᵻfˈɔːɹə	sˈɛfɔːɹɐ	sɪfˈɔːɹɐ
+serum	sˈɛɹəm	sˈɪɹəm	sˈɛɹəm	sˈiəɹəm
+shogun	ʃˈɑːɡʌn	ʃˈoʊɡʌn	ʃˈɒɡʌn	ʃˈəʊɡʌn
+shone	ʃˈɑːn	ʃˈoʊn
+siegel	sˈiːdʒəl	sˈiːɡəl	sˈiːdʒəl	sˈiːɡəl
+silas	sˈiːləz	sˈaɪləs	sˈiːləz	sˈaɪləs
+simeon	sˈaɪmɑːn	sˈɪmiən
+simone	sˈɪmoʊn	sɪmˈoʊn	sˈɪməʊn	sɪmˈəʊn
+sochi	sˈɑːtʃaɪ	sˈoʊtʃi	sˈɒtʃaɪ	sˈəʊtʃɪ
+sofia	sˈoʊfiə	soʊfˈiə	sˈəʊfɪɐ	səʊfˈiɐ
+somber	sˈɑːmɚ	sˈɑːmbɚ	sˈɒmɐ	sˈɒmbɐ
+spiegel	spˈiːdʒəl	spˈiːɡəl	spˈiːdʒəl	spˈiːɡəl
+staten	stˈeɪʔn̩	stˈæʔn̩
+stephenson	stˈɛfɛnsən	stˈiːvənsən	stˈɛfɛnsən	stˈiːvənsən
+stinger	stˈɪŋɡɚ	stˈɪŋɚ	stˈɪŋɡɐ	stˈɪŋɐ
+stochastic	stətʃˈæstɪk	stəkˈæstɪk	stətʃˈɑːstɪk	stəkˈæstɪk
+strauss	stɹˈɔːs	stɹˈaʊs	stɹˈɔːs	stɹˈaʊs
+sunni	sˈʌni	sˈuːni	sˈʌnɪ	sˈuːnɪ
+supervisory	sˌuːpɚvˈɪsɚɹi	sˌuːpɚvˈaɪzɚɹi	sˌuːpəvˈɪsəɹɪ	sˌuːpəvˈaɪzəɹɪ
+suzanne	sˈuːzæn	suːzˈæn	sˈuːzæn	suːzˈæn
+swingers	swˈɪŋɡɚz	swˈɪŋɚz	swˈɪŋɡəz	swˈɪŋəz
+symposium	sɪmpˈoʊsiəm	sɪmpˈoʊziəm	sɪmpˈəʊsiəm	sɪmpˈəʊziəm
+tallahassee	tˈælɐhˌæsiː	tˌæləhˈæsi	tˈælɐhˌæsiː	tˌæləhˈæsɪ
+tatum	tˈɑːɾəm	tˈeɪɾəm	tˈɑːtəm	tˈeɪtəm
+thanos	θˈɑːnoʊz	θˈɑːnoʊs	θˈɑːnəʊz	θˈænɒs
+theses	θəsˈiːz	θˈiːsiːz	θəsˈiːz	θˈiːsiːz
+timor	tˈiːmɔːɹ	tiːmˈɔːɹ	tˈiːmɔː	tiːmˈɔː
+tolstoy	tˈɑːlstɔɪ	tˈoʊlstɔɪ	tˈɒlstɔɪ	tˈəʊlstɔɪ
+treatise	tɹˈiːɾɪz	tɹˈiːɾɪs
+trimester	tɹˈaɪmɛstɚ	tɹˌaɪmˈɛstɚ	tɹˈaɪmɛstɐ	tɹˌaɪmˈɛstɐ
+triumphs	tɹˈaɪʌmfz	tɹˈaɪʌmfs	tɹˈaɪʌmfz	tɹˈaɪʌmfs
+trousers	tɹˈaʊsɚz	tɹˈaʊzɚz	tɹˈaʊsəz	tɹˈaʊzəz
+trudeau	tɹˈuːdoʊ	tɹuːdˈoʊ	tɹˈuːdəʊ	tɹuːdˈəʊ
+trustee	tɹˈʌstiː	tɹʌstˈiː	tɹˈʌstiː	tɹʌstˈiː
+trustees	tɹˈʌstiːz	tɹʌstˈiːz	tɹˈʌstiːz	tɹʌstˈiːz
+tucson	tˈʌksən	tˈuːsɑːn	tˈʌksən	tˈuːsɒn
+tunis	tˈuːniz	tˈuːnɪs
+tyrone	tˈaɪɹoʊn	taɪɹˈoʊn	tˈaɪɹəʊn	taɪɹˈəʊn
+ugandan	jˈuːɡændən	juːɡˈændən	jˈuːɡændən	juːɡˈændən
+underdog	ˌʌndɚdˈɑːɡ	ˈʌndɚdˌɑːɡ	ˌʌndədˈɒɡ	ˈʌndədˌɒɡ
+underdogs	ˌʌndɚdˈɑːɡz	ˈʌndɚdˌɑːɡz	ˌʌndədˈɒɡz	ˈʌndədˌɒɡz
+underpants	ˌʌndɚpˈænts	ˈʌndɚpˌænts	ˌʌndəpˈɑːnts	ˈʌndəpˌænts
+undertaker	ˌʌndɚtˈeɪkɚ	ˈʌndɚtˌeɪkɚ	ˌʌndətˈeɪkɐ	ˈʌndətˌeɪkɐ
+underwear	ˌʌndɚwˈɛɹ	ˈʌndɚwˌɛɹ	ˌʌndəwˈeə	ˈʌndəwˌeə
+underwood	ˌʌndɚwˈʊd	ˈʌndɚwˌʊd	ˌʌndəwˈʊd	ˈʌndəwˌʊd
+vargas	vˈɑːɹɡəz	vˈɑːɹɡəs	vˈɑːɡəz	vˈɑːɡəs
+vega	vˈiːɡə	vˈeɪɡə
+venous	vˈɛnəs	vˈiːnəs	vˈɛnəs	vˈiːnəs
+versailles	vˈɜːseɪlz	vɚsˈaɪ	vˈɜːseɪlz	vəsˈaɪ
+violinist	vˈaɪəlɪnˌɪst	vˌaɪəlˈɪnɪst	vˈaɪəlɪnˌɪst	vˌaɪəlˈɪnɪst
+vogel	vˈoʊdʒəl	vˈoʊɡəl	vˈəʊdʒəl	vˈəʊɡəl
+volvo	vˈɑːlvoʊ	vˈoʊlvoʊ	vˈɒlvəʊ	vˈəʊlvəʊ
+vuitton	vjˈuːɪʔˌn̩	vᵻtˈɑːn	vjˈuːɪtən	vˈuːɪtɒn
+wallis	wˈɔliz	wˈɔlɪs	wˈɒlɪz	wˈɒlɪs
+wei	wˈaɪ	wˈeɪ	wˈaɪ	wˈeɪ
+whomever	hˈuːmɛvɚ	huːmˈɛvɚ	hˈuːmɛvɐ	huːmˈɛvɐ
+wichita	wˈɪtʃᵻtˌɑːɹ	wˈɪtʃɪtˌɔː
+willoughby	wˈɪlʌfbi	wˈɪləbi	wˈɪlʌfbɪ	wˈɪləbɪ
+windsor	wˈɪndsɚ	wˈɪnzɚ	wˈɪndsɐ	wˈɪnzɐ
+winger	wˈɪŋɡɚ	wˈɪŋɚ	wˈɪŋɡɐ	wˈɪŋɐ
+wingers	wˈɪŋɡɚz	wˈɪŋɚz	wˈɪŋɡəz	wˈɪŋəz
+wiseman	wˈaɪsmən	wˈaɪzmən	wˈaɪsmən	wˈaɪzmən
+yeats	jˈiːts	jˈeɪts	jˈiːts	jˈeɪts

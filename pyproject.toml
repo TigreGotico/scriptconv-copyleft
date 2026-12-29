@@ -68,7 +68,7 @@ version = {attr = "scriptconv_copyleft.version.__version__"}
 
 [tool.setuptools.package-data]
 "scriptconv_copyleft.phonemizers" = ["espeak_es_419.json"]
-"scriptconv_copyleft.espeak_corrections" = ["fr_words.tsv", "fr_silent.tsv", "fr_LICENSE.md"]
+"scriptconv_copyleft.espeak_corrections" = ["en_words.tsv", "fr_words.tsv", "fr_silent.tsv", "fr_LICENSE.md"]
 "scriptconv_copyleft.phonemizers._vendored.kog2p" = ["rulebook.txt", "LICENSE.md", "COPYING"]
 "scriptconv_copyleft.phonemizers._vendored" = ["reginute/*"]
 "scriptconv_copyleft.phonemizers._vendored.pawp" = ["LICENSE", "NOTICE", "MODEL_LICENSE.md", "data/*"]

@@ -9,6 +9,7 @@ Both functions take the name of an espeak-ng voice, such as ``fr`` or
 ``en-us``, and leave the text and the phonemes of any other language as they
 are. They keep to the phonemes that espeak-ng writes for that voice.
 """
+from scriptconv_copyleft.espeak_corrections.en import correct_english, respell_english
 from scriptconv_copyleft.espeak_corrections.fr import respell_french
 
 __all__ = ["respell", "correct"]
@@ -23,9 +24,19 @@ def respell(text: str, voice: str) -> str:
     language = voice.split("-")[0].lower()
     if language == "fr":
         return respell_french(text)
+    if language == "en":
+        return respell_english(text)
     return text
 
 
 def correct(text: str, phonemes: str, voice: str) -> str:
-    """*phonemes*, which espeak-ng gave for the respelled *text*, with what no spelling can fix. French needs none."""
+    """*phonemes*, which espeak-ng gave for the respelled *text*, with what no spelling can fix.
+
+    Only English needs it. *phonemes* can hold the clause symbols of the text.
+
+    >>> correct("my husband, Tom", "maɪ hˈʌsbənd, tˈɑːm", "en-us")
+    'maɪ hˈʌzbənd, tˈɑːm'
+    """
+    if voice.split("-")[0].lower() == "en":
+        return correct_english(text, phonemes, voice)
     return phonemes
