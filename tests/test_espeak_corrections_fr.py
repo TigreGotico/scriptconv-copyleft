@@ -6,6 +6,7 @@ et classification", The French Review 21 (1947), and Fouché, Traité de prononc
 """
 import re
 import shutil
+import time
 
 import pytest
 
@@ -107,6 +108,46 @@ def test_what_espeak_reads_right_is_left_alone(text):
 @pytest.mark.parametrize("text", ["", " ", "-", "'", "’", "l'", "d’", "...", "y", "-y", "«\u00a0»", "1 + 1", "\n", "a\u0301"])
 def test_odd_text_passes(text):
     assert respell_french(text).replace("'", "’") == text.replace("'", "’")
+
+
+@pytest.mark.parametrize("text, title", [
+    ("NEW YORK", "New York"), ("LOS ANGELES", "Los Angeles"), ("À NEW YORK, DEMAIN", "À New York, demain"),
+])
+def test_a_phrase_in_capitals_reads_as_in_title_case(text, title):
+    assert respell_french(text).lower() == respell_french(title).lower() != title.lower()
+
+
+@pytest.mark.parametrize("text", ["JEAN EST LÀ", "BEN EST LÀ", "Jean est là"])
+def test_a_name_stays_a_name_in_capitals(text):
+    assert respell_french(text) == text
+
+
+@pytest.mark.parametrize("text, expected", [
+    ("SAINT-ÉTIENNE", "SAINT-tétienne"), ("SAINT-YVES", "SAINT-tyves"), ("SAINT-HILAIRE", "SAINT-tilaire"),
+    ("Saint-Étienne", "Saint-tétienne"),
+    # a small letter after it, or no hyphen in capitals: not a name
+    ("le saint-empire", "le saint-empire"), ("SAINT ET SAUF", "SAINT ET SAUF"),
+])
+def test_saint_links_to_a_name_in_capitals_too(text, expected):
+    assert respell_french(text) == expected
+
+
+def test_a_correction_does_not_change_how_the_rest_in_capitals_reads():
+    """The context rules write small letters, so whether the text is in capitals is known before them."""
+    alone, after = respell_french("LE DOS"), respell_french("VINGT ET UNE HEURES, LE DOS")
+    assert alone != "LE DOS" and after.endswith(alone)
+
+
+@pytest.mark.parametrize("text", ["five o'clock", "no man's land"])
+def test_both_apostrophes_find_a_phrase(text):
+    assert respell_french(text) == respell_french(text.replace("'", "\u2019")) != text
+
+
+@pytest.mark.parametrize("unit", ["s'y ", "s'en ", "l'y ", "ne me "])
+def test_repeated_clitics_take_linear_time(unit):
+    start = time.perf_counter()
+    respell_french("ils " + unit * 2000 + "xxx")
+    assert time.perf_counter() - start < 5
 
 
 def test_an_abbreviation_is_not_a_word():

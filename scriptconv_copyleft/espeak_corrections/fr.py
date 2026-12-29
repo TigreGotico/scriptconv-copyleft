@@ -46,7 +46,7 @@ _AFTER_NUMBER = (r"(?=\s+(?:et|à|au|aux|en|ici|aussi|avec|après|avant|environ|
 # The verb forms in -ent that are also a noun or an adjective in [ɑ̃].
 _VERB_OR_ADJECTIVE = (r"(président|content|excellent|couvent|violent|parent|équivalent|ferment|négligent|émergent|"
                       r"affluent|somnolent|influent|expédient|résident|confluent|divergent|convergent|coïncident)")
-_CLITICS = r"(?:(?:ne|se|me|te|le|la|les|nous|vous|lui|leur|y|en)\s+|[nsmtl]['’]\s*(?:(?:y|en)\s+)?)+"
+_CLITICS = r"(?:(?:ne|se|me|te|le|la|les|nous|vous|lui|leur|y|en)\s+|[nsmtl]['’]\s*)+"
 # The words of the thread sense of "fils": "les fils électriques", "des fils de fer".
 _THREADS = (r"(?=\s+(?:électri\w*|conducteurs?|barbelés?|téléphoniques?|dentaires?|métalliques?|dénudés?|"
             r"d['’](?:acier|or|argent|araignée|alimentation)|"
@@ -182,7 +182,8 @@ def _words() -> Dict[str, str]:
 def _phrases() -> "re.Pattern[str]":
     """The entries of :func:`_words` with a space in them, longest first."""
     phrases = sorted((w for w in _words() if " " in w), key=len, reverse=True)
-    return re.compile(r"\b(?:" + "|".join(re.escape(p).replace(r"\ ", r"\s+") for p in phrases) + r")\b", re.IGNORECASE)
+    patterns = (re.escape(p).replace(r"\ ", r"\s+").replace("'", "['\u2019]") for p in phrases)
+    return re.compile(r"\b(?:" + "|".join(patterns) + r")\b", re.IGNORECASE)
 
 
 @functools.lru_cache(maxsize=None)
@@ -219,8 +220,13 @@ def _lookup(word: str, capitals: bool = False) -> str:
         return table[word]
     if word.isupper() and len(word) <= 3 and not capitals:
         return ""
-    if word.isupper() and word.capitalize() in table:
-        return table[word.capitalize()]
+    if word.isupper():
+        # "NEW YORK" is the entry "New York", and "JEAN" is the name
+        titled = " ".join(part.capitalize() for part in word.split(" "))
+        if titled in table:
+            return table[titled]
+        if titled in _NAMES:
+            return ""
     if word in _NAMES:
         return ""
     return table.get(word.lower(), "")
@@ -231,8 +237,10 @@ _NAMES = frozenset({"Ben", "Jean"})
 
 
 # "saint" links to the name after it: Saint-Étienne, Saint-Ouen, Saint-Hyacinthe.
-_SAINT = re.compile(r"\b([Ss]aint)([- ])((?:[AEIOUÀÂÉÈÊÎÔŒ]|Yves|Yrieix|H(?:ilaire|onor|ubert|ippolyt|erblain|yacinth|enri|élier))"
-                    + r"[^\W\d_]*)")
+# The capital after it tells a name from the adjective: "le saint empire" stays. In "SAINT ET SAUF" it tells nothing, so
+# capitals need the hyphen.
+_SAINT = re.compile(r"\b(?=[Ss]aint|SAINT-)((?i:saint))([- ])((?:[AEIOUÀÂÉÈÊÎÔŒ]|Y(?i:ves|rieix)|"
+                    r"H(?i:ilaire|onor|ubert|ippolyt|erblain|yacinth|enri|élier))[^\W\d_]*)")
 
 
 def _respell_token(token: str, capitals: bool) -> str:
@@ -248,6 +256,11 @@ def _respell_token(token: str, capitals: bool) -> str:
     return head + mark + _PART.sub(lambda m: _lookup(m.group(), capitals) or m.group(), tail)
 
 
+def _respell_phrase(phrase: str, capitals: bool) -> str:
+    """The spelling that espeak reads right for a *phrase* of the table, with any spaces and either apostrophe."""
+    return _lookup(re.sub(r"\s+", " ", phrase).replace("\u2019", "'"), capitals) or phrase
+
+
 def respell_french(text: str) -> str:
     """*text* spelled so that espeak-ng reads each word and each liaison as French does.
 
@@ -258,10 +271,11 @@ def respell_french(text: str) -> str:
     >>> respell_french("Il est vingt et une heures trente.")
     'Il est vingt-et-une heures trente.'
     """
+    # The rules write lower case, so the text tells before them whether it is all in capitals.
+    capitals = text.isupper() and " " in text.strip()
     for pattern, replacement in _CONTEXT_RULES:
         text = pattern.sub(replacement, text)
     text = _SAINT.sub(lambda m: m.group(1) + m.group(2) + "t" + (_lookup(m.group(3)) or m.group(3)).lower().lstrip("h"), text)
     text = _unlink(text)
-    capitals = text.isupper() and " " in text.strip()
-    text = _phrases().sub(lambda m: _lookup(re.sub(r"\s+", " ", m.group())) or m.group(), text)
+    text = _phrases().sub(lambda m: _respell_phrase(m.group(), capitals), text)
     return _TOKEN.sub(lambda m: _respell_token(m.group(), capitals), text)
