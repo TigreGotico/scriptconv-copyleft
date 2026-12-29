@@ -11,7 +11,9 @@ Computers, 36 (3), 516-524.
 
 Changes: `scripts/build_espeak_fr.py` keeps the words that espeak-ng 1.52.0
 misreads, and writes each reading as a French spelling that espeak-ng reads
-right. The rows of `sources/espeak_fr_extra.tsv` are added.
+right. It also tries each row of `sources/espeak_fr_extra.tsv`, and adds the
+ones for which it finds such a spelling: 18 of the 1,790 rows have none, such
+as "schtroumpf", and are not in the table.
 
 Most readings of people and brands in `sources/espeak_fr_extra.tsv` come from
 the French Wiktionnaire (https://fr.wiktionary.org), by its contributors, under
