@@ -39,6 +39,9 @@ _UNIT = (r"(?:heures|minutes|secondes|jours|semaines|ans|années|euros|dollars|f
          r"centimètres|millimètres|grammes|kilos|kilogrammes|litres|degrés|pour cents|personnes|fois)")
 _NUMBER_WORD = (r"(?:zéro|une?|deux|trois|quatre|cinq|six|sept|huit|neuf|dix|onze|douze|treize|quatorze|quinze|"
                 r"seize|vingts?|trente|quarante|cinquante|soixante|cents?|mille)")
+# The words after a number that it does not count.
+_AFTER_NUMBER = (r"(?=\s+(?:et|à|au|aux|en|ici|aussi|avec|après|avant|environ|est|était|ont|avaient|arrivent|"
+                 r"arriveront)\b(?!-))")
 # The verb forms in -ent that are also a noun or an adjective in [ɑ̃].
 _VERB_OR_ADJECTIVE = (r"(président|content|excellent|couvent|violent|parent|équivalent|ferment|négligent|émergent|"
                       r"affluent|somnolent|influent|expédient|résident|confluent|divergent|convergent|coïncident)")
@@ -73,6 +76,12 @@ _CONTEXT_RULES: Tuple[Tuple["re.Pattern[str]", Union[str, Callable]], ...] = (
     (_keep_case(r"\b(\w+[^\W\d_])-y\b(?<![tT]-y)(?<=[sSzZ]-y)"), r"\1-zy"),
     # Liaison obligatoire of the set phrase "comment allez-vous", the only one that "comment" makes.
     (_keep_case(r"\b(comment)\s+(all(?:ez|iez|ons|ait))(?=[\s-]+(?:vous|nous|il))"), r"\1 t\2"),
+    # A numeral links to the noun it counts, and to no word of _AFTER_NUMBER: "trois et demi", "six à table". There "six"
+    # and "dix" sound their s. The set phrases "deux à deux" and "deux en un" link, and "vingt et un" has its own rule.
+    (_keep_case(r"\b(deux|trois)(?!\s+à\s+\1\b)(?!\s+en\s+un\b)" + _AFTER_NUMBER), lambda m: m.group(1)[:-1]),
+    (_keep_case(r"\b(six|dix)(?!\s+à\s+\1\b)" + _AFTER_NUMBER), lambda m: m.group(1)[:-1] + "ss"),
+    (_keep_case(r"\bvingts?(?=\s+(?:ici|aussi)\b)|(?<=quatre[- ])vingts" + _AFTER_NUMBER), "vint"),
+    (_keep_case(r"\bcents?" + _AFTER_NUMBER), "san"),
     # Liaison obligatoire of a numeral with its noun: "cent ans". "pour cent" and "cent un" make none.
     (_keep_case(r"(?<!pour )(?<!pour\u00a0)\b(cent)\s+" + _LINK_WORD), r"\1 t"),
     # "neuf" sounds [nœv] before "heures" and "ans" only, and espeak-ng knows it from the plural spelling only.
@@ -100,6 +109,7 @@ _CONTEXT_RULES: Tuple[Tuple["re.Pattern[str]", Union[str, Callable]], ...] = (
     (_keep_case(r"\b((?:il|elle|on|qui)\s+(?:(?:ne|le|la|les|nous|vous|se)\s+|l['’])?)pressent\b"), r"\1préssan"),
     # "vingt" links to its noun ("vingt ans") and in "vingt et un", and to no other word after it.
     (_keep_case(r"\bvingt(?=\s+(?:à|au|aux|en|est|était|ou|avec|après|avant|environ|et(?!\s+(?:un|onz)))\b)"), "vint"),
+    (_keep_case(r"\bun(?=\s+et\s+demie?\b)"), "hun"),
     # "léger" opens and links before its noun: [leʒɛʁ].
     (_keep_case(r"\b((?:un|le|ce|mon|ton|son|en|de|du|au|très|plus|si)\s+)léger\s+" + _LINK_WORD), r"\1légèr "),
     # A noun or a pronoun makes no liaison with the verb: "le premier est arrivé".
@@ -131,7 +141,7 @@ _CONTEXT_RULES: Tuple[Tuple["re.Pattern[str]", Union[str, Callable]], ...] = (
     # plus: the s sounds for more, at the end of a group or between two numbers.
     (_keep_case(r"\b(" + _NUMBER_WORD + r"\s+)plus(?=\s+" + _NUMBER_WORD + r"\b)"), r"\1plusse"),
     (_keep_case(r"^(\s*)plus(?=\s+(?!une?\b)" + _NUMBER_WORD + r"\b)"), r"\1plusse"),
-    (_keep_case(r"\b((?:en|au|de|le)\s+)plus(?=\s*(?:$|[.,;:!?…)»\"]))"), r"\1plusse"),
+    (_keep_case(r"\b((?:en|au|de|le|et|ou)\s+)plus(?=\s*(?:$|[.,;:!?…)»\"]))"), r"\1plusse"),
     (_keep_case(r"(?<!plus )\b((?:en|au|le)\s+)plus(?=\s+d(?:e\b|es\b|u\b|['’]))"), r"\1plusse"),
     # vis: a screw, or a form of vivre and voir.
     (_keep_case(r"(?<!je )(?<!tu )\b((?:une|des|les|ces|cette|de)\s+)vis\b(?!-)"), r"\1visse"),

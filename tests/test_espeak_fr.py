@@ -64,6 +64,12 @@ def test_a_forbidden_liaison_is_not_made(text, expected):
     ("Il est neuf heures vingt à Montréal", "il ɛ nœv œʁ vɛ̃ a mɔ̃ʁeal"),
     ("Il est neuf heure vingt", "il ɛ nœv œʁ vɛ̃"), ("dix-neuf heures et quart", "diznœv œʁ e kaʁ"),
     ("deux heures et demie", "døz œʁ e dəmi"), ("vingt-neuf ans et demi", "vɛ̃tnœv ɑ̃ e dəmi"),
+    # A number before a word that it does not count makes no liaison.
+    ("un mètre quatre-vingts et plus", "œ̃ mɛtʁ katʁvɛ̃ e plys"), ("trois et demi", "tʁwa e dəmi"),
+    ("ils sont trois à table", "il sɔ̃ tʁwa a tabl"), ("six et sept", "sis e sɛt"), ("dix en tout", "dis ɑ̃ tu"),
+    ("de dix à douze ans", "də dis a duz ɑ̃"), ("deux cents en tout", "dø sɑ̃ ɑ̃ tu"), ("cent aussi", "sɑ̃ osi"),
+    ("un et demi", "œ̃ e dəmi"), ("dix ans ou plus", "diz ɑ̃ u plys"), ("deux à deux", "døz a dø"), ("deux en un", "døz ɑ̃n œ̃"),
+    ("deux après-midis", "døz apʁɛmidi"), ("quatre-vingts ans", "katʁvɛ̃z ɑ̃"),
     ("vingt et un ans", "vɛ̃t e œ̃n ɑ̃"), ("vingt ans", "vɛ̃t ɑ̃"), ("neuf enfants", "nœf ɑ̃fɑ̃"),
     ("vingt et unième", "vɛ̃t e ynjɛm"), ("cinq euros et dix centimes", "sɛ̃k øʁo e di sɑ̃tim"),
 ])
