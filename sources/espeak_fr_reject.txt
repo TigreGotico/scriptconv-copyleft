@@ -15,3 +15,5 @@ jet jets
 # Verbs in -er that are also an English noun: espeak_corrections/fr.py reads the words around.
 corner scanner boxer sprinter
 airbag airbags jackpot jackpots bretzel bretzels
+# espeak-ng reads the usual [ɔsile] and [kɥijʁe], where Lexique gives the older [ɔsije] and [kɥijeʁe]
+cuillerée cuillerées oscilla oscillaient oscillait oscillant oscillation oscillations osciller oscillèrent
