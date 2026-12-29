@@ -13,4 +13,9 @@ Changes: `scripts/build_espeak_fr.py` keeps the words that espeak-ng 1.52.0
 misreads, and writes each reading as a French spelling that espeak-ng reads
 right. The rows of `sources/espeak_fr_extra.tsv` are added.
 
+Most readings of people and brands in `sources/espeak_fr_extra.tsv` come from
+the French Wiktionnaire (https://fr.wiktionary.org), by its contributors, under
+CC BY-SA 4.0. Changes: written in the phoneme code of Lexique, one reading for
+each name.
+
 The two files are under CC BY-SA 4.0. The code that reads them is Apache-2.0.

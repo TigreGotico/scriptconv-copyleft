@@ -8,7 +8,7 @@ stay in the inventory that espeak-ng voices were trained on, and the espyak
 port reads the same text.
 
 - :data:`fr_words.tsv` holds the words that are always misread, and
-  ``fr_silent.tsv`` the singular nouns that espeak-ng links by mistake.
+  ``fr_silent.tsv`` the nouns and the plural verbs that espeak-ng links by mistake.
   ``scripts/build_espeak_fr.py`` builds both from Lexique 3.83 (CC BY-SA 4.0).
 - The rules below read the words around: homographs and liaison. The liaison
   classes are those of Delattre, "La liaison en français, tendances et
@@ -32,7 +32,7 @@ _LINK_WORD = "(?=" + _MUTE_H + r"|" + _NO_LINK + r"[aâàäeéèêëiîïoôöu�
 _VERB_OR_LINK_WORD = (r"(?=\s+(?:et|ou|est|était|a|avait|aura|sera|ont|étaient|avaient|sont|à|au|aux|en|aussi|"
                       r"arrive|arrivait|arrivera|avec)\b)")
 # The rules read whole sentences, and espeak-ng can read them without their punctuation. So a mark can stand between.
-_AFTER_PLURAL = r"(?=[,;:\"”»)]*\s+[\"“«(]*\s*(?:et|ou|ont|avaient|auront|auraient|étaient|à|au|aux|en|avec|aussi)\b)"
+_AFTER_PLURAL = r"(?=[,;:\"”»)]*\s+(?:[\"“«(]+\s*)?(?:et|ou|ont|avaient|auront|auraient|étaient|à|au|aux|en|avec|aussi)\b)"
 _SINGULAR = (r"\b(?:un|le|du|au|ce|mon|ton|son|notre|votre|leur|chaque|aucun|quel|même|premier|dernier|"
              r"prochain|petit|grand|gros|autre|seul|bon|beau|nouveau|vieux|la|une|cette|ma|ta|sa)\s+")
 # The nouns that a number counts. In speech none of them links: "deux heures et demie", "trois ans après".
@@ -54,13 +54,15 @@ _THREADS = (r"(?=\s+(?:électri\w*|conducteurs?|barbelés?|téléphoniques?|dent
 _EAST_BEFORE = r"(?:\b(?:de|à|vers|dans|depuis|pour|par|jusqu['’]à|plein|côté|c['’]est|c['’]était)\s+)"
 # The words that show the verb after "le nord": all but an end, a mark, "de" and a link word.
 _VERB_AFTER_EAST = r"(?!\s*(?:$|[.,;:!?)]|(?:du|des|de|et|ou|à)\b|d['’]))"
-_SIDES = (r"(?:côte|côté|rive|façade|aile|banlieue|zone|région|partie|quartiers?|secteurs?|direction|sortie|porte|entrée|"
-          r"plein|plin|flanc|versant|mur|tribune|voie|pointe|moitié|extrémité|frontière|bloc|tour|terminal|gare)")
-# After the side stands an end or the place it belongs to. "La zone est de 10 km" and "la côte est de la même hauteur"
+_SIDES = (r"(?:côte|côté|rive|façade|aile|banlieue|zone|région|partie|quartiers?|secteurs?|"
+          r"flanc|versant|pointe|moitié|extrémité|frontière)")
+# These are often the subject of the verb: "la sortie est de l'autre côté", "la direction est de la responsabilité du maire".
+_OPENINGS = r"(?:direction|sortie|porte|entrée|plein|plin|mur|tribune|voie|bloc|tour|terminal|gare)"
+_END_OF_PHRASE = (r"(?:$|[.,;:!?)]|(?:de\s+|d['’])(?-i:[A-ZÀ-Ý])|(?:et|ou)\s+(?:nord|sud|ouest)\b)")
+# After a side stands an end or the place it belongs to. "La zone est de 10 km" and "la côte est de la même hauteur"
 # have the verb.
-_END_OF_SIDE = (r"(?=\s*(?:$|[.,;:!?)]|(?:du|des)\s|de\s+(?:la\s+|l['’])(?!plus|même|part|sorte)|"
-                r"(?:de\s+|d['’])(?-i:[A-ZÀ-Ý])|(?:et|ou)\s+(?:nord|sud|ouest)\b))")
-_NOT_A_TITLE = "".join(rf"(?<!\b{w}\s)" for w in ("Où", "Qui", "Il", "Elle", "On", "Que", "Tout", "Comment", "Dieu", "Ce"))
+_END_OF_SIDE = r"(?=\s*(?:" + _END_OF_PHRASE + r"|(?:du|des)\s|de\s+(?:la\s+|l['’])(?!plus|même|part|sorte|autre)))"
+_NOT_A_TITLE = "".join(rf"(?<!\b{w}\s)" for w in ("Où", "Qui", "Il", "Elle", "On", "Que", "Tout", "Comment", "Dieu", "Ce", "Quel", "Quelle"))
 
 
 _AFTER_VERB = "".join(rf"(?<!\b{w} )" for w in (
@@ -154,10 +156,13 @@ _CONTEXT_RULES: Tuple[Tuple["re.Pattern[str]", Union[str, Callable]], ...] = (
     (_keep_case(r"\b(nord|sud)(?:\s*[-\u2010\u2011\u2013]\s*|\s+)est\b(?!-ce)"), r"\1-este"),
     (_keep_case(r"\best(?=[-\u2010\u2011\u2013](?:nord|sud)\b)"), "este"),
     (re.compile(r"(?<=\w)-Est\b"), "-este"),
-    # A capital inside a sentence: "le boulevard Saint-Joseph Est", "l'autoroute 40 Est". Titles write "Où Est Charlie".
-    (re.compile(_NOT_A_TITLE + r"(?<=[\w,]\s)Est\b(?!-)"), "este"),
+    # A capital inside a sentence: "le boulevard Saint-Joseph Est", "l'autoroute 40 Est". A title has a capital on the
+    # word after it too, and there it is the verb: "Où Est Charlie", "Jean Est Là".
+    (re.compile(_NOT_A_TITLE + r"(?<=[\w,]\s)Est\b(?!-|\s+[A-ZÀ-Ý])"), "este"),
     # A side of a place: "la côte est", "la partie est de la ville", "direction est".
     (_keep_case(r"(?<!\boù )(?<!\boù la )(?<!\boù le )\b(" + _SIDES + r"\s+)est\b" + _END_OF_SIDE), r"\1este"),
+    (_keep_case(r"(?<!\boù )(?<!\boù la )(?<!\boù le )\b(" + _OPENINGS + r"\s+)est\b(?=\s*" + _END_OF_PHRASE + ")"),
+     r"\1este"),
     (_keep_case(r"\b((?:rue|boulevard|avenue|autoroute|chemin|route)\s+(?:[\w’'-]+\s+){1,3})est\b(?=\s*(?:$|[.,;:!?)]))"),
      r"\1este"),
     (_keep_case(r"((?:^|[.,;:])\s*(?:vents?|cap)\s+)est\b(?!-)"), r"\1este"),
@@ -224,12 +229,14 @@ def _silent() -> Dict[str, Tuple[str, str]]:
 _LINKED_NOUN = _keep_case("(" + _SINGULAR + r")(" + _TOKEN_TEXT + r")(?=\s+" + _VOWEL + ")")
 _LINKED_ADJECTIVE = _keep_case("(" + _SINGULAR + r")(" + _TOKEN_TEXT + ")" + _VERB_OR_LINK_WORD)
 _LINKED_PLURAL = _keep_case(r"()(?<![-'’\w])(?!(?:arts|ponts)\s+et\b)(" + _TOKEN_TEXT + ")" + _AFTER_PLURAL)
+_LINKED_VERB = _keep_case(r"()(?<![-'’\w])(" + _WORD + r"ent)(?=\s+" + _VOWEL + ")")
 
 
 def _unlink(text: str) -> str:
-    """*text* with the nouns that make no liaison spelled without their silent final."""
+    """*text* with the nouns and the verbs that make no liaison spelled without their silent final."""
     silent = _silent()
-    for pattern, kinds in ((_LINKED_NOUN, "N"), (_LINKED_ADJECTIVE, "NA"), (_LINKED_PLURAL, "NP")):
+    for pattern, kinds in ((_LINKED_NOUN, "N"), (_LINKED_ADJECTIVE, "NA"), (_LINKED_PLURAL, "NP"),
+                           (_LINKED_VERB, "V")):
         def spell(match: "re.Match[str]", kinds: str = kinds) -> str:
             kind, spelling = silent.get(match.group(2).lower(), ("", ""))
             return match.group(1) + spelling if kind and kind in kinds else match.group()

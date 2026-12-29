@@ -257,6 +257,33 @@ def silent_finals(words: Dict[str, dict], spelled: Dict[str, str]) -> Dict[str, 
     return out
 
 
+def silent_verbs(words: Dict[str, dict], spelled: Dict[str, str]) -> Dict[str, Tuple[str, str]]:
+    """Plural verbs in -ent whose t espeak-ng links, spelled without it: "ouvrent à" is [uvʁ a].
+
+    This liaison is facultative (Delattre 1947). espeak-ng writes [uvʁt a], a group that careful speech has
+    neither, as it says a schwa there, and it loses the vowel of "jouent à". The auxiliaries keep their liaison.
+    The kind is V.
+    """
+    pool = [w for w, e in words.items() if w.endswith("ent") and len(w) > 4 and e["classes"] == {"VER"}
+            and e["freq"] >= 0.05 and " " not in w]
+    trials = []
+    for word in pool:
+        reading = target(words[word]["codes"].most_common(1)[0][0])
+        base = spelled.get(word, word)
+        stems = [base[:-5] + "ait", base[:-5] + "ais", base[:-5] + "è"] if base.endswith("aient") else [base[:-3] + "e"]
+        # "partent à" is [paʁt t a], and plain() writes a double sound once, so there the word itself proves nothing.
+        own = [] if reading.endswith("t") else [word]
+        trials += [(word, reading, t) for t in own + [t for t in (*stems, base[:-3], base[:-3] + "es") if t not in spelled]]
+    best: Dict[str, str] = {}
+    singles, groups = espeak([t for _, _, t in trials]), espeak([f"Paul {t} énorme" for _, _, t in trials])
+    for (word, reading, spelling), single, together in zip(trials, singles, groups):
+        fits = (broad(plain(single)) == broad(reading) or spelling == word) and \
+            broad(plain(together)) == broad("pɔl" + reading + "enɔʁm")
+        if fits and "(en)" not in single + together:
+            best.setdefault(word, spelling)
+    return {word: ("V", spelling) for word, spelling in best.items() if spelling != word}
+
+
 def write(path: Path, header: Iterable[str], rows: Iterable[Tuple[str, ...]]) -> None:
     """Write a TSV file with comment lines at its top."""
     lines = [f"# {line}" for line in header] + ["\t".join(row) for row in rows]
@@ -279,9 +306,10 @@ def main() -> None:
     missing = sorted(set(codes) - set(spelled))
     credit = ("Built by scripts/build_espeak_fr.py. Do not edit.",
               "Readings from Lexique 3.83 (New, Pallier, Ferrand, Matos), CC BY-SA 4.0, http://www.lexique.org;",
-              "changed: respelled for espeak-ng, with the rows of sources/espeak_fr_extra.tsv added.")
+              "changed: respelled for espeak-ng, with the rows of sources/espeak_fr_extra.tsv added.",
+              "Readings of people and brands from the French Wiktionnaire, CC BY-SA 4.0, https://fr.wiktionary.org.")
     write(DATA / "fr_words.tsv", credit, sorted(spelled.items()))
-    silent = silent_finals(words, spelled)
+    silent = {**silent_verbs(words, spelled), **silent_finals(words, spelled)}
     write(DATA / "fr_silent.tsv", credit, sorted((w, k, s) for w, (k, s) in silent.items()))
     print(f"{len(spelled)} respellings, {len(silent)} silent finals, {len(missing)} without a spelling")
     print("no spelling:", ", ".join(w for w in missing if words.get(w, {"freq": 9})["freq"] >= 1))
