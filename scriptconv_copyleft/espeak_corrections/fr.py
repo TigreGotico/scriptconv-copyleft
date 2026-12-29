@@ -7,8 +7,8 @@ spelling and never the words, and espeak-ng gives the reading. So the phonemes
 stay in the inventory that espeak-ng voices were trained on, and the espyak
 port reads the same text.
 
-- :data:`espeak_fr_words.tsv` holds the words that are always misread, and
-  ``espeak_fr_silent.tsv`` the singular nouns that espeak-ng links by mistake.
+- :data:`fr_words.tsv` holds the words that are always misread, and
+  ``fr_silent.tsv`` the singular nouns that espeak-ng links by mistake.
   ``scripts/build_espeak_fr.py`` builds both from Lexique 3.83 (CC BY-SA 4.0).
 - The rules below read the words around: homographs and liaison. The liaison
   classes are those of Delattre, "La liaison en français, tendances et
@@ -31,7 +31,8 @@ _NO_LINK = (r"(?!(?:et|ou|où|oui|onz\w+|un|une|à|au|aux|en|est|a|ont|avait|ét
 _LINK_WORD = "(?=" + _MUTE_H + r"|" + _NO_LINK + r"[aâàäeéèêëiîïoôöuûùüœæ]\w)"
 _VERB_OR_LINK_WORD = (r"(?=\s+(?:et|ou|est|était|a|avait|aura|sera|ont|étaient|avaient|sont|à|au|aux|en|aussi|"
                       r"arrive|arrivait|arrivera|avec)\b)")
-_AFTER_PLURAL = r"(?=\s+(?:et|ou|ont|avaient|auront|auraient|étaient|à|au|aux|en|avec|aussi)\b)"
+# The rules read whole sentences, and espeak-ng can read them without their punctuation. So a mark can stand between.
+_AFTER_PLURAL = r"(?=[,;:\"”»)]*\s+[\"“«(]*\s*(?:et|ou|ont|avaient|auront|auraient|étaient|à|au|aux|en|avec|aussi)\b)"
 _SINGULAR = (r"\b(?:un|le|du|au|ce|mon|ton|son|notre|votre|leur|chaque|aucun|quel|même|premier|dernier|"
              r"prochain|petit|grand|gros|autre|seul|bon|beau|nouveau|vieux|la|une|cette|ma|ta|sa)\s+")
 # The nouns that a number counts. In speech none of them links: "deux heures et demie", "trois ans après".
@@ -174,7 +175,7 @@ def _read_table(name: str) -> List[List[str]]:
 @functools.lru_cache(maxsize=None)
 def _words() -> Dict[str, str]:
     """The respelling of each word that espeak-ng always misreads."""
-    return {word: spelling for word, spelling in _read_table("espeak_fr_words.tsv")}
+    return {word: spelling for word, spelling in _read_table("fr_words.tsv")}
 
 
 @functools.lru_cache(maxsize=None)
@@ -187,7 +188,7 @@ def _phrases() -> "re.Pattern[str]":
 @functools.lru_cache(maxsize=None)
 def _silent() -> Dict[str, Tuple[str, str]]:
     """The kind and the silent-final spelling of each word that espeak-ng links by mistake."""
-    return {word: (kind, spelling) for word, kind, spelling in _read_table("espeak_fr_silent.tsv")}
+    return {word: (kind, spelling) for word, kind, spelling in _read_table("fr_silent.tsv")}
 
 
 _LINKED_NOUN = _keep_case("(" + _SINGULAR + r")(" + _TOKEN_TEXT + r")(?=\s+" + _VOWEL + ")")

@@ -1,4 +1,4 @@
-# Licence of espeak_fr_words.tsv and espeak_fr_silent.tsv
+# Licence of fr_words.tsv and fr_silent.tsv
 
 The French readings in these two files come from Lexique 3.83, by Boris New,
 Christophe Pallier, Ludovic Ferrand and Rafael Matos (http://www.lexique.org),

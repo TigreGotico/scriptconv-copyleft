@@ -1,4 +1,4 @@
-"""Build ``espeak_fr_words.tsv`` and ``espeak_fr_silent.tsv``, the French readings that espeak-ng gets wrong.
+"""Build ``fr_words.tsv`` and ``fr_silent.tsv``, the French readings that espeak-ng gets wrong.
 
 espeak-ng reads some French words with its English voice ("dos", "rythme",
 "menthe") and some with a wrong French rule ("huitième", "testament"). This
@@ -30,7 +30,7 @@ from pathlib import Path
 from typing import Dict, Iterable, List, Tuple
 
 ROOT = Path(__file__).resolve().parent.parent
-DATA = ROOT / "scriptconv_copyleft" / "phonemizers"
+DATA = ROOT / "scriptconv_copyleft" / "espeak_corrections"
 SOURCES = ROOT / "sources"
 MIN_FREQUENCY = 0.35
 """Occurrences per million words, films plus books."""
@@ -280,9 +280,9 @@ def main() -> None:
     credit = ("Built by scripts/build_espeak_fr.py. Do not edit.",
               "Readings from Lexique 3.83 (New, Pallier, Ferrand, Matos), CC BY-SA 4.0, http://www.lexique.org;",
               "changed: respelled for espeak-ng, with the rows of sources/espeak_fr_extra.tsv added.")
-    write(DATA / "espeak_fr_words.tsv", credit, sorted(spelled.items()))
+    write(DATA / "fr_words.tsv", credit, sorted(spelled.items()))
     silent = silent_finals(words, spelled)
-    write(DATA / "espeak_fr_silent.tsv", credit, sorted((w, k, s) for w, (k, s) in silent.items()))
+    write(DATA / "fr_silent.tsv", credit, sorted((w, k, s) for w, (k, s) in silent.items()))
     print(f"{len(spelled)} respellings, {len(silent)} silent finals, {len(missing)} without a spelling")
     print("no spelling:", ", ".join(w for w in missing if words.get(w, {"freq": 9})["freq"] >= 1))
 

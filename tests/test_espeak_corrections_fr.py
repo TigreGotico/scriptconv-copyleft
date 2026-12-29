@@ -9,16 +9,17 @@ import shutil
 
 import pytest
 
-from scriptconv_copyleft.phonemizers import espeak_fr
-from scriptconv_copyleft.phonemizers.espeak_fr import respell_french
+from scriptconv_copyleft.espeak_corrections import correct, fr, respell
+from scriptconv_copyleft.espeak_corrections.fr import respell_french
 from scriptconv_copyleft.phonemizers.mul import EspeakPhonemizer
 
 needs_espeak = pytest.mark.skipif(not shutil.which("espeak-ng"), reason="needs the espeak-ng program")
 
 
 def phonemes(text: str) -> str:
-    """What espeak gives for French *text*, without the marks that no reading here is about."""
-    return " ".join(re.sub(r"[ˈˌː\-]", "", EspeakPhonemizer().phonemize_string(text, "fr")).split())
+    """What espeak gives for the respelled French *text*, without the marks that no reading here is about."""
+    read = EspeakPhonemizer().phonemize_string(respell(text, "fr"), "fr")
+    return " ".join(re.sub(r"[ˈˌː\-]", "", read).split())
 
 
 @needs_espeak
@@ -114,6 +115,28 @@ def test_an_abbreviation_is_not_a_word():
 
 @needs_espeak
 def test_no_word_of_the_table_goes_to_the_english_voice():
-    spellings = sorted(set(espeak_fr._words().values()))
+    spellings = sorted(set(fr._words().values()))
     printed = EspeakPhonemizer()._run_espeak_command(["-q", "--ipa", "-v", "fr"], input_text=". ".join(spellings))
     assert "(en)" not in printed
+
+
+@needs_espeak
+def test_the_backend_gives_the_phonemes_of_espeak():
+    """The corrections are a step that the caller asks for. A voice learned what espeak-ng writes."""
+    espeak = EspeakPhonemizer()
+    for text in ("vingt et une heures", "Allez-y", "cent ans", "Ont-ils un chien"):
+        assert espeak.phonemize_string(text, "fr") == espeak._run_espeak_command(
+            ["-q", "-x", "--ipa", "-v", "fr"], input_text=text)
+
+
+def test_a_mark_after_a_plural_noun_leaves_no_liaison():
+    """The backend can drop the comma after the respelling, and espeak-ng then links the two words."""
+    assert respell("les princes, et le roi", "fr") == respell("les princes et le roi", "fr").replace(" et", ", et")
+    assert respell('les langues "en danger"', "fr") == respell("les langues en danger", "fr").replace("en danger", '"en danger"')
+    assert respell("les princes et", "fr") != "les princes et"
+
+
+def test_only_french_text_is_respelled():
+    assert respell("Allez-y", "fr-be") == "Allez-zy"
+    assert respell("Allez-y", "en-us") == "Allez-y"
+    assert correct("cent ans", "sˈɑ̃ tˈɑ̃", "fr") == "sˈɑ̃ tˈɑ̃"

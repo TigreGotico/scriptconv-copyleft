@@ -47,26 +47,36 @@ or `en-GB` find the nearest voice. The `misaki` and `ko` extras of this package
 install their engines on Python 3.12 and older only: misaki declares
 `Requires-Python <3.13`, and python-mecab-ko has no wheel for Python 3.13.
 
-## The French text that espeak reads
+## The corrections for espeak
 
-espeak-ng reads some French words with its English voice ("dos", "rythme",
-"week-end"), some with a wrong rule ("huitième", "testament"), and it makes
-liaisons that French forbids ("Ont-ils‿un chien") and drops some that French
-demands ("cent‿ans"). For each `fr` tag, the backend respells these places
-before espeak-ng reads the text, so the phonemes stay in the inventory of the
-voices trained on espeak-ng. The function is `respell_french`:
+`EspeakPhonemizer` gives the phonemes of espeak-ng, because a voice learned
+them. espeak-ng misreads some text, and the package
+`scriptconv_copyleft.espeak_corrections` holds the corrections. The backend
+never applies them. The text frontend of scriptconv puts them around the
+backend when the caller asks for them, with
+`FrontendConfig(corrections=espeak_corrections())`. The package has two
+functions. `respell` spells the text so that espeak-ng reads it right, and
+`correct` changes the phonemes after. Both take the name of the espeak-ng
+voice, and they keep to the phonemes that espeak-ng writes for it:
 
 ```python
->>> from scriptconv_copyleft.phonemizers.espeak_fr import respell_french
->>> respell_french("Allez-y, j'ai mal au dos.")
+>>> from scriptconv_copyleft.espeak_corrections import respell
+>>> respell("Allez-y, j'ai mal au dos.", "fr")
 "Allez-zy, j'ai mal au dau."
->>> respell_french("Il est neuf heures vingt à Montréal.")
+>>> respell("Il est neuf heures vingt à Montréal.", "fr")
 'Il est neuf heures vint à Montréal.'
 
 ```
 
-`espeak_fr_words.tsv` holds the words, and the rules of the module read the
-words around a homograph or a liaison. To correct a word, add a row to
+### French
+
+espeak-ng reads some French words with its English voice ("dos", "rythme",
+"week-end"), some with a wrong rule ("huitième", "testament"), and it makes
+liaisons that French forbids ("Ont-ils‿un chien") and drops some that French
+demands ("cent‿ans").
+
+`fr_words.tsv` holds the words, and the rules of `fr.py` read the words around
+a homograph or a liaison. To correct a word, add a row to
 `sources/espeak_fr_extra.tsv`, or name a wrong row in
 `sources/espeak_fr_reject.txt`, and run `scripts/build_espeak_fr.py` with
 `Lexique383.tsv` from http://www.lexique.org and the espeak-ng program. The

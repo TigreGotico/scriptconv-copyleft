@@ -10,8 +10,8 @@ pathos hall- dispersons versons traversons semailles banyuls retraversons ottoma
 absolument non-être
 # Rows of Lexique that are wrong or out of date.
 habilles sas
-# "jet d'eau" is [ʒɛ], the plane is [dʒɛt]: espeak_fr.py reads the words around.
+# "jet d'eau" is [ʒɛ], the plane is [dʒɛt]: espeak_corrections/fr.py reads the words around.
 jet jets
-# Verbs in -er that are also an English noun: espeak_fr.py reads the words around.
+# Verbs in -er that are also an English noun: espeak_corrections/fr.py reads the words around.
 corner scanner boxer sprinter
 airbag airbags jackpot jackpots bretzel bretzels
