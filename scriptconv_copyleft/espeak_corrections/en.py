@@ -43,6 +43,10 @@ _NO_NAME = (r"Please|Just|Now|Then|Next|First|Never|Always|Also|Maybe|Both|To|We
             r"Will|Would|Should|Must|May|Might|Let|And|Or|But|If|So|People|Children|Kindly|Only|Often|Sight|Beneath|Most|Many|"
             r"All|Few|Not|Don|Go|Carefully|Quickly|Slowly|Quietly|Aloud|Help|When|Who|What|How|Why|Where|Well|Be|Being|Been|"
             r"Was|Were|Is|Are|Has|Had|The|A|An|Women|Men|Someone|Everyone")
+_HABIT = (r"(?:every|each|daily|weekly|always|often|usually|sometimes|regularly|frequently|mostly|normally|generally|"
+          r"mornings|evenings|nights|weekends|to\s+(?:learn|relax|know|understand|find|fall)|whenever|before\s+bed|"
+          r"for\s+(?:fun|pleasure|a\s+living)|now|if|when|tomorrow|tonight|will|"
+          r"in\s+(?:the\s+)?(?:mornings?|evenings?|afternoons?|bed))")
 _PAST_TIME = r"(?:yesterday|last\s+(?:night|week|month|year|summer|winter|spring|fall|autumn|time|\w+day)|ago|earlier\s+today)"
 # After one of these the verb has its plain form: "did he read", "let her read".
 _PLAIN_AFTER = frozenset("""do does did don't doesn't didn't can can't cannot could couldn't will won't would wouldn't
@@ -113,6 +117,22 @@ _CONTEXT_RULES: Tuple[_Rule, ...] = (
     (_keep_case(r"\b((?:I|we|they)\s+just\s+)read\b"), _read_in_the_past),
     (_keep_case(r"\b((?:I|we)\s+)read(?=\s+(?:somewhere|that\s+(?:he|she|it|they|the|you|a|there)|in\s+the\s+(?:news)?papers?)\b)"),
      _read_in_the_past),
+    # "I read a menu", with nothing that shows a habit in the clause, tells what happened. "I read the news every day",
+    # "I read books" and an order after "and" keep the plain form.
+    (_keep_case(r"((?:^|[.!?;:]\s+|\b(?:and|but|so|then|because|that)\s+)[\"“]?(?:I|we|they)\s+)read"
+                r"(?=\s+(?:a|an|the|your|his|her|their|my|our|this|that|it|about|some|two|three)\b(?![^.!?;]*\b" + _HABIT + r"\b))"),
+     _read_in_the_past),
+    # increase and decrease after a plural noun are verbs: "prices increase every year". "A sales increase" is a noun.
+    (_keep_case(r"((?:^|[.!?;:,]\s*|\b(?:the|these|those|our|their|your|my|his|her|its|all|most|many|some|if|as|when|that|"
+                r"and|while|because|[a-z]+[^aeious\W]al|food|gas|house|energy|oil|fuel|rent|water)\s+)(?!this\b|his\b|is\b|was\b|has\b|news\b|sales\s+(?:in|de)crease\s+(?:over|during|after|from|by)\b)"
+                r"[a-z]+[^s\W]s\s+(?:will\s+|could\s+|may\s+|would\s+|can\s+|might\s+|should\s+|often\s+|always\s+|usually\s+)?)"
+                r"(in|de)crease(?=\s*(?:$|[.!?;,])|\s+(?:every|each|by|with|when|as|if|over|during|again|slowly|quickly|slightly|"
+                r"sharply|rapidly|steadily|significantly|faster|the|your|our|their|from|because|after|and)\b)"),
+     lambda m: m.group(1) + ("inkreece" if m.group(2).lower() == "in" else "decreese")),
+    (_keep_case(r"\b((?:to|will|would|can|could|may|might|should|must|not|n['’]t|I|we|they|you)\s+)increase\b"), r"\1inkreece"),
+    # import, the noun before another noun: "import taxes", "an import ban".
+    (_keep_case(r"(?<!\bI )(?<!\bwe )(?<!\bthey )(?<!\byou )(?<!\bto )(?<!\bwill )(?<!\bcan )(?<!\bnot )(?<!\bwho )\bimport(?=\s+(?:tax(?:es)?|dut(?:y|ies)|tariffs?|bans?|quotas?|business(?:es)?|rules?|prices?|costs?|"
+                r"restrictions?|licen[cs]es?|permits?|volumes?|controls?|markets?|trade|growth|demand)\b)"), "inport"),
     # A verb in -ate after a plural noun: "experts estimate that", "students graduate in June".
     (_keep_case(r"\b([a-z]+[^s\W]s\s+)(?<!\bthis )(?<!\bis )(?<!\bwas )estimate(?=\s+(?:that|the|it|there|a)\b)"), r"\1estimaite"),
     (_keep_case(r"((?:^|\b(?:please|people|[a-z]+[^s\W]s)\s+)(?<!\bthis )(?<!\bis )(?<!\bwas )(?<!['’]s ))graduate"
@@ -218,6 +238,8 @@ def correct_english(text: str, phonemes: str, lang: str) -> str:
     Another word can sound like the wrong reading, as "bee" sounds like espeak-ng's "bae". So the reading that
     changes is the one nearest to the place of the word in the text.
     """
+    # The respelling "inport" gives import, the noun, its stress.
+    phonemes = phonemes.replace("ˈɪnpɔː", "ˈɪmpɔː")
     readings = _readings(lang.lower())
     if not readings:
         return phonemes

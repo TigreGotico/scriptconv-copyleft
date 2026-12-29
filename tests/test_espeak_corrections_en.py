@@ -27,6 +27,9 @@ def phonemes(text: str, lang: str = "en-us") -> str:
 @pytest.mark.parametrize("text, expected", [
     ("Close the door", "klˈoʊz"), ("What time does the store close?", "klˈoʊz"), ("Excuse me", "ɛkskjˈuːz"),
     ("Could you excuse us?", "ɛkskjˈuːz"), ("Use it now", "jˈuːz"), ("Many people use the app", "jˈuːz"),
+    ("I read a menu", "ɹˈɛd"), ("We read the letter and left", "ɹˈɛd"),
+    ("Prices increase every year", "ɪŋkɹˈiːs"), ("The prices will increase", "ɪŋkɹˈiːs"),
+    ("Taxes decrease with age", "dᵻkɹˈiːs"), ("Import taxes rose", "ˈɪmpɔːɹt"), ("An import ban", "ˈɪmpɔːɹt"),
     ("She read a book", "ɹˈɛd"), ("I read it yesterday", "ɹˈɛd"), ("Emily read the letter", "ɹˈɛd"),
     ("I used to live here", "jˈuːst"), ("I am used to it", "jˈuːst"), ("This garden used to be nice", "jˈuːst"),
     ("Present the results", "pɹɪzˈɛnt"), ("Record the song", "ɹᵻkˈɔːɹd"), ("Increase the volume", "ɪŋkɹˈiːs"),
@@ -42,7 +45,9 @@ def test_a_homograph_gets_the_reading_of_its_context(text, expected):
 
 @pytest.mark.parametrize("text", [
     "The shop is close to here.", "That was a close call.", "Close to the river, there is a house.",
-    "Did he read the book?", "Let her read it.", "She can read.", "I read a lot every day.", "Please read the text.",
+    "Did he read the book?", "Let her read it.", "She can read.", "I read a lot every day.", "I read the news every day.", "I read books.", "When I read a book, I relax.",
+    "Should we read the rules?", "I read the paper in the morning.", "A sales increase in May.", "This is the news increase.",
+    "We import goods.", "They import business machines.", "The import failed.", "Please read the text.",
     "It is no use.", "The use of force.", "It is used to make bread.", "A knife is used to cut it.", "Methods used to bring change.",
     "The present is here.", "A new record.", "An increase of ten percent.", "A separate room.",
     "The wind is strong.", "A deep wound.", "A tear in her eye.", "That video made me tear up a little.", "I tear up when I hear it.",
