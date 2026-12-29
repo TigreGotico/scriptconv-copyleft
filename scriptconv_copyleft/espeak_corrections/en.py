@@ -57,7 +57,7 @@ def _keep_case(pattern: str) -> "re.Pattern[str]":
 
 def _read_in_the_past(match: "re.Match[str]") -> str:
     """"red" for the past tense of read, or the text as it is after an auxiliary verb."""
-    before = re.findall(r"[\w'’]+|[.!?;:]", match.string[:match.start()].lower().replace("’", "'"))
+    before = re.findall(r"[\w'’]+|[.!?;:]", match.string[max(match.start() - 60, 0):match.start()].lower().replace("’", "'"))
     if before and before[-1] in _PLAIN_AFTER:
         return match.group()
     return match.group(1) + "red"
@@ -109,7 +109,7 @@ _CONTEXT_RULES: Tuple[_Rule, ...] = (
      _read_in_the_past),
     (re.compile(r"\b((?!(?:" + _NO_NAME + r")\b)[A-Z][a-z]*[a-rt-z]\s+)read(?=\s+(?:the|an?|his|her|this|that|it|my|their|all|"
                 r"some|about|in)\b)"), _read_in_the_past),
-    (_keep_case(r"\b((?:I|you|we|they|it|who|[a-z]+)\s+)read(?=\s[^.!?;]*\b" + _PAST_TIME + r"\b)"), _read_in_the_past),
+    (_keep_case(r"\b((?:I|you|we|they|it|who|[a-z]+)\s+)read(?=\s[^.!?;]{0,200}\b" + _PAST_TIME + r"\b)"), _read_in_the_past),
     (_keep_case(r"\b((?:I|we|they)\s+just\s+)read\b"), _read_in_the_past),
     (_keep_case(r"\b((?:I|we)\s+)read(?=\s+(?:somewhere|that\s+(?:he|she|it|they|the|you|a|there)|in\s+the\s+(?:news)?papers?)\b)"),
      _read_in_the_past),

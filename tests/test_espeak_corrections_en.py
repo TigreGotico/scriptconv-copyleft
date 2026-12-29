@@ -5,6 +5,7 @@ Dictionary and the dictionary of misaki, and it is in the table only when espeak
 """
 import re
 import shutil
+import timeit
 
 import pytest
 
@@ -107,6 +108,15 @@ def test_every_row_of_the_table_keeps_to_the_phonemes_of_espeak():
         for word, (_, right) in en._readings(lang).items():
             assert not set(right) - allowed, word
             assert right.count("ˈ") == 1, word
+
+
+@pytest.mark.parametrize("unit", ["a read ", "read you ", "did he read ", "please very a "])
+def test_a_long_text_takes_linear_time(unit):
+    def seconds(length: int) -> float:
+        text = unit * (length // len(unit))
+        return min(timeit.repeat(lambda: respell_english(text), number=1, repeat=3))
+    # four times the text takes sixteen times as long when the time grows with the square
+    assert seconds(80_000) < 9 * seconds(20_000)
 
 
 def test_only_english_text_is_respelled():
