@@ -51,7 +51,16 @@ _CLITICS = r"(?:(?:ne|se|me|te|le|la|les|nous|vous|lui|leur|y|en)\s+|[nsmtl]['�
 _THREADS = (r"(?=\s+(?:électri\w*|conducteurs?|barbelés?|téléphoniques?|dentaires?|métalliques?|dénudés?|"
             r"d['’](?:acier|or|argent|araignée|alimentation)|"
             r"de\s+(?:fer|soie|laine|coton|cuivre|nylon|lin|pêche|couleur|trame|chaîne)|du\s+téléphone)\b)")
-_EAST_BEFORE = r"(?:\b(?:de|à|vers|dans|depuis|pour|par|jusqu['’]à|plein|côté)\s+)"
+_EAST_BEFORE = r"(?:\b(?:de|à|vers|dans|depuis|pour|par|jusqu['’]à|plein|côté|c['’]est|c['’]était)\s+)"
+# The words that show the verb after "le nord": all but an end, a mark, "de" and a link word.
+_VERB_AFTER_EAST = r"(?!\s*(?:$|[.,;:!?)]|(?:du|des|de|et|ou|à)\b|d['’]))"
+_SIDES = (r"(?:côte|côté|rive|façade|aile|banlieue|zone|région|partie|quartiers?|secteurs?|direction|sortie|porte|entrée|"
+          r"plein|plin|flanc|versant|mur|tribune|voie|pointe|moitié|extrémité|frontière|bloc|tour|terminal|gare)")
+# After the side stands an end or the place it belongs to. "La zone est de 10 km" and "la côte est de la même hauteur"
+# have the verb.
+_END_OF_SIDE = (r"(?=\s*(?:$|[.,;:!?)]|(?:du|des)\s|de\s+(?:la\s+|l['’])(?!plus|même|part|sorte)|"
+                r"(?:de\s+|d['’])(?-i:[A-ZÀ-Ý])|(?:et|ou)\s+(?:nord|sud|ouest)\b))")
+_NOT_A_TITLE = "".join(rf"(?<!\b{w}\s)" for w in ("Où", "Qui", "Il", "Elle", "On", "Que", "Tout", "Comment", "Dieu", "Ce"))
 
 
 _AFTER_VERB = "".join(rf"(?<!\b{w} )" for w in (
@@ -64,6 +73,11 @@ _NOT_AFTER_ADJECTIVE = (r"(?!(?:ici|aujourd|avec|alors|aussi|après\b(?!-)|avant
 
 def _keep_case(pattern: str) -> "re.Pattern[str]":
     return re.compile(pattern, re.IGNORECASE)
+
+
+def _nord_and_verb(match: "re.Match[str]") -> str:
+    """"le nord" and "le sud" before the verb "est": without its last letter espeak-ng does not read "nord-est"."""
+    return match.group(1) + match.group(2) + ("" if match.group(2).lower() == "nor" else "de")
 
 
 def _drop_ent(match: "re.Match[str]") -> str:
@@ -129,13 +143,28 @@ _CONTEXT_RULES: Tuple[Tuple["re.Pattern[str]", Union[str, Callable]], ...] = (
     # The adjectives of that list which espeak-ng reads as a verb everywhere.
     (_keep_case(r"(?<!ils )(?<!elles )\b(néglig|émerg)ent\b"), r"\1eant"),
     (_keep_case(r"(?<!ils )(?<!elles )\b(coïncid)ent\b"), r"\1ant"),
-    # est, the point of the compass: [ɛst].
-    (_keep_case(r"(" + _EAST_BEFORE + r"l['’])est\b(?!-ce)"), r"\1este"),
-    (re.compile(r"(?<=\w[ ])([lL]['’])Est\b"), r"\1este"),
-    (_keep_case(r"(\b(?:ouest|nord|sud)\s+(?:et|ou|comme)\s+l['’])est\b"), r"\1este"),
-    (_keep_case(r"^(\s*l['’])est(?=\s+(?:de|du|des|et)\b)"), r"\1este"),
-    (_keep_case(r"\b((?:côte|rive|façade|aile|banlieue|zone|région)\s+)est\b(?=\s*(?:$|[.,;:!?]|d(?:e|u|es)\b))"), r"\1este"),
+    # est, the point of the compass: [ɛst], and not the verb [ɛ].
+    (_keep_case(r"(" + _EAST_BEFORE + r"l['’])est\b(?!-)"), r"\1este"),
+    (re.compile(r"\b([lL]['’])Est\b(?!-)"), r"\1este"),
+    (_keep_case(r"(\b(?:ouest|nord|sud)\s*(?:,|et|ou|comme)\s+l['’])est\b(?!-)"), r"\1este"),
+    (_keep_case(r"\b(l['’])est(?=\s*(?:,|et|ou)\s+(?:l['’]ouest|(?:le|du|au)\s+(?:nord|sud))\b)"), r"\1este"),
+    (_keep_case(r"^(\s*l['’])est\b(?!-|\s+(?:pas|plus|aussi|encore|déjà|toujours|vraiment)\b)"), r"\1este"),
+    # "nord-est" also with spaces around the hyphen or a no-break space. "Le nord est froid" has the verb.
+    (_keep_case(r"\b(le\s+)(nor|su)d(?=\s+est\b" + _VERB_AFTER_EAST + ")"), _nord_and_verb),
+    (_keep_case(r"\b(nord|sud)(?:\s*[-\u2010\u2011\u2013]\s*|\s+)est\b(?!-ce)"), r"\1-este"),
+    (_keep_case(r"\best(?=[-\u2010\u2011\u2013](?:nord|sud)\b)"), "este"),
     (re.compile(r"(?<=\w)-Est\b"), "-este"),
+    # A capital inside a sentence: "le boulevard Saint-Joseph Est", "l'autoroute 40 Est". Titles write "Où Est Charlie".
+    (re.compile(_NOT_A_TITLE + r"(?<=[\w,]\s)Est\b(?!-)"), "este"),
+    # A side of a place: "la côte est", "la partie est de la ville", "direction est".
+    (_keep_case(r"(?<!\boù )(?<!\boù la )(?<!\boù le )\b(" + _SIDES + r"\s+)est\b" + _END_OF_SIDE), r"\1este"),
+    (_keep_case(r"\b((?:rue|boulevard|avenue|autoroute|chemin|route)\s+(?:[\w’'-]+\s+){1,3})est\b(?=\s*(?:$|[.,;:!?)]))"),
+     r"\1este"),
+    (_keep_case(r"((?:^|[.,;:])\s*(?:vents?|cap)\s+)est\b(?!-)"), r"\1este"),
+    # A list of the points, and the word alone: "nord, sud, est, ouest", "Vent : est."
+    (_keep_case(r"(\b(?:nord|sud|ouest)\s*(?:,|et|ou)\s+)est\b(?=\s*(?:$|[.,;:!?)]|(?:et|ou|à)\b))"), r"\1este"),
+    (_keep_case(r"\best(?=\s*(?:,|et|ou)\s+(?:nord|sud|ouest)\b)"), "este"),
+    (_keep_case(r"((?:^|:)\W{0,5})est(?=\s*(?:$|[.,;!?)]))"), r"\1este"),
     # os: [ɔs] in the singular, [o] in the plural.
     (_keep_case(r"\b((?:des|les|mes|tes|ses|nos|vos|leurs|ces|aux|deux|trois|quelques|aux|vieux|gros|petits)\s+)os\b"),
      r"\1eaux"),

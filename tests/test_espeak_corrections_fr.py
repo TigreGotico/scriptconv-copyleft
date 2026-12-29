@@ -97,6 +97,34 @@ def test_a_homograph_follows_the_words_around(text, expected):
     assert phonemes(text) == expected
 
 
+@needs_espeak
+@pytest.mark.parametrize("text, expected", [
+    *((f"vent du {east}", "vɑ̃ dy nɔʁɛst") for east in (
+        "nord-est", "Nord-Est", "NORD-EST", "nord est", "nord - est", "nord – est", "nord\u2011est", "nord\u00a0est")),
+    ("vent de sud-est", "vɑ̃ də sydɛst"), ("vent est-nord-est", "vɑ̃ ɛstnɔʁɛst"), ("vent est", "vɑ̃ ɛst"),
+    ("la côte est", "la kot ɛst"), ("la partie est de la ville", "la paʁti ɛst də la vil"), ("plein est", "plɛ̃ ɛst"),
+    ("le secteur est de Montréal", "lə sɛktœʁ ɛst də mɔ̃ʁeal"), ("direction est", "diʁɛksjɔ̃ ɛst"),
+    ("boulevard Saint-Joseph Est", "bulvaʁ sɛ̃ʒozɛf ɛst"), ("l'autoroute Est", "lotoʁut ɛst"),
+    ("nord, sud, est, ouest", "nɔʁ syd ɛst wɛst"), ("l'est et l'ouest", "lɛst e lwɛst"), ("c'est l'est", "sɛ lɛst"),
+    ("Est", "ɛst"),
+])
+def test_east_is_read_with_its_last_letters(text, expected):
+    assert phonemes(text) == expected
+
+
+@needs_espeak
+@pytest.mark.parametrize("text, expected", [
+    # espeak-ng joins "nord est" and "sud est" everywhere.
+    ("le nord est froid", "lə nɔʁ ɛ fʁwa"), ("le sud est magnifique", "lə syd ɛ maɲifik"),
+    ("le vent est fort", "lə vɑ̃ ɛ fɔʁ"), ("la côte est belle", "la kot ɛ bɛl"), ("il l'est", "il lɛ"),
+    ("la zone est de dix mètres", "la zon ɛ də di mɛtʁ"), ("la sortie est fermée", "la sɔʁti ɛ fɛʁme"),
+    ("la partie est de la plus haute importance", "la paʁti ɛ də la ply ot ɛ̃pɔʁtɑ̃s"),
+    ("Où Est Charlie", "u ɛ ʃaʁli"), ("la rue Sherbrooke est fermée", "la ʁy ʃɛʁbʁuk ɛ fɛʁme"),
+])
+def test_the_verb_est_stays_a_verb(text, expected):
+    assert phonemes(text) == expected
+
+
 @pytest.mark.parametrize("text", [
     "Un petit ami.", "Un grand homme.", "Au premier étage.", "Nous avons un ami.", "De temps en temps.",
     "Tout à fait.", "Arts et métiers.", "Un moyen efficace.", "Le vent léger apporte la pluie.",
