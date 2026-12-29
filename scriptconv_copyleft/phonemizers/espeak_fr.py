@@ -72,6 +72,10 @@ def _drop_ent(match: "re.Match[str]") -> str:
 
 # Each rule is a pattern and its replacement. They run in this order, before the word table.
 _CONTEXT_RULES: Tuple[Tuple["re.Pattern[str]", Union[str, Callable]], ...] = (
+    # "vingt et une heures" is one number, and a voice can pause at a space. The hyphens of the 1990 spelling give
+    # the phonemes of the three words with no space between them.
+    (_keep_case(r"\b(vingt|trente|quarante|cinquante|soixante|septante|huitante|octante|nonante)[\s-]+(et)[\s-]+"
+                r"(une?|onze|(?:un|onz)ièmes?)\b"), r"\1-\2-\3"),
     # "allez-y": espeak-ng spells a final y as the letter name, i grec.
     (_keep_case(r"\b(\w+[^\W\d_])-y\b(?<![tT]-y)(?<=[sSzZ]-y)"), r"\1-zy"),
     # Liaison obligatoire of the set phrase "comment allez-vous", the only one that "comment" makes.

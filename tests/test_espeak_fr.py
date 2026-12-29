@@ -70,8 +70,8 @@ def test_a_forbidden_liaison_is_not_made(text, expected):
     ("de dix à douze ans", "də dis a duz ɑ̃"), ("deux cents en tout", "dø sɑ̃ ɑ̃ tu"), ("cent aussi", "sɑ̃ osi"),
     ("un et demi", "œ̃ e dəmi"), ("dix ans ou plus", "diz ɑ̃ u plys"), ("deux à deux", "døz a dø"), ("deux en un", "døz ɑ̃n œ̃"),
     ("deux après-midis", "døz apʁɛmidi"), ("quatre-vingts ans", "katʁvɛ̃z ɑ̃"),
-    ("vingt et un ans", "vɛ̃t e œ̃n ɑ̃"), ("vingt ans", "vɛ̃t ɑ̃"), ("neuf enfants", "nœf ɑ̃fɑ̃"),
-    ("vingt et unième", "vɛ̃t e ynjɛm"), ("cinq euros et dix centimes", "sɛ̃k øʁo e di sɑ̃tim"),
+    ("vingt et un ans", "vɛ̃teœ̃n ɑ̃"), ("vingt ans", "vɛ̃t ɑ̃"), ("neuf enfants", "nœf ɑ̃fɑ̃"),
+    ("vingt et unième", "vɛ̃teynjɛm"), ("cinq euros et dix centimes", "sɛ̃k øʁo e di sɑ̃tim"),
 ])
 def test_the_time_and_counted_units(text, expected):
     assert phonemes(text) == expected
