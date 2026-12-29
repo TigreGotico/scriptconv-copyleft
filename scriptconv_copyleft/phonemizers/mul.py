@@ -627,7 +627,7 @@ class MisakiPhonemizer(BasePhonemizer):
         if self.get_lang(lang) in ("en-US", "en-GB"):
             try:
                 name, release = EspeakPhonemizer()._engine_release()
-            except metadata.PackageNotFoundError:
+            except (EspeakError, metadata.PackageNotFoundError):
                 return revision
             revision += f";{name}=={release}"
         return revision

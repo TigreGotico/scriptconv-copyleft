@@ -122,3 +122,15 @@ class TestSentences:
         name, release = EspeakPhonemizer()._engine_release()
         assert f"{name}=={release}" in phonemizer.identity("en-US").revision.split(";")
         assert mul.MisakiPhonemizer.engine_distribution == "misaki"
+
+    def test_the_identity_without_a_working_engine_names_misaki_alone(self, monkeypatch, phonemizer):
+        def fail(*args, **kwargs):
+            raise mul.EspeakError("espeak-ng is gone")
+
+        with_engine = phonemizer.identity("en-US").revision
+        # the binary was found once and cannot run any more
+        monkeypatch.setattr(EspeakPhonemizer, "_binary_available", True)
+        monkeypatch.setattr(EspeakPhonemizer, "_run_espeak_command", fail)
+        without = MisakiEnPhonemizer().identity("en-US").revision
+        assert "espeak" not in without
+        assert with_engine.startswith(without)
