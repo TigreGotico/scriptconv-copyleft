@@ -126,6 +126,54 @@ def test_the_verb_est_stays_a_verb(text, expected):
 
 
 @pytest.mark.parametrize("text", [
+    "Quel Est Le Problème ?", "Jean Est Là", "Où Est Charlie ?", "La sortie est de l'autre côté.",
+    "La direction est de la responsabilité du maire.", "La côte est de l'autre côté.",
+])
+def test_a_title_and_a_subject_keep_the_verb_est(text):
+    assert "este" not in respell_french(text)
+
+
+def test_a_long_run_of_spaces_is_read_fast():
+    start = time.perf_counter()
+    respell_french("princes" + " " * 20_000 + "xxx")
+    assert time.perf_counter() - start < 2
+
+
+@needs_espeak
+@pytest.mark.parametrize("text, expected", [
+    # first names and surnames
+    ("Anthony", "ɑ̃tɔni"), ("Régis", "ʁeʒis"), ("Mathilde", "matild"), ("Michaël", "mikaɛl"), ("Rémy", "ʁemi"),
+    ("Yanis", "janis"), ("Ghislaine", "ɡilɛn"), ("Lucas Lefebvre", "lyka ləfɛvʁ"), ("Monsieur Fernandez", "məsjø fɛʁnɑ̃dɛz"),
+    ("Madame Proulx", "madam pʁu"), ("Thérèse Therrien", "teʁɛz tɛʁjɛ̃"), ("Roy", "ʁwa"), ("ANTHONY FLEURY", "ɑ̃tɔni flœʁi"),
+    # brands
+    ("iPhone", "ajfɔn"), ("Facebook", "fɛsbuk"), ("Sonos", "sɔnɔs"), ("Boeing", "boiŋ"),
+    ("Mitsubishi", "mitsybiʃi"), ("Netflix", "nɛtfliks"), ("Tim Hortons", "timɔʁtɔns"),
+    # abbreviations that people spell out
+    ("la TPE", "la tepeø"), ("le TER", "lə teøɛʁ"), ("une PME", "yn peɛmø"), ("l'UE", "lyø"), ("l'EPA", "løpea"),
+    # places
+    ("Anvers", "ɑ̃vɛʁs"), ("Damas", "damas"), ("Boston", "bɔstɔn"), ("La Haye", "laɛ"),
+])
+def test_names_brands_and_places_sound_as_people_say_them(text, expected):
+    assert phonemes(text) == expected
+
+
+@needs_espeak
+@pytest.mark.parametrize("text, expected", [
+    ("ils ouvrent à neuf heures", "ilz uvʁ a nœv œʁ"), ("ils jouent ensemble", "il ʒu ɑ̃sɑ̃bl"),
+    ("ils parlaient ensemble", "il paʁlɛ ɑ̃sɑ̃bl"), ("les trains partent à midi", "le tʁɛ̃ paʁt a midi"),
+    # The auxiliaries link, and so does a verb with its subject after it.
+    ("ils ont un chien", "ilz ɔ̃t œ̃ ʃjɛ̃"), ("arrivent-ils", "aʁivtil"),
+])
+def test_a_plural_verb_does_not_link_its_t(text, expected):
+    assert phonemes(text).replace(" ", "") == expected.replace(" ", "")
+
+
+@pytest.mark.parametrize("text", ["Le damas de la nappe.", "Un lot de cartes.", "Zoé Bérubé est là."])
+def test_a_common_word_is_not_taken_for_a_name(text):
+    assert respell_french(text) == text
+
+
+@pytest.mark.parametrize("text", [
     "Un petit ami.", "Un grand homme.", "Au premier étage.", "Nous avons un ami.", "De temps en temps.",
     "Tout à fait.", "Arts et métiers.", "Un moyen efficace.", "Le vent léger apporte la pluie.",
 ])

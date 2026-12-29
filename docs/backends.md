@@ -52,10 +52,10 @@ install their engines on Python 3.12 and older only: misaki declares
 `EspeakPhonemizer` gives the phonemes of espeak-ng, because a voice learned
 them. espeak-ng misreads some text, and the package
 `scriptconv_copyleft.espeak_corrections` holds the corrections. The backend
-never applies them. The text frontend of scriptconv puts them around the
-backend when the caller asks for them, with
-`FrontendConfig(corrections=espeak_corrections())`. The package has two
-functions. `respell` spells the text so that espeak-ng reads it right, and
+never applies them. A caller puts them around the backend: `respell` before
+it and `correct` after it. An option of the text frontend of scriptconv that
+does this is planned (TigreGotico/scriptconv#608), and no released version has
+it. The package has two functions. `respell` spells the text so that espeak-ng reads it right, and
 `correct` changes the phonemes after. Both take the name of the espeak-ng
 voice, and they keep to the phonemes that espeak-ng writes for it:
 
@@ -73,7 +73,13 @@ voice, and they keep to the phonemes that espeak-ng writes for it:
 espeak-ng reads some French words with its English voice ("dos", "rythme",
 "week-end"), some with a wrong rule ("huitième", "testament"), and it makes
 liaisons that French forbids ("Ont-ils‿un chien") and drops some that French
-demands ("cent‿ans").
+demands ("cent‿ans"). It also links the t of every plural verb ("ouvrent à"
+as [uvʁt a]), which everyday speech does not do.
+
+Names of people, brands and places are in the table too: espeak-ng reads
+"Anthony" and "Facebook" with its English voice, and "Lefebvre", "Damas" and
+"iPhone" with a French rule that does not fit. A row with a capital fits only
+the word with its capital, so "damas", the fabric, keeps its own reading.
 
 `fr_words.tsv` holds the words, and the rules of `fr.py` read the words around
 a homograph or a liaison. To correct a word, add a row to
