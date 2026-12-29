@@ -1,0 +1,113 @@
+"""The readings of French that espeak-ng gets wrong, and that the respelling corrects.
+
+The expected phonemes are those of espeak-ng 1.52.0 for the respelled text. Each reading was checked
+against its source: Lexique 3.83 for words, and for liaison Delattre, "La liaison en français, tendances
+et classification", The French Review 21 (1947), and Fouché, Traité de prononciation française (1959).
+"""
+import re
+import shutil
+
+import pytest
+
+from scriptconv_copyleft.phonemizers import espeak_fr
+from scriptconv_copyleft.phonemizers.espeak_fr import respell_french
+from scriptconv_copyleft.phonemizers.mul import EspeakPhonemizer
+
+needs_espeak = pytest.mark.skipif(not shutil.which("espeak-ng"), reason="needs the espeak-ng program")
+
+
+def phonemes(text: str) -> str:
+    """What espeak gives for French *text*, without the marks that no reading here is about."""
+    return " ".join(re.sub(r"[ˈˌː\-]", "", EspeakPhonemizer().phonemize_string(text, "fr")).split())
+
+
+@needs_espeak
+@pytest.mark.parametrize("text, expected", [
+    # Words read with the English voice.
+    ("mal au dos", "mal o do"), ("le rythme", "lə ʁitm"), ("la menthe", "la mɑ̃t"), ("le week-end", "lə wikɛnd"),
+    ("à Annecy", "a ansi"), ("l'authentique mythe", "lotɑ̃tik mit"), ("LE DOS DE PAUL", "lə do də pɔl"),
+    # Words read with a wrong rule.
+    ("la huitième", "la yitjɛm"), ("un testament", "œ̃ tɛstamɑ̃"), ("la cheville", "la ʃəvij"),
+    ("ils déroulent", "il deʁul"), ("à Reims", "a ʁɛ̃s"), ("du respect", "dy ʁɛspɛ"),
+])
+def test_a_misread_word_gets_its_dictionary_reading(text, expected):
+    assert phonemes(text) == expected
+
+
+@needs_espeak
+@pytest.mark.parametrize("text, expected", [
+    ("allez-y", "alezi"), ("vas-y", "vazi"), ("cent ans", "sɑ̃ tɑ̃"), ("cent euros", "sɑ̃ tøʁo"),
+    ("comment allez-vous", "kɔmɑ̃ talevu"), ("un léger accent", "œ̃ leʒɛʁ aksɑ̃"), ("Saint-Étienne", "sɛ̃tetjɛn"),
+    ("les Champs-Élysées", "le ʃɑ̃zelize"),
+    # An adjective in a nasal vowel loses it when it links (Fouché).
+    ("un bon ami", "œ̃ bɔn ami"), ("mon ancien ami", "mɔ̃n ɑ̃sjɛn ami"), ("en plein air", "ɑ̃ plɛn ɛʁ"),
+    ("au Moyen Âge", "o mwajɛn aʒ"),
+])
+def test_an_obligatory_liaison_is_made(text, expected):
+    assert phonemes(text) == expected
+
+
+@needs_espeak
+@pytest.mark.parametrize("text, expected", [
+    ("Ont-ils un chien", "ɔ̃til œ̃ ʃjɛ̃"), ("le premier est arrivé", "lə pʁəmje ɛt aʁive"),
+    ("un pays immense", "œ̃ pɛi imɑ̃s"), ("le bras est cassé", "lə bʁa ɛ kase"), ("Thomas a faim", "toma a fɛ̃"),
+    ("mesdames et messieurs", "medam e mesjø"), ("les garçons ont faim", "le ɡaʁsɔ̃ ɔ̃ fɛ̃"),
+    ("cent onze", "sɑ̃ ɔ̃z"), ("cent un ans", "sɑ̃ œ̃n ɑ̃"), ("pour cent en tout", "puʁ sɑ̃ ɑ̃ tu"),
+    ("c'est bon à savoir", "sɛ bɔ̃ a savwaʁ"), ("Quelqu'un est venu", "kɛlkœ̃ ɛ vəny"),
+])
+def test_a_forbidden_liaison_is_not_made(text, expected):
+    assert phonemes(text) == expected
+
+
+@needs_espeak
+@pytest.mark.parametrize("text, expected", [
+    ("Il est neuf heures vingt à Montréal", "il ɛ nœv œʁ vɛ̃ a mɔ̃ʁeal"),
+    ("Il est neuf heure vingt", "il ɛ nœv œʁ vɛ̃"), ("dix-neuf heures et quart", "diznœv œʁ e kaʁ"),
+    ("deux heures et demie", "døz œʁ e dəmi"), ("vingt-neuf ans et demi", "vɛ̃tnœv ɑ̃ e dəmi"),
+    ("vingt et un ans", "vɛ̃t e œ̃n ɑ̃"), ("vingt ans", "vɛ̃t ɑ̃"), ("neuf enfants", "nœf ɑ̃fɑ̃"),
+    ("vingt et unième", "vɛ̃t e ynjɛm"), ("cinq euros et dix centimes", "sɛ̃k øʁo e di sɑ̃tim"),
+])
+def test_the_time_and_counted_units(text, expected):
+    assert phonemes(text) == expected
+
+
+@needs_espeak
+@pytest.mark.parametrize("text, expected", [
+    ("Il est de l'est", "il ɛ də lɛst"), ("Il l'est", "il lɛ"),
+    ("un os", "œ̃n ɔs"), ("des os", "dez o"),
+    ("mes fils", "me fis"), ("les fils électriques", "le filz elɛktʁik"), ("les fils de Paul", "le fis də pɔl"),
+    ("deux plus deux", "dø plys dø"), ("je n'en veux plus", "ʒə nɑ̃ vø ply"), ("en plus", "ɑ̃ plys"),
+    ("les personnes de plus de dix ans", "le pɛʁsɔn də ply də diz ɑ̃"), ("Plus une ville est grande", "plyz yn vil ɛ ɡʁɑ̃d"),
+    ("une vis", "yn vis"), ("je vis", "ʒə vi"), ("se fier à lui", "sə fje a lyi"), ("il est fier", "il ɛ fjɛʁ"),
+    ("un supporter de Lyon", "œ̃ sypɔʁtɛʁ də ljɔ̃"), ("je ne peux pas le supporter", "ʒə nə pø pa lə sypɔʁte"),
+    ("en fait, il pleut", "ɑ̃ fɛt il plø"), ("il en fait trop", "il ɑ̃ fɛ tʁo"),
+    ("il pressent un danger", "il pʁesɑ̃ œ̃ dɑ̃ʒe"), ("ils pressent le pas", "il pʁɛs lə pa"),
+    ("les clients affluent", "le kliɑ̃z afly"), ("un élève négligent", "œ̃n elɛv neɡliʒɑ̃"),
+    ("un jean", "œ̃ dʒin"), ("Jean est là", "ʒɑ̃ ɛ la"),
+])
+def test_a_homograph_follows_the_words_around(text, expected):
+    assert phonemes(text) == expected
+
+
+@pytest.mark.parametrize("text", [
+    "Un petit ami.", "Un grand homme.", "Au premier étage.", "Nous avons un ami.", "De temps en temps.",
+    "Tout à fait.", "Arts et métiers.", "Un moyen efficace.", "Le vent léger apporte la pluie.",
+])
+def test_what_espeak_reads_right_is_left_alone(text):
+    assert respell_french(text) == text
+
+
+@pytest.mark.parametrize("text", ["", " ", "-", "'", "’", "l'", "d’", "...", "y", "-y", "«\u00a0»", "1 + 1", "\n", "a\u0301"])
+def test_odd_text_passes(text):
+    assert respell_french(text).replace("'", "’") == text.replace("'", "’")
+
+
+def test_an_abbreviation_is_not_a_word():
+    assert respell_french("le BEN et la LED") == "le BEN et la lède"
+
+
+@needs_espeak
+def test_no_word_of_the_table_goes_to_the_english_voice():
+    spellings = sorted(set(espeak_fr._words().values()))
+    printed = EspeakPhonemizer()._run_espeak_command(["-q", "--ipa", "-v", "fr"], input_text=". ".join(spellings))
+    assert "(en)" not in printed

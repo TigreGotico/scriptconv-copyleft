@@ -1,0 +1,291 @@
+"""Build ``espeak_fr_words.tsv`` and ``espeak_fr_silent.tsv``, the French readings that espeak-ng gets wrong.
+
+espeak-ng reads some French words with its English voice ("dos", "rythme",
+"menthe") and some with a wrong French rule ("huitième", "testament"). This
+script compares espeak-ng with Lexique 3.83 (New, Pallier, Ferrand and Matos;
+CC BY-SA 4.0, http://www.lexique.org) word by word. For each word that differs
+it searches a French spelling that espeak-ng reads as Lexique does, and it
+writes the pair only when espeak-ng itself confirms the reading.
+
+    python scripts/build_espeak_fr.py Lexique383.tsv
+
+It needs the espeak-ng program. Not written:
+
+- words that differ in a way that a French speaker makes without a choice, and
+  that espeak-ng makes in every such word: the voicing of b in "absolu" or of
+  s in "tourisme", an open or closed e and o, a silent schwa;
+- the rows of ``sources/espeak_fr_reject.txt``;
+- rare words (below :data:`MIN_FREQUENCY`), except words read with the English
+  voice and verbs in -ent read with a nasal vowel.
+
+``sources/espeak_fr_extra.tsv`` adds words that Lexique lacks, in its phoneme code.
+"""
+import argparse
+import collections
+import csv
+import itertools
+import re
+import subprocess
+from pathlib import Path
+from typing import Dict, Iterable, List, Tuple
+
+ROOT = Path(__file__).resolve().parent.parent
+DATA = ROOT / "scriptconv_copyleft" / "phonemizers"
+SOURCES = ROOT / "sources"
+MIN_FREQUENCY = 0.35
+"""Occurrences per million words, films plus books."""
+
+SOUNDED_FINAL = frozenset({"fils", "est", "tout"})
+"""Words with a final that sounds in one reading, or that are most often another word."""
+SILENT_BY_HAND = {"pays": "pèhi", "arrière-pays": "arrière-pèhi", "mois": "moua"}
+"""Spellings that no rule of :func:`silent_finals` finds."""
+
+# The Lexique phoneme code in the IPA that espeak-ng writes, and in a broad form without vowel quality.
+IPA = {"a": "a", "i": "i", "y": "y", "u": "u", "o": "o", "O": "ɔ", "e": "e", "E": "ɛ", "°": "ə", "2": "ø",
+       "9": "œ", "3": "ə", "5": "ɛ̃", "1": "œ̃", "@": "ɑ̃", "§": "ɔ̃", "j": "j", "8": "y", "w": "w", "p": "p",
+       "b": "b", "t": "t", "d": "d", "k": "k", "g": "ɡ", "f": "f", "v": "v", "s": "s", "z": "z", "S": "ʃ",
+       "Z": "ʒ", "m": "m", "n": "n", "N": "ɲ", "l": "l", "R": "ʁ", "x": "ʁ", "G": "ŋ"}
+VOWELS = "aiyuoOeE°2931@5§"
+_IPA_VOWEL = "aiyuoɔeɛəøœɑ"
+
+
+def espeak(texts: List[str], lang: str = "fr") -> List[str]:
+    """The IPA that espeak-ng gives for each text, read alone."""
+    out: List[str] = []
+    for start in range(0, len(texts), 2000):
+        batch = texts[start:start + 2000]
+        printed = subprocess.run(["espeak-ng", "-q", "--ipa", "-v", lang, "--stdin"],
+                                 input="\n\n".join(t + "." for t in batch) + "\n",
+                                 capture_output=True, text=True, check=True).stdout
+        lines = [line.strip() for line in printed.split("\n") if line.strip()]
+        if len(lines) != len(batch):
+            lines = [subprocess.run(["espeak-ng", "-q", "--ipa", "-v", lang, t], capture_output=True, text=True,
+                                    check=True).stdout.strip().replace("\n", " ") for t in batch]
+        out += lines
+    return out
+
+
+def plain(ipa: str) -> str:
+    """*ipa* without stress, length, spaces and language tags, with one symbol per sound."""
+    ipa = re.sub(r"\((en|fr)\)|[ˈˌː\- ]", "", ipa)
+    ipa = ipa.replace("ɥ", "y").replace("nj", "ɲ").replace("ɲj", "ɲ").replace("ij", "j")
+    return re.sub(r"(.)\1", r"\1", ipa)
+
+
+def target(code: str) -> str:
+    """The plain IPA of a reading in the Lexique phoneme code."""
+    return plain("".join(IPA.get(c, c) for c in code))
+
+
+def broad(ipa: str) -> str:
+    """Plain *ipa* without the differences that make no error: vowel quality, schwa, brun and brin."""
+    for old, new in (("ɛ̃", "5"), ("œ̃", "5"), ("ɔ̃", "§"), ("ɑ̃", "@"), ("ɔ", "o"), ("ɛ", "e"), ("ø", "œ"),
+                     ("ə", ""), ("œ", "œ"), ("ɲ", "ni"), ("j", "i"), ("w", "u"), ("ɑ", "a")):
+        ipa = ipa.replace(old, new)
+    return re.sub(r"(.)\1", r"\1", ipa)
+
+
+def assimilated(ipa: str) -> str:
+    """Broad *ipa* with the voicing that a neighbour consonant sets written one way."""
+    ipa = re.sub(r"p(?=[stʃ])", "b", broad(ipa).replace("œ", ""))
+    return re.sub(r"z(?=[bdɡvmʒl])", "s", ipa)
+
+
+def _spellings(code: str, i: int) -> List[str]:
+    """The French spellings of the sound at *i* of *code*, the most regular first."""
+    c, before, after = code[i], code[i - 1:i], code[i + 1:i + 2]
+    last = not after
+    before_vowel, after_vowel = after != "" and after in VOWELS + "j8w", before != "" and before in VOWELS
+    front = after != "" and after in "iyeE59j°2"
+    labial = after != "" and after in "pbm"
+    e = "e" if last else ""
+    if c in "nmtdpbfv":
+        doubled = [c + c] if c in "nmt" and not (after_vowel and before in "5@§1") else []
+        return [s + e for s in [c] + doubled] + ([c + "es", c + "he"] if last and c != "f" else ["ffe"] if last else [])
+    table = {
+        "a": ["a", "â"],
+        "i": ["ï", "i"] if after_vowel else ["i", "y", "ie", "ï"] if last else ["i", "y", "ï"],
+        "y": ["u", "û"], "u": ["ou"], "O": ["o"], "8": ["u"], "S": ["ch" + e], "N": ["gn" + e], "G": ["nng", "ng"],
+        "o": ["o", "au", "eau", "ot"] if last else ["o", "au", "ô", "eau"],
+        "e": ["é", "er"] if last else ["é"],
+        "E": ["aie", "ê", "et", "ai"] if last else ["è", "ê", "ai"],
+        "°": ["e", "eu", "", "é"], "3": ["e", "eu", "", "é"], "2": ["eu", "œu", "e"], "9": ["eu", "œu", "e"],
+        "5": ["im", "ain"] if labial else ["in", "ain", "ein", "ym"], "1": ["un", "in"],
+        "@": ["am", "em"] if labial else ["an", "ant", "ent"] if last else ["an", "en"],
+        "§": ["om"] if labial else ["on"],
+        "j": ["ille", "il", "ye", "y", "ï", "lle", "hille", "llye"] if last else ["y", "i", "ill", "ï"],
+        "w": ["OI", "ou", "w"] if after == "a" else ["ou", "w"],
+        "k": ["que"] if last else ["qu", "k"] if front else ["c", "k", "qu"],
+        "g": ["gue"] if last else ["gu", "g"] if front else ["g"],
+        "s": ["sse", "ce", "s"] if last else (["ss", "c"] if front else ["ss", "ç"]) if after_vowel and before_vowel
+        else ["s"],
+        "z": ["ze", "se"] if last else ["z", "s"], "Z": ["ge"] if last else ["j", "g"],
+        "R": ["r", "re", "rre"] if last else ["r", "rr"], "l": ["le", "lle"] if last else ["l", "ll"]}
+    return table.get(c) or table["R"]
+
+
+def candidates(code: str, limit: int = 400) -> List[str]:
+    """Spellings of *code* to try, the most regular first."""
+    sounds = [_spellings(code, i) for i in range(len(code))]
+    picks = itertools.islice(itertools.product(*(range(len(s)) for s in sounds)), 200_000)
+    found: Dict[str, None] = {}
+    for pick in sorted(picks, key=sum)[:limit]:
+        text, skip = "", False
+        for i, k in enumerate(pick):
+            if skip:
+                skip = False
+            elif sounds[i][k] == "OI":  # "oi" writes [wa], two sounds
+                text, skip = text + "oi", True
+            else:
+                text += sounds[i][k]
+        found[text] = None
+    return list(found)
+
+
+def respellings(readings: Dict[str, str], given: Dict[str, str], rounds: int = 80) -> Dict[str, str]:
+    """A spelling for each word of *readings* that espeak-ng reads as its Lexique code, where one exists.
+
+    *given* holds the spellings to try alone.
+    """
+    options = {word: [given[word]] if word in given else candidates(code) for word, code in readings.items()}
+    exact = {word: target(code) for word, code in readings.items()}
+    best: Dict[str, Tuple[int, str]] = {}
+    for n in range(rounds):
+        todo = [w for w in readings if best.get(w, (9, ""))[0] and n < len(options[w])]
+        for word, ipa in zip(todo, espeak([options[w][n] for w in todo])):
+            if "(en)" in ipa:
+                continue
+            read = plain(ipa)
+            miss = 0 if read == exact[word] else 1 if broad(read) == broad(exact[word]) else 9
+            if miss < best.get(word, (9, ""))[0]:
+                best[word] = (miss, options[word][n])
+    return {word: spelling for word, (_, spelling) in best.items()}
+
+
+def lexique(path: Path) -> Dict[str, dict]:
+    """Per word of Lexique: its frequency, its readings by frequency and its word classes."""
+    words: Dict[str, dict] = collections.defaultdict(
+        lambda: {"freq": 0.0, "codes": collections.Counter(), "classes": set(), "rows": []})
+    with path.open(encoding="utf-8") as rows:
+        for row in csv.DictReader(rows, delimiter="\t", quoting=csv.QUOTE_NONE):
+            entry, freq = words[row["ortho"]], float(row["freqfilms2"]) + float(row["freqlivres"])
+            entry["freq"] += freq
+            entry["codes"][row["phon"]] += freq + 1e-6
+            entry["classes"].add(row["cgram"])
+            entry["rows"].append((row["cgram"], row["nombre"]))
+    return words
+
+
+def no_link(word: str, spelling: str) -> str:
+    """*spelling*, with an h where *word* takes no elision and no liaison: English loans in h and w, and "huit"."""
+    aspirated = word[0] == "w" or word.startswith("huit") or (word[0] == "h" and not re.match(
+        r"h(yp|él|om[éo]|al[ot]|ét|or[lo]|ist|um|ar(mon|pa)|ab|éb|er[bm])", word))
+    return "h" + spelling if aspirated and spelling[0] not in "h" and spelling[0] in "aâeéèêiïoôuûyœ" else spelling
+
+
+def read_extra() -> Tuple[Dict[str, str], Dict[str, str]]:
+    """The readings of ``sources/espeak_fr_extra.tsv``, and the spellings that it gives itself."""
+    lines = (SOURCES / "espeak_fr_extra.tsv").read_text(encoding="utf-8").splitlines()
+    rows = [line.split("\t") for line in lines if line and not line.startswith("#")]
+    return {row[0]: row[1] for row in rows}, {row[0]: row[2] for row in rows if len(row) > 2}
+
+
+def read_reject() -> set:
+    """The words of ``sources/espeak_fr_reject.txt``."""
+    lines = (SOURCES / "espeak_fr_reject.txt").read_text(encoding="utf-8").splitlines()
+    return {word for line in lines if not line.startswith("#") for word in line.split()}
+
+
+def misread(words: Dict[str, dict]) -> Dict[str, str]:
+    """The words that espeak-ng reads unlike every Lexique reading, with the most frequent reading."""
+    forms = [w for w in words if len(w) > 1 and not w.endswith("'")]
+    found = {}
+    for word, ipa in zip(forms, espeak(forms)):
+        entry = words[word]
+        english = "(en)" in ipa
+        if not english and assimilated(plain(ipa)) in {assimilated(target(c)) for c in entry["codes"]}:
+            continue
+        silent_verb = word.endswith("ent") and entry["classes"] <= {"VER", "AUX"}
+        if english or silent_verb or entry["freq"] >= MIN_FREQUENCY:
+            found[word] = entry["codes"].most_common(1)[0][0]
+    return found
+
+
+def silent_finals(words: Dict[str, dict], spelled: Dict[str, str]) -> Dict[str, Tuple[str, str]]:
+    """Nouns and adjectives whose silent final espeak-ng links, spelled without the final.
+
+    French links no singular noun to the word after it (Delattre 1947, liaison
+    interdite), and no adjective to "et", "ou" or a verb. A plural noun links to an adjective in careful
+    speech, and not to "et" or "ou". The kinds are N, a singular noun; A, any other singular; P, a plural.
+    *spelled* holds the
+    respellings of the words that espeak-ng misreads.
+    """
+    out: Dict[str, Tuple[str, str]] = {}
+    pool = [w for w, e in words.items() if e["freq"] >= 1 and w[-1:] in "sxztdpr" and len(w) > 2 and " " not in w
+            and {c for c, _ in e["rows"]} & {"NOM", "ADJ"}]
+    pool = [w for w in pool if w not in SOUNDED_FINAL]
+    texts = [spelled.get(w, w) for w in pool]
+    linked = espeak([f"{t} énorme" for t in texts])
+    alone = espeak(texts)
+    hits = []
+    for word, together, single in zip(pool, linked, alone):
+        a, b = plain(together), plain(single)
+        if a.endswith("enɔʁm") and a[:-5] != b and a[:-6] == b and "(en)" not in together:
+            hits.append((word, b))
+    kinds: Dict[str, str] = {}
+    trials: List[Tuple[str, str, str]] = []
+    for word, reading in hits:
+        rows = words[word]["rows"]
+        plural = (all(n == "p" for c, n in rows if c in ("NOM", "ADJ"))
+                  and all(c in ("NOM", "ADJ", "VER") for c, _ in rows))
+        # A word that is also an adjective, an adverb or a determiner links before a noun: "un petit ami".
+        kinds[word] = "P" if plural else "N" if all(c in ("NOM", "VER", "ONO") for c, _ in rows) else "A"
+        stem = spelled.get(word, word)[:-1]
+        tries = [SILENT_BY_HAND[word]] if word in SILENT_BY_HAND else [
+            stem, stem[:-1], stem + "e", stem.replace("ay", "èh"), stem.replace("oi", "oua"), stem[:-1] + "e",
+            re.sub("er$", "é", stem), stem[:-1] + "t"]
+        trials += [(word, reading, t) for t in dict.fromkeys(tries) if len(t) > 1 and t not in spelled]
+    best: Dict[str, Tuple[bool, str]] = {}
+    for (word, reading, spelling), single, together in zip(
+            trials, espeak([t for _, _, t in trials]), espeak([f"beau {t} énorme" for _, _, t in trials])):
+        if broad(plain(single)) == broad(reading) and broad(plain(together)) == broad("bo" + reading + "enɔʁm"):
+            inexact = not (plain(single) == reading and "ˈ" in together.split()[1])
+            if word not in best or (best[word][0] and not inexact):
+                best[word] = (inexact, spelling)
+    for word, (_, spelling) in best.items():
+        out[word] = (kinds[word], spelling)
+    return out
+
+
+def write(path: Path, header: Iterable[str], rows: Iterable[Tuple[str, ...]]) -> None:
+    """Write a TSV file with comment lines at its top."""
+    lines = [f"# {line}" for line in header] + ["\t".join(row) for row in rows]
+    path.write_text("\n".join(lines) + "\n", encoding="utf-8")
+
+
+def main() -> None:
+    """Build both tables."""
+    parser = argparse.ArgumentParser(description=__doc__.split("\n")[0])
+    parser.add_argument("lexique", type=Path, help="Lexique383.tsv")
+    words = lexique(parser.parse_args().lexique)
+    (extra, given), reject = read_extra(), read_reject()
+    codes = {w: c for w, c in misread(words).items() if w not in reject and w not in extra}
+    codes.update(extra)
+    plain_spelled = respellings(codes, given)
+    spelled = {w: no_link(w.lower(), s) for w, s in plain_spelled.items()}
+    for word, ipa in zip(spelled, espeak(list(spelled.values()))):
+        if "(en)" in ipa:  # the h can bring the English voice back
+            spelled[word] = plain_spelled[word]
+    missing = sorted(set(codes) - set(spelled))
+    credit = ("Built by scripts/build_espeak_fr.py. Do not edit.",
+              "Readings from Lexique 3.83 (New, Pallier, Ferrand, Matos), CC BY-SA 4.0, http://www.lexique.org;",
+              "changed: respelled for espeak-ng, with the rows of sources/espeak_fr_extra.tsv added.")
+    write(DATA / "espeak_fr_words.tsv", credit, sorted(spelled.items()))
+    silent = silent_finals(words, spelled)
+    write(DATA / "espeak_fr_silent.tsv", credit, sorted((w, k, s) for w, (k, s) in silent.items()))
+    print(f"{len(spelled)} respellings, {len(silent)} silent finals, {len(missing)} without a spelling")
+    print("no spelling:", ", ".join(w for w in missing if words.get(w, {"freq": 9})["freq"] >= 1))
+
+
+if __name__ == "__main__":
+    main()

@@ -1,0 +1,251 @@
+# Words that Lexique 3.83 lacks, or gives in a form that this package does not use.
+# word<TAB>reading in the Lexique phoneme code. A word with a capital is matched with the capital only.
+# A third column gives the spelling itself, where the search of the build finds none. The build checks it too.
+# loans and brands
+smartphones	smaRtfOn
+wifi	wifi
+bluetooth	blutus
+email	imEl
+emails	imEl
+e-mail	imEl
+e-mails	imEl
+mail	mEl
+mails	mEl
+streaming	stRimiG
+playlist	plElist
+spotify	spotifaj	spautifaille
+deezer	dizER
+google	gugOl
+googler	gugle
+apple	apOl
+amazon	amazOn
+windows	windoz
+weekend	wikEnd
+weekends	wikEnd
+feedback	fidbak
+deadline	dEdlajn
+brainstorming	bREnstORmiG
+coworking	kowORkiG
+coaching	kotSiG
+startup	staRt9p
+startups	staRt9p
+start-up	staRt9p
+burn-out	b9Rnawt
+open-space	OpEnspEs
+timer	tajm9R
+timers	tajm9R
+reset	RizEt
+boost	bust
+booster	bust9R
+boosters	bust9R
+dashboard	daSbORd
+login	lOgin
+password	paswORd
+website	wEbsajt
+backup	bak9p
+update	9pdEt
+cloud	klawd
+cluster	kl9st9R
+clusters	kl9st9R
+gamer	gEm9R
+gamers	gEm9R
+gaming	gEmiG
+e-sport	ispOR
+joystick	dZOjstik
+snowboard	snobORd
+sneakers	snik9Rs
+smoothie	smuzi
+smoothies	smuzi
+milkshake	milkSEk
+milkshakes	milkSEk
+cheesecake	tSizkEk
+crumble	kR9mb9l
+brownie	bRawni
+brownies	bRawni
+burger	b9Rg9R
+burgers	b9Rg9R
+burrito	buRito
+burritos	buRito
+gnocchi	Noki
+gnocchis	Noki
+quinoa	kinoa
+tacos	takos
+kiwi	kiwi
+kiwis	kiwi
+sweat	swit
+sweats	swit
+sweat-shirt	switS9Rt
+legging	lEgiG
+leggings	lEgiG
+make-up	mEk9p
+lockdown	lOkdawn
+tracking	tRakiG
+low-cost	lokOst
+duty-free	djutifRi
+take-away	tEkawE
+check-in	tSEkin
+booking	bukiG
+boarding	bORdiG
+hub	9b
+bot	bOt
+bots	bOt
+chatbot	tSatbOt
+chatbots	tSatbOt
+challenge	SalEndZ
+challenges	SalEndZ
+manager	manadZ9R
+managers	manadZ9R
+designer	dizajn9R
+designers	dizajn9R
+sniper	snajp9R
+snipers	snajp9R
+loser	luz9R
+losers	luz9R
+corners	kORn9R
+driver	dRajv9R
+drivers	dRajv9R
+supporters	sypORtER
+ok	oke
+okay	okE
+leader	lid9R
+jean	dZin
+jeans	dZin
+barbecue	baRb°kju
+barbecues	baRb°kju
+muffin	m9fin
+muffins	m9fin
+patio	patjo
+patios	patjo
+geyser	ZezER
+geysers	ZezER
+led	lEd
+leds	lEd
+LED	lEd
+hashtag	aStag
+hashtags	aStag
+liker	lajke
+like	lajk
+likes	lajk
+post-it	pOstit
+magnum	magnOm	maguenome
+magnat	magna	maguena
+magnats	magna	maguena
+gnostique	gnOstik
+gnostiques	gnOstik
+derechef	d2RESEf	deurechèfe
+gringo	gRingo	grinngo
+bingo	bingo	binngo
+chihuahua	Siwawa
+chihuahuas	Siwawa
+wagnérien	vagneRj5
+orang-outan	oR@ut@
+orang-outang	oR@ut@
+boogie-woogie	bugiwugi
+enneigé	@neZe	annhéjé
+enneigée	@neZe	annhéjé
+enneigés	@neZe	annhéjé
+enneigées	@neZe	annhéjé
+ennoblir	@nobliR
+ennobli	@nobli
+enhardi	@aRdi
+enhardir	@aRdiR
+enhardit	@aRdi
+playboy	plEbOj
+schtroumpf	StRumf
+schtroumpfs	StRumf
+strudel	StRudEl
+steward	stiwaRd
+stewards	stiwaRd
+scotch	skOtS
+spot	spOt	sspote
+spots	spOt	sspote
+frisbee	fRizbi
+outsider	awtsajd9R
+outsiders	awtsajd9R
+country	kOntRi	cauntri
+prognathe	pRognat
+hollywoodien	Oliwudj5
+hollywoodienne	OliwudjEn
+hollywoodiens	Oliwudj5
+eye-liner	ajlajn9R
+pipeline	piplin
+pipelines	piplin
+toundra	tundRa
+polyester	poljEstER
+polyéthylène	poljetilEn
+sex-shop	sEkSOp
+ping-pong	piGpOg	pinng-pogue
+chewing-gum	SwingOm	chouinngomme
+chewing-gums	SwingOm	chouinngomme
+living-room	livingRum	livinngroume
+camping-car	k@piGkaR	campinng-car
+camping-cars	k@piGkaR	campinng-car
+camping-gaz	k@piGgaz
+rocking-chair	ROkiGSER	rokinng-chèr
+cow-boy	kobOj
+cow-boys	kobOj
+boy-scout	bOjskut
+boy-scouts	bOjskut
+talkie-walkie	tOkiwOki
+talkies-walkies	tOkiwOki
+svp	silvuplE
+# the t of vingt is silent from 82 to 99 (Grevisse and Goosse, Le bon usage, on the numerals)
+quatre-vingt-deux	katR°v5d2
+quatre-vingt-trois	katR°v5tRwa
+quatre-vingt-quatre	katR°v5katR
+quatre-vingt-cinq	katR°v5s5k
+quatre-vingt-six	katR°v5sis
+quatre-vingt-sept	katR°v5sEt
+quatre-vingt-huit	katR°v58it
+quatre-vingt-neuf	katR°v5n9f
+quatre-vingt-onze	katR°v5§z
+# first names and places
+Nancy	n@si
+Annecy	an°si
+Tourcoing	tuRkw5
+Mathis	matis
+Reims	R5s
+Metz	mEs
+Auxerre	osER
+Bruxelles	bRysEl
+bruxellois	bRyselwa
+Rouen	Rw@
+Quimper	k5pER
+Rodez	RodEz
+Agen	aZ5
+Lens	l@s
+Douai	dwE
+Bayonne	bajOn
+Marrakech	maRakES
+Zurich	zyRik
+Vancouver	v@kuvER
+Washington	waSintOn	ouâchinnetone
+Sherbrooke	SERbRuk
+New York	nujORk
+Los Angeles	lOsandZElEs
+Achille	aSil
+Priscilla	pRisila
+Dylan	dilan
+Steve	stiv
+Kevin	kevin
+Uber	ybER
+James	dZEms
+Jack	dZak
+Jenny	dZEni
+Nicolas	nikola
+Thomas	toma
+Lucas	lyka
+Mathias	matjas
+Matthias	matjas
+Elias	eljas
+Tobias	tobjas
+live	lajv
+lives	lajv
+fun	f9n
+Champs-Élysées	S@zelize	champ-zélisé
+champs-élysées	S@zelize	champ-zélisé
+Exupéry	EgzypeRi	ègzupéri
+Hyacinthe	jas5t	yassinte
+porc-épic	pORkepik	porquépic
+porcs-épics	pORkepik	porquépic
+à jeun	aZ1	ajunt

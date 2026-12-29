@@ -8,9 +8,10 @@ dynamic = ["version"]
 description = "scriptconv phonemizer backends whose code or dependencies are copyleft (GPL, LGPL, AGPL)"
 readme = "README.md"
 requires-python = ">=3.11"
-license = "Apache-2.0 AND GPL-3.0-only AND GPL-3.0-or-later AND CC-BY-4.0 AND MIT"
+license = "Apache-2.0 AND GPL-3.0-only AND GPL-3.0-or-later AND CC-BY-4.0 AND CC-BY-SA-4.0 AND MIT"
 license-files = [
     "LICENSE",
+    "scriptconv_copyleft/phonemizers/espeak_fr_LICENSE.md",
     "scriptconv_copyleft/phonemizers/_vendored/kog2p/LICENSE.md",
     "scriptconv_copyleft/phonemizers/_vendored/kog2p/COPYING",
     "scriptconv_copyleft/phonemizers/_vendored/reginute/COPYING",
@@ -66,7 +67,7 @@ include = ["scriptconv_copyleft*"]
 version = {attr = "scriptconv_copyleft.version.__version__"}
 
 [tool.setuptools.package-data]
-"scriptconv_copyleft.phonemizers" = ["espeak_es_419.json"]
+"scriptconv_copyleft.phonemizers" = ["espeak_es_419.json", "espeak_fr_words.tsv", "espeak_fr_silent.tsv", "espeak_fr_LICENSE.md"]
 "scriptconv_copyleft.phonemizers._vendored.kog2p" = ["rulebook.txt", "LICENSE.md", "COPYING"]
 "scriptconv_copyleft.phonemizers._vendored" = ["reginute/*"]
 "scriptconv_copyleft.phonemizers._vendored.pawp" = ["LICENSE", "NOTICE", "MODEL_LICENSE.md", "data/*"]

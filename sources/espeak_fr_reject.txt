@@ -1,0 +1,17 @@
+# Lexique rows that this package does not take: another reading is as good, the row is a name or a
+# foreign word in common text, or the reading depends on the sentence.
+to sers hum man moeurs min house dam los mas ace mons ide ers api kan gut sub pat plum gon dom in do state gail raz dm hiv
+petits-enfants pensum exempts exempté lords tender squatter millet boston khan khans marc docker chaman shaman
+homosexuel homosexuels homosexuelle homosexuelles homosexualité hétérosexuel hétérosexuels hétérosexuelle hétérosexuelles hétérosexualité bisexuel bisexuels
+cacahuète cacahuètes aztèque aztèques to celer zoner setter putter cens ave chi reps let not tell new line all light must
+back about tune party made roy mary william williams walter bush city game york berthe book self
+celer reis levers casher repens crois boulder bitter hetman wallace enter carry bill cherry french british green pink cold clean please off kan
+pathos hall- dispersons versons traversons semailles banyuls retraversons ottoman mauser mausers house roller rollers dry king skin skins quick poly stout
+absolument non-être
+# Rows of Lexique that are wrong or out of date.
+habilles sas
+# "jet d'eau" is [ʒɛ], the plane is [dʒɛt]: espeak_fr.py reads the words around.
+jet jets
+# Verbs in -er that are also an English noun: espeak_fr.py reads the words around.
+corner scanner boxer sprinter
+airbag airbags jackpot jackpots bretzel bretzels

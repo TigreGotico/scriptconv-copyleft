@@ -1,0 +1,250 @@
+"""French spelled the way espeak-ng reads it right.
+
+espeak-ng reads some French words with its English voice ("dos", "rythme"),
+some with a wrong rule ("huitième"), and it makes some liaisons that French
+forbids and drops some that French demands. Each function here changes the
+spelling and never the words, and espeak-ng gives the reading. So the phonemes
+stay in the inventory that espeak-ng voices were trained on, and the espyak
+port reads the same text.
+
+- :data:`espeak_fr_words.tsv` holds the words that are always misread, and
+  ``espeak_fr_silent.tsv`` the singular nouns that espeak-ng links by mistake.
+  ``scripts/build_espeak_fr.py`` builds both from Lexique 3.83 (CC BY-SA 4.0).
+- The rules below read the words around: homographs and liaison. The liaison
+  classes are those of Delattre, "La liaison en français, tendances et
+  classification", The French Review 21 (1947): obligatoire, facultative and
+  interdite. A liaison that is facultative is left as espeak-ng reads it.
+"""
+import functools
+import re
+from importlib import resources
+from typing import Callable, Dict, List, Tuple, Union
+
+_WORD = r"[^\W\d_]+"
+_VOWEL = r"(?=[aâàäeéèêëiîïoôöuûùüyœæh])"
+# The words that take no liaison though they start with a vowel sound, and every h that is not in _MUTE_H.
+_MUTE_H = (r"(?:hab[ei]\w*|haleines?|harmoni\w*|hebdo\w*|hectares?|hélic\w*|herb\w*|hérit\w*|hésit\w*|heur\w+|"
+           r"hirondelles?|histo\w+|hiver\w*|hommages?|hommes?|honnêt\w*|honneurs?|honor\w*|hôpita\w*|horaires?|"
+           r"horizon\w*|horlog\w*|horr\w+|hôt\w+|huiles?|huîtres?|huma\w+|humeurs?|humid\w*|humour|hymnes?)\b")
+_NO_LINK = (r"(?!(?:et|ou|où|oui|onz\w+|un|une|à|au|aux|en|est|a|ont|avait|était|égal\w*|"
+            r"yaourts?|yachts?|yoga|yens?|ouistitis?|ululement)\b)")
+_LINK_WORD = "(?=" + _MUTE_H + r"|" + _NO_LINK + r"[aâàäeéèêëiîïoôöuûùüœæ]\w)"
+_VERB_OR_LINK_WORD = (r"(?=\s+(?:et|ou|est|était|a|avait|aura|sera|ont|étaient|avaient|sont|à|au|aux|en|aussi|"
+                      r"arrive|arrivait|arrivera|avec)\b)")
+_AFTER_PLURAL = r"(?=\s+(?:et|ou|ont|avaient|auront|auraient|étaient|à|au|aux|en|avec|aussi)\b)"
+_SINGULAR = (r"\b(?:un|le|du|au|ce|mon|ton|son|notre|votre|leur|chaque|aucun|quel|même|premier|dernier|"
+             r"prochain|petit|grand|gros|autre|seul|bon|beau|nouveau|vieux|la|une|cette|ma|ta|sa)\s+")
+# The nouns that a number counts. In speech none of them links: "deux heures et demie", "trois ans après".
+_UNIT = (r"(?:heures|minutes|secondes|jours|semaines|ans|années|euros|dollars|francs|centimes|mètres|kilomètres|"
+         r"centimètres|millimètres|grammes|kilos|kilogrammes|litres|degrés|pour cents|personnes|fois)")
+_NUMBER_WORD = (r"(?:zéro|une?|deux|trois|quatre|cinq|six|sept|huit|neuf|dix|onze|douze|treize|quatorze|quinze|"
+                r"seize|vingts?|trente|quarante|cinquante|soixante|cents?|mille)")
+# The verb forms in -ent that are also a noun or an adjective in [ɑ̃].
+_VERB_OR_ADJECTIVE = (r"(président|content|excellent|couvent|violent|parent|équivalent|ferment|négligent|émergent|"
+                      r"affluent|somnolent|influent|expédient|résident|confluent|divergent|convergent|coïncident)")
+_CLITICS = r"(?:(?:ne|se|me|te|le|la|les|nous|vous|lui|leur|y|en)\s+|[nsmtl]['’]\s*(?:(?:y|en)\s+)?)+"
+# The words of the thread sense of "fils": "les fils électriques", "des fils de fer".
+_THREADS = (r"(?=\s+(?:électri\w*|conducteurs?|barbelés?|téléphoniques?|dentaires?|métalliques?|dénudés?|"
+            r"d['’](?:acier|or|argent|araignée|alimentation)|"
+            r"de\s+(?:fer|soie|laine|coton|cuivre|nylon|lin|pêche|couleur|trame|chaîne)|du\s+téléphone)\b)")
+_EAST_BEFORE = r"(?:\b(?:de|à|vers|dans|depuis|pour|par|jusqu['’]à|plein|côté)\s+)"
+
+
+_AFTER_VERB = "".join(rf"(?<!\b{w} )" for w in (
+    "est", "sont", "était", "sera", "serait", "être", "fait", "faisait", "sent", "sentait", "tient", "semble", "trop",
+    "assez", "pour de", "ah", "à quoi"))
+# The words after "bon" and "plein" that do not make one group with them.
+_NOT_AFTER_ADJECTIVE = (r"(?!(?:ici|aujourd|avec|alors|aussi|après\b(?!-)|avant|il|ils|elles?|on|arriv\w+|entre|afin|"
+                        r"ailleurs|encore|enfin|hier|en)\b)")
+
+
+def _keep_case(pattern: str) -> "re.Pattern[str]":
+    return re.compile(pattern, re.IGNORECASE)
+
+
+def _drop_ent(match: "re.Match[str]") -> str:
+    """The text before the verb, and the verb with a mute e for its -ent."""
+    return match.group(1) + match.group(2)[:-3] + "e"
+
+
+# Each rule is a pattern and its replacement. They run in this order, before the word table.
+_CONTEXT_RULES: Tuple[Tuple["re.Pattern[str]", Union[str, Callable]], ...] = (
+    # "allez-y": espeak-ng spells a final y as the letter name, i grec.
+    (_keep_case(r"\b(\w+[^\W\d_])-y\b(?<![tT]-y)(?<=[sSzZ]-y)"), r"\1-zy"),
+    # Liaison obligatoire of the set phrase "comment allez-vous", the only one that "comment" makes.
+    (_keep_case(r"\b(comment)\s+(all(?:ez|iez|ons|ait))(?=[\s-]+(?:vous|nous|il))"), r"\1 t\2"),
+    # Liaison obligatoire of a numeral with its noun: "cent ans". "pour cent" and "cent un" make none.
+    (_keep_case(r"(?<!pour )(?<!pour\u00a0)\b(cent)\s+" + _LINK_WORD), r"\1 t"),
+    # "neuf" sounds [nœv] before "heures" and "ans" only, and espeak-ng knows it from the plural spelling only.
+    (_keep_case(r"\bdix-neuf\s+(heure|an)(?:s?(?=\s+" + _VOWEL + r")|\b)"), r"diz-nœuve \1"),
+    (_keep_case(r"(?<!quatre-)\bvingt-neuf\s+(heure|an)(?:s?(?=\s+" + _VOWEL + r")|\b)"), r"vinte-nœuve \1"),
+    (_keep_case(r"\bneuf\s+(heure|an)(?:s?(?=\s+" + _VOWEL + r")|\b)"), r"nœuve \1"),
+    # A counted unit links to nothing in speech: "deux heures et demie", "cinq euros à payer".
+    (_keep_case(r"\b(" + _NUMBER_WORD + r"\s+" + _UNIT[:-1] + r"))(?=\s+" + _VOWEL + ")"), lambda m: m.group(1)[:-1]),
+    # "bon" and the adjectives in a nasal vowel lose it when they link: "bon ami" sounds as "bonne amie"
+    # (Fouché, Traité de prononciation française, 1959). After a verb "bon" links to nothing.
+    (_keep_case(_AFTER_VERB + r"\b(bon)\s+" + _LINK_WORD + _NOT_AFTER_ADJECTIVE), r"\1ne "),
+    (_keep_case(r"\bbon(?=\s+" + _VOWEL + ")"), "bond"),
+    (_keep_case(r"\b((?:un|le|mon|ton|son|ce|en|de|du|au|notre|votre|leur|quel|premier|bon)\s+)"
+                r"(ancien|certain|plein|prochain|vilain|lointain|vain|humain)\s+" + _LINK_WORD + _NOT_AFTER_ADJECTIVE),
+     lambda m: m.group(1) + m.group(2) + ("ne " if m.group(2).lower().endswith("ien") else "e ")),
+    (_keep_case(r"\b(proch|cert|vil|loint)ain" + _VERB_OR_LINK_WORD), r"\1in"),
+    (_keep_case(r"\bplein" + _VERB_OR_LINK_WORD), "plin"),
+    (_keep_case(r"\b(moyen)([\s-]+)(âge|orient)\b"), r"\1ne\2\3"),
+    # "en fait" and "au fait" sound their t, and the verb "il en fait" does not.
+    (_keep_case(r"(?<!\bil )(?<!elle )(?<!\bon )(?<!\bqui )(?<!\bça )(?<!cela )(?<!\btu )(?<!\bne )(?<!tout )\b(en)\s+fait"
+                r"(?=\s*(?:$|[,;:.!?…])|\s+(?:je|tu|il|elle|on|nous|vous|ils|elles|ce|c['’]|j['’]|ça)(?:\b|(?<=['’])))"), r"\1 fète"),
+    (_keep_case(r"((?:^|[.!?…])\s*au)\s+fait\b(?=\s*[,;:.!?…]|\s+(?:tu|vous|je|il|elle|on|j['’]|c['’]|où|que|qu['’]))"), r"\1 fète"),
+    (_keep_case(r"^(\s*|.*[.!?,;:]\s*)chut\b"), r"\1chute"),
+    # pressent: "il pressent" is pressentir, "ils pressent" is presser.
+    (_keep_case(r"\b((?:il|elle|on|qui)\s+(?:(?:ne|le|la|les|nous|vous|se)\s+|l['’])?)pressent\b"), r"\1préssan"),
+    # "vingt" links to its noun ("vingt ans") and in "vingt et un", and to no other word after it.
+    (_keep_case(r"\bvingt(?=\s+(?:à|au|aux|en|est|était|ou|avec|après|avant|environ|et(?!\s+(?:un|onz)))\b)"), "vint"),
+    # "léger" opens and links before its noun: [leʒɛʁ].
+    (_keep_case(r"\b((?:un|le|ce|mon|ton|son|en|de|du|au|très|plus|si)\s+)léger\s+" + _LINK_WORD), r"\1légèr "),
+    # A noun or a pronoun makes no liaison with the verb: "le premier est arrivé".
+    (_keep_case(r"\b(premi|derni)er" + _VERB_OR_LINK_WORD), r"\1é"),
+    # Liaison interdite after a pronoun that follows its verb: "ont-ils un chien".
+    (_keep_case(r"(-(?:t-)?(?:il|elle))s(?=\s+\w)"), r"\1"),
+    # A word in -ent after a pronoun, or in the singular after a plural noun, is a verb with a mute ending:
+    # "elles nous content", "les clients affluent". espeak-ng sees the verb only next to ils and elles.
+    (_keep_case(r"\b((?:ils|elles)\s+" + _CLITICS + ")" + _VERB_OR_ADJECTIVE + r"\b"), _drop_ent),
+    (_keep_case(r"\b((?:les|des|ces|mes|tes|ses|nos|vos|leurs)\s+[^\W\d_]+[sx]\s+(?:(?:se|ne|y|en)\s+)?)"
+                + _VERB_OR_ADJECTIVE + r"\b"), _drop_ent),
+    # The adjectives of that list which espeak-ng reads as a verb everywhere.
+    (_keep_case(r"(?<!ils )(?<!elles )\b(néglig|émerg)ent\b"), r"\1eant"),
+    (_keep_case(r"(?<!ils )(?<!elles )\b(coïncid)ent\b"), r"\1ant"),
+    # est, the point of the compass: [ɛst].
+    (_keep_case(r"(" + _EAST_BEFORE + r"l['’])est\b(?!-ce)"), r"\1este"),
+    (re.compile(r"(?<=\w[ ])([lL]['’])Est\b"), r"\1este"),
+    (_keep_case(r"(\b(?:ouest|nord|sud)\s+(?:et|ou|comme)\s+l['’])est\b"), r"\1este"),
+    (_keep_case(r"^(\s*l['’])est(?=\s+(?:de|du|des|et)\b)"), r"\1este"),
+    (_keep_case(r"\b((?:côte|rive|façade|aile|banlieue|zone|région)\s+)est\b(?=\s*(?:$|[.,;:!?]|d(?:e|u|es)\b))"), r"\1este"),
+    (re.compile(r"(?<=\w)-Est\b"), "-este"),
+    # os: [ɔs] in the singular, [o] in the plural.
+    (_keep_case(r"\b((?:des|les|mes|tes|ses|nos|vos|leurs|ces|aux|deux|trois|quelques|aux|vieux|gros|petits)\s+)os\b"),
+     r"\1eaux"),
+    # fils, the sons: after a possessive or a number, or with "de" and no word of thread after it. Else threads.
+    (_keep_case(r"\b((?:mes|tes|ses|nos|vos|leurs|deux|trois|quatre)\s+)fils\b(?!" + _THREADS[3:-1] + r")"), r"\1fisse"),
+    (_keep_case(r"\b((?:les|ces|aux)\s+)fils(?!" + _THREADS[3:-1] + r")(?=\s+(?:d(?:e|u|es)\b|d['’]|et\s+(?:les\s+)?filles))"),
+     r"\1fisse"),
+    # plus: the s sounds for more, at the end of a group or between two numbers.
+    (_keep_case(r"\b(" + _NUMBER_WORD + r"\s+)plus(?=\s+" + _NUMBER_WORD + r"\b)"), r"\1plusse"),
+    (_keep_case(r"^(\s*)plus(?=\s+(?!une?\b)" + _NUMBER_WORD + r"\b)"), r"\1plusse"),
+    (_keep_case(r"\b((?:en|au|de|le)\s+)plus(?=\s*(?:$|[.,;:!?…)»\"]))"), r"\1plusse"),
+    (_keep_case(r"(?<!plus )\b((?:en|au|le)\s+)plus(?=\s+d(?:e\b|es\b|u\b|['’]))"), r"\1plusse"),
+    # vis: a screw, or a form of vivre and voir.
+    (_keep_case(r"(?<!je )(?<!tu )\b((?:une|des|les|ces|cette|de)\s+)vis\b(?!-)"), r"\1visse"),
+    # fier: the verb, or the adjective.
+    (_keep_case(r"\b((?:se|me|te|y|s['’]y|m['’]y|t['’]y|nous|vous)\s+)fier\b"), r"\1fié"),
+    # jet: a spray or a throw is [ʒɛ], as espeak-ng reads it, and the plane is [dʒɛt].
+    (_keep_case(r"\bjets?\b(?!\s+d(?:e\b|['’]|es\b|u\b))(?=\s+(?:privés?|suprasoniques?|commercia\w+|militaires?|lags?)\b)"),
+     "djète"),
+    (_keep_case(r"\b((?:un|le|du|au|ce|mon|ton|son)\s+(?:scann|corn|box))er\b"), r"\1èr"),
+    # A supporter, a reporter: nouns in [ɛʁ]. "le supporter" is most often the verb with its pronoun.
+    (_keep_case(r"\b((?:un|du|au|ce|mon|ton|son|chaque|jeune|grand|ancien|fidèle)\s+(?:support|report))er\b"), r"\1èr"),
+    (_keep_case(r"((?:^|[.!?;:]|\bque|\bet)\s*le\s+(?:support|report))er\b"), r"\1èr"),
+    (_keep_case(r"\b(le\s+report)er(?=\s+(?:a|est|et|était|avait|de|du)\b)"), r"\1èr"),
+)
+
+_TOKEN_TEXT = _WORD + r"(?:-" + _WORD + ")*"
+_TOKEN = re.compile(_WORD + r"(?:[-'’]" + _WORD + r")*")
+_PART = re.compile(_WORD)
+
+
+def _read_table(name: str) -> List[List[str]]:
+    text = resources.files(__package__).joinpath(name).read_text(encoding="utf-8")
+    return [line.split("\t") for line in text.splitlines() if line and not line.startswith("#")]
+
+
+@functools.lru_cache(maxsize=None)
+def _words() -> Dict[str, str]:
+    """The respelling of each word that espeak-ng always misreads."""
+    return {word: spelling for word, spelling in _read_table("espeak_fr_words.tsv")}
+
+
+@functools.lru_cache(maxsize=None)
+def _phrases() -> "re.Pattern[str]":
+    """The entries of :func:`_words` with a space in them, longest first."""
+    phrases = sorted((w for w in _words() if " " in w), key=len, reverse=True)
+    return re.compile(r"\b(?:" + "|".join(re.escape(p).replace(r"\ ", r"\s+") for p in phrases) + r")\b", re.IGNORECASE)
+
+
+@functools.lru_cache(maxsize=None)
+def _silent() -> Dict[str, Tuple[str, str]]:
+    """The kind and the silent-final spelling of each word that espeak-ng links by mistake."""
+    return {word: (kind, spelling) for word, kind, spelling in _read_table("espeak_fr_silent.tsv")}
+
+
+_LINKED_NOUN = _keep_case("(" + _SINGULAR + r")(" + _TOKEN_TEXT + r")(?=\s+" + _VOWEL + ")")
+_LINKED_ADJECTIVE = _keep_case("(" + _SINGULAR + r")(" + _TOKEN_TEXT + ")" + _VERB_OR_LINK_WORD)
+_LINKED_PLURAL = _keep_case(r"()(?<![-'’\w])(?!(?:arts|ponts)\s+et\b)(" + _TOKEN_TEXT + ")" + _AFTER_PLURAL)
+
+
+def _unlink(text: str) -> str:
+    """*text* with the nouns that make no liaison spelled without their silent final."""
+    silent = _silent()
+    for pattern, kinds in ((_LINKED_NOUN, "N"), (_LINKED_ADJECTIVE, "NA"), (_LINKED_PLURAL, "NP")):
+        def spell(match: "re.Match[str]", kinds: str = kinds) -> str:
+            kind, spelling = silent.get(match.group(2).lower(), ("", ""))
+            return match.group(1) + spelling if kind and kind in kinds else match.group()
+        text = pattern.sub(spell, text)
+    return text
+
+
+def _lookup(word: str, capitals: bool = False) -> str:
+    """The respelling of one word, or ``""``.
+
+    An entry with a capital fits only that spelling, and an entry in lower case fits any case. A word of
+    three capitals or fewer is an abbreviation, so it fits only an entry in capitals, unless the whole text
+    is in *capitals*.
+    """
+    table = _words()
+    if word in table:
+        return table[word]
+    if word.isupper() and len(word) <= 3 and not capitals:
+        return ""
+    if word.isupper() and word.capitalize() in table:
+        return table[word.capitalize()]
+    if word in _NAMES:
+        return ""
+    return table.get(word.lower(), "")
+
+
+# Names that are written as a word of the table and read as espeak-ng reads them.
+_NAMES = frozenset({"Ben", "Jean"})
+
+
+# "saint" links to the name after it: Saint-Étienne, Saint-Ouen, Saint-Hyacinthe.
+_SAINT = re.compile(r"\b([Ss]aint)([- ])((?:[AEIOUÀÂÉÈÊÎÔŒ]|Yves|Yrieix|H(?:ilaire|onor|ubert|ippolyt|erblain|yacinth|enri|élier))"
+                    + r"[^\W\d_]*)")
+
+
+def _respell_token(token: str, capitals: bool) -> str:
+    """One word, with its elided clitics and its hyphens, read from the table."""
+    token = token.replace("\u2019", "'")
+    whole = _lookup(token, capitals)
+    if whole:
+        return whole
+    head, mark, tail = token.rpartition("'")
+    found = _lookup(tail, capitals)
+    if found:
+        return head + mark + found
+    return head + mark + _PART.sub(lambda m: _lookup(m.group(), capitals) or m.group(), tail)
+
+
+def respell_french(text: str) -> str:
+    """*text* spelled so that espeak-ng reads each word and each liaison as French does.
+
+    >>> respell_french("Allez-y, j'ai mal au dos.")
+    "Allez-zy, j'ai mal au dau."
+    >>> respell_french("Ont-ils cent ans ?")
+    'Ont-ils cent tans ?'
+    """
+    for pattern, replacement in _CONTEXT_RULES:
+        text = pattern.sub(replacement, text)
+    text = _SAINT.sub(lambda m: m.group(1) + m.group(2) + "t" + (_lookup(m.group(3)) or m.group(3)).lower().lstrip("h"), text)
+    text = _unlink(text)
+    capitals = text.isupper() and " " in text.strip()
+    text = _phrases().sub(lambda m: _lookup(re.sub(r"\s+", " ", m.group())) or m.group(), text)
+    return _TOKEN.sub(lambda m: _respell_token(m.group(), capitals), text)

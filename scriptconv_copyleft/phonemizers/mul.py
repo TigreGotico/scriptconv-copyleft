@@ -9,6 +9,7 @@ from typing import List, Optional, Tuple
 
 from scriptconv.phonemizers.enums import Alphabet
 from scriptconv.phonemizers.base import BasePhonemizer, _check_alphabet
+from scriptconv_copyleft.phonemizers.espeak_fr import respell_french
 
 
 # Hong Kong and Macau Cantonese. A bare "yue" means mainland Cantonese in
@@ -61,16 +62,17 @@ _FRENCH_ENGLISH_SWITCH_FIXES = (
 
 
 def _respell_for_espeak(text: str, lang: str) -> str:
-    """Respell the few words espeak-ng mistakes for English in a French text.
+    """Respell what espeak-ng misreads in a French text: words, homographs and liaison.
 
-    The match ignores case, so a heading in capitals ("D'AUJOURD'HUI", "GRAND'MÈRE") gets
+    Three elided forms are here, and :func:`~scriptconv_copyleft.phonemizers.espeak_fr.respell_french`
+    has the rest. The match ignores case, so a heading in capitals ("D'AUJOURD'HUI", "GRAND'MÈRE") gets
     the same treatment; the replacement keeps whatever case each letter had.
     """
     if lang.split("-")[0].lower() != "fr":
         return text
     for pattern, replacement in _FRENCH_ENGLISH_SWITCH_FIXES:
         text = pattern.sub(replacement, text)
-    return text
+    return respell_french(text)
 
 
 # A combining acute (U+0301) after a vowel marks the stressed syllable of a
