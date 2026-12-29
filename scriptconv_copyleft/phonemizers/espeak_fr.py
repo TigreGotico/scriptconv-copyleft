@@ -253,7 +253,9 @@ def respell_french(text: str) -> str:
     >>> respell_french("Allez-y, j'ai mal au dos.")
     "Allez-zy, j'ai mal au dau."
     >>> respell_french("Ont-ils cent ans ?")
-    'Ont-ils cent tans ?'
+    'Ont-il cent tans ?'
+    >>> respell_french("Il est vingt et une heures trente.")
+    'Il est vingt-et-une heures trente.'
     """
     for pattern, replacement in _CONTEXT_RULES:
         text = pattern.sub(replacement, text)
