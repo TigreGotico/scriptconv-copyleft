@@ -230,15 +230,26 @@ _LINKED_NOUN = _keep_case("(" + _SINGULAR + r")(" + _TOKEN_TEXT + r")(?=\s+" + _
 _LINKED_ADJECTIVE = _keep_case("(" + _SINGULAR + r")(" + _TOKEN_TEXT + ")" + _VERB_OR_LINK_WORD)
 _LINKED_PLURAL = _keep_case(r"()(?<![-'’\w])(?!(?:arts|ponts)\s+et\b)(" + _TOKEN_TEXT + ")" + _AFTER_PLURAL)
 _LINKED_VERB = _keep_case(r"()(?<![-'’\w])(" + _WORD + r"ent)(?=\s+" + _VOWEL + ")")
+# A plural noun and the plural verb after it: "les portes ouvrent". The adjectives in -ent do link: "des amis excellents".
+_LINKED_SUBJECT = _keep_case(r"()(?<![-'’\w])(" + _TOKEN_TEXT + r")(?=\s+(?!" + _VERB_OR_ADJECTIVE + r"\b)(?=" + _VOWEL
+                             + ")(?P<verb>" + _WORD + r"ent)\b(?!-))")
+
+# A plural that the table lacks, as "choses", whose singular is the same without its s. No pronoun: "elles arrivent".
+_PLURAL_IN_ES = _keep_case(r"(?!(?:\w*[cqtu]?elles|toutes|certaines|quelques)$)[^\W\d_]{3,}es")
 
 
 def _unlink(text: str) -> str:
     """*text* with the nouns and the verbs that make no liaison spelled without their silent final."""
     silent = _silent()
-    for pattern, kinds in ((_LINKED_NOUN, "N"), (_LINKED_ADJECTIVE, "NA"), (_LINKED_PLURAL, "NP"),
+    for pattern, kinds in ((_LINKED_SUBJECT, "NP"), (_LINKED_NOUN, "N"), (_LINKED_ADJECTIVE, "NA"), (_LINKED_PLURAL, "NP"),
                            (_LINKED_VERB, "V")):
         def spell(match: "re.Match[str]", kinds: str = kinds) -> str:
             kind, spelling = silent.get(match.group(2).lower(), ("", ""))
+            if pattern is _LINKED_SUBJECT:
+                if silent.get(match.group("verb").lower(), ("",))[0] != "V":
+                    return match.group()
+                if not kind and _PLURAL_IN_ES.fullmatch(match.group(2)):
+                    return match.group(2)[:-1]
             return match.group(1) + spelling if kind and kind in kinds else match.group()
         text = pattern.sub(spell, text)
     return text
