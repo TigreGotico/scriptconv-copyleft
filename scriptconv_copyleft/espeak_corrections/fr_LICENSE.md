@@ -12,12 +12,17 @@ Computers, 36 (3), 516-524.
 Changes: `scripts/build_espeak_fr.py` keeps the words that espeak-ng 1.52.0
 misreads, and writes each reading as a French spelling that espeak-ng reads
 right. It also tries each row of `sources/espeak_fr_extra.tsv`, and adds the
-ones for which it finds such a spelling: 18 of the 1,790 rows have none, such
+ones for which it finds such a spelling: 18 of the 1,826 rows have none, such
 as "schtroumpf", and are not in the table.
 
 Most readings of people and brands in `sources/espeak_fr_extra.tsv` come from
 the French Wiktionnaire (https://fr.wiktionary.org), by its contributors, under
 CC BY-SA 4.0. Changes: written in the phoneme code of Lexique, one reading for
 each name.
+
+The names of `sources/espeak_fr_names.txt` were picked among the most frequent ones in the
+"Fichier des noms de famille" and the "Fichier des prénoms" of INSEE, under the
+Licence Ouverte 2.0 (https://www.etalab.gouv.fr/licence-ouverte-open-licence).
+Only the names are used, and family names of Québec were added.
 
 The two files are under CC BY-SA 4.0. The code that reads them is Apache-2.0.

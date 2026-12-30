@@ -1209,7 +1209,7 @@ Nelya	nelja
 Nesrine	nEsRin
 Netatmo	netatmo
 Neyla	nEjla
-Nguyen	ng8ijEn	nguillène
+Nguyen	ngijEn	nguillène
 Niels	nils
 Nike	najk
 Nissan	nisan
@@ -1677,6 +1677,43 @@ zigbee	zigbi
 Élisabeth	elizabEt
 Émery	emRi
 Émy	emi
+# Names whose final sounds, or that espeak-ng reads and links in a wrong way. Readings as above.
+Francois	fR@swa
+Lefrancois	l°fR@swa
+Darras	daRas
+Maes	mas
+Vernhes	vERN
+Claeys	klajs
+Dalmas	dalmas
+Thorez	tOREz
+Callens	kalEns
+Jacobs	ZakObs
+Villers	vilER
+Vargas	vaRgas
+Desportes	dEpORt
+Lorent	lOR@
+Charras	SaRas
+Coppens	kOpEns
+Mertens	mERtEns
+Thiers	tjER
+Demers	d°mERs
+Desmarais	demaRE
+Deschênes	deSEn
+Martinez	maRtinEz
+Martínez	maRtinEz
+Hernández	ERn@dEz
+Jimenez	ZimenEz
+Ramirez	RamiREz
+Gutierrez	gytjeREz
+Dominguez	domingEz
+Mendez	mEndEz
+Ibanez	ibanEz
+Suarez	syaREz
+Élias	eljas
+Anais	anais
+Agnes	aNEs
+Andres	@dREs
+Andrés	@dREs
 # Abbreviations that people spell out, and that espeak-ng reads as a word. The letter E is [ø]: a schwa gets lost.
 AMT	aEmte
 CELI	seli

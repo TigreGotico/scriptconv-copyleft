@@ -259,6 +259,45 @@ def silent_finals(words: Dict[str, dict], spelled: Dict[str, str]) -> Dict[str, 
     return out
 
 
+def read_names() -> List[str]:
+    """The names of ``sources/espeak_fr_names.txt``."""
+    lines = (SOURCES / "espeak_fr_names.txt").read_text(encoding="utf-8").splitlines()
+    return [name for line in lines if not line.startswith("#") for name in line.split()]
+
+
+def unlinked_names(names: List[str], spelled: Dict[str, str]) -> Dict[str, str]:
+    """Each name that espeak-ng links to the word after it, spelled so that it keeps its reading and does not link.
+
+    A name makes no liaison: "François | arrive", "Dupont | est là". *spelled* holds the respellings of the words
+    that espeak-ng misreads.
+    """
+    after = ("énorme", "arrive", "est là")
+    ends = [plain(ipa) for ipa in espeak(list(after))]
+
+    def free(spellings: List[str], readings: List[str]) -> List[bool]:
+        together = [[plain(ipa) for ipa in espeak([f"{s} {word}" for s in spellings])] for word in after]
+        return [all(plain(reading + end) == said[i] for end, said in zip(ends, together))
+                for i, reading in enumerate(readings)]
+
+    bases = [spelled.get(name, name) for name in names]
+    readings = [plain(ipa) for ipa in espeak(bases)]
+    trials: List[Tuple[str, str, str]] = []
+    for name, base, reading, right in zip(names, bases, readings, free(bases, readings)):
+        if right:
+            continue
+        stem = base[:-1]
+        tries = [stem, stem[:-1], stem + "e", re.sub("oi$", "oua", stem), re.sub("e$", "é", stem), re.sub("ai$", "è", stem),
+                 re.sub("[aeo]u$", "o", stem), re.sub("eau$", "o", stem), stem + "h", stem[:-1] + "e", stem[:-1] + "t",
+                 re.sub("on$", "om", stem), re.sub("e$", "ai", stem), re.sub("ui$", "uy", stem), re.sub("i$", "y", stem)]
+        trials += [(name, reading, t) for t in dict.fromkeys(tries) if len(t) > 1]
+    spellings = [spelling for _, _, spelling in trials]
+    out: Dict[str, str] = {}
+    for (name, reading, spelling), ipa, right in zip(trials, espeak(spellings), free(spellings, [r for _, r, _ in trials])):
+        if right and "(en)" not in ipa and plain(ipa) == reading:
+            out.setdefault(name, spelling)
+    return out
+
+
 def silent_verbs(words: Dict[str, dict], spelled: Dict[str, str]) -> Dict[str, Tuple[str, str]]:
     """Plural verbs in -ent whose t espeak-ng links, spelled without it: "ouvrent à" is [uvʁ a].
 
@@ -310,10 +349,13 @@ def main() -> None:
               "Readings from Lexique 3.83 (New, Pallier, Ferrand, Matos), CC BY-SA 4.0, http://www.lexique.org;",
               "changed: respelled for espeak-ng, with the rows of sources/espeak_fr_extra.tsv added.",
               "Readings of people and brands from the French Wiktionnaire, CC BY-SA 4.0, https://fr.wiktionary.org.")
-    write(DATA / "fr_words.tsv", credit, sorted(spelled.items()))
+    names = read_names()
+    unlinked = unlinked_names(names, spelled)
+    write(DATA / "fr_words.tsv", credit, sorted({**spelled, **unlinked}.items()))
     silent = {**silent_verbs(words, spelled), **silent_finals(words, spelled)}
     write(DATA / "fr_silent.tsv", credit, sorted((w, k, s) for w, (k, s) in silent.items()))
     print(f"{len(spelled)} respellings, {len(silent)} silent finals, {len(missing)} without a spelling")
+    print(f"{len(unlinked)} names that do not link, of {len(names)}")
     print("no spelling:", ", ".join(w for w in missing if words.get(w, {"freq": 9})["freq"] >= 1))
 
 
