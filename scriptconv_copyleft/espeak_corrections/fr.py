@@ -77,6 +77,25 @@ def _keep_case(pattern: str) -> "re.Pattern[str]":
     return re.compile(pattern, re.IGNORECASE)
 
 
+# What shows the point of the compass in "Est" with its capital: a word for a road, a side or a place before it, or a
+# number, or an end or a verb after it.
+_PLACE_BEFORE = _keep_case(
+    r"\b(?:rues?|boulevards?|boul|bd|avenues?|av|autoroutes?|routes?|chemins?|rangs?|quais?|ponts?|places?|métro|lignes?|stations?|"
+    r"arrondissements?|districts?|cantons?|provinces?|territoires?|bâtiments?|ailes?|halls?|vers|jusqu['’]à|"
+    r"montréal|québec|europe|afrique|asie|allemagne|berlin|jérusalem|timor|paris|londres|direction|sortie|porte|entrée|"
+    r"plein|mur|tribune|voie|bloc|tour|terminal|gare|" + _SIDES[3:-1] + r")\b[^.!?;:]*$|\d\s+$|"
+    r"\b(?:à|dans|sur|pour|en|depuis)\s+(?-i:[A-ZÀ-Ý])[\w'’-]*\s+$")
+_EAST_AFTER = _keep_case(r"\s*(?:$|[.,;:!?)»\"]|(?:est|était|sera|a|ont|et|ou|vers|entre|qui|où)\b)")
+
+
+def _east_with_a_capital(match: "re.Match[str]") -> str:
+    """"este" for "Est" where the words around show a place, or the verb as it is."""
+    before = match.string[max(match.start() - 80, 0):match.start()]
+    if _PLACE_BEFORE.search(before) or _EAST_AFTER.match(match.string, match.end()):
+        return "este"
+    return match.group()
+
+
 def _nord_and_verb(match: "re.Match[str]") -> str:
     """"le nord" and "le sud" before the verb "est": without its last letter espeak-ng does not read "nord-est"."""
     return match.group(1) + match.group(2) + ("" if match.group(2).lower() == "nor" else "de")
@@ -157,8 +176,8 @@ _CONTEXT_RULES: Tuple[Tuple["re.Pattern[str]", Union[str, Callable]], ...] = (
     (_keep_case(r"\best(?=[-\u2010\u2011\u2013](?:nord|sud)\b)"), "este"),
     (re.compile(r"(?<=\w)-Est\b"), "-este"),
     # A capital inside a sentence: "le boulevard Saint-Joseph Est", "l'autoroute 40 Est". A title has a capital on the
-    # word after it too, and there it is the verb: "Où Est Charlie", "Jean Est Là".
-    (re.compile(_NOT_A_TITLE + r"(?<=[\w,]\s)Est\b(?!-|\s+[A-ZÀ-Ý])"), "este"),
+    # word after it too, and there it is the verb: "Où Est Charlie", "Jean Est Là". So is "Jean Est là".
+    (re.compile(_NOT_A_TITLE + r"(?<=[\w,]\s)Est\b(?!-|\s+[A-ZÀ-Ý])"), _east_with_a_capital),
     # A side of a place: "la côte est", "la partie est de la ville", "direction est".
     (_keep_case(r"(?<!\boù )(?<!\boù la )(?<!\boù le )\b(" + _SIDES + r"\s+)est\b" + _END_OF_SIDE), r"\1este"),
     (_keep_case(r"(?<!\boù )(?<!\boù la )(?<!\boù le )\b(" + _OPENINGS + r"\s+)est\b(?=\s*" + _END_OF_PHRASE + ")"),
