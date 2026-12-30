@@ -361,7 +361,7 @@ def test_a_singular_noun_a_name_and_a_pronoun_do_not_link(text, expected):
 
 @needs_espeak
 @pytest.mark.parametrize("text, expected", [
-    ("notre père", "notʁə pɛʁ"), ("quatre personnes", "katʁə pɛʁsɔn"), ("un autre jour", "œ̃n otʁə ʒuʁ"),
+    ("notre père", "notʁə pɛʁ"), ("quatre personnes", "katʁə pɛʁsɔn"), ("un autre jour", "œ̃ notʁə ʒuʁ"),
     ("notre ami", "notʁ ami"), ("l'arbre", "laʁbʁ"),
     # The e is said only where it is written.
     ("un contact direct par lettre", "œ̃ kɔ̃takt diʁɛkt paʁ lɛtʁ"), ("l'acte manqué", "laktə mɑ̃ke"),
@@ -375,12 +375,12 @@ def test_a_mute_e_is_said_between_three_consonants(text, expected):
 @needs_espeak
 @pytest.mark.parametrize("text, expected", [
     ("notre héros", "notʁə eʁo"), ("quatre héros", "katʁə eʁo"), ("un pauvre hère", "œ̃ povʁə ɛʁ"),
-    ("l'autre hibou", "lotʁə ibu"), ("une autre haie", "yn otʁə ɛ"), ("votre huitième place", "votʁə yitjɛm plas"),
-    ("votre haut-parleur", "votʁə opaʁlœʁ"), ("un artiste hongrois", "œ̃n aʁtistə ɔ̃ɡʁwa"),
+    ("l'autre hibou", "lotʁə ibu"), ("une autre haie", "y notʁə ɛ"), ("votre huitième place", "votʁə yitjɛm plas"),
+    ("votre haut-parleur", "votʁə opaʁlœʁ"), ("un artiste hongrois", "œ̃ naʁtistə ɔ̃ɡʁwa"),
     # A mute h, and no h.
-    ("votre hôtel", "votʁ otɛl"), ("une autre histoire", "yn otʁ istwaʁ"), ("il entre en hâte", "il ɑ̃tʁ ɑ̃ at"),
+    ("votre hôtel", "votʁ otɛl"), ("une autre histoire", "y notʁ istwaʁ"), ("il entre en hâte", "il ɑ̃tʁ ɑ̃ at"),
     ("la table et le meuble haut", "la tabl e lə møblə o"),
-    ("un arbre abattu, un autre hêtre", "œ̃n aʁbʁ abaty œ̃n otʁə ɛtʁ"),
+    ("un arbre abattu, un autre hêtre", "œ̃ naʁbʁ abaty œ̃ notʁə ɛtʁ"),
 ])
 def test_a_mute_e_is_said_before_an_aspirated_h(text, expected):
     read = EspeakPhonemizer().phonemize_string(respell(text, "fr"), "fr")
@@ -390,9 +390,9 @@ def test_a_mute_e_is_said_before_an_aspirated_h(text, expected):
 @needs_espeak
 @pytest.mark.parametrize("text, expected", [
     # The e of one word is not the e of another.
-    ("il teste enfin ce test facile", "il tɛst ɑ̃fɛ̃ sə tɛst fasil"),
-    ("ce test est fini et il teste demain", "sə tɛst ɛ fini e il tɛstə dəmɛ̃"),
-    ("la canoéiste de France", "la kanɔeistə də fʁɑ̃s"), ("les autres amis d'un autre jour", "lez otʁz ami dœ̃n otʁə ʒuʁ"),
+    ("il teste enfin ce test facile", "il tɛs tɑ̃fɛ̃ sə tɛst fasil"),
+    ("ce test est fini et il teste demain", "sə tɛs tɛ fini e il tɛstə dəmɛ̃"),
+    ("la canoéiste de France", "la kanɔeistə də fʁɑ̃s"), ("les autres amis d'un autre jour", "le zotʁ zami dœ̃ notʁə ʒuʁ"),
 ])
 def test_each_word_is_paired_with_its_own_sounds(text, expected):
     read = EspeakPhonemizer().phonemize_string(respell(text, "fr"), "fr")
@@ -452,3 +452,58 @@ def test_a_line_of_verse_keeps_its_syllables():
 
 def test_a_name_in_es_keeps_its_final():
     assert "lossândjèlèsse" in respell("Il vit à Los Angeles aujourd'hui.", "fr")
+
+
+@needs_espeak
+@pytest.mark.parametrize("text, expected", [
+    ("Vas-y, prends-en un !", "vazi pʁɑ̃zɑ̃ œ̃"), ("Prenez-en un autre", "pʁənezɑ̃ œ̃n otʁ"), ("Donne-m'en un", "dɔnmɑ̃ œ̃"),
+    ("Parlez-en à Zoé", "paʁlezɑ̃ a zɔe"), ("Va-t'en au lit", "vatɑ̃ o li"), ("Prends-les avec toi", "pʁɑ̃le avɛk twa"),
+    # Before a verb both link, and so does "en" inside a name.
+    ("Il en a un", "il ɑ̃n a œ̃"), ("Je les ai", "ʒə lez e"), ("Aix-en-Provence", "ɛksɑ̃pʁovɑ̃s"),
+])
+def test_a_pronoun_after_an_order_does_not_link(text, expected):
+    assert re.sub(r"[.,!?]", "", phonemes(text)).split() == expected.split()
+
+
+@needs_espeak
+@pytest.mark.parametrize("text, expected", [
+    ("vient-il", "vjɛ̃til"), ("répond-elle", "ʁepɔ̃tɛl"), ("dort-il", "dɔʁtil"), ("part-on", "paʁtɔ̃"), ("vint-elle", "vɛ̃tɛl"),
+    ("jouent-ils", "ʒutil"), ("oublient-elles", "ublitɛl"), ("s'assied-il", "sasjetil"), ("est-il", "ɛtil"), ("dit-il", "ditil"),
+    ("a-t-il", "atil"),
+])
+def test_a_verb_says_its_t_before_the_pronoun(text, expected):
+    assert phonemes(text) == expected
+
+
+def test_a_chain_of_hyphens_is_not_a_question():
+    assert respell_french("found-on-your-network") == "found-on-your-network"
+
+
+@needs_espeak
+@pytest.mark.parametrize("text, expected", [
+    ("ils jouent", "il ʒu"), ("tu joues", "ty ʒu"), ("ils avouent", "ilz avu"), ("l'ouïe fine", "lwi fin"),
+    ("le nez en l'air", "lə ne ɑ̃ lɛʁ"), ("le dompteur", "lə dɔ̃tœʁ"),
+])
+def test_a_word_keeps_its_vowel(text, expected):
+    assert phonemes(text) == expected
+
+
+@needs_espeak
+@pytest.mark.parametrize("text, expected", [  # French Wiktionary
+    ("plus ou moins", "plyz u mwɛ̃"), ("de temps à autre", "də tɑ̃z a otʁ"), ("nuit et jour", "nyit e ʒuʁ"),
+    ("tout ou rien", "tut u ʁjɛ̃"), ("de fond en comble", "də fɔ̃t ɑ̃ kɔ̃bl"), ("de pis en pis", "də piz ɑ̃ pi"),
+    ("bout à bout", "but a bu"), ("pieds et poings liés", "pjez e pwɛ̃ lje"), ("les uns et les autres", "lez œ̃ e lez otʁ"),
+])
+def test_a_set_phrase_makes_its_liaison(text, expected):
+    assert phonemes(text) == expected
+
+
+@pytest.mark.parametrize("text, read, expected", [
+    ("Il habite au nord", "il abˈit o nˈɔʁ", "il abˈi to nˈɔʁ"), ("Puis elle part", "pyˈiz ɛl pˈaʁ", "pyˈi zɛl pˈaʁ"),
+    ("Les amis ont un chien", "le-z amˈi ˈɔ̃t œ̃ ʃjˈɛ̃", "le- zamˈi ˈɔ̃ tœ̃ ʃjˈɛ̃"), ("On aime", "ɔ̃n ˈɛm", "ɔ̃ nˈɛm"),
+    # Not before a consonant or a mark, and not a sound that is a word of its own.
+    ("Il quitte Paris", "il kˈit paʁˈi", "il kˈit paʁˈi"), ("Il quitte, et part", "il kˈit, e pˈaʁ", "il kˈit, e pˈaʁ"),
+    ("t a", "t a", "t a"),
+])
+def test_a_linking_sound_starts_the_next_word(text, read, expected):
+    assert correct_french(text, read) == expected

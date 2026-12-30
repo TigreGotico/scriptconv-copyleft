@@ -171,7 +171,30 @@ _CONTEXT_RULES: Tuple[Tuple["re.Pattern[str]", Union[str, Callable]], ...] = (
     (_keep_case(r"\b(" + _NUMBER_WORD + r"\s+" + _UNIT[:-1] + r"))(?=\s+" + _VOWEL + ")"), lambda m: m.group(1)[:-1]),
     # Liaison interdite after the pronoun "on" that follows its verb: "a-t-on un plan".
     (_keep_case(r"(?<=-)on(?=\s+" + _VOWEL + ")"), "onh"),
+    # Nor after "en" and "les" that follow an order: "prends-en un", "va-t'en au lit", "prends-les avec toi" (Fouché).
+    (_keep_case(r"(?<=[^\W\d_][-\u2011])([mt]['’])?en(?=\s+" + _VOWEL + ")"), lambda m: (m.group(1) or "") + "an"),
+    (_keep_case(r"(?<=[^\W\d_][-\u2011])les(?=\s+" + _VOWEL + ")"), "lé"),
+    # espeak-ng loses the vowel of "tu joues" and "ils avouent", and keeps it in "il joue".
+    (_keep_case(r"(?<=[^\W\d_]ou)e(?:s|nt)\b(?!-)"), "e"),
+    # The t of a verb before its pronoun, which espeak-ng loses in "vient-il", "répond-elle", "part-on" and "jouent-ils".
+    (_keep_case(r"(?<=[iuy])ent(?=-(?:ils|elles)\b(?!-))"), "e-t"),
+    (_keep_case(r"\b(s['’])?assied(?=-(?:il|elle|on)\b)"), lambda m: (m.group(1) or "") + "assié-t"),
+    (_keep_case(r"(?<=[^\W\d_]{2})(?<!\bes)([td])(?=-(?:il|elle|on)\b(?!-))"), r"\1-t"),
     # The set phrases with a liaison, which a final e makes sound: "mot à mot", "quant à moi", "accent aigu".
+    (_keep_case(r"\bplus(?=\s+ou\s+moins\b)"), "pluze"),
+    (_keep_case(r"\btemps(?=\s+à\s+autre\b)"), "tanze"),
+    (_keep_case(r"\bnuit(?=\s+et\s+jour\b)"), "nuite"),
+    (_keep_case(r"\btout(?=\s+ou\s+rien\b)"), "toute"),
+    (_keep_case(r"\bfond(?=\s+en\s+comble\b)"), "fonte"),
+    (_keep_case(r"\bpot(?=\s+au\s+lait\b)"), "paute"),
+    (_keep_case(r"\bpieds(?=\s+et\s+poings\b)"), "piéze"),
+    (_keep_case(r"\bpis(?=\s+en\s+pis\b)"), "pise"),
+    (_keep_case(r"\bbout(?=\s+(?:à|en)\s+bout\b)"), "boute"),
+    (_keep_case(r"\b(les\s+)uns(?=\s+et\b)"), r"\1unt"),
+    # "nez" keeps its [e] before a vowel, "ouïe" is [wi], and the p of "dompter" is silent.
+    (_keep_case(r"\bnez(?=\s+" + _VOWEL + ")"), "né"),
+    (_keep_case(r"\b(l['’]|in)?ouïe?s?\b(?!-)"), lambda m: (m.group(1) or "") + "oui"),
+    (_keep_case(r"\b(in)?dompt(?=[eéèai])"), lambda m: (m.group(1) or "") + "dont"),
     (_keep_case(r"\bmot\s+à\s+mot\b"), "maute à mot"),
     (_keep_case(r"\bquant(?=\s+(?:à|aux?)\b)"), "quante"),
     (_keep_case(r"\b(accent)(?=\s+aigu\b)"), r"\1e"),
@@ -507,6 +530,10 @@ def respell_french(text: str) -> str:
 _SAID_END = re.compile(r"([pbtdkɡfv][ʁl]|s[tk]|[kp]t)([əz])?([,;:.!?…»)\"]*)$")
 _CONSONANTS = "pbtdkɡfvszʃʒmnɲlʁ"
 _VOWEL_SOUND = re.compile("[aeiouyøœɛɔɑə]")
+# French joins the last consonant of a word to the vowel of the next one: "habite au" is [a.bi.to], "puis elle" is
+# [pɥi.zɛl]. espeak-ng writes it at the end of its word, where voices trained on its phonemes often swallow a [t] or an [n] and
+# say a weak [z].
+_LINKED_SOUND = re.compile(r"(?<=[^\s\d,;:.!?…ˈˌ])(-?)([tzn]) (?=[ˈˌ]?[aeiouyøœɛɔɑ])")
 _WRITTEN_WORD = re.compile(r"(?:\b([^\W\d_]|qu)['’])?\b([^\W\d_]+)(?![-'’\w])", re.IGNORECASE)
 _WRITTEN_LIQUID = re.compile(r"([bcdfgkpqtvhu])([rl])(?:e|es|ent)$")
 # The words written with one of these ends, with the mute e ("reste", "acte", "texte") or with none ("test", "contact").
@@ -668,10 +695,15 @@ def correct_french(text: str, phonemes: str) -> str:
     >>> correct_french("Autant que je dirai\u2060 D'une fourmi peu prêteuse\u2060.",
     ...                "otˈɑ̃ kə ʒə- diʁˈe dˈyn fuʁmˈi pˈø pʁɛtˈøz.")
     'otˈɑ̃ kə ʒə- diʁˈe dˈynə fuʁmˈi pˈø pʁɛtˈøz.'
+
+    A last [t], [z] or [n] is the start of the next word when that one starts with a vowel, as in speech.
+
+    >>> correct_french("Il habite au nord. Puis elle part.", "il abˈit o nˈɔʁ. pyˈiz ɛl pˈaʁ.")
+    'il abˈi to nˈɔʁ. pyˈi zɛl pˈaʁ.'
     """
     if VERSE_LINE_END in text:
         phonemes = _said_in_verse(text, phonemes)
-    return _said_between_consonants(text, phonemes)
+    return _LINKED_SOUND.sub(r"\1 \2", _said_between_consonants(text, phonemes))
 
 
 # In a line of verse each mute e before a consonant is a syllable: "Maître Corbeau, sur un arbre perché" has ten. The

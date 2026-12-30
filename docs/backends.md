@@ -86,10 +86,13 @@ adjective links to the next word ("les petits‿enfants", "ils‿ont"), and a no
 or a name in the singular does not ("un enfant | intelligent"). An aspirated h
 stops the liaison ("les | héros"), and a mute h does not ("les‿héroïnes"). Six,
 huit and dix lose their last sound before a consonant, and a number that ends
-the group or names a date keeps it.
+the group or names a date keeps it. A pronoun after an order does not link ("prends-en | un", "prends-les |
+avec toi"), and a verb says its t before its pronoun ("vient‿il", "répond‿elle").
 
 `correct` gives back the e that French says between three consonants ("notre
-père" is [nɔtʁə pɛʁ]). It also reads verse: put the character U+2060 (word
+père" is [nɔtʁə pɛʁ]). It puts a last [t], [z] or [n] at the start of the next word when that one
+starts with a vowel, as in speech: "habite au" is [abi to] and "puis elle" is [pɥi zɛl]. Voices trained
+on the phonemes of espeak-ng often swallow the sound where espeak-ng writes it. It also reads verse: put the character U+2060 (word
 joiner) after the last word of each line, and each e that counts as a syllable
 of the line is said:
 

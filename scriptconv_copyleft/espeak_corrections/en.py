@@ -243,13 +243,15 @@ def _used_to(match: "re.Match[str]") -> str:
     return match.group() if served else match.group(1) + match.group(2) + match.group(3) + "yoost"
 
 
-_PLACE = re.compile(r"\b(?:where|what|who)\s+\w[^.,;:!?]*$", re.IGNORECASE)
+_TO_BE = re.compile(r"\s+to\s+be\b", re.IGNORECASE)
 
 
 def _used_to_be(match: "re.Match[str]") -> str:
-    """"used" as it is in "this room is now used to have meetings", and as the habit in "where the mall is now used to be"."""
-    thing = match.group(1) and not _PLACE.search(match.string, max(0, match.start() - 80), match.start())
-    return match.group() if thing else match.group(1) + "yoost"
+    """"used" as it is in "this room is now used to have meetings", and as the habit in "where the mall is now used to be".
+
+    A thing never serves "to be", so before that verb the word after be is always the habit."""
+    serves = match.group(1) and not _TO_BE.match(match.string, match.end())
+    return match.group() if serves else match.group(1) + "yoost"
 
 
 def _close_in_a_question(text: str) -> str:

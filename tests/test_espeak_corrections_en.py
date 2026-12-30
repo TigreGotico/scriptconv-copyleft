@@ -290,6 +290,10 @@ def test_the_backend_gives_the_phonemes_of_espeak():
     ("The square used to be a park.", "The square yoost to be a park."),
     ("Where the mall is now used to be a field.", "Where the mall is now yoost to be a field."),
     ("This room is now used to have meetings.", "This room is now used to have meetings."),
+    ("The room where we met is now used to have meetings.", "The room where we met is now used to have meetings."),
+    ("What equipment is used to have video calls?", "What equipment is used to have video calls?"),
+    ("Where we met is now used to have meetings.", "Where we met is now used to have meetings."),
+    ("The room where we meet is now used to be a shop.", "The room where we meet is now yoost to be a shop."),
     ("What is now a park used to be a lake.", "What is now a park yoost to be a lake."),
 ])
 def test_used_to_is_no_habit_after_be_and_an_adverb(text, expected):
