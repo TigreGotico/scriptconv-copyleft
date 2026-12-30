@@ -130,6 +130,7 @@ def test_words_that_espeak_writes_together_keep_the_place():
     "I recommend that she read the instructions.", "It is essential that he read this.", "It is important he read this.", "They demanded she read it.",
     "The teacher required that she read it.", "I suggest he read it.", "She suggested he read the book.", "She insisted that he read it.",
     "My doctor suggested that she read the label.", "It is important that the teacher read it.", "Did that teacher read it?",
+    "Mary suggested that he read the instructions tomorrow.", "I do not suggest he read this tomorrow.", "It is important Mary read this tomorrow.",
 ])
 def test_a_verb_after_an_auxiliary_keeps_its_plain_form(text):
     assert respell_english(text) == text
@@ -186,6 +187,10 @@ def test_a_question_with_have_takes_the_participle(text):
     ("Had the teacher really read it yesterday?", "Had the teacher really red it yesterday?"),
     ("She had him read it yesterday.", "She had him reed it yesterday."), ("They had read it yesterday.", "They had red it yesterday."),
     ("I know that she read it.", "I know that she red it."), ("It is surprising that he read it.", "It is surprising that he red it."),
+    ("The data do not suggest he read it.", "The data do not suggest he red it."),
+    ("Evidence suggests that he read it.", "Evidence suggests that he red it."),
+    ("The important witness read it yesterday.", "The important witness red it yesterday."),
+    ("The request he read was long.", "The request he red was long."),
     ("The evidence suggests that he read it.", "The evidence suggests that he red it."),
     ("He insists that he read the message.", "He insists that he red the message."),
     ("I saw that he read it.", "I saw that he red it."), ("As requested she read it aloud.", "As requested she red it aloud."),

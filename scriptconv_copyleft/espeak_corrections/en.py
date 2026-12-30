@@ -56,14 +56,20 @@ watch watched have has had having
 """.split())
 # A wish or a need: "we recommend she read it", "it is essential that he read this".
 _WISHES = frozenset("""recommend recommends recommended require requires required request requests requested demand demands
-demanded propose proposes proposed essential important necessary vital crucial imperative critical
+demanded propose proposes proposed
 """.split())
+_NEEDS = frozenset("essential important necessary vital crucial imperative critical".split())
+_IS = re.compile(r"is|was|be|been|are|were|seems?|seemed|becomes?|became|(?:it|that|what)'s")
 _ASKS_THAT = frozenset({"ask", "asks", "asked"})
 # These two report a wish or a fact: "I suggest he read it", "the evidence suggests he read it".
 _SUGGESTS = frozenset({"suggest", "suggests", "suggested"})
 _INSISTS = frozenset({"insist", "insists", "insisted"})
 _PEOPLE = frozenset("""i we you they he she everyone teacher teachers professor doctor doctors nurse therapist lawyer boss
 manager coach editor librarian tutor mother father mom dad mum parents wife husband sister brother friend friends
+""".split())
+# A capital can also start the sentence: "Evidence suggests he read it" has no person in it.
+_NO_PERSON = frozenset("""evidence data research testimony history everything nothing something this that it which what
+records logs reports results studies notes letters emails documents facts findings sources signs clues tests
 """.split())
 _ALREADY_ASKED = frozenset({"as", "if", "when", "where"})
 
@@ -129,22 +135,37 @@ def _participle(match: "re.Match[str]") -> str:
     return match.group(1) + ("red" if asks else "reed")
 
 
-def _wishes(before: List[str], subject: str, joined: bool) -> bool:
+def _is_name(word: str, text: str) -> bool:
+    """Whether *word*, in lower case, is written as the name of a person in *text*: "Mary suggested"."""
+    name = word[:1].upper() + word[1:]
+    return word not in _NO_PERSON and re.search(r"(?<!\bthe )(?<!\bThe )\b" + re.escape(name) + r"\b", text) is not None
+
+
+def _wishes(before: List[str], subject: str, joined: bool, text: str) -> bool:
     """Whether *before*, the words before *subject*, ends with a wish or a need, so that the verb has its plain form.
 
-    *joined* says that "that" stood between the two. "As requested, she read it" is no wish. "Suggest" and "insist" are
-    one when a person says so of somebody else: "the evidence suggests he read it" and "he insists he read it" tell what
-    happened.
+    *joined* says that "that" or an article stood between the two. "As requested, she read it" and "the request he read"
+    are no wish, and "the important witness read it" is no need. "Suggest" and "insist" are a wish when a person says so
+    of somebody else: "the evidence suggests he read it" and "he insists he read it" tell what happened. *text* is the
+    text as written, where a name has its capital.
     """
     verb, rest = before[-1], before[:-1]
-    if verb in _WISHES or (joined and verb in _ASKS_THAT):
-        return joined or not rest or rest[-1] not in _ALREADY_ASKED
+    if verb in _WISHES | _NEEDS or (joined and verb in _ASKS_THAT):
+        if joined or not rest:
+            return True
+        if verb in _NEEDS and subject not in _SUBJECTS:
+            while rest and (_ADVERB.fullmatch(rest[-1]) or rest[-1] in {"very", "so", "not"}):
+                rest.pop()
+            return bool(rest) and _IS.fullmatch(rest[-1]) is not None
+        return rest[-1] not in _ALREADY_ASKED and not _DETERMINER.fullmatch(rest[-1])
     if verb not in _SUGGESTS | _INSISTS:
         return False
-    while rest and (_ADVERB.fullmatch(rest[-1]) or rest[-1] in _PLAIN_AFTER | {"strongly", "to"}):
+    while rest and (_ADVERB.fullmatch(rest[-1]) or rest[-1] in _PLAIN_AFTER | {"strongly", "to", "not"}):
         rest.pop()
     speaker = rest[-1].partition("'")[0] if rest else ""
-    return speaker in _PEOPLE and (verb in _SUGGESTS or speaker != subject)
+    if speaker in _PEOPLE:
+        return verb in _SUGGESTS or speaker != subject
+    return bool(speaker) and _is_name(speaker, text)
 
 
 def _read_in_the_past(match: "re.Match[str]") -> str:
@@ -159,12 +180,13 @@ def _read_in_the_past(match: "re.Match[str]") -> str:
     if before and before[-1] in _PLAIN_AFTER - _HAVE - _HAVE_NOT:
         return match.group()
     subject = before.pop() if before else ""
-    if before and subject not in _SUBJECTS and _DETERMINER.fullmatch(before[-1]):
+    article = bool(before) and subject not in _SUBJECTS and _DETERMINER.fullmatch(before[-1]) is not None
+    if article:
         before.pop()
     joined = bool(before) and before[-1] == "that"
     if joined:
         before.pop()
-    if before and _wishes(before, subject, joined):
+    if before and _wishes(before, subject, joined or article, match.string[max(match.start() - 60, 0):match.start()]):
         return match.group()
     if joined or not before or before[-1] not in _PLAIN_AFTER | _HAVE_NOT:
         return match.group(1) + "red"
