@@ -3,6 +3,7 @@
 The expected phonemes are those of espeak-ng 1.52.0. Each word was checked against the CMU Pronouncing
 Dictionary and the dictionary of misaki, and it is in the table only when espeak-ng differs from both.
 """
+import random
 import shutil
 import timeit
 
@@ -93,7 +94,24 @@ def test_a_word_that_espeak_reads_in_another_way_does_not_change_its_neighbours(
     assert correct_english("Bae bee", "bˈeɪ bˈiː", "en-us") == "bˈeɪ bˈiː"
     joined = "bˈeɪz bˈiː ɪnðə ɡˈɑːɹdən"
     assert correct_english("Bae's bee in the garden", joined, "en-us") == joined
+    joined = "ðə bˈiː bˈeɪ sˈɔː ɪnðə ɡˈɑːɹdən dˈaɪd"
+    assert correct_english("The bee Bae saw in the garden died", joined, "en-us") == joined
+    wrong = joined.replace("bˈeɪ", "bˈiː")
+    assert correct_english("The bee Bae saw in the garden died", wrong, "en-us") == joined
     assert correct_english("Bae saw the old bee", "bˈeɪ sˈɔː ðɪ ˈoʊld bˈiː", "en-us") == "bˈeɪ sˈɔː ðɪ ˈoʊld bˈiː"
+
+
+@pytest.mark.parametrize("read", ["bˈiː", "bˈeɪ"])
+def test_words_that_sound_the_same_keep_their_own_reading_among_joined_words(read):
+    """Each shuffled text has its known reading. espeak-ng gives "Bae" the *read* one, wrong or already right."""
+    known = [("bee", "bˈiː"), ("bee", "bˈiː"), ("Bae", ""), ("in the", "ɪnðə"), ("of the", "ʌvðə"), ("for a", "fɚɹə"), ("saw", "sˈɔː"),
+             ("garden", "ɡˈɑːɹdən"), ("died", "dˈaɪd"), ("and", "ænd"), ("beautiful", "bjˈuːɾifəl")]
+    shuffle = random.Random(1).shuffle
+    for _ in range(500):
+        shuffle(known)
+        text = " ".join(word for word, _ in known)
+        given, right = (" ".join(sound or bae for _, sound in known) for bae in (read, "bˈeɪ"))
+        assert correct_english(text, given, "en-us") == right, text
 
 
 def test_a_number_of_several_readings_keeps_the_place():

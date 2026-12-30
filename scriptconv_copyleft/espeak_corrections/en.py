@@ -316,26 +316,70 @@ def _clauses(text: str, item: "re.Pattern[str]", end: "re.Pattern[str]") -> List
     return clauses if clauses[-1] else clauses[:-1]
 
 
-def _drift(text: str, words: List["re.Match[str]"]) -> Tuple[List[int], List[int]]:
-    """How far the words before each of *words* can move its reading: to a later place, and to an earlier one.
+# The sound that a letter has at the start of a word. The other letters, and the pairs with h, tell too little.
+_FIRST_SOUND = {"b": "b", "d": "d", "f": "f", "l": "l", "m": "m", "n": "n", "p": "p", "r": "ɹ", "t": "tθð", "v": "v", "z": "z",
+                "j": "d", "h": "hɐæəɪ", "s": "sʃ", "g": "ɡdn", "c": "ksʃt", "q": "k", "k": "kn", "w": "whɹ", "y": "jɪ"}
+_STRESS = str.maketrans("", "", "ˈˌː")
+_PATHS = 12
 
-    A digit is at most two readings, as "1492" has six, and "II" is "roman two". espeak-ng writes together short words
-    ("in the") and the parts of a compound with a hyphen.
+
+@functools.lru_cache(maxsize=4096)
+def _unlikeness(spelled: str, sound: str) -> float:
+    """How little a *sound* fits the letters of *spelled*: by the length and by the first letter."""
+    sound = sound.translate(_STRESS)
+    first = _FIRST_SOUND.get(spelled[0])
+    return abs(len(spelled) - len(sound)) / max(len(spelled), len(sound), 1) + (
+        0.2 if first is None else 0.0 if sound[:1] in first else 1.0)
+
+
+def _align(text: str, words: List["re.Match[str]"], sounds: List["re.Match[str]"]) -> List[int]:
+    """The index in *sounds* of each of *words*, all of one clause.
+
+    espeak-ng writes together short words ("in the") and the parts of a compound with a hyphen, and it reads a number,
+    and capitals, as several words. The cheapest way through both lists wins, and only the best paths go on, so
+    the time grows with the length of the clause.
     """
-    more, joins = [0], [0]
-    for word in words:
-        spelled = word.group()
-        more.append(more[-1] + 2 * len(re.findall(r"\d", spelled)) + (len(spelled) > 1 and spelled.isupper()))
-        joins.append(joins[-1] + (len(spelled) < 6 or text[word.end():word.end() + 1] in ("-", "\u2011")))
-    return more, joins
+    plain = [word.group().lower() for word in words]
+    several = [2 * len(re.findall(r"\d", word.group())) or (len(word.group()) if word.group().isupper() else 1) for word in words]
+    if len(words) == len(sounds) and max(several, default=1) == 1:
+        return list(range(len(words)))
+    read = [sound.group() for sound in sounds]
+    # For each number of words taken: the number of sounds taken, with the cost, and the words and sounds of the last step.
+    paths: List[Dict[int, Tuple[float, int, int]]] = [{0: (0.0, 0, 0)}] + [{} for _ in words]
+
+    def step(at: int, sound: int, cost: float, taken: int, heard: int) -> None:
+        known = paths[at + taken].get(sound + heard)
+        if known is None or cost < known[0]:
+            paths[at + taken][sound + heard] = (cost, taken, heard)
+
+    for at, word in enumerate(plain):
+        ahead = len(sounds) - (len(words) - at)
+        best = sorted(paths[at].items(), key=lambda item: (item[1][0], abs(ahead - item[0])))[:_PATHS]
+        paths[at] = dict(best)
+        joins = at + 1 < len(plain) and (max(len(word), len(plain[at + 1])) < 6 or text[words[at].end()] in "-\u2011")
+        for sound, (cost, _, _) in best:
+            step(at, sound, cost + 2, 1, 0)
+            if sound == len(sounds):
+                continue
+            step(at, sound, cost + _unlikeness(word, read[sound]), 1, 1)
+            if joins:
+                step(at, sound, cost + _unlikeness(word + plain[at + 1], read[sound]) + 0.2, 2, 1)
+            for heard in range(1, min(several[at], len(sounds) - sound) + 1 if several[at] > 1 else 1):
+                step(at, sound, cost + 0.3, 1, heard)
+    places, at = [0] * len(words), len(words)
+    sound = min(paths[at], key=lambda taken: paths[at][taken][0] + 2 * (len(sounds) - taken), default=0)
+    while at:
+        _, taken, heard = paths[at][sound]
+        at, sound = at - taken, sound - heard
+        places[at:at + taken] = [sound if heard else -1] * taken
+    return places
 
 
 def correct_english(text: str, phonemes: str, lang: str) -> str:
     """*phonemes*, which espeak-ng gave for *text*, with the right reading of the words of the table.
 
     Another word can sound like the wrong reading, as "bee" sounds like espeak-ng's "bae". So each word is looked up
-    at its own place, clause by clause. espeak-ng writes some words together ("in the") and a number as several. So
-    the place can move by the numbers and the short words before the word, and by no more.
+    at its own place, clause by clause.
     """
     # The respelling "inport" gives import, the noun, its stress.
     phonemes = phonemes.replace("ˈɪnpɔː", "ˈɪmpɔː")
@@ -345,41 +389,21 @@ def correct_english(text: str, phonemes: str, lang: str) -> str:
     spoken, written = _clauses(phonemes, _READING, _READING_END), _clauses(text, _WORD, _CLAUSE_END)
     if len(spoken) != len(written):
         spoken, written = [sum(spoken, [])], [sum(written, [])]
-    changes: Dict[int, Tuple[int, str]] = {}
+    pieces, done = [], 0
     for sounds, words in zip(spoken, written):
-        more, joins = _drift(text, words)
-        # The readings that the numbers do not explain, and the words that must be written together.
-        extra = max(len(sounds) - len(words) - more[-1], 0)
-        joined = max(len(words) + more[-1] - len(sounds), 0)
-        # The places of each reading, and the first of them that is still free: the words keep their order.
-        places: Dict[str, List[int]] = {}
-        free: Dict[str, int] = {}
+        listed = {}
         for position, match in enumerate(words):
             word = match.group().lower().replace("’", "'")
-            word = word if word in readings else word.rpartition("'")[0]
-            if word not in readings:
-                continue
-            pattern, right = readings[word]
-            if word not in places:
-                places[word] = [index for index, sound in enumerate(sounds)
-                                if pattern.fullmatch(sound.group())]
-            first, last = position - min(joins[position], joined), position + more[position] + extra
-            place = min(max(round(position * len(sounds) / len(words)), first), last)
-            found, nearest = places[word], free.get(word, 0)
-            while nearest + 1 < len(found) and abs(found[nearest + 1] - place) < abs(found[nearest] - place):
-                nearest += 1
-            free[word] = nearest
-            if nearest == len(found) or not first <= found[nearest] <= last:
-                continue
-            free[word] = nearest + 1
-            sound = sounds[found[nearest]]
-            reading, ending = pattern.fullmatch(sound.group()).groups()
-            if right.endswith("ɐ") and reading.endswith("ə"):
-                right = right[:-1] + "ə"
-            changes.setdefault(sound.start(), (sound.end(), right + ending))
-    pieces, done = [], 0
-    for start in sorted(changes):
-        end, right = changes[start]
-        pieces += [phonemes[done:start], right]
-        done = end
+            entry = readings.get(word) or readings.get(word.rpartition("'")[0])
+            if entry:
+                listed[position] = entry
+        places = _align(text, words, sounds) if listed else []
+        for position, (pattern, right) in listed.items():
+            sound = sounds[places[position]] if places[position] >= 0 else None
+            found = pattern.fullmatch(sound.group()) if sound else None
+            if found and sound.start() >= done:
+                if right.endswith("ɐ") and found.group(1).endswith("ə"):
+                    right = right[:-1] + "ə"
+                pieces += [phonemes[done:sound.start()], right, found.group(2)]
+                done = sound.end()
     return "".join(pieces) + phonemes[done:]
