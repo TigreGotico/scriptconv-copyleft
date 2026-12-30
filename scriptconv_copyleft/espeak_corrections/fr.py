@@ -679,7 +679,7 @@ def correct_french(text: str, phonemes: str) -> str:
 VERSE_LINE_END = "\u2060"
 _VERSE_CLAUSE = re.compile(r"[,;:.!?…—–]+(?=\W|$)")
 _SENTENCE_END = re.compile(r"[.!?…]+\s")
-_TOKEN = re.compile(r"\S+")
+_VERSE_TOKEN = re.compile(r"\S+")
 _WORDS_OF_A_LINE = 14
 """An alexandrine has twelve syllables."""
 _WRITTEN_E = re.compile(r"([^\W\d_])(?:e|es|ent)$", re.IGNORECASE)
@@ -713,7 +713,7 @@ def _verse_clauses(text: str) -> List[List[Tuple[str, bool]]]:
     start = 0
     for end, following in ends:
         words = []
-        for word in _TOKEN.finditer(text, start, end):
+        for word in _VERSE_TOKEN.finditer(text, start, end):
             if not re.search(r"\w", word.group()):
                 continue
             while line < len(lines) and lines[line][1] <= word.start():

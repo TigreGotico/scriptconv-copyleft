@@ -426,6 +426,10 @@ def test_only_the_lines_of_verse_are_read_as_verse():
     assert correct_french(f"{verse} {prose}", "la biz fy vəny. " + heard) == "la bizə fy vəny. " + heard
 
 
+def test_a_mark_after_a_compound_word_does_not_hide_it():
+    assert respell_french("Un week-end.") == "Un houiquènde." and respell_french("du rock-'n-roll.") == "du roquènrole."
+
+
 def test_a_line_break_says_where_a_long_line_of_verse_starts():
     text = "\n" + "La bise fut venue. " * 3 + "La bise fut venue\u2060."
     read = "la biz fy vəny. " * 3 + "la biz fy vəny."

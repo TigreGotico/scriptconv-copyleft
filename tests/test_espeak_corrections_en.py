@@ -286,6 +286,10 @@ def test_the_backend_gives_the_phonemes_of_espeak():
     ("I never used to have meetings.", "I never yoost to have meetings."),
     ("That is what I always used to say.", "That is what I always yoost to say."),
     ("The town is bigger than it used to be.", "The town is bigger than it yoost to be."),
+    ("This used to be my home.", "This yoost to be my home."), ("Chris used to live here.", "Chris yoost to live here."),
+    ("The square used to be a park.", "The square yoost to be a park."),
+    ("Where the mall is now used to be a field.", "Where the mall is now yoost to be a field."),
+    ("This room is now used to have meetings.", "This room is now used to have meetings."),
     ("What is now a park used to be a lake.", "What is now a park yoost to be a lake."),
 ])
 def test_used_to_is_no_habit_after_be_and_an_adverb(text, expected):

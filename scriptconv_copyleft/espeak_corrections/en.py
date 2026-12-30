@@ -243,6 +243,15 @@ def _used_to(match: "re.Match[str]") -> str:
     return match.group() if served else match.group(1) + match.group(2) + match.group(3) + "yoost"
 
 
+_PLACE = re.compile(r"\b(?:where|what|who)\s+\w[^.,;:!?]*$", re.IGNORECASE)
+
+
+def _used_to_be(match: "re.Match[str]") -> str:
+    """"used" as it is in "this room is now used to have meetings", and as the habit in "where the mall is now used to be"."""
+    thing = match.group(1) and not _PLACE.search(match.string, max(0, match.start() - 80), match.start())
+    return match.group() if thing else match.group(1) + "yoost"
+
+
 def _close_in_a_question(text: str) -> str:
     """*text* with the verb in "When does the shop close?": the first close that fits after the question word."""
     marks = [mark.start() for mark in re.finditer(r"[.?!;]", text)]
@@ -287,15 +296,15 @@ _CONTEXT_RULES: Tuple[_Rule, ...] = (
                 r"(?=\s+(?!of\b|is\b|was\b|has\b|cases?\b|by\b|and\b|or\b|in\b|cars?\b|to\b)\w)"), r"\1uze"),
     # "used to" is [juːst] for a habit and after be, get and become, and [juːzd] for a thing that serves to do something.
     (_keep_case(r"\b((?:get|gets|got|gotten|getting|become|becomes|became|grow|grew|grown)\s+(?:(?:quite|so|very|more|really|pretty)\s+)?)used(?=\s+to\b)"), r"\1yoost"),
-    (_keep_case(r"((?:\b|(?<=\w))" + _BE + r"\s+(?:(?:not|so|very|quite|more|now|already|still|just|well|yet|also|all|\w+ly)\s+){0,3})used"
+    (_keep_case(r"(\b" + _BE + r"\s+(?:(?:not|so|very|quite|more|now|already|still|just|well|yet|also|all|\w+ly)\s+){0,3})used"
                 r"(?=\s+to(?:\s*(?:[.,;!?]|$)|\s+(?:it|this|that|these|those|the|an?|my|your|his|her|their|our|him|them|you|me|us|such|"
                 r"(?!(?:br|s|r|str|sw|st|cl|spr|wr|fl)ing\b)\w+ing)\b))"), r"\1yoost"),
     # Not for a thing after be: "it is never used to make bread".
-    (_keep_case(r"((?:(?:\b|(?<=\w))" + _BE + r"\s+(?:" + _OTHER_SUBJECT + r"\w+\s+){0,2})?)\b(" + _PRONOUN + "|" + _PERSON + r")(\s+)used(?=\s+to\b)"), _used_to),
+    (_keep_case(r"((?:\b" + _BE + r"\s+(?:" + _OTHER_SUBJECT + r"\w+\s+){0,2})?)\b(" + _PRONOUN + "|" + _PERSON + r")(\s+)used(?=\s+to\b)"), _used_to),
     # Not for a thing after be here either: "this room is also used to have meetings".
-    (_keep_case(r"((?:(?:\b|(?<=\w))" + _BE + r"\s+(?:(?:not|also|never|always|really|once|now|often|still|already|sometimes|only|"
+    (_keep_case(r"((?:\b" + _BE + r"\s+(?:(?:not|also|never|always|really|once|now|often|still|already|sometimes|only|"
                 r"just|\w+ly)\s+){0,3})?)\bused(?=\s+to\s+(?:be|have|live|like|love|hate|think|want|know|belong|contain|believe)\b)"),
-     lambda match: match.group() if match.group(1) else "yoost"),
+     _used_to_be),
     (re.compile(r"((?:[a-z,]\s+[A-Z][a-z]+|\b(?:Tom|Mary|John|[A-Z][a-z]*[aeiy]))\s+)used(?=\s+to\s+(?!make\b)[a-z])"), r"\1yoost"),
     (re.compile(r"\b([A-Z][a-z]+\s+)used(?=\s+to\s+(?:work|go|play|say|get|come|do|eat|drink|smoke|teach|swim|sing|study|own|"
                 r"visit|ask|hang|ride|give|walk|call|run|tell|buy|write|help|date|dance|cook|drive|sleep|wear|sit|spend|feel|"
