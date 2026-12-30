@@ -282,6 +282,11 @@ def test_the_backend_gives_the_phonemes_of_espeak():
 @pytest.mark.parametrize("text, expected", [
     ("It is never used to make bread.", "It is never used to make bread."), ("It was also used to make bread.", "It was also used to make bread."),
     ("I never used to make bread.", "I never yoost to make bread."), ("That is what people used to say.", "That is what people yoost to say."),
+    ("This room is also used to have meetings.", "This room is also used to have meetings."),
+    ("I never used to have meetings.", "I never yoost to have meetings."),
+    ("That is what I always used to say.", "That is what I always yoost to say."),
+    ("The town is bigger than it used to be.", "The town is bigger than it yoost to be."),
+    ("What is now a park used to be a lake.", "What is now a park yoost to be a lake."),
 ])
 def test_used_to_is_no_habit_after_be_and_an_adverb(text, expected):
     assert respell_english(text) == expected

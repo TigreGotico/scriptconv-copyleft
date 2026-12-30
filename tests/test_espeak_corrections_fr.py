@@ -426,6 +426,19 @@ def test_only_the_lines_of_verse_are_read_as_verse():
     assert correct_french(f"{verse} {prose}", "la biz fy vəny. " + heard) == "la bizə fy vəny. " + heard
 
 
+def test_a_line_break_says_where_a_long_line_of_verse_starts():
+    text = "\n" + "La bise fut venue. " * 3 + "La bise fut venue\u2060."
+    read = "la biz fy vəny. " * 3 + "la biz fy vəny."
+    assert correct_french(text, read).count("bizə") == 4
+
+
+def test_a_row_of_marks_before_verse_takes_no_time():
+    text = "*" * 40000 + "\nLa bise fut venue\u2060."
+    start = time.perf_counter()
+    assert correct_french(text, "la biz fy vəny.") == "la bizə fy vəny."
+    assert time.perf_counter() - start < 2
+
+
 def test_a_line_of_verse_keeps_its_syllables():
     text = "Se trouva fort dépourvue\u2060 Quand la bise fut venue\u2060."
     read = "sə tʁuvˈa fˈɔʁ depuʁvˈy kɑ̃ la bˈiz fˈy vənˈy."

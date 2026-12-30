@@ -233,6 +233,10 @@ _WHEN_DO = _keep_case(r"\b(?:when|what\s+time|how\s+(?:late|early))\s+(?:do|does
 _CLOSE_VERB = _keep_case(r"\bclose(?=\s*(?:$|[?.!])|\s+(?:today|tonight|tomorrow|on|at|for|in|down)\b)")
 
 
+_OTHER_SUBJECT = r"(?!(?:I|you|he|she|it|we|they|people|what|that|which|who|how|why|where|when)\b)"
+"""A word after be that starts another clause: "that is what I always used to say"."""
+
+
 def _used_to(match: "re.Match[str]") -> str:
     """"used" as the habit after a person or an adverb, and as it is in "it is never used to make bread"."""
     served = match.group(1) and re.fullmatch(r"always|never|also|really|once", match.group(2), re.IGNORECASE)
@@ -287,9 +291,11 @@ _CONTEXT_RULES: Tuple[_Rule, ...] = (
                 r"(?=\s+to(?:\s*(?:[.,;!?]|$)|\s+(?:it|this|that|these|those|the|an?|my|your|his|her|their|our|him|them|you|me|us|such|"
                 r"(?!(?:br|s|r|str|sw|st|cl|spr|wr|fl)ing\b)\w+ing)\b))"), r"\1yoost"),
     # Not for a thing after be: "it is never used to make bread".
-    (_keep_case(r"((?:(?:\b|(?<=\w))" + _BE + r"\s+(?:\w+\s+){0,2})?)\b(" + _PRONOUN + "|" + _PERSON + r")(\s+)used(?=\s+to\b)"), _used_to),
-    (_keep_case(r"(?<!\bis )(?<!\bare )(?<!\bwas )(?<!\bwere )(?<!\bbe )(?<!\bbeen )(?<!\bbeing )(?<!['’]s )(?<!['’]re )\bused"
-                r"(?=\s+to\s+(?:be|have|live|like|love|hate|think|want|know|belong|contain|believe)\b)"), "yoost"),
+    (_keep_case(r"((?:(?:\b|(?<=\w))" + _BE + r"\s+(?:" + _OTHER_SUBJECT + r"\w+\s+){0,2})?)\b(" + _PRONOUN + "|" + _PERSON + r")(\s+)used(?=\s+to\b)"), _used_to),
+    # Not for a thing after be here either: "this room is also used to have meetings".
+    (_keep_case(r"((?:(?:\b|(?<=\w))" + _BE + r"\s+(?:(?:not|also|never|always|really|once|now|often|still|already|sometimes|only|"
+                r"just|\w+ly)\s+){0,3})?)\bused(?=\s+to\s+(?:be|have|live|like|love|hate|think|want|know|belong|contain|believe)\b)"),
+     lambda match: match.group() if match.group(1) else "yoost"),
     (re.compile(r"((?:[a-z,]\s+[A-Z][a-z]+|\b(?:Tom|Mary|John|[A-Z][a-z]*[aeiy]))\s+)used(?=\s+to\s+(?!make\b)[a-z])"), r"\1yoost"),
     (re.compile(r"\b([A-Z][a-z]+\s+)used(?=\s+to\s+(?:work|go|play|say|get|come|do|eat|drink|smoke|teach|swim|sing|study|own|"
                 r"visit|ask|hang|ride|give|walk|call|run|tell|buy|write|help|date|dance|cook|drive|sleep|wear|sit|spend|feel|"

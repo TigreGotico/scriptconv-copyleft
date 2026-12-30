@@ -679,6 +679,7 @@ def correct_french(text: str, phonemes: str) -> str:
 VERSE_LINE_END = "\u2060"
 _VERSE_CLAUSE = re.compile(r"[,;:.!?…—–]+(?=\W|$)")
 _SENTENCE_END = re.compile(r"[.!?…]+\s")
+_TOKEN = re.compile(r"\S+")
 _WORDS_OF_A_LINE = 14
 """An alexandrine has twelve syllables."""
 _WRITTEN_E = re.compile(r"([^\W\d_])(?:e|es|ent)$", re.IGNORECASE)
@@ -692,12 +693,13 @@ def _verse_lines(text: str) -> List[Tuple[int, int]]:
     """Where each line of verse of *text* starts and ends.
 
     A line starts after the mark of the line before, or at a line break. The prose before the first line has no mark. When
-    it leaves more words than a line can have, the line starts after the last sentence end.
+    it leaves more words than a line can have, and no line break, the line starts after the last sentence end.
     """
     lines, start = [], 0
     for mark in re.finditer(VERSE_LINE_END, text):
-        start = max(start, text.rfind("\n", start, mark.start()) + 1)
-        if len(text[start:mark.start()].split()) > _WORDS_OF_A_LINE:
+        line_break = text.rfind("\n", start, mark.start()) + 1
+        start = max(start, line_break)
+        if not line_break and len(text[start:mark.start()].split()) > _WORDS_OF_A_LINE:
             start = max([start] + [end.end() for end in _SENTENCE_END.finditer(text, start, mark.start())])
         lines.append((start, mark.end()))
         start = mark.end()
@@ -711,7 +713,9 @@ def _verse_clauses(text: str) -> List[List[Tuple[str, bool]]]:
     start = 0
     for end, following in ends:
         words = []
-        for word in re.compile(r"\S*\w\S*").finditer(text, start, end):
+        for word in _TOKEN.finditer(text, start, end):
+            if not re.search(r"\w", word.group()):
+                continue
             while line < len(lines) and lines[line][1] <= word.start():
                 line += 1
             words.append((word.group(), line < len(lines) and lines[line][0] <= word.start()))
