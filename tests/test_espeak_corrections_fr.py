@@ -110,6 +110,7 @@ def test_a_homograph_follows_the_words_around(text, expected):
     ("boulevard Saint-Joseph Est", "bulvaʁ sɛ̃ʒozɛf ɛst"), ("l'autoroute Est", "lotoʁut ɛst"),
     ("nord, sud, est, ouest", "nɔʁ syd ɛst wɛst"), ("l'est et l'ouest", "lɛst e lwɛst"), ("c'est l'est", "sɛ lɛst"),
     ("l'autoroute 40 Est ferme ce soir", "lotoʁut kaʁɑ̃t ɛst fɛʁm sə swaʁ"), ("Montréal Est dort", "mɔ̃ʁeal ɛst dɔʁ"),
+    ("la rue Sherbrooke Est fermée", "la ʁy ʃɛʁbʁuk ɛst fɛʁme"), ("prenez la sortie Est du stade", "pʁəne la sɔʁti ɛst dy stad"),
     ("le boulevard Saint-Joseph Est est fermé", "lə bulvaʁ sɛ̃ʒozɛf ɛst ɛ fɛʁme"), ("il va à Sherbrooke Est demain", "il va a ʃɛʁbʁuk ɛst dəmɛ̃"),
     ("Est", "ɛst"),
 ])
@@ -131,7 +132,8 @@ def test_the_verb_est_stays_a_verb(text, expected):
 
 
 @pytest.mark.parametrize("text", [
-    "Quel Est Le Problème ?", "Jean Est Là", "Jean Est là", "Marie Est à la maison", "Le Chat Est dans la cuisine", "Zoé Est contente", "Où Est Charlie ?", "La sortie est de l'autre côté.",
+    "Quel Est Le Problème ?", "Jean Est Là", "Jean Est là", "Marie Est à la maison", "Le Chat Est dans la cuisine", "Zoé Est contente", "La route Est fermée", "L'autoroute Est bloquée ce soir.",
+    "La porte Est très lourde", "La gare Est ouverte", "Où Est Charlie ?", "La sortie est de l'autre côté.",
     "La direction est de la responsabilité du maire.", "La côte est de l'autre côté.",
 ])
 def test_a_title_and_a_subject_keep_the_verb_est(text):

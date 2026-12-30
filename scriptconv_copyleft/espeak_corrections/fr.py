@@ -87,10 +87,21 @@ _PLACE_BEFORE = _keep_case(
     r"\b(?:à|dans|sur|pour|en|depuis)\s+(?-i:[A-ZÀ-Ý])[\w'’-]*\s+$")
 _EAST_AFTER = _keep_case(r"\s*(?:$|[.,;:!?)»\"]|(?:est|était|sera|a|ont|et|ou|vers|entre|qui|où)\b)")
 
+# A road or an opening is the subject when its state comes next: "La route Est fermée". With a name between, "Est" ends
+# the name of the road.
+_ROAD_AND_STATE = _keep_case(
+    r"\b(?:rue|boulevard|avenue|autoroute|route|chemin|quai|pont|place|métro|ligne|station|direction|sortie|porte|entrée|"
+    r"tribune|voie|tour|gare)s?\s+est\s+(?:(?:très|trop|bien|toujours|encore|déjà|presque|aussi|vraiment)\s+|"
+    r"(?:pas|plus|en|trop|longue?|large|belle|beau|droite?|libre|vide|pleine?|dangereu(?:x|se)|calme|difficile)\b|"
+    r"[^\W\d_]{3,}(?:é|i|u|ert|it|is)e?s?\b)")
+
 
 def _east_with_a_capital(match: "re.Match[str]") -> str:
     """"este" for "Est" where the words around show a place, or the verb as it is."""
     before = match.string[max(match.start() - 80, 0):match.start()]
+    noun = before.rstrip().rfind(" ") + 1
+    if _ROAD_AND_STATE.match(before[noun:].lstrip("lL'’") + match.string[match.start():match.end() + 60]):
+        return match.group()
     if _PLACE_BEFORE.search(before) or _EAST_AFTER.match(match.string, match.end()):
         return "este"
     return match.group()
