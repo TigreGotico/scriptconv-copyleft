@@ -290,6 +290,8 @@ def test_the_backend_gives_the_phonemes_of_espeak():
     ("This used to be my home.", "This yoost to be my home."), ("Chris used to live here.", "Chris yoost to live here."),
     ("The square used to be a park.", "The square yoost to be a park."),
     ("Where the mall is now used to be a field.", "Where the mall is now yoost to be a field."),
+    ("Where the mall is now used to have a fountain.", "Where the mall is now yoost to have a fountain."),
+    ("Where the bank is now used to live a baker.", "Where the bank is now yoost to live a baker."),
     ("What the mall is now used to be was a field.", "What the mall is now yoost to be was a field."),
     ("A fake name is used to be anonymous.", "A fake name is used to be anonymous."),
     ("Where are you? This mask is used to be unseen.", "Where are you? This mask is used to be unseen."),

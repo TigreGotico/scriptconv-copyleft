@@ -245,6 +245,9 @@ def _used_to(match: "re.Match[str]") -> str:
 
 _TO_BE = re.compile(r"\s+to\s+be\b", re.IGNORECASE)
 _PLACE_CLAUSE = re.compile(r"\b(?:where|what|who)\b[^.?!;:,]*$", re.IGNORECASE)
+_HABIT = re.compile(r"\s+to\s+(?:have|live|like|love|hate|want|belong)\b", re.IGNORECASE)
+_PLACE_ONLY = re.compile(r"\b(?:where|what|who)\s+(?:the|an?|my|your|his|her|its|our|their|this|that)\s+(?:\w+\s+){1,2}$", re.IGNORECASE)
+"""A clause of a place and be alone: "where the mall is". In "the room where we met is used to have meetings" be serves."""
 _CLAUSE_LENGTH = 80
 """How far before the verb the word that starts its clause is looked for."""
 
@@ -252,10 +255,12 @@ _CLAUSE_LENGTH = 80
 def _used_to_be(match: "re.Match[str]") -> str:
     """"used" as it is in "a fake name is used to be anonymous", and as the habit in "where the mall is now used to be".
 
-    The verb be before it belongs to "used", unless "where", "what" or "who" has started a clause that ends in it."""
+    The verb be before it belongs to "used", unless "where", "what" or "who" has started a clause that ends in it. A
+    thing can serve "to have meetings", so before another verb than be that clause must hold no verb of its own."""
     start = match.start()
-    ends_a_clause = (_TO_BE.match(match.string, match.end())
-                     and _PLACE_CLAUSE.search(match.string[max(0, start - _CLAUSE_LENGTH):start]))
+    before = match.string[max(0, start - _CLAUSE_LENGTH):start]
+    ends_a_clause = (_TO_BE.match(match.string, match.end()) and _PLACE_CLAUSE.search(before)
+                     or _HABIT.match(match.string, match.end()) and _PLACE_ONLY.search(before))
     return match.group() if match.group(1) and not ends_a_clause else match.group(1) + "yoost"
 
 
