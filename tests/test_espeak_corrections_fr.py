@@ -513,3 +513,34 @@ def test_un_after_an_order_is_stressed():
     """Voices trained on espeak-ng say an [n] between the nasal vowels of "prends-en un autre" when "un" has no stress."""
     assert correct("Prends-en un autre.", "pʁˈɑ̃zˈɑ̃ œ̃n ˈotʁ.", "fr") == "pʁˈɑ̃zˈɑ̃ ˈœ̃ nˈotʁ."
     assert correct("Un enfant un peu triste.", "œ̃n ɑ̃fˈɑ̃ œ̃ pˈø tʁˈist.", "fr") == "œ̃ nɑ̃fˈɑ̃ œ̃ pˈø tʁˈist."
+
+
+@pytest.mark.parametrize("text, read, expected", [
+    # No consonant goes over an aspirated h, and the mute e before it is said: "une grande haie" is [yngʁɑ̃dəɛ] (OQLF).
+    ("une haie", "yn ˈɛ", "ynə- ˈɛ"),
+    ("cette haine", "sɛt ˈɛn", "sɛtə- ˈɛn"),
+    ("une grande haie", "yn ɡʁˈɑ̃d ˈɛ", "yn ɡʁˈɑ̃də- ˈɛ"),
+    ("Une onzième idée.", "yn ɔ̃zjˈɛm idˈe.", "ynə- ɔ̃zjˈɛm idˈe."),
+    ("sept hiboux", "sˈɛt ibˈu", "sˈɛt ibˈu"),
+    # The other words of the sentence keep their links, and so does a mute h.
+    ("une amie", "yn amˈi", "y namˈi"),
+    ("Une huile et une housse.", "yn yˈil e yn ˈus.", "y nyˈil e ynə- ˈus."),
+    ("Elle a une haute estime de cet homme.", "ɛl a yn ˈot ɛstˈim də- sɛt ˈɔm.", "ɛl a ynə- ˈo tɛstˈim də- sɛ tˈɔm."),
+    ("très haut et loin", "tʁˈɛ ˈot e lwˈɛ̃", "tʁˈɛ ˈo te lwˈɛ̃"),
+    ("Un oiseau, une hyène, une hanche et une ombre.", "œ̃n wazˈo, yn jˈɛn, yn ˈɑ̃ʃ e yn ˈɔ̃bʁ.", "œ̃n wazˈo, yn jˈɛn, ynə- ˈɑ̃ʃ e y nˈɔ̃bʁ."),
+])
+def test_no_consonant_goes_over_an_aspirated_h(text, read, expected):
+    """An aspirated h takes no consonant from the word before it."""
+    assert correct(text, read, "fr") == expected
+
+
+@pytest.mark.parametrize("text, expected", [
+    ("Les herbes ondulent.", "Les herbe ondule."),
+    ("Les feuilles observent.", "Les feuille observent."),
+    ("Les arbres imposent le silence.", "Les arbre impauze le silence."),
+    ("Les hautes herbes.", "Les hautes herbes."),
+    ("Deux hommes excellents.", "Deux hommes excellents."),
+])
+def test_a_plural_noun_makes_no_link_with_its_verb(text, expected):
+    """The verbs that espeak-ng reads right, and those of the word table, are known as verbs too."""
+    assert respell(text, "fr") == expected

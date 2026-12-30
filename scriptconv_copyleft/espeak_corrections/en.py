@@ -244,14 +244,19 @@ def _used_to(match: "re.Match[str]") -> str:
 
 
 _TO_BE = re.compile(r"\s+to\s+be\b", re.IGNORECASE)
+_PLACE_CLAUSE = re.compile(r"\b(?:where|what|who)\b[^.?!;:,]*$", re.IGNORECASE)
+_CLAUSE_LENGTH = 80
+"""How far before the verb the word that starts its clause is looked for."""
 
 
 def _used_to_be(match: "re.Match[str]") -> str:
-    """"used" as it is in "this room is now used to have meetings", and as the habit in "where the mall is now used to be".
+    """"used" as it is in "a fake name is used to be anonymous", and as the habit in "where the mall is now used to be".
 
-    A thing never serves "to be", so before that verb the word after be is always the habit."""
-    serves = match.group(1) and not _TO_BE.match(match.string, match.end())
-    return match.group() if serves else match.group(1) + "yoost"
+    The verb be before it belongs to "used", unless "where", "what" or "who" has started a clause that ends in it."""
+    start = match.start()
+    ends_a_clause = (_TO_BE.match(match.string, match.end())
+                     and _PLACE_CLAUSE.search(match.string[max(0, start - _CLAUSE_LENGTH):start]))
+    return match.group() if match.group(1) and not ends_a_clause else match.group(1) + "yoost"
 
 
 def _close_in_a_question(text: str) -> str:

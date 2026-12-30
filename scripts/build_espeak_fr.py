@@ -382,7 +382,8 @@ def silent_verbs(words: Dict[str, dict], spelled: Dict[str, str]) -> Dict[str, T
 
     This liaison is facultative (Delattre 1947). espeak-ng writes [uvʁt a], a group that careful speech has
     neither, as it says a schwa there, and it loses the vowel of "jouent à". The auxiliaries keep their liaison.
-    The kind is V.
+    The kind is V. A plural verb that espeak-ng reads right keeps its own spelling, because the rule for the noun before it
+    needs to know the verb: "les herbes dansent". One that no spelling reads right keeps the one of ``fr_words.tsv``.
     """
     pool = [w for w, e in words.items() if w.endswith("ent") and len(w) > 4 and e["classes"] == {"VER"}
             and e["freq"] >= 0.05 and " " not in w]
@@ -390,18 +391,26 @@ def silent_verbs(words: Dict[str, dict], spelled: Dict[str, str]) -> Dict[str, T
     for word in pool:
         reading = target(words[word]["codes"].most_common(1)[0][0])
         base = spelled.get(word, word)
-        stems = [base[:-5] + "ait", base[:-5] + "ais", base[:-5] + "è"] if base.endswith("aient") else [base[:-3] + "e"]
+        if not base.endswith("ent"):
+            stems = [base]  # "ondule" for "ondulent"
+        elif base.endswith("aient"):
+            stems = [base[:-5] + "ait", base[:-5] + "ais", base[:-5] + "è"]
+        else:
+            stems = [base[:-3] + "e"]
         # "partent à" is [paʁt t a], and plain() writes a double sound once, so there the word itself proves nothing.
         own = [] if reading.endswith("t") else [word]
-        trials += [(word, reading, t) for t in own + [t for t in (*stems, base[:-3], base[:-3] + "es") if t not in spelled]]
+        trials += [(word, reading, t) for t in own + [t for t in (*stems, base[:-3], base[:-3] + "es") if t not in spelled or t == base]]
     best: Dict[str, str] = {}
     singles, groups = espeak([t for _, _, t in trials]), espeak([f"Paul {t} énorme" for _, _, t in trials])
     for (word, reading, spelling), single, together in zip(trials, singles, groups):
-        fits = (broad(plain(single)) == broad(reading) or spelling == word) and \
-            broad(plain(together)) == broad("pɔl" + reading + "enɔʁm")
+        fits = (assimilated(plain(single)) == assimilated(reading) or spelling == word) and \
+            assimilated(plain(together)) == assimilated("pɔl" + reading + "enɔʁm")
         if fits and "(en)" not in single + together:
             best.setdefault(word, spelling)
-    return {word: ("V", spelling) for word, spelling in best.items() if spelling != word}
+    # "vient" and "sent" end in a nasal vowel: they are no plural.
+    plural = {word for word, reading, _ in trials if not reading.endswith("̃")}
+    best = {**{word: spelled.get(word, word) for word in plural}, **best}
+    return {word: ("V", spelling) for word, spelling in best.items() if spelling != word or word in plural}
 
 
 def write(path: Path, header: Iterable[str], rows: Iterable[Tuple[str, ...]]) -> None:

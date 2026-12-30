@@ -107,17 +107,29 @@ abrégés	P	abrégé
 abréviations	P	abréviation
 abscons	J	abscon
 absences	P	absence
+absentaient	V	absentè
 absentes	P	absente
 absents	P	absent
+absentèrent	V	absentère
 absidiales	P	absidiale
 absolues	P	absolue
+absolvaient	V	absolvè
+absolvent	V	absolve
+absorbaient	V	absorbè
 absorbantes	P	absorbante
+absorbent	V	absorbe
+absorberaient	V	absorberè
+absorbèrent	V	absorbère
 absorbées	P	absorbée
 absorbés	P	absorbé
 absorptions	P	absorption
 absous	J	absou
+abstenaient	V	abstenè
 abstentionnistes	P	abstentionniste
+abstiendraient	V	abstiendrè
+abstiennent	V	abstienne
 abstinences	P	abstinence
+abstinrent	V	abstinre
 abstractions	P	abstraction
 abstrait	J	abstraie
 abstraites	P	abstraite
@@ -181,6 +193,7 @@ acclamations	P	acclamation
 acclament	V	acclame
 accointances	P	accointance
 accolades	P	accolade
+accolent	V	acole
 accolées	P	accolée
 accolés	P	accolé
 accommodaient	V	accommodè
@@ -281,6 +294,7 @@ acculeraient	V	acculerè
 acculèrent	V	acculère
 acculés	P	acculé
 accumulaient	V	accumulè
+accumulent	V	aquumule
 accumulèrent	V	accumulère
 accusaient	V	accusè
 accusateurs	P	accusateur
@@ -337,6 +351,7 @@ acomptes	P	acompte
 acoustiques	P	acoustique
 acquerraient	V	acquerrè
 acquiescements	P	acquiescement
+acquiescent	V	aquyèsse
 acquiescèrent	V	acquiescère
 acquiesçaient	V	acquiesçè
 acquirent	V	acquire
@@ -469,6 +484,7 @@ adroites	P	adroite
 adroits	P	adroit
 adulaient	V	adulè
 adulations	P	adulation
+adulent	V	adule
 adultes	P	adulte
 adultères	P	adultère
 adultéraient	V	adultérè
@@ -559,6 +575,7 @@ affluèrent	V	affluère
 affolaient	V	affolè
 affolantes	P	affolante
 affolants	P	affolant
+affolent	V	afole
 affolèrent	V	affolère
 affolées	P	affolée
 affolés	P	affolé
@@ -843,6 +860,7 @@ allers-retours	P	allers-retour
 allez	N	alleh
 alliages	P	alliage
 alliances	P	alliance
+allient	V	allient
 alligators	P	alligator
 alliées	P	alliée
 alliés	P	allié
@@ -936,6 +954,7 @@ amantes	P	amante
 amants	P	amant
 amarantes	P	amarante
 amarraient	V	amarrè
+amarrent	V	amar
 amarres	P	amarre
 amas	N	ama
 amassaient	V	amassè
@@ -965,6 +984,9 @@ amenaient	V	amenè
 amendements	P	amendement
 amendent	V	amende
 amendes	P	amende
+amenuisaient	V	amenuisè
+amenuisent	V	amenuise
+amenuisèrent	V	amenuisère
 amenèrent	V	amenère
 amerloques	P	amerloque
 amerlos	P	amerlo
@@ -1020,6 +1042,7 @@ amphétamines	P	amphétamine
 amples	P	ample
 ampleurs	P	ampleur
 amplifiaient	V	amplifiè
+amplifient	V	amplifient
 amplifièrent	V	amplifière
 ampoules	P	ampoule
 ampoulées	P	ampoulée
@@ -1101,6 +1124,7 @@ anecdotes	P	anecdote
 anecdotiques	P	anecdotique
 anesthésiaient	V	anesthésiè
 anesthésiantes	P	anesthésiante
+anesthésient	V	anesthésient
 anesthésies	P	anesthésie
 anesthésistes	P	anesthésiste
 anfractuosités	P	anfractuosité
@@ -1172,6 +1196,7 @@ annuelles	P	annuelle
 annuels	P	annuel
 annulaient	V	annulè
 annulations	P	annulation
+annulent	V	anule
 annuleraient	V	annulerè
 annulèrent	V	annulère
 annulées	P	annulée
@@ -1384,6 +1409,7 @@ approfondissaient	V	approfondissè
 approfondissent	V	approfondisse
 appropriaient	V	appropriè
 appropriations	P	appropriation
+approprient	V	approprient
 approprieraient	V	approprierè
 appropriées	P	appropriée
 appropriés	P	approprié
@@ -1640,6 +1666,7 @@ articles	P	article
 articulaient	V	articulè
 articulaires	P	articulaire
 articulations	P	articulation
+articulent	V	artiquule
 articulées	P	articulée
 articulés	P	articulé
 artifices	P	artifice
@@ -1681,6 +1708,7 @@ aspersions	P	aspersion
 asphodèles	P	asphodèle
 asphyxiaient	V	asphyxiè
 asphyxiants	P	asphyxiant
+asphyxient	V	asphyxient
 asphyxiées	P	asphyxiée
 asphyxiés	P	asphyxié
 aspics	P	aspic
@@ -1715,6 +1743,7 @@ assemblent	V	assemble
 assembleurs	P	assembleur
 assemblées	P	assemblée
 assemblés	P	assemblé
+assenaient	V	assénaie
 assermentés	P	assermenté
 assertions	P	assertion
 asservies	P	asservie
@@ -1770,6 +1799,7 @@ assombrissent	V	assombrisse
 assommaient	V	assommè
 assommantes	P	assommante
 assommants	P	assommant
+assomment	V	assomme
 assommeraient	V	assommerè
 assommoirs	P	assommoir
 assomptions	P	assomption
@@ -1854,6 +1884,7 @@ atours	P	atour
 atouts	P	atout
 atroces	P	atroce
 atrocités	P	atrocité
+atrophient	V	atrophient
 atrophiées	P	atrophiée
 atrophiés	P	atrophié
 attablaient	V	attablè
@@ -2025,6 +2056,7 @@ austérités	P	austérité
 ausweis	N	auswei
 autels	P	autel
 auteurs	P	auteur
+authentifient	V	otantifi
 autistes	P	autiste
 auto-stoppeurs	P	auto-stoppeur
 autobiographies	P	autobiographie
@@ -2101,6 +2133,7 @@ avançaient	V	avançè
 avançons	P	avançon
 avares	P	avare
 avaricieux	J	avaricieu
+avarient	V	avarient
 avaries	P	avarie
 avariées	P	avariée
 avariés	P	avarié
@@ -2263,6 +2296,7 @@ bafouées	P	bafouée
 bafoués	P	bafoué
 bagages	P	bagage
 bagarraient	V	bagarrè
+bagarrent	V	bagar
 bagarres	P	bagarre
 bagarreurs	P	bagarreur
 bagatelles	P	bagatelle
@@ -2344,6 +2378,7 @@ balayèrent	V	balayère
 balbutiaient	V	balbutiè
 balbutiantes	P	balbutiante
 balbutiements	P	balbutiement
+balbutièrent	V	balbutyèr
 balconnets	P	balconnet
 balcons	P	balcon
 baldaquins	P	baldaquin
@@ -2506,6 +2541,7 @@ barquettes	P	barquette
 barrages	P	barrage
 barraient	V	barrè
 barreaux	P	barreau
+barrent	V	bar
 barres	P	barre
 barrettes	P	barrette
 barricadaient	V	barricadè
@@ -2606,6 +2642,7 @@ bavettes	P	bavette
 baveux	J	baveu
 bavoirs	P	bavoir
 bavures	P	bavure
+bayaient	V	bâyaie
 bazars	P	bazar
 baïonnettes	P	baïonnette
 beaucerons	P	beauceron
@@ -2671,8 +2708,11 @@ bersagliers	P	bersaglier
 berçaient	V	berçè
 besaces	P	besace
 besants	P	besant
+besognaient	V	besognè
+besognent	V	besogne
 besognes	P	besogne
 besogneux	J	besogneu
+besognèrent	V	besognère
 besoins	P	besoin
 bessons	P	besson
 bestiales	P	bestiale
@@ -3134,6 +3174,7 @@ boulangers	P	boulanger
 boulangères	P	boulangère
 bouleaux	P	bouleau
 bouledogues	P	bouledogue
+boulent	V	boule
 boules	P	boule
 boulets	P	boulet
 boulettes	P	boulette
@@ -3352,6 +3393,7 @@ bribes	P	bribe
 bricks	P	brick
 bricolages	P	bricolage
 bricolaient	V	bricolè
+bricolent	V	bricole
 bricoles	P	bricole
 bricoleurs	P	bricoleur
 bricolos	P	bricolo
@@ -3480,6 +3522,7 @@ bruissements	P	bruissement
 bruissent	V	bruisse
 bruitages	P	bruitage
 bruits	P	bruit
+brument	V	brume
 brumes	P	brume
 brumeux	J	brumeu
 brunes	P	brune
@@ -3781,6 +3824,7 @@ caissiers	P	caissier
 caissières	P	caissière
 caissons	P	caisson
 cajolaient	V	cajolè
+cajolent	V	cajole
 cajoleries	P	cajolerie
 cajolèrent	V	cajolère
 cajuns	P	cajunh
@@ -3824,6 +3868,7 @@ calicots	P	calicot
 californiennes	P	californienne
 californiens	P	californien
 calleux	J	calleu
+calligraphient	V	calligraphient
 calligraphies	P	calligraphie
 callosités	P	callosité
 calmaient	V	calmè
@@ -3834,6 +3879,7 @@ calmeraient	V	calmerè
 calmes	P	calme
 calmèrent	V	calmère
 calomniateurs	P	calomniateur
+calomnient	V	calomnient
 calomnies	P	calomnie
 calomnieux	P	calomnieu
 calories	P	calorie
@@ -3864,6 +3910,7 @@ cambouis	N	camboui
 cambrent	V	cambre
 cambriolages	P	cambriolage
 cambriolaient	V	cambriolè
+cambriolent	V	cambriillole
 cambrioleurs	P	cambrioleur
 cambrées	P	cambrée
 cambrés	P	cambré
@@ -3999,6 +4046,7 @@ capitonnées	P	capitonnée
 capitonnés	P	capitonné
 capitons	P	capiton
 capitulaient	V	capitulè
+capitulent	V	capitule
 caporaux	P	caporau
 capos	P	capo
 capotaient	V	capotè
@@ -4035,6 +4083,7 @@ carabes	P	carabe
 carabines	P	carabine
 carabiniers	P	carabinier
 carabins	P	carabin
+caracolent	V	caracole
 caracos	P	caraco
 caractères	P	caractère
 caractérielles	P	caractérielle
@@ -4048,6 +4097,7 @@ carafons	P	carafon
 carambars	P	carambar
 carambolages	P	carambolage
 carambolaient	V	carambolè
+carambolent	V	carambole
 caramboles	P	carambole
 carambouilleurs	P	carambouilleur
 caramels	P	caramel
@@ -4131,6 +4181,7 @@ carrefours	P	carrefour
 carrelages	P	carrelage
 carrelets	P	carrelet
 carreleurs	P	carreleur
+carrent	V	car
 carriers	P	carrier
 carrioles	P	carriole
 carrières	P	carrière
@@ -4146,6 +4197,7 @@ cartels	P	cartel
 cartes	P	carte
 cartilages	P	cartilage
 cartographes	P	cartographe
+cartographient	V	cartographient
 cartographiques	P	cartographique
 cartomanciennes	P	cartomancienne
 cartonnages	P	cartonnage
@@ -4388,6 +4440,7 @@ chamarrées	P	chamarrée
 chamarrés	P	chamarré
 chambellans	P	chambellan
 chamboulaient	V	chamboulè
+chamboulent	V	chamboule
 chambranles	P	chambranle
 chambrent	V	chambre
 chambres	P	chambre
@@ -4522,6 +4575,7 @@ charretiers	P	charretier
 charrettes	P	charrette
 charretées	P	charretée
 charriaient	V	charriè
+charrient	V	charrient
 charrièrent	V	charrière
 charrières	P	charrière
 charrois	P	charroi
@@ -4673,6 +4727,7 @@ chics	P	chic
 chiennes	P	chienne
 chiens	J	chien
 chiens-loups	P	chiens-loup
+chient	V	chient
 chieries	P	chierie
 chieurs	P	chieur
 chiffes	P	chiffe
@@ -4749,6 +4804,7 @@ choraux	P	chorau
 choristes	P	choriste
 chorégraphes	P	chorégraphe
 chorégraphies	P	chorégraphie
+chosifient	V	chosifient
 chotts	P	chott
 chouans	P	chouan
 choucards	P	choucard
@@ -5002,6 +5058,7 @@ classes	P	classe
 classeurs	P	classeur
 classieux	J	classieu
 classifications	P	classification
+classifient	V	classifient
 classiques	P	classique
 classèrent	V	classère
 classées	P	classée
@@ -5101,6 +5158,7 @@ co-productions	P	co-production
 co-propriétaires	P	co-propriétaire
 coagulaient	V	coagulè
 coagulants	P	coagulant
+coagulent	V	cauaguule
 coalisaient	V	coalisè
 coalisent	V	coalise
 coalisés	P	coalisé
@@ -5256,6 +5314,7 @@ colorations	P	coloration
 colorent	V	colore
 coloriages	P	coloriage
 coloriaient	V	coloriè
+colorient	V	colori
 colorèrent	V	colorère
 colorées	P	colorée
 colorés	P	coloré
@@ -5366,6 +5425,7 @@ communicantes	P	communicante
 communicants	P	communicant
 communicatifs	P	communicatif
 communications	P	communication
+communient	V	communient
 communions	P	communion
 communiquaient	V	communiquè
 communiquassent	V	communiquasse
@@ -5638,6 +5698,7 @@ confidences	P	confidence
 confidentes	P	confidente
 confidentielles	P	confidentielle
 confidentiels	P	confidentiel
+confient	V	confient
 confieraient	V	confierè
 configurations	P	configuration
 confinaient	V	confinè
@@ -5710,6 +5771,7 @@ conglomérats	P	conglomérat
 congolais	J	congolaie
 congratulaient	V	congratulè
 congratulations	P	congratulation
+congratulent	V	congratule
 congratulèrent	V	congratulère
 congres	P	congre
 congressistes	P	congressiste
@@ -5825,6 +5887,7 @@ consolants	P	consolant
 consolateurs	P	consolateur
 consolations	P	consolation
 consolatrices	P	consolatrice
+consolent	V	conssole
 consoleraient	V	consolerè
 consoles	P	console
 consolidaient	V	consolidè
@@ -5838,6 +5901,7 @@ consommaient	V	consommè
 consommateurs	P	consommateur
 consommations	P	consommation
 consommatrices	P	consommatrice
+consomment	V	conssomme
 consommés	P	consommé
 consonances	P	consonance
 consonnes	P	consonne
@@ -5998,6 +6062,7 @@ contraints	P	contraint
 contraires	P	contraire
 contrariaient	V	contrariè
 contrariantes	P	contrariante
+contrarient	V	contrarient
 contrariées	P	contrariée
 contrariés	P	contrarié
 contrariétés	P	contrariété
@@ -6102,6 +6167,7 @@ convocations	P	convocation
 convois	P	convoi
 convoitaient	V	convoitè
 convoitent	V	convoite
+convolent	V	convaule
 convoquaient	V	convoquè
 convoquent	V	convoque
 convoqueraient	V	convoquerè
@@ -6125,6 +6191,7 @@ coordonnés	P	coordonné
 copains	P	copain
 copeaux	P	copeau
 copiaient	V	copiè
+copient	V	copient
 copies	P	copie
 copieurs	P	copieur
 copieux	J	copieu
@@ -6133,6 +6200,7 @@ copistes	P	copiste
 copropriétaires	P	copropriétaire
 cops	N	cop
 coptes	P	copte
+copulent	V	copule
 coqs	P	coq
 coquards	P	coquard
 coquelicots	P	coquelicot
@@ -6311,6 +6379,7 @@ couinements	P	couinement
 couinent	V	couine
 coulaient	V	coulè
 coulants	P	coulant
+coulent	V	coule
 couleraient	V	coulerè
 couleurs	P	couleur
 couleuvres	P	couleuvre
@@ -6543,6 +6612,7 @@ criards	P	criard
 criblaient	V	criblè
 criblent	V	crible
 crics	P	cric
+crient	V	crient
 crieraient	V	crierè
 crieurs	P	crieur
 crimes	P	crime
@@ -6629,6 +6699,7 @@ crouillats	P	crouillat
 croulaient	V	croulè
 croulantes	P	croulante
 croulants	P	croulant
+croulent	V	croule
 crouleraient	V	croulerè
 croulèrent	V	croulère
 croupes	P	croupe
@@ -6660,6 +6731,7 @@ cruchons	P	cruchon
 cruciales	P	cruciale
 cruciaux	P	cruciau
 crucifiaient	V	crucifiè
+crucifient	V	crucifient
 crucifixions	P	crucifixion
 crucifiés	P	crucifié
 crucifères	P	crucifère
@@ -6968,6 +7040,8 @@ dauphines	P	dauphine
 dauphinois	J	dauphinoi
 dauphins	P	dauphin
 daurades	P	daurade
+dealaient	V	dilaie
+dealent	V	dile
 dedans	A	dedan
 degrés	P	degré
 dehors	A	dehor
@@ -7056,6 +7130,7 @@ despotiques	P	despotique
 dessaisissent	V	dessaisisse
 dessalaient	V	dessalè
 dessalées	P	dessalée
+dessaoulent	V	déssoule
 desseins	P	dessein
 desserraient	V	desserrè
 desserrent	V	desserre
@@ -7297,9 +7372,11 @@ discutées	P	discutée
 disent	V	dise
 disettes	P	disette
 diseurs	P	diseur
+disgraciaient	V	disgraciè
 disgracieux	J	disgracieu
 disgraciés	P	disgracié
 disgrâces	P	disgrâce
+disjoignent	V	disjoigne
 disjointes	P	disjointe
 disjoints	P	disjoint
 disjoncteurs	P	disjoncteur
@@ -7352,6 +7429,7 @@ disputèrent	V	disputère
 disputées	P	disputée
 disputés	P	disputé
 disquaires	P	disquaire
+disqualifient	V	disqualifient
 disqualifiés	P	disqualifié
 disques	P	disque
 disquettes	P	disquette
@@ -7364,6 +7442,7 @@ dissertent	V	disserte
 dissidentes	P	dissidente
 dissimulaient	V	dissimulè
 dissimulations	P	dissimulation
+dissimulent	V	dissimule
 dissimulèrent	V	dissimulère
 dissimulées	P	dissimulée
 dissimulés	P	dissimulé
@@ -7446,6 +7525,7 @@ divergentes	P	divergente
 divergents	P	divergent
 divers	A	diverh
 diverses	A	diverse
+diversifient	V	diversifient
 diversions	P	diversion
 divertirent	V	divertire
 divertissaient	V	divertissè
@@ -7725,6 +7805,7 @@ dysfonctionnements	P	dysfonctionnement
 dèmes	P	dème
 déambulaient	V	déambulè
 déambulations	P	déambulation
+déambulent	V	déambule
 déambulèrent	V	déambulère
 déballages	P	déballage
 déballaient	V	déballè
@@ -7735,6 +7816,7 @@ débandent	V	débande
 débandèrent	V	débandère
 débardaient	V	débardè
 débardeurs	P	débardeur
+débaroulent	V	débaroule
 débarquaient	V	débarquè
 débarquements	P	débarquement
 débarquent	V	débarque
@@ -7786,6 +7868,7 @@ débouclaient	V	débouclè
 débouclent	V	déboucle
 débouclèrent	V	débouclère
 déboulaient	V	déboulè
+déboulent	V	déboule
 déboulèrent	V	déboulère
 déboulés	P	déboulé
 débouquaient	V	débouquè
@@ -7834,6 +7917,7 @@ décapotables	P	décapotable
 décapuchonnèrent	V	décapuchonnère
 décarcassent	V	décarcasse
 décarraient	V	décarrè
+décarrent	V	décar
 décelaient	V	décelè
 décelèrent	V	décelère
 décembristes	P	décembriste
@@ -7890,6 +7974,7 @@ déchues	P	déchue
 déchéances	P	déchéance
 décibels	P	décibel
 décidaient	V	décidè
+décident	V	désside
 décideraient	V	déciderè
 décideurs	P	décideur
 décidèrent	V	décidère
@@ -7983,6 +8068,7 @@ décorées	P	décorée
 décorés	P	décoré
 découchaient	V	découchè
 découlaient	V	découlè
+découlent	V	découle
 découpages	P	découpage
 découpaient	V	découpè
 découpent	V	découpe
@@ -8043,6 +8129,7 @@ dédiaient	V	dédiè
 dédicaces	P	dédicace
 dédicacées	P	dédicacée
 dédicacés	P	dédicacé
+dédient	V	dédient
 dédiés	P	dédié
 dédommagements	P	dédommagement
 dédommagent	V	dédommage
@@ -8094,6 +8181,7 @@ déficelèrent	V	déficelère
 déficiences	P	déficience
 déficients	P	déficient
 déficitaires	P	déficitaire
+défient	V	défient
 défiguraient	V	défigurè
 défigurent	V	défigure
 défigurées	P	défigurée
@@ -8125,6 +8213,7 @@ déformations	P	déformation
 déforment	V	déforme
 déformées	P	déformée
 déformés	P	déformé
+défoulent	V	défoule
 défouraillaient	V	défouraillè
 défouraillent	V	défouraille
 défraiements	P	défraiement
@@ -8165,6 +8254,7 @@ déglingués	P	déglingué
 déglutitions	P	déglutition
 dégobillaient	V	dégobillè
 dégoisent	V	dégoise
+dégomment	V	dégomme
 dégonflaient	V	dégonflè
 dégonflent	V	dégonfle
 dégonfleraient	V	dégonflerè
@@ -8201,6 +8291,7 @@ dégradées	P	dégradée
 dégradés	P	dégradé
 dégrafaient	V	dégrafè
 dégringolaient	V	dégringolè
+dégringolent	V	dégringole
 dégringoleraient	V	dégringolerè
 dégringolèrent	V	dégringolère
 dégrossies	P	dégrossie
@@ -8274,6 +8365,7 @@ délicats	P	délicat
 délices	P	délice
 délicieux	J	délicieu
 délictueux	J	délictueu
+délient	V	délient
 délieraient	V	délierè
 délimitaient	V	délimitè
 délimitent	V	délimite
@@ -8307,6 +8399,7 @@ démagogiques	P	démagogique
 démagogues	P	démagogue
 démangeaient	V	démangeè
 démangent	V	démange
+démantibulent	V	démantibule
 démantèlent	V	démantèle
 démaquillaient	V	démaquillè
 démarches	P	démarche
@@ -8314,6 +8407,7 @@ démarcheurs	P	démarcheur
 démarquaient	V	démarquè
 démarrages	P	démarrage
 démarraient	V	démarrè
+démarrent	V	démar
 démarreurs	P	démarreur
 démarrèrent	V	démarrère
 démasquaient	V	démasquè
@@ -8375,6 +8469,7 @@ démoralisés	P	démoralisé
 démordaient	V	démordè
 démordent	V	démorde
 démultipliaient	V	démultipliè
+démultiplient	V	démultiplient
 démunies	P	démunie
 démènent	V	démène
 déménageaient	V	déménageè
@@ -8397,6 +8492,7 @@ dénivellations	P	dénivellation
 dénombrent	V	dénombre
 dénominations	P	dénomination
 dénommaient	V	dénommè
+dénomment	V	dénomme
 dénoncent	V	dénonce
 dénonceraient	V	dénoncerè
 dénonciations	P	dénonciation
@@ -8408,6 +8504,7 @@ dénouements	P	dénouement
 dénouent	V	dénoue
 dénouèrent	V	dénouère
 dénudaient	V	dénudè
+dénudent	V	dénude
 dénudèrent	V	dénudère
 dénudées	P	dénudée
 dénudés	P	dénudé
@@ -8477,6 +8574,7 @@ déplantèrent	V	déplantère
 déplaçaient	V	déplaçè
 dépliaient	V	dépliè
 dépliants	P	dépliant
+déplient	V	déplient
 déplissaient	V	déplissè
 déplissent	V	déplisse
 déplièrent	V	déplière
@@ -8525,6 +8623,7 @@ dépressions	P	dépression
 dépressives	P	dépressive
 déprimantes	P	déprimante
 déprimants	P	déprimant
+dépriment	V	déprime
 déprimes	P	déprime
 déprimées	P	déprimée
 déprimés	P	déprimé
@@ -8585,6 +8684,7 @@ dérouillaient	V	dérouillè
 dérouillent	V	dérouille
 dérouillées	P	dérouillée
 déroulaient	V	déroulè
+déroulent	V	déroule
 dérouleraient	V	déroulerè
 dérouleurs	P	dérouleur
 déroulèrent	V	déroulère
@@ -8626,6 +8726,7 @@ désarmèrent	V	désarmère
 désarmées	P	désarmée
 désarmés	P	désarmé
 désarrois	P	désarroi
+désarticulent	V	dézartiquule
 désarçonnaient	V	désarçonnè
 désarçonnés	P	désarçonné
 désastres	P	désastre
@@ -8714,6 +8815,7 @@ désoeuvrés	P	désoeuvré
 désolaient	V	désolè
 désolantes	P	désolante
 désolants	P	désolant
+désolidarisaient	V	déssolidarizaie
 désolées	P	désolée
 désolés	P	désolé
 désopilantes	P	désopilante
@@ -8856,6 +8958,8 @@ déviaient	V	déviè
 déviances	P	déviance
 déviants	P	déviant
 déviations	P	déviation
+dévident	V	dévide
+dévient	V	dévient
 dévisageaient	V	dévisageè
 dévisagent	V	dévisage
 dévisagèrent	V	dévisagère
@@ -9059,6 +9163,7 @@ embrouillèrent	V	embrouillère
 embrouillées	P	embrouillée
 embrouillés	P	embrouillé
 embroussaillés	P	embroussaillé
+embrument	V	ambrume
 embrumées	P	embrumée
 embrumés	P	embrumé
 embryonnaires	P	embryonnaire
@@ -9376,6 +9481,7 @@ enfants	P	enfant
 enfançons	P	enfançon
 enfarinés	P	enfariné
 enfermaient	V	enfermè
+enferment	V	anfèrme
 enfermeraient	V	enfermerè
 enfermèrent	V	enfermère
 enfermées	P	enfermée
@@ -9395,6 +9501,7 @@ enfiévrées	P	enfiévrée
 enfiévrés	P	enfiévré
 enflaient	V	enflè
 enflammaient	V	enflammè
+enflamment	V	anflame
 enflammèrent	V	enflammère
 enflammées	P	enflammée
 enflammés	P	enflammé
@@ -9488,6 +9595,9 @@ enguirlandaient	V	enguirlandè
 enguirlandent	V	enguirlande
 enguirlandées	P	enguirlandée
 enguirlandés	P	enguirlandé
+enhardirent	V	enhardirent
+enhardissaient	V	enhardissaient
+enhardissent	V	enhardissent
 enivraient	V	enivrè
 enivrantes	P	enivrante
 enivrants	P	enivrant
@@ -9571,6 +9681,7 @@ enrochements	P	enrochement
 enrouaient	V	enrouè
 enroulaient	V	enroulè
 enroulements	P	enroulement
+enroulent	V	anroule
 enroulèrent	V	enroulère
 enrouées	P	enrouée
 enroués	P	enroué
@@ -9648,6 +9759,8 @@ enterrent	V	enterre
 enterrèrent	V	enterrère
 enterrées	P	enterrée
 enterrés	P	enterré
+enthousiasmaient	V	antouzyasmaie
+enthousiasmèrent	V	antouzyasmèr
 entichent	V	entiche
 entichèrent	V	entichère
 entiers	P	entier
@@ -9675,6 +9788,9 @@ entours	P	entour
 entourèrent	V	entourère
 entourées	P	entourée
 entourés	P	entouré
+entr'appellent	V	entr'appellent
+entr'égorgent	V	entr'égorgent
+entr'égorgèrent	V	entr'égorgèrent
 entractes	P	entracte
 entraident	V	entraide
 entraient	V	entrè
@@ -9803,6 +9919,7 @@ envers	A	enver
 enviables	P	enviable
 enviaient	V	enviè
 enviandés	P	enviandé
+envient	V	anvi
 envieraient	V	envierè
 envies	P	envie
 envieux	J	envieu
@@ -9821,6 +9938,7 @@ envisagés	P	envisagé
 envoient	V	envoie
 envois	P	envoi
 envolaient	V	envolè
+envolent	V	anvole
 envoleraient	V	envolerè
 envols	P	envol
 envolèrent	V	envolère
@@ -9853,6 +9971,7 @@ erronées	P	erronée
 erronés	P	erroné
 errèrent	V	errère
 ers	N	er
+esbignent	V	esbigne
 escabeaux	P	escabeau
 escadres	P	escadre
 escadrilles	P	escadrille
@@ -9950,6 +10069,7 @@ esquivèrent	V	esquivère
 essaient	V	essè
 essaieraient	V	essaierè
 essaimaient	V	essaimè
+essaiment	V	èssème
 essaims	P	essaim
 essais	P	essai
 essangent	V	essange
@@ -10105,6 +10225,7 @@ exclusives	P	exclusive
 exclusivités	P	exclusivité
 excommuniaient	V	excommuniè
 excommunications	P	excommunication
+excommunient	V	excommunient
 excommuniés	P	excommunié
 excroissances	P	excroissance
 excréments	P	excrément
@@ -10260,6 +10381,7 @@ exquis	J	exqui
 exsangues	P	exsangue
 exsudaient	V	exsudè
 extasiaient	V	extasiè
+extasient	V	extasient
 extasièrent	V	extasière
 extasiés	P	extasié
 extatiques	P	extatique
@@ -10286,12 +10408,14 @@ extrait	J	extraie
 extraits	P	extraie
 extraordinaires	P	extraordinaire
 extrapolations	P	extrapolation
+extrapolent	V	ècstrapole
 extras	P	extra
 extrascolaires	P	extrascolaire
 extraterrestres	P	extraterrestre
 extravagances	P	extravagance
 extravagantes	P	extravagante
 extravagants	P	extravagant
+extrayaient	V	ècstrâyaie
 extrémistes	P	extrémiste
 extrémités	P	extrémité
 extrêmes	P	extrême
@@ -10526,6 +10650,7 @@ favorisent	V	favorise
 favoriseraient	V	favoriserè
 favorisèrent	V	favorisère
 favorites	P	favorite
+fayotaient	V	fâyotaie
 façades	P	façade
 façonnaient	V	façonnè
 façonnés	P	façonné
@@ -10662,6 +10787,7 @@ fidélités	P	fidélité
 fieffés	P	fieffé
 fiefs	P	fief
 fielleux	J	fielleu
+fient	V	fient
 fier-à-bras	N	fier-à-bra
 fiers	P	fier
 fiertés	P	fierté
@@ -10674,6 +10800,7 @@ figent	V	fige
 figeraient	V	figerè
 fignolages	P	fignolage
 fignolaient	V	fignolè
+fignolent	V	fignole
 figues	P	figue
 figuiers	P	figuier
 figuraient	V	figurè
@@ -10781,6 +10908,7 @@ flagellées	P	flagellée
 flagellés	P	flagellé
 flageolaient	V	flageolè
 flageolantes	P	flageolante
+flageolent	V	flajole
 flageolets	P	flageolet
 flageolèrent	V	flageolère
 flagornent	V	flagorne
@@ -10867,6 +10995,7 @@ floches	P	floche
 floconnent	V	floconne
 floconneux	J	floconneu
 flocons	P	flocon
+floculent	V	floquule
 flonflons	P	flonflon
 flopées	P	flopée
 floraisons	P	floraison
@@ -11025,6 +11154,7 @@ formidables	P	formidable
 formulaient	V	formulè
 formulaires	P	formulaire
 formulations	P	formulation
+formulent	V	formule
 formules	P	formule
 formulées	P	formulée
 formulés	P	formulé
@@ -11041,6 +11171,7 @@ fortiches	P	fortiche
 fortifiaient	V	fortifiè
 fortifiants	P	fortifiant
 fortifications	P	fortification
+fortifient	V	fortifient
 fortifiées	P	fortifiée
 fortifiés	P	fortifié
 fortifs	P	fortif
@@ -11092,6 +11223,7 @@ fouissent	V	fouisse
 fouisseurs	P	fouisseur
 foulaient	V	foulè
 foulards	P	foulard
+foulent	V	foule
 fouleraient	V	foulerè
 foules	P	foule
 foulèrent	V	foulère
@@ -11779,6 +11911,8 @@ gazouillaient	V	gazouillè
 gazouillent	V	gazouille
 gazés	P	gazé
 geais	P	geaie
+geignaient	V	jègnaie
+geignent	V	jègne
 gelaient	V	gelè
 gels	P	gel
 gelures	P	gelure
@@ -11811,6 +11945,7 @@ germaient	V	germè
 germaines	P	germaine
 germains	P	germain
 germaniques	P	germanique
+germent	V	jèrme
 germes	P	germe
 germinations	P	germination
 germées	P	germée
@@ -11819,6 +11954,7 @@ gestes	P	geste
 gesticulaient	V	gesticulè
 gesticulants	P	gesticulant
 gesticulations	P	gesticulation
+gesticulent	V	jèstiquule
 gestionnaires	P	gestionnaire
 geôles	P	geôle
 geôliers	P	geôlier
@@ -11924,6 +12060,7 @@ globuleux	J	globuleu
 gloires	P	gloire
 glorieux	J	glorieu
 glorifiaient	V	glorifiè
+glorifient	V	glorifient
 glosaient	V	glosè
 glouglous	P	glouglou
 gloussaient	V	gloussè
@@ -11977,12 +12114,14 @@ golfes	P	golfe
 golfeurs	P	golfeur
 golfs	P	golf
 gombos	P	gombo
+gomment	V	gome
 gommes	P	gomme
 gommeux	J	gommeu
 gommiers	P	gommier
 gommées	P	gommée
 gonades	P	gonade
 gondolaient	V	gondolè
+gondolent	V	gondole
 gondoles	P	gondole
 gondoliers	P	gondolier
 gondolèrent	V	gondolère
@@ -12893,6 +13032,7 @@ huissiers	P	huissier
 hulottes	P	hulotte
 hululaient	V	hululè
 hululements	P	hululement
+hululent	V	hulule
 humaient	V	hhumè
 humaines	P	humaine
 humains	P	humain
@@ -12907,11 +13047,13 @@ humectent	V	humecte
 hument	V	hhume
 humeurs	P	humeur
 humides	P	humide
+humidifient	V	humidifient
 humiliaient	V	humiliè
 humiliantes	P	humiliante
 humiliants	P	humiliant
 humiliassent	V	humiliasse
 humiliations	P	humiliation
+humilient	V	humilient
 humilieraient	V	humilierè
 humilités	P	humilité
 humiliées	P	humiliée
@@ -13065,6 +13207,7 @@ identifiables	P	identifiable
 identifiaient	V	identifiè
 identifiassent	V	identifiasse
 identifications	P	identification
+identifient	V	identifient
 identifièrent	V	identifière
 identiques	P	identique
 identités	P	identité
@@ -13192,6 +13335,7 @@ immigrées	P	immigrée
 immigrés	P	immigré
 imminentes	P	imminente
 imminents	P	imminent
+immiscent	V	imisse
 immisçaient	V	immisçè
 immobiles	P	immobile
 immobiliers	P	immobilier
@@ -13295,6 +13439,7 @@ imposaient	V	imposè
 imposantes	P	imposante
 imposants	P	imposant
 imposassent	V	imposasse
+imposent	V	impauze
 imposeraient	V	imposerè
 impossibilités	P	impossibilité
 impossibles	P	impossible
@@ -13431,6 +13576,7 @@ incas	P	inca
 incassables	P	incassable
 incendiaient	V	incendiè
 incendiaires	P	incendiaire
+incendient	V	incendient
 incendies	P	incendie
 incendièrent	V	incendière
 incendiées	P	incendiée
@@ -13774,6 +13920,7 @@ ingurgitent	V	ingurgite
 inguérissables	P	inguérissable
 ingèrent	V	ingère
 ingéniaient	V	ingéniè
+ingénient	V	ingénient
 ingénieurs	P	ingénieur
 ingénieux	J	ingénieu
 ingéniosités	P	ingéniosité
@@ -13811,6 +13958,7 @@ initiations	P	initiation
 initiatiques	P	initiatique
 initiatives	P	initiative
 initiaux	P	initiau
+initièrent	V	inityèr
 initiées	P	initiée
 initiés	P	initié
 injectaient	V	injectè
@@ -13822,6 +13970,7 @@ injoignables	P	injoignable
 injonctions	P	injonction
 injures	P	injure
 injuriaient	V	injuriè
+injurient	V	injurient
 injurieux	J	injurieu
 injustes	P	injuste
 injustices	P	injustice
@@ -13840,6 +13989,7 @@ innées	P	innée
 innés	P	inné
 inoccupées	P	inoccupée
 inoccupés	P	inoccupé
+inoculent	V	inoquule
 inoffensifs	P	inoffensif
 inoffensives	P	inoffensive
 inondables	P	inondable
@@ -14023,6 +14173,7 @@ intenables	P	intenable
 intendants	P	intendant
 intenses	P	intense
 intensifiaient	V	intensifiè
+intensifient	V	intensifient
 intensifs	P	intensif
 intentionnées	P	intentionnée
 intentionnés	P	intentionné
@@ -14216,6 +14367,7 @@ inventeurs	P	inventeur
 inventifs	P	inventif
 inventions	P	invention
 inventoriaient	V	inventoriè
+inventorient	V	invantori
 inventèrent	V	inventère
 inversaient	V	inversè
 inversent	V	inverse
@@ -14335,6 +14487,7 @@ islamistes	P	islamiste
 islandais	J	islandaie
 isolaient	V	isolè
 isolations	P	isolation
+isolent	V	izole
 isoleraient	V	isolerè
 isoloirs	P	isoloir
 isolèrent	V	isolère
@@ -14588,6 +14741,7 @@ justifiaient	V	justifiè
 justificatifs	P	justificatif
 justifications	P	justification
 justificatives	P	justificative
+justifient	V	justifient
 justifieraient	V	justifierè
 juteux	J	juteu
 juvéniles	P	juvénile
@@ -14927,6 +15081,7 @@ licols	P	licol
 licornes	P	licorne
 licteurs	P	licteur
 liens	P	lien
+lient	V	lient
 lierres	P	lierre
 lies	P	lie
 lieues	P	lieue
@@ -15007,6 +15162,7 @@ liquides	P	liquide
 liquidités	P	liquidité
 liquoreux	J	liquoreu
 liquéfiaient	V	liquéfiè
+liquéfient	V	liquéfient
 liquéfièrent	V	liquéfière
 liraient	V	lirè
 lires	P	lire
@@ -15294,6 +15450,7 @@ législatifs	P	législatif
 législatives	P	législative
 légistes	P	légiste
 légitimaient	V	légitimè
+légitiment	V	léjitime
 légitimes	P	légitime
 léguaient	V	léguè
 légumes	P	légume
@@ -15341,6 +15498,7 @@ macoutes	P	macoute
 macres	P	macre
 macs	P	mac
 maculaient	V	maculè
+maculent	V	maquule
 macules	P	macule
 maculèrent	V	maculère
 macèrent	V	macère
@@ -15371,6 +15529,7 @@ magnanimes	P	magnanime
 magnent	V	magne
 magnifiaient	V	magnifiè
 magnificences	P	magnificence
+magnifient	V	magnifient
 magnifiques	P	magnifique
 magnolias	P	magnolia
 magnétiques	P	magnétique
@@ -15528,6 +15687,7 @@ maniaco-dépressifs	P	maniaco-dépressif
 maniaient	V	maniè
 maniaques	P	maniaque
 maniements	P	maniement
+manient	V	manient
 manies	P	manie
 manieurs	P	manieur
 manifestaient	V	manifestè
@@ -15546,6 +15706,7 @@ manipulables	P	manipulable
 manipulaient	V	manipulè
 manipulateurs	P	manipulateur
 manipulations	P	manipulation
+manipulent	V	manipule
 manipules	P	manipule
 manitous	P	manitou
 manivelles	P	manivelle
@@ -15647,6 +15808,7 @@ mariages	P	mariage
 mariaient	V	mariè
 mariales	P	mariale
 mariassent	V	mariasse
+marient	V	marient
 marieraient	V	marierè
 marigots	P	marigot
 marinades	P	marinade
@@ -15706,6 +15868,7 @@ marraines	P	marraine
 marranes	P	marrane
 marrantes	P	marrante
 marrants	P	marrant
+marrent	V	mar
 marronniers	P	marronnier
 marrons	P	marron
 marsaules	P	marsaule
@@ -15885,6 +16048,7 @@ menaçants	P	menaçant
 mendiaient	V	mendiè
 mendiantes	P	mendiante
 mendiants	P	mendiant
+mendient	V	mendient
 mendigots	P	mendigot
 meneaux	P	meneau
 meneurs	P	meneur
@@ -16012,6 +16176,7 @@ miaous	P	miaou
 miasmes	P	miasme
 miaulaient	V	miaulè
 miaulements	P	miaulement
+miaulent	V	myaule
 micacées	P	micacée
 micas	P	mica
 miches	P	miche
@@ -16218,6 +16383,7 @@ modes	P	mode
 modestes	P	modeste
 modifiaient	V	modifiè
 modifications	P	modification
+modifient	V	modifient
 modifieraient	V	modifierè
 modifièrent	V	modifière
 modifiées	P	modifiée
@@ -16227,6 +16393,7 @@ modiques	P	modique
 modistes	P	modiste
 modulables	P	modulable
 modulations	P	modulation
+modulent	V	module
 modules	P	module
 modèlent	V	modèle
 modèles	P	modèle
@@ -16474,6 +16641,7 @@ moukères	P	moukère
 moulages	P	moulage
 moulaient	V	moulè
 moulants	P	moulant
+moulent	V	moule
 mouleraient	V	moulerè
 moules	P	moule
 moulinent	V	mouline
@@ -16552,6 +16720,7 @@ multinationales	P	multinationale
 multiples	P	multiple
 multipliaient	V	multipliè
 multiplications	P	multiplication
+multiplient	V	multiplient
 multiplieraient	V	multiplierè
 multiplièrent	V	multiplière
 multipliées	P	multipliée
@@ -16723,6 +16892,7 @@ méfiaient	V	méfiè
 méfiances	P	méfiance
 méfiantes	P	méfiante
 méfiants	P	méfiant
+méfient	V	méfient
 méfièrent	V	méfière
 mégalomanes	P	mégalomane
 mégaphones	P	mégaphone
@@ -16996,6 +17166,7 @@ nickels	P	nickel
 nickelées	P	nickelée
 nickelés	P	nickelé
 nids	P	nid
+nient	V	nient
 nigauds	P	nigaud
 nigérians	P	nigérian
 nigériens	P	nigérien
@@ -17056,6 +17227,7 @@ nominations	P	nomination
 nominatives	P	nominative
 nominaux	P	nominau
 nommaient	V	nommè
+nomment	V	nome
 nommèrent	V	nommère
 nommées	P	nommée
 nommés	P	nommé
@@ -17274,16 +17446,22 @@ oblitérèrent	V	oblitérère
 oblitérés	P	oblitéré
 oblongues	P	oblongue
 oboles	P	obole
+obscurcissaient	V	obscurcissè
 obscurcissements	P	obscurcissement
+obscurcissent	V	obscurcisse
 obscures	P	obscure
 obscurités	P	obscurité
 obscurs	P	obscur
 obscènes	P	obscène
 obscénités	P	obscénité
+observaient	V	observè
 observateurs	P	observateur
 observations	P	observation
 observatoires	P	observatoire
 observatrices	P	observatrice
+observent	V	observe
+observeraient	V	observerè
+observèrent	V	observère
 observées	P	observée
 observés	P	observé
 obsessionnelles	P	obsessionnelle
@@ -17291,17 +17469,33 @@ obsessionnels	P	obsessionnel
 obsessions	P	obsession
 obsolètes	P	obsolète
 obstacles	P	obstacle
+obstinaient	V	obstinè
 obstinations	P	obstination
+obstinent	V	obstine
+obstineraient	V	obstinerè
+obstinèrent	V	obstinère
 obstinées	P	obstinée
 obstinés	P	obstiné
+obstruaient	V	obstruè
 obstructions	P	obstruction
+obstruent	V	obstrue
+obstrueraient	V	obstruerè
 obstrués	P	obstrué
+obsèdent	V	obsède
 obsèques	P	obsèque
+obsédaient	V	obsédè
 obsédantes	P	obsédante
 obsédants	P	obsédant
+obsédèrent	V	obsédère
 obsédées	P	obsédée
 obsédés	P	obsédé
 obséquieux	J	obséquieu
+obtempéraient	V	obtempérè
+obtempérèrent	V	obtempérère
+obtenaient	V	obtenè
+obtiendraient	V	obtiendrè
+obtiennent	V	obtienne
+obtinrent	V	obtinre
 obusiers	P	obusier
 obéiraient	V	obéirè
 obéirent	V	obéire
@@ -17466,6 +17660,7 @@ ondulaient	V	ondulè
 ondulantes	P	ondulante
 ondulants	P	ondulant
 ondulations	P	ondulation
+ondulent	V	ondule
 onduleux	J	onduleu
 ondulèrent	V	ondulère
 ondulées	P	ondulée
@@ -17477,6 +17672,7 @@ onglets	P	onglet
 oniriques	P	onirique
 onomatopées	P	onomatopée
 onéreux	J	onéreu
+opacifient	V	opacifient
 opacités	P	opacité
 opales	P	opale
 opalescentes	P	opalescente
@@ -17644,8 +17840,10 @@ orties	P	ortie
 ortolans	P	ortolan
 osaient	V	osè
 oscars	P	oscar
+oscillaient	V	oscillaient
 oscillations	P	oscillation
-oscillent	V	ociie
+oscillent	V	ociille
+oscillèrent	V	oscillèrent
 oseilles	P	oseille
 osent	V	ose
 osiers	P	osier
@@ -17666,6 +17864,7 @@ ouates	P	ouate
 ouatées	P	ouatée
 ouatés	P	ouaté
 oubliaient	V	oubliè
+oublient	V	oublient
 oublieraient	V	oublierè
 oublies	P	oublie
 oubliettes	P	oubliette
@@ -17998,6 +18197,7 @@ parfumées	P	parfumée
 parfumés	P	parfumé
 pariaient	V	pariè
 parias	P	paria
+parient	V	parient
 parieurs	P	parieur
 parigotes	P	parigote
 parigots	P	parigot
@@ -18477,6 +18677,7 @@ perçants	P	perçant
 perçoivent	V	perçoive
 perçues	P	perçue
 perçurent	V	perçure
+pesaient	V	pesè
 pesantes	P	pesante
 pesanteurs	P	pesanteur
 pesants	P	pesant
@@ -18562,6 +18763,7 @@ phosphènes	P	phosphène
 photocopies	P	photocopie
 photographes	P	photographe
 photographiaient	V	photographiè
+photographient	V	photographient
 photographies	P	photographie
 photographiques	P	photographique
 photographièrent	V	photographière
@@ -18600,6 +18802,7 @@ pianotèrent	V	pianotère
 piastres	P	piastre
 piaulaient	V	piaulè
 piaulements	P	piaulement
+piaulent	V	pyaule
 piaules	P	piaule
 piaulèrent	V	piaulère
 picaillons	P	picaillon
@@ -18610,6 +18813,7 @@ pichenettes	P	pichenette
 pichets	P	pichet
 pickpockets	P	pickpocket
 picolaient	V	picolè
+picolent	V	picole
 picoraient	V	picorè
 picorent	V	picore
 picotaient	V	picotè
@@ -18838,6 +19042,7 @@ planctons	P	plancton
 planent	V	plane
 planes	P	plane
 planeurs	P	planeur
+planifient	V	planifient
 planisphères	P	planisphère
 planquaient	V	planquè
 planquent	V	planque
@@ -18913,6 +19118,7 @@ pleuvent	V	pleuve
 pliaient	V	pliè
 pliantes	P	pliante
 pliants	P	pliant
+plient	V	plient
 plies	P	plie
 plions	P	plion
 plissaient	V	plissè
@@ -19240,11 +19446,13 @@ postes	P	poste
 posthumes	P	posthume
 postiches	P	postiche
 postiers	P	postier
+postillonnent	V	postiillonne
 postopératoires	P	postopératoire
 postulaient	V	postulè
 postulantes	P	postulante
 postulants	P	postulant
 postulats	P	postulat
+postulent	V	postule
 postures	P	posture
 postées	P	postée
 postérieures	P	postérieure
@@ -19419,6 +19627,7 @@ preuves	P	preuve
 preux	J	preu
 priaient	V	priè
 priapiques	P	priapique
+prient	V	prient
 prieraient	V	prierè
 primaires	P	primaire
 primates	P	primate
@@ -19552,6 +19761,7 @@ proféraient	V	proférè
 proféreraient	V	proférerè
 programmaient	V	programmè
 programmateurs	P	programmateur
+programment	V	praugrame
 programmes	P	programme
 programmeurs	P	programmeur
 programmées	P	programmée
@@ -19833,6 +20043,7 @@ prélevaient	V	prélevè
 prélevèrent	V	prélevère
 préliminaires	P	préliminaire
 préludaient	V	préludè
+préludent	V	prélude
 préludes	P	prélude
 préludèrent	V	préludère
 prélèvements	P	prélèvement
@@ -19851,6 +20062,7 @@ préméditations	P	préméditation
 préméditées	P	préméditée
 prémédités	P	prémédité
 prénommaient	V	prénommè
+prénomment	V	prénomme
 prénoms	P	prénom
 préoccupaient	V	préoccupè
 préoccupantes	P	préoccupante
@@ -19952,6 +20164,7 @@ prônent	V	prône
 prônes	P	prône
 psalliotes	P	psalliote
 psalmodiaient	V	psalmodiè
+psalmodient	V	psalmodient
 psalmodies	P	psalmodie
 psaumes	P	psaume
 pseudonymes	P	pseudonyme
@@ -19983,6 +20196,7 @@ publicistes	P	publiciste
 publicitaires	P	publicitaire
 publicités	P	publicité
 publics	P	public
+publient	V	publient
 publiques	P	publique
 publièrent	V	publière
 pubs	P	pub
@@ -20007,6 +20221,7 @@ puissent	V	puisse
 puits	N	puit
 pullulaient	V	pullulè
 pullulants	P	pullulant
+pullulent	V	pulule
 pulmonaires	P	pulmonaire
 pulpes	P	pulpe
 pulpeux	J	pulpeu
@@ -20035,6 +20250,7 @@ purifiaient	V	purifiè
 purificateurs	P	purificateur
 purifications	P	purification
 purificatrices	P	purificatrice
+purifient	V	purifient
 puritaines	P	puritaine
 puritains	P	puritain
 purotins	P	purotin
@@ -20054,6 +20270,7 @@ putes	P	pute
 putois	N	putoi
 putrides	P	putride
 putréfiaient	V	putréfiè
+putréfient	V	putréfient
 puéricultrices	P	puéricultrice
 puériles	P	puérile
 puérilités	P	puérilité
@@ -20160,6 +20377,7 @@ péottes	P	péotte
 pépettes	P	pépette
 pépiaient	V	pépiè
 pépiements	P	pépiement
+pépient	V	pépient
 pépinières	P	pépinière
 pépiniéristes	P	pépiniériste
 pépins	P	pépin
@@ -20219,6 +20437,7 @@ pétoches	P	pétoche
 pétoires	P	pétoire
 pétomanes	P	pétomane
 pétrifiaient	V	pétrifiè
+pétrifient	V	pétrifient
 pétrifièrent	V	pétrifière
 pétrifiées	P	pétrifiée
 pétrifiés	P	pétrifié
@@ -20256,6 +20475,7 @@ qualifiaient	V	qualifiè
 qualifiassent	V	qualifiasse
 qualificatifs	P	qualificatif
 qualifications	P	qualification
+qualifient	V	qualifient
 qualifiées	P	qualifiée
 qualifiés	P	qualifié
 qualités	P	qualité
@@ -20392,6 +20612,7 @@ raclures	P	raclure
 raclèrent	V	raclère
 raclées	P	raclée
 racolaient	V	racolè
+racolent	V	racole
 racoleurs	P	racoleur
 racontaient	V	racontè
 racontars	P	racontar
@@ -20416,6 +20637,7 @@ radines	P	radine
 radins	P	radin
 radioactifs	P	radioactif
 radioactives	P	radioactive
+radiographient	V	radiographient
 radiographies	P	radiographie
 radiologues	P	radiologue
 radiophoniques	P	radiophonique
@@ -20431,6 +20653,7 @@ raffineries	P	raffinerie
 raffinées	P	raffinée
 raffinés	P	raffiné
 raffolaient	V	raffolè
+raffolent	V	rafole
 raffuts	P	raffut
 rafiots	P	rafiot
 rafistolages	P	rafistolage
@@ -20494,6 +20717,7 @@ ralentissent	V	ralentisse
 ralliaient	V	ralliè
 ralliassent	V	ralliasse
 ralliements	P	ralliement
+rallient	V	rallient
 rallieraient	V	rallierè
 rallièrent	V	rallière
 ralliés	P	rallié
@@ -20528,6 +20752,7 @@ rameutent	V	rameute
 ramiers	P	ramier
 ramifiaient	V	ramifiè
 ramifications	P	ramification
+ramifient	V	ramifient
 ramifiées	P	ramifiée
 ramilles	P	ramille
 ramollies	P	ramollie
@@ -20615,6 +20840,7 @@ rares	P	rare
 raretés	P	rareté
 rarissimes	P	rarissime
 raréfiaient	V	raréfiè
+raréfient	V	raréfient
 raréfièrent	V	raréfière
 ras	A	ra
 rasades	P	rasade
@@ -20656,6 +20882,7 @@ rates	P	rate
 ratiboisaient	V	ratiboisè
 ratiches	P	ratiche
 ratichons	P	ratichon
+ratifient	V	ratifient
 rationalistes	P	rationaliste
 rationnelles	P	rationnelle
 rationnels	P	rationnel
@@ -20825,6 +21052,7 @@ reconstruisent	V	reconstruise
 reconstruisirent	V	reconstruisire
 reconvertirent	V	reconvertire
 recopiaient	V	recopiè
+recopient	V	recopient
 records	P	record
 recouchèrent	V	recouchère
 recoupaient	V	recoupè
@@ -20846,6 +21074,7 @@ recouvrissent	V	recouvrisse
 recrachaient	V	recrachè
 recrachent	V	recrache
 recroquevillaient	V	recroquevillè
+recroquevillent	V	recroquevillent
 recroquevillées	P	recroquevillée
 recroquevillés	P	recroquevillé
 recrues	P	recrue
@@ -20858,6 +21087,7 @@ rectangles	P	rectangle
 rectangulaires	P	rectangulaire
 recteurs	P	recteur
 rectifications	P	rectification
+rectifient	V	rectifient
 rectifièrent	V	rectifière
 rectilignes	P	rectiligne
 recueillaient	V	recueillè
@@ -20869,6 +21099,7 @@ recueils	P	recueil
 recuites	P	recuite
 recuits	P	recuit
 reculaient	V	reculè
+reculent	V	requule
 reculeraient	V	reculerè
 reculs	P	recul
 reculèrent	V	reculère
@@ -20915,6 +21146,7 @@ redressèrent	V	redressère
 redécouvraient	V	redécouvrè
 redécouvrent	V	redécouvre
 redémarraient	V	redémarrè
+redémarrent	V	redémar
 refaisaient	V	refaisè
 refait	J	refaie
 refaites	P	refaite
@@ -20922,6 +21154,7 @@ refaits	P	refaie
 refassent	V	refasse
 refermaient	V	refermè
 refermassent	V	refermasse
+referment	V	refèrme
 refermeraient	V	refermerè
 refermèrent	V	refermère
 refilaient	V	refilè
@@ -20943,6 +21176,7 @@ reforment	V	reforme
 reformèrent	V	reformère
 refoulaient	V	refoulè
 refoulements	P	refoulement
+refoulent	V	refoule
 refoulées	P	refoulée
 refoulés	P	refoulé
 refrains	P	refrain
@@ -20985,6 +21219,8 @@ regroupent	V	regroupe
 regrouperaient	V	regrouperè
 regroupèrent	V	regroupère
 regréaient	V	regréè
+rehaussaient	V	rehaussè
+rehaussent	V	rehausse
 rehauts	P	rehau
 reines	P	reine
 reines-claudes	P	reines-claude
@@ -21036,6 +21272,7 @@ relevées	P	relevée
 relevés	P	relevé
 reliaient	V	reliè
 reliefs	P	relief
+relient	V	relient
 relieurs	P	relieur
 religieux	J	religieu
 religions	P	religion
@@ -21067,7 +21304,9 @@ relégueraient	V	reléguerè
 reléguèrent	V	reléguère
 reléguées	P	reléguée
 relégués	P	relégué
+remaillaient	V	remâyaie
 remaniements	P	remaniement
+remarient	V	remarient
 remarquables	P	remarquable
 remarquaient	V	remarquè
 remarquent	V	remarque
@@ -21175,6 +21414,7 @@ rendorment	V	rendorme
 rendraient	V	rendrè
 rendues	P	rendue
 renfermaient	V	renfermè
+renferment	V	ranfèrme
 renfermés	P	renfermé
 renflements	P	renflement
 renflent	V	renfle
@@ -21193,6 +21433,7 @@ rengorgeaient	V	rengorgeè
 rengorgent	V	rengorge
 reniaient	V	reniè
 reniements	P	reniement
+renient	V	renient
 reniflaient	V	reniflè
 reniflements	P	reniflement
 reniflent	V	renifle
@@ -21269,6 +21510,7 @@ repasseraient	V	repasserè
 repeignent	V	repeigne
 repeints	P	repeint
 repensent	V	repense
+repent	V	repan
 repentaient	V	repentè
 repentants	P	repentant
 repentent	V	repente
@@ -21283,6 +21525,7 @@ replantent	V	replante
 replaçaient	V	replaçè
 replets	P	replet
 repliaient	V	repliè
+replient	V	replient
 replièrent	V	replière
 replongeaient	V	replongeè
 replongent	V	replonge
@@ -21359,6 +21602,7 @@ requis	J	requi
 requièrent	V	requière
 requéraient	V	requérè
 requêtes	P	requête
+resapent	V	ressape
 rescapées	P	rescapée
 rescapés	P	rescapé
 respectables	P	respectable
@@ -21418,6 +21662,8 @@ ressortirent	V	ressortire
 ressortissants	P	ressortissant
 ressorts	P	ressort
 ressources	P	ressource
+ressurgirent	V	ressûrjir
+ressurgissent	V	ressûrjisse
 ressuscitaient	V	ressuscitè
 ressuscitent	V	ressuscite
 ressusciteraient	V	ressusciterè
@@ -21442,6 +21688,9 @@ restreintes	P	restreinte
 restreints	P	restreint
 restrictions	P	restriction
 restèrent	V	restère
+resurgirent	V	ressûrjir
+resurgissaient	V	ressûrjissaie
+resurgissent	V	ressûrjisse
 retables	P	retable
 retaillaient	V	retaillè
 retapaient	V	retapè
@@ -21550,6 +21799,7 @@ revivaient	V	revivè
 revivent	V	revive
 revivraient	V	revivrè
 revoient	V	revoie
+revolent	V	revole
 revoyaient	V	revoyè
 revues	P	revue
 revécurent	V	revécure
@@ -21611,6 +21861,7 @@ ridules	P	ridule
 ridées	P	ridée
 ridés	P	ridé
 riens	P	rienh
+rient	V	rient
 rieurs	P	rieur
 riffs	P	riff
 rifles	P	rifle
@@ -21619,6 +21870,7 @@ rigolades	P	rigolade
 rigolaient	V	rigolè
 rigolardes	P	rigolarde
 rigolards	P	rigolard
+rigolent	V	rigole
 rigoleraient	V	rigolerè
 rigoles	P	rigole
 rigolos	P	rigolo
@@ -21658,6 +21910,7 @@ risques	P	risque
 risquées	P	risquée
 risqués	P	risqué
 rissolaient	V	rissolè
+rissolent	V	rissole
 rissoles	P	rissole
 rissolées	P	rissolée
 risées	P	risée
@@ -21809,6 +22062,7 @@ roucoulaient	V	roucoulè
 roucoulantes	P	roucoulante
 roucoulants	P	roucoulant
 roucoulements	P	roucoulement
+roucoulent	V	roucoule
 roudoudous	P	roudoudou
 rouent	V	roue
 roueries	P	rouerie
@@ -21842,6 +22096,7 @@ roulantes	P	roulante
 roulants	P	roulant
 rouleaux	P	rouleau
 roulements	P	roulement
+roulent	V	roule
 rouleraient	V	roulerè
 roules	P	roule
 roulettes	P	roulette
@@ -21965,6 +22220,8 @@ rutilants	P	rutilant
 rutilent	V	rutile
 ruèrent	V	ruère
 ruées	P	ruée
+rythmaient	V	ritmaie
+rythment	V	ritme
 râblés	P	râblé
 râlaient	V	râlè
 râlent	V	râle
@@ -22022,6 +22279,7 @@ rébarbatives	P	rébarbative
 rébellions	P	rébellion
 récalcitrantes	P	récalcitrante
 récalcitrants	P	récalcitrant
+récapitulent	V	récapitule
 récentes	P	récente
 récents	P	récent
 réceptacles	P	réceptacle
@@ -22071,12 +22329,15 @@ récompenses	P	récompense
 récompensèrent	V	récompensère
 réconciliaient	V	réconciliè
 réconciliations	P	réconciliation
+réconcilient	V	réconcilient
+réconcilieraient	V	réconssilyéraie
 réconfortaient	V	réconfortè
 réconfortantes	P	réconfortante
 réconfortants	P	réconfortant
 réconfortent	V	réconforte
 réconforts	P	réconfort
 récriaient	V	récriè
+récrient	V	récrient
 récriminations	P	récrimination
 récrièrent	V	récrière
 récréations	P	récréation
@@ -22132,6 +22393,7 @@ réfrigérateurs	P	réfrigérateur
 réfrigérées	P	réfrigérée
 réfrigérés	P	réfrigéré
 réfugiaient	V	réfugiè
+réfugient	V	réfugient
 réfugièrent	V	réfugière
 réfugiées	P	réfugiée
 réfugiés	P	réfugié
@@ -22178,6 +22440,7 @@ régneraient	V	régnerè
 régressions	P	régression
 régularisations	P	régularisation
 régulateurs	P	régulateur
+régulent	V	réguule
 réguliers	P	régulier
 régulières	P	régulière
 régurgitaient	V	régurgitè
@@ -22465,6 +22728,7 @@ sabotent	V	sabote
 saboteurs	P	saboteur
 sabotiers	P	sabotier
 sabots	P	sabot
+saboulent	V	saboule
 sabrent	V	sabre
 sabreraient	V	sabrerè
 sabres	P	sabre
@@ -22486,6 +22750,7 @@ sacres	P	sacre
 sacrifiaient	V	sacrifiè
 sacrificateurs	P	sacrificateur
 sacrifices	P	sacrifice
+sacrifient	V	sacrifient
 sacrifieraient	V	sacrifierè
 sacrifièrent	V	sacrifière
 sacrifiées	P	sacrifiée
@@ -22629,6 +22894,8 @@ santons	P	santon
 santés	P	santé
 saoudiennes	P	saoudienne
 saoudiens	P	saoudien
+saoulaient	V	soulaie
+saoulent	V	soule
 saouleries	P	saoulerie
 saoules	P	saoule
 saouls	P	saoul
@@ -22809,6 +23076,7 @@ schémas	P	schéma
 schématiques	P	schématique
 sciaient	V	sciè
 sciences	P	science
+scient	V	scient
 scientifiques	P	scientifique
 scientologues	P	scientologue
 scieries	P	scierie
@@ -23016,6 +23284,7 @@ seyants	P	seyant
 shakos	P	shako
 shampoings	P	shampoing
 sherpas	P	sherpa
+shootent	V	choute
 shorts	P	short
 shrapnels	P	shrapnel
 shérifs	P	shérif
@@ -23065,6 +23334,7 @@ signifiaient	V	signifiè
 significatifs	P	significatif
 significations	P	signification
 significatives	P	significative
+signifient	V	signifient
 signifièrent	V	signifière
 signèrent	V	signère
 signées	P	signée
@@ -23092,11 +23362,13 @@ simples	P	simple
 simplets	P	simplet
 simplettes	P	simplette
 simplifiaient	V	simplifiè
+simplifient	V	simplifient
 simplistes	P	simpliste
 simulacres	P	simulacre
 simulaient	V	simulè
 simulateurs	P	simulateur
 simulations	P	simulation
+simulent	V	simule
 simultanées	P	simultanée
 simultanés	P	simultané
 simulèrent	V	simulère
@@ -23209,10 +23481,12 @@ soldes	P	solde
 soldeurs	P	soldeur
 soldèrent	V	soldère
 soleils	P	soleil
+solennisèrent	V	solanizèr
 soles	P	sole
 solfatares	P	solfatare
 solidaires	P	solidaire
 solides	P	solide
+solidifient	V	solidifient
 soliloques	P	soliloque
 solistes	P	soliste
 solitaires	P	solitaire
@@ -23248,6 +23522,7 @@ sommeillent	V	sommeille
 sommeilleux	P	sommeilleu
 sommeillèrent	V	sommeillère
 sommeils	P	sommeil
+somment	V	some
 sommes	A	somme
 sommet	N	sommeh
 sommiers	P	sommier
@@ -23322,6 +23597,7 @@ sots	P	sot
 sottes	P	sotte
 souabes	P	souabe
 soubassements	P	soubassement
+soubresautaient	V	soubreçotaie
 soubrettes	P	soubrette
 souches	P	souche
 souciaient	V	souciè
@@ -23433,6 +23709,7 @@ souriaient	V	souriè
 souriantes	P	souriante
 souriants	P	souriant
 souricières	P	souricière
+sourient	V	sourient
 souriraient	V	sourirè
 sourirent	V	sourire
 sourires	P	sourire
@@ -23558,12 +23835,14 @@ spéciaux	P	spéciau
 spécieux	J	spécieu
 spécifications	P	spécification
 spécificités	P	spécificité
+spécifient	V	spécifient
 spécifiques	P	spécifique
 spécimens	P	spécimen
 spéculaient	V	spéculè
 spéculateurs	P	spéculateur
 spéculatifs	P	spéculatif
 spéculations	P	spéculation
+spéculent	V	spéquule
 spéculeraient	V	spéculerè
 spéléologues	P	spéléologue
 squales	P	squale
@@ -23619,8 +23898,10 @@ stigmatisés	P	stigmatisé
 stimulaient	V	stimulè
 stimulantes	P	stimulante
 stimulants	P	stimulant
+stimulent	V	stimule
 stipendiés	P	stipendié
 stipulations	P	stipulation
+stipulent	V	stipule
 stipulées	P	stipulée
 stockaient	V	stockè
 stockent	V	stocke
@@ -23650,6 +23931,7 @@ stridences	P	stridence
 stridentes	P	stridente
 stridents	P	strident
 stridulations	P	stridulation
+strient	V	strient
 stries	P	strie
 striures	P	striure
 striées	P	striée
@@ -23674,6 +23956,7 @@ stupéfaits	P	stupéfaie
 stupéfiaient	V	stupéfiè
 stupéfiantes	P	stupéfiante
 stupéfiants	P	stupéfiant
+stupéfient	V	stupéfient
 styles	P	style
 stylets	P	stylet
 stylistes	P	styliste
@@ -23712,6 +23995,7 @@ subjectives	P	subjective
 subjonctifs	P	subjonctif
 subjuguaient	V	subjuguè
 sublimations	P	sublimation
+subliment	V	sublime
 sublimes	P	sublime
 subliminaux	P	subliminau
 sublimités	P	sublimité
@@ -23736,11 +24020,14 @@ substances	P	substance
 substantielles	P	substantielle
 substantiels	P	substantiel
 substantifs	P	substantif
+substituaient	V	substituè
+substituent	V	substitue
 substitutions	P	substitution
 substituts	P	substitut
 subséquentes	P	subséquente
 subterfuges	P	subterfuge
 subtiles	P	subtile
+subtilisassent	V	subtilisasse
 subtilités	P	subtilité
 subtils	P	subtil
 suburbaines	P	suburbaine
@@ -23880,6 +24167,7 @@ suppliciantes	P	suppliciante
 supplicient	V	supplicie
 suppliciées	P	suppliciée
 suppliciés	P	supplicié
+supplient	V	supplient
 suppliques	P	supplique
 suppléaient	V	suppléè
 suppléants	P	suppléant
@@ -23966,6 +24254,7 @@ surnagèrent	V	surnagère
 surnaturelles	P	surnaturelle
 surnaturels	P	surnaturel
 surnommaient	V	surnommè
+surnomment	V	surnomme
 surnommés	P	surnommé
 surnoms	P	surnom
 surnuméraires	P	surnuméraire
@@ -24017,6 +24306,7 @@ survivants	P	survivant
 survivent	V	survive
 survivraient	V	survivrè
 survolaient	V	survolè
+survolent	V	survole
 survoltés	P	survolté
 survécurent	V	survécure
 survêtements	P	survêtement
@@ -24039,6 +24329,8 @@ suspensions	P	suspension
 suspicieux	J	suspicieu
 suspicions	P	suspicion
 sussent	V	susse
+susurraient	V	sussuraie
+susurrent	V	sussur
 sutures	P	suture
 suçaient	V	suçè
 suçoirs	P	suçoir
@@ -24047,6 +24339,7 @@ suçotent	V	suçote
 suédois	J	suédoi
 suées	P	suée
 sveltes	P	svelte
+swinguaient	V	swinguaient
 sycomores	P	sycomore
 syllabes	P	syllabe
 syllogismes	P	syllogisme
@@ -24488,6 +24781,7 @@ terriers	P	terrier
 terrifiaient	V	terrifiè
 terrifiantes	P	terrifiante
 terrifiants	P	terrifiant
+terrifient	V	terrifient
 terrifiées	P	terrifiée
 terrifiés	P	terrifié
 terrines	P	terrine
@@ -24581,10 +24875,12 @@ tinrent	V	tinre
 tins	P	tin
 tinssent	V	tinsse
 tintaient	V	tintè
+tintamarrent	V	tintamar
 tintamarres	P	tintamarre
 tintements	P	tintement
 tintent	V	tinte
 tintinnabulaient	V	tintinnabulè
+tintinnabulent	V	tintinabule
 tintouins	P	tintouin
 tintèrent	V	tintère
 tiquaient	V	tiquè
@@ -24689,6 +24985,7 @@ tondues	P	tondue
 tongs	P	tong
 tonics	P	tonic
 tonifiaient	V	tonifiè
+tonifient	V	tonifient
 toniques	P	tonique
 tonitruaient	V	tonitruè
 tonitruantes	P	tonitruante
@@ -24742,6 +25039,7 @@ torrentielles	P	torrentielle
 torrentiels	P	torrentiel
 torrents	P	torrent
 torrides	P	torride
+torréfient	V	torréfient
 tors	J	tor
 torsades	P	torsade
 torses	P	torse
@@ -24950,6 +25248,8 @@ tranquillités	P	tranquillité
 transactions	P	transaction
 transatlantiques	P	transatlantique
 transats	P	transat
+transbahutaient	V	transbahutè
+transbahutent	V	transbahute
 transbordements	P	transbordement
 transcendent	V	transcende
 transcriptions	P	transcription
@@ -25018,6 +25318,7 @@ transposaient	V	transposè
 transposent	V	transpose
 transpositions	P	transposition
 transsexuels	P	transsexuel
+transvasèrent	V	transvasère
 transversales	P	transversale
 trappes	P	trappe
 trappeurs	P	trappeur
@@ -25136,6 +25437,7 @@ tricotaient	V	tricotè
 tricotent	V	tricote
 tricots	P	tricot
 tricycles	P	tricycle
+trient	V	trient
 trifouillaient	V	trifouillè
 triglycérides	P	triglycéride
 trilles	P	trille
@@ -25317,6 +25619,7 @@ trépassés	P	trépassé
 trépidantes	P	trépidante
 trépidants	P	trépidant
 trépidations	P	trépidation
+trépident	V	trépide
 trépieds	P	trépied
 trépignaient	V	trépignè
 trépignements	P	trépignement
@@ -25436,6 +25739,7 @@ télécommunications	P	télécommunication
 télécoms	P	télécom
 télégrammes	P	télégramme
 télégraphes	P	télégraphe
+télégraphient	V	télégraphient
 télégraphiques	P	télégraphique
 télégraphistes	P	télégraphiste
 téléobjectifs	P	téléobjectif
@@ -25664,6 +25968,7 @@ variaient	V	variè
 variantes	P	variante
 variations	P	variation
 varices	P	varice
+varient	V	varient
 varieraient	V	varierè
 variqueux	J	variqueu
 variées	P	variée
@@ -26030,6 +26335,7 @@ vitraux	P	vitrau
 vitres	P	vitre
 vitreux	J	vitreu
 vitriers	P	vitrier
+vitrifient	V	vitrifient
 vitrines	P	vitrine
 vitrées	P	vitrée
 vitrés	P	vitré
@@ -26209,6 +26515,7 @@ végétariens	P	végétarien
 végétations	P	végétation
 végétaux	P	végétau
 véhiculaient	V	véhiculè
+véhiculent	V	véïquule
 véhicules	P	véhicule
 véhémentes	P	véhémente
 véhéments	P	véhément
@@ -26241,6 +26548,7 @@ vérifiables	P	vérifiable
 vérifiaient	V	vérifiè
 vérificateurs	P	vérificateur
 vérifications	P	vérification
+vérifient	V	vérifient
 vérifièrent	V	vérifière
 vérifiées	P	vérifiée
 vérifiés	P	vérifié
@@ -26366,6 +26674,7 @@ zézettes	P	zézette
 ébouillantés	P	ébouillanté
 éboulaient	V	éboulè
 éboulements	P	éboulement
+éboulent	V	éboule
 éboulèrent	V	éboulère
 ébouriffaient	V	ébouriffè
 ébouriffent	V	ébouriffe
@@ -26545,6 +26854,7 @@ zézettes	P	zézette
 écossent	V	écosse
 écoulaient	V	écoulè
 écoulements	P	écoulement
+écoulent	V	écoule
 écouleraient	V	écoulerè
 écoulèrent	V	écoulère
 écoulées	P	écoulée
@@ -26575,6 +26885,7 @@ zézettes	P	zézette
 écrasés	P	écrasé
 écrevisses	P	écrevisse
 écriaient	V	écriè
+écrient	V	écrient
 écrins	P	écrin
 écriraient	V	écrirè
 écriteaux	P	écriteau
@@ -26592,6 +26903,7 @@ zézettes	P	zézette
 écrièrent	V	écrière
 écroulaient	V	écroulè
 écroulements	P	écroulement
+écroulent	V	écroule
 écrouleraient	V	écroulerè
 écroulèrent	V	écroulère
 écrous	P	écrou
@@ -26617,6 +26929,7 @@ zézettes	P	zézette
 édifiantes	P	édifiante
 édifiants	P	édifiant
 édifices	P	édifice
+édifient	V	édifient
 édifièrent	V	édifière
 édiles	P	édile
 édilitaires	P	édilitaire
@@ -26635,7 +26948,8 @@ zézettes	P	zézette
 édéniques	P	édénique
 égaieraient	V	égaierè
 égaillaient	V	égaillè
-égaillent	V	éguèie
+égaillent	V	éguèille
+égaillèrent	V	éguéyèr
 égalaient	V	égalè
 égalent	V	égale
 égales	P	égale
@@ -26681,6 +26995,7 @@ zézettes	P	zézette
 égyptologues	P	égyptologue
 éhontés	P	éhonté
 éjaculations	P	éjaculation
+éjaculent	V	éjaquule
 éjectaient	V	éjectè
 éjectèrent	V	éjectère
 élaboraient	V	élaborè
@@ -26756,6 +27071,7 @@ zézettes	P	zézette
 élucubrations	P	élucubration
 élucubrent	V	élucubre
 éludaient	V	éludè
+éludent	V	élude
 élues	P	élue
 élytres	P	élytre
 élèvent	V	élève
@@ -26782,6 +27098,7 @@ zézettes	P	zézette
 émanations	P	émanation
 émancipent	V	émancipe
 émancipées	P	émancipée
+émanent	V	émane
 émargeaient	V	émargeè
 émasculaient	V	émasculè
 émaux	P	émau
@@ -26902,6 +27219,7 @@ zézettes	P	zézette
 épatés	P	épaté
 épaulaient	V	épaulè
 épaulements	P	épaulement
+épaulent	V	épaule
 épaules	P	épaule
 épaulettes	P	épaulette
 épaulières	P	épaulière
@@ -26929,6 +27247,7 @@ zézettes	P	zézette
 épidermiques	P	épidermique
 épidémies	P	épidémie
 épidémiques	P	épidémique
+épient	V	épient
 épieux	P	épieu
 épigones	P	épigone
 épigrammes	P	épigramme
@@ -27130,6 +27449,7 @@ zézettes	P	zézette
 étincelles	P	étincelle
 étincelèrent	V	étincelère
 étiolaient	V	étiolè
+étiolent	V	étyole
 étiques	P	étique
 étiquetaient	V	étiquetè
 étiquettent	V	étiquette
@@ -27209,6 +27529,7 @@ zézettes	P	zézette
 étudiaient	V	étudiè
 étudiantes	P	étudiante
 étudiants	P	étudiant
+étudient	V	étudient
 étudièrent	V	étudière
 étudiées	P	étudiée
 étudiés	P	étudié
