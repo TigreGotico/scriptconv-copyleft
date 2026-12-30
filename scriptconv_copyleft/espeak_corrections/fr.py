@@ -503,11 +503,14 @@ def respell_french(text: str) -> str:
 # or in [st], [sk], [kt] or [pt], need it before a consonant, and a glide is none: "notre oiseau" is [nɔtʁwazo].
 _THREE_CONSONANTS = re.compile(r"((?:[pbtdkɡfv][ʁl]|s[tk]|[kp]t))(?= [ˈˌ]?[pbtdkɡfvszʃʒmnɲlʁ])")
 _LAST_VOWEL = "aeiouyøœɛɔɑə\u0303ː"
+# Before an aspirated h the e is said too: "notre héros" is [nɔtʁə eʁo], and "notre ami" is [nɔtʁami].
+_TWO_CONSONANTS = re.compile(r"[pbtdkɡfv][ʁl](?= [ˈˌ]?[aeiouyøœɛɔɑ])")
+_WRITTEN_TWO_CONSONANTS = re.compile(r"\b((?:(?:[^\W\d_]|qu)['’])?[^\W\d_]*(?:[bcdfgkptv]|ph|th|qu)[rl])es?\s+([^\W\d_]+)", re.IGNORECASE)
 # The words written with one of these ends, with the mute e ("reste", "acte", "texte") or with none ("test", "contact").
 _WRITTEN_STOPS = re.compile(r"(?:\b([^\W\d_]|qu)['’])?([^\W\d_]*(?:(s|x)(?:t|k|c|qu)|[ck]t|pt))(e|es|ent|s)?(?![-'’\w])", re.IGNORECASE)
 _FIRST_SOUNDS = {"c": "ksʃt", "ç": "s", "g": "ɡʒ", "q": "k", "k": "k", "j": "ʒd", "r": "ʁ", "s": "sʃz", "t": "t", "d": "d",
                  "b": "b", "p": "pf", "f": "f", "v": "v", "l": "l", "m": "m", "n": "n", "w": "wv", "x": "ksɡz", "z": "z",
-                 "a": "aɑoɔ", "à": "a", "e": "eɛəɑœøy", "é": "e", "è": "ɛ", "ê": "ɛ", "i": "iɛj", "o": "oɔuwɑ", "u": "yœ"}
+                 "a": "aɑoɔɛe", "à": "a", "e": "eɛəɑœøy", "é": "e", "è": "ɛ", "ê": "ɛ", "i": "iɛj", "o": "oɔuwɑ", "u": "yœ"}
 
 
 @functools.lru_cache(maxsize=None)
@@ -527,6 +530,48 @@ def _written_stops(text: str) -> Iterator[Tuple[str, str, bool]]:
         yield (word.group(1) or word.group(2))[0].lower(), before + last, mute
 
 
+@functools.lru_cache(maxsize=None)
+def _aspirated_as_respelled() -> FrozenSet[str]:
+    """The words with an aspirated h as :func:`respell_french` leaves them: "héro" for "héros", "huityème" for "huitième"."""
+    words = {word for word in _aspirated() if word[:1] == "h"} | {"huitième", "huitièmes"}  # "et" is in the table too
+    respelled = {_words()[word].lower() for word in words if word in _words()}
+    shorter = {word[:-1] for word in words if word[-1:] in "sxtd"}
+    return frozenset(words | shorter | {word for word in respelled if word[:1] == "h"})
+
+
+def _said_before_h(text: str, phonemes: str) -> str:
+    """*phonemes* with the mute e between two consonants and an aspirated h.
+
+    >>> _said_before_h("notre ami et notre héros", "notʁ amˈi e notʁ eʁˈo")
+    'notʁ amˈi e notʁə eʁˈo'
+    """
+    written = [(word.group(1)[0].lower(), word.group(2).lower()) for word in _overlapping(_WRITTEN_TWO_CONSONANTS, text)]
+    if not any(after in _aspirated_as_respelled() for _, after in written):
+        return phonemes
+    place = 0
+
+    def said(match: "re.Match[str]") -> str:
+        nonlocal place
+        first = re.split(r"\s", phonemes[:match.end()])[-1].lstrip("ˈˌ")[:1]
+        vowel = phonemes[match.end():].lstrip(" ˈˌ")[:1]
+        for index in range(place, len(written)):
+            letter, after = written[index]
+            if first in _FIRST_SOUNDS.get(letter, "aeiouyøœɛɔɑəwj") and vowel in _FIRST_SOUNDS.get(after.lstrip("h")[:1], vowel):
+                place = index + 1
+                return match.group() + "ə" if after in _aspirated_as_respelled() else match.group()
+        return match.group()
+
+    return _TWO_CONSONANTS.sub(said, phonemes)
+
+
+def _overlapping(pattern: "re.Pattern[str]", text: str) -> Iterator["re.Match[str]"]:
+    """The matches of *pattern*, each searched from the last word of the one before: "l'autre pauvre hère"."""
+    match = pattern.search(text)
+    while match:
+        yield match
+        match = pattern.search(text, match.start(2))
+
+
 def correct_french(text: str, phonemes: str) -> str:
     """*phonemes*, which espeak-ng gave for *text*, with the mute e that parts three consonants.
 
@@ -542,6 +587,7 @@ def correct_french(text: str, phonemes: str) -> str:
     """
     if VERSE_LINE_END in text:
         phonemes = _said_in_verse(text, phonemes)
+    phonemes = _said_before_h(text, phonemes)
 
     written = list(_written_stops(text))
     place = 0

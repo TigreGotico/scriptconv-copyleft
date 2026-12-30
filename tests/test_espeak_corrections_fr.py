@@ -372,6 +372,20 @@ def test_a_mute_e_is_said_between_three_consonants(text, expected):
     assert " ".join(re.sub(r"[ˈˌː\-]", "", correct(text, read, "fr")).split()) == expected
 
 
+@needs_espeak
+@pytest.mark.parametrize("text, expected", [
+    ("notre héros", "notʁə eʁo"), ("quatre héros", "katʁə eʁo"), ("un pauvre hère", "œ̃ povʁə ɛʁ"),
+    ("l'autre hibou", "lotʁə ibu"), ("une autre haie", "yn otʁə ɛ"), ("votre huitième place", "votʁə yitjɛm plas"),
+    # A mute h, and no h.
+    ("votre hôtel", "votʁ otɛl"), ("une autre histoire", "yn otʁ istwaʁ"), ("il entre en hâte", "il ɑ̃tʁ ɑ̃ at"),
+    ("la table et le meuble haut", "la tabl e lə møblə o"),
+    ("un arbre abattu, un autre hêtre", "œ̃n aʁbʁ abaty œ̃n otʁə ɛtʁ"),
+])
+def test_a_mute_e_is_said_before_an_aspirated_h(text, expected):
+    read = EspeakPhonemizer().phonemize_string(respell(text, "fr"), "fr")
+    assert " ".join(re.sub(r"[ˈˌː\-]", "", correct(text, read, "fr")).split()) == expected
+
+
 def test_a_line_of_verse_keeps_its_syllables():
     text = "Se trouva fort dépourvue\u2060 Quand la bise fut venue\u2060."
     read = "sə tʁuvˈa fˈɔʁ depuʁvˈy kɑ̃ la bˈiz fˈy vənˈy."
