@@ -219,9 +219,10 @@ _CONTEXT_RULES: Tuple[_Rule, ...] = (
     # read, the participle in a question: "has she read it", "have we never read it".
     (_keep_case(r"\b((?P<have>(?:have|has|had)(?:n['’]t)?)\s+(?P<subject>I|you|we|they|he|she)\s+"
                 r"(?:(?:never|ever|just|already|really|even|\w+ly)\s+)?)read\b(?!-)"), _participle),
-    # "Has the teacher read it?" Not "have", which is an order in "Have your son read this".
+    # "Has the teacher read it?" Not "have", which is an order in "Have your son read this". In "which has its own read"
+    # it is a noun.
     (_keep_case(r"\b((?P<have>ha[sd](?:n['’]t)?)\s+(?P<subject>(?:" + _THE + r"\s+\w+|any(?:one|body)|every(?:one|body)))\s+"
-                r"(?:(?:never|ever|just|already|really|even|\w+ly)\s+)?)read\b(?!-)"), _participle),
+                r"(?:(?:never|ever|just|already|really|even|\w+ly)\s+)?)read(?=\s*\?|\s+" + _OBJECT + ")"), _participle),
     # read, the past tense. Only the third person or a word for a past time shows it.
     (_keep_case(r"\b((?:he|she)\s+(?:(?:also|then|once|just|only|never|quickly|slowly|carefully)\s+)?)read\b(?!-)"),
      _read_in_the_past),
