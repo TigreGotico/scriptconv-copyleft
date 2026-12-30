@@ -100,7 +100,7 @@ def _east_with_a_capital(match: "re.Match[str]") -> str:
     """"este" for "Est" where the words around show a place, or the verb as it is."""
     before = match.string[max(match.start() - 80, 0):match.start()]
     noun = before.rstrip().rfind(" ") + 1
-    if _ROAD_AND_STATE.match(before[noun:].lstrip("lL'’") + match.string[match.start():match.end() + 60]):
+    if _ROAD_AND_STATE.match(re.sub(r"^[lLdD]['’]", "", before[noun:]) + match.string[match.start():match.end() + 60]):
         return match.group()
     if _PLACE_BEFORE.search(before) or _EAST_AFTER.match(match.string, match.end()):
         return "este"
