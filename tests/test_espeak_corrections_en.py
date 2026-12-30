@@ -4,6 +4,7 @@ The expected phonemes are those of espeak-ng 1.52.0. Each word was checked again
 Dictionary and the dictionary of misaki, and it is in the table only when espeak-ng differs from both.
 """
 import random
+import re
 import shutil
 import timeit
 
@@ -136,11 +137,29 @@ def test_a_verb_after_an_auxiliary_keeps_its_plain_form(text):
     "She has you read it every day.", "They have you read it.", "She had the teacher read it yesterday.", "I want to have you read it.",
     "Did she have you read it yesterday?", "What did he have you read?", "Having the students read it yesterday was a good idea.",
     "What did the teacher have you read?", "Why would the teachers have you read it?", "When will my boss have you read it?",
-    "What the teacher had you read was long.", "I liked what my boss had you read.", "The teacher never had you read it.", "She had the teacher read it.", "Have your son read this.",
-    "He had everyone read it.", "The section, which has its own read.", "It is a book which has the best read.",
+    "What the teacher had you read was long.", "I liked what my boss had you read.", "The teacher never had you read it.", "She had the teacher read it.",
+    "He had everyone read it.",
     "Has she read-only access to the database?", "She read-only.", "He just read-protected it.", "They just read-protected it.",
 ])
-def test_make_somebody_read_and_a_word_with_a_hyphen_stay(text):
+def test_make_somebody_read_and_a_word_with_a_hyphen_take_the_plain_form(text):
+    assert respell_english(text) == text.replace("read", "reed")
+
+
+@needs_espeak
+@pytest.mark.parametrize("text, sound", [
+    ("She had you read it.", "ɹiːd"), ("I will have you read the text.", "ɹiːd"), ("What did he have you read?", "ɹiːd"),
+    ("She had him read it yesterday.", "ɹiːd"), ("Will you have me read it?", "ɹiːd"), ("Have your son read this.", "ɹiːd"),
+    ("They have read-only access.", "ɹiːd"), ("Did he really read the letter?", "ɹiːd"),
+    ("Have you read it?", "ɹɛd"), ("What books have you read?", "ɹɛd"), ("Has the teacher read it?", "ɹɛd"), ("I have read it.", "ɹɛd"),
+    ("The students have all read it.", "ɹɛd"), ("She read a book yesterday.", "ɹɛd"),
+])
+def test_read_sounds_right(text, sound):
+    read = EspeakPhonemizer().phonemize_string(respell(text, "en-us"), "en-us")
+    assert re.findall("ɹ(?:iː|ɛ)d", re.sub("[ˈˌ]", "", read)) == [sound]
+
+
+@pytest.mark.parametrize("text", ["The section, which has its own read.", "Have your son read this.", "It is a book which has the best read."])
+def test_a_noun_and_an_order_stay(text):
     assert respell_english(text) == text
 
 
@@ -157,9 +176,9 @@ def test_a_question_with_have_takes_the_participle(text):
 @pytest.mark.parametrize("text, expected", [
     ("He really read the letter yesterday.", "He really red the letter yesterday."),
     ("If you can, he read it yesterday.", "If you can, he red it yesterday."),
-    ("Have we never read it?", "Have we never red it?"), ("Has she read it?", "Has she red it?"), ("Do you have read-only access?", "Do you have read-only access?"),
+    ("Have we never read it?", "Have we never red it?"), ("Has she read it?", "Has she red it?"), ("Do you have read-only access?", "Do you have reed-only access?"),
     ("Had the teacher really read it yesterday?", "Had the teacher really red it yesterday?"),
-    ("She had him read it yesterday.", "She had him read it yesterday."), ("They had read it yesterday.", "They had red it yesterday."),
+    ("She had him read it yesterday.", "She had him reed it yesterday."), ("They had read it yesterday.", "They had red it yesterday."),
     ("The family read it yesterday.", "The family red it yesterday."),
     ("I read the paper; every day is the same.", "I red the paper; every day is the same."),
     ("I read the paper every day, and I read a book.", "I read the paper every day, and I red a book."),

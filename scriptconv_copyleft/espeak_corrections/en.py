@@ -105,9 +105,12 @@ def _have_asks(before: List[str], subject: str) -> bool:
 
 
 def _participle(match: "re.Match[str]") -> str:
-    """"red" for the participle in "have you read it?", or the text as it is in "she had you read it"."""
+    """"red" for the participle in "have you read it?", and "reed" for the plain form in "she had you read it".
+
+    espeak-ng reads the participle after any "have".
+    """
     asks = _have_asks(_words_before(match.string, match.end("have")), match.group("subject").lower())
-    return match.group(1) + "red" if asks else match.group()
+    return match.group(1) + ("red" if asks else "reed")
 
 
 def _read_in_the_past(match: "re.Match[str]") -> str:
@@ -126,8 +129,9 @@ def _read_in_the_past(match: "re.Match[str]") -> str:
         before.pop()
     if not before or before[-1] not in _PLAIN_AFTER | _HAVE_NOT:
         return match.group(1) + "red"
-    asks = before[-1] in _HAVE | _HAVE_NOT and _have_asks(before, subject)
-    return match.group(1) + "red" if asks else match.group()
+    if before[-1] in _HAVE | _HAVE_NOT:
+        return match.group(1) + ("red" if _have_asks(before, subject) else "reed")
+    return match.group()
 
 
 def _next(starts: List[int], position: int) -> int:
@@ -216,6 +220,10 @@ _CONTEXT_RULES: Tuple[_Rule, ...] = (
     (_keep_case(r"((?:^|[.!?,]\s+|\b(?:please|to|you|we|I|they|not|will|would|can|could|must|should|may|might|n['’]t)\s+|n['’]t\s+)"
                 r"[\"“]?)excuse(?=\s+(?:me|us|it|him|her|them|my|your|the|our|his|their|this|that|\w+sel(?:f|ves))\b)"),
      r"\1exkuze"),
+    # read, the plain form: "read-only", and "she had him read it". espeak-ng reads the participle after any "have".
+    (_keep_case(r"(?<![-\w])read(?=-\w)"), "reed"),
+    (_keep_case(r"\b((?:have|has|had|having)\s+(?:(?:him|me|us)|(?:her|them)(?=\s+read\s+" + _OBJECT + r"))\s+)read\b(?!-)"),
+     r"\1reed"),
     # read, the participle in a question: "has she read it", "have we never read it".
     (_keep_case(r"\b((?P<have>(?:have|has|had)(?:n['’]t)?)\s+(?P<subject>I|you|we|they|he|she)\s+"
                 r"(?:(?:never|ever|just|already|really|even|\w+ly)\s+)?)read\b(?!-)"), _participle),
