@@ -507,3 +507,9 @@ def test_a_set_phrase_makes_its_liaison(text, expected):
 ])
 def test_a_linking_sound_starts_the_next_word(text, read, expected):
     assert correct_french(text, read) == expected
+
+
+def test_un_after_an_order_is_stressed():
+    """Voices trained on espeak-ng say an [n] between the nasal vowels of "prends-en un autre" when "un" has no stress."""
+    assert correct("Prends-en un autre.", "pʁˈɑ̃zˈɑ̃ œ̃n ˈotʁ.", "fr") == "pʁˈɑ̃zˈɑ̃ ˈœ̃ nˈotʁ."
+    assert correct("Un enfant un peu triste.", "œ̃n ɑ̃fˈɑ̃ œ̃ pˈø tʁˈist.", "fr") == "œ̃ nɑ̃fˈɑ̃ œ̃ pˈø tʁˈist."

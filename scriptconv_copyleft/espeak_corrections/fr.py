@@ -534,6 +534,10 @@ _VOWEL_SOUND = re.compile("[aeiouyøœɛɔɑə]")
 # [pɥi.zɛl]. espeak-ng writes it at the end of its word, where voices trained on its phonemes often swallow a [t] or an [n] and
 # say a weak [z].
 _LINKED_SOUND = re.compile(r"(?<=[^\s\d,;:.!?…ˈˌ])(-?)([tzn]) (?=[ˈˌ]?[aeiouyøœɛɔɑ])")
+# "Prends-en un autre" has no link, and voices trained on espeak-ng say an [n] between the two nasal vowels, unless the
+# second one is stressed.
+_ORDER_EN_UN = re.compile(r"[-'’][ae]n un\b", re.IGNORECASE)
+_NASALS_APART = re.compile(r"ɑ̃ (?=œ̃)")
 _WRITTEN_WORD = re.compile(r"(?:\b([^\W\d_]|qu)['’])?\b([^\W\d_]+)(?![-'’\w])", re.IGNORECASE)
 _WRITTEN_LIQUID = re.compile(r"([bcdfgkpqtvhu])([rl])(?:e|es|ent)$")
 # The words written with one of these ends, with the mute e ("reste", "acte", "texte") or with none ("test", "contact").
@@ -700,9 +704,16 @@ def correct_french(text: str, phonemes: str) -> str:
 
     >>> correct_french("Il habite au nord. Puis elle part.", "il abˈit o nˈɔʁ. pyˈiz ɛl pˈaʁ.")
     'il abˈi to nˈɔʁ. pyˈi zɛl pˈaʁ.'
+
+    An order that ends in "en" makes no link with "un", which is stressed.
+
+    >>> correct_french("Prends-en un autre.", "pʁˈɑ̃zˈɑ̃ œ̃n ˈotʁ.")
+    'pʁˈɑ̃zˈɑ̃ ˈœ̃ nˈotʁ.'
     """
     if VERSE_LINE_END in text:
         phonemes = _said_in_verse(text, phonemes)
+    if _ORDER_EN_UN.search(text):
+        phonemes = _NASALS_APART.sub("ɑ̃ ˈ", phonemes)
     return _LINKED_SOUND.sub(r"\1 \2", _said_between_consonants(text, phonemes))
 
 
