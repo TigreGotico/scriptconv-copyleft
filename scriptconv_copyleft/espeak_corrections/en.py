@@ -19,6 +19,7 @@ same reason: [z] in "Mike's", [d] in "faced".
 """
 import bisect
 import functools
+import itertools
 import re
 from importlib import resources
 from typing import Callable, Dict, List, Tuple, Union
@@ -232,6 +233,12 @@ _WHEN_DO = _keep_case(r"\b(?:when|what\s+time|how\s+(?:late|early))\s+(?:do|does
 _CLOSE_VERB = _keep_case(r"\bclose(?=\s*(?:$|[?.!])|\s+(?:today|tonight|tomorrow|on|at|for|in|down)\b)")
 
 
+def _used_to(match: "re.Match[str]") -> str:
+    """"used" as the habit after a person or an adverb, and as it is in "it is never used to make bread"."""
+    served = match.group(1) and re.fullmatch(r"always|never|also|really|once", match.group(2), re.IGNORECASE)
+    return match.group() if served else match.group(1) + match.group(2) + match.group(3) + "yoost"
+
+
 def _close_in_a_question(text: str) -> str:
     """*text* with the verb in "When does the shop close?": the first close that fits after the question word."""
     marks = [mark.start() for mark in re.finditer(r"[.?!;]", text)]
@@ -279,7 +286,8 @@ _CONTEXT_RULES: Tuple[_Rule, ...] = (
     (_keep_case(r"((?:\b|(?<=\w))" + _BE + r"\s+(?:(?:not|so|very|quite|more|now|already|still|just|well|yet|also|all|\w+ly)\s+){0,3})used"
                 r"(?=\s+to(?:\s*(?:[.,;!?]|$)|\s+(?:it|this|that|these|those|the|an?|my|your|his|her|their|our|him|them|you|me|us|such|"
                 r"(?!(?:br|s|r|str|sw|st|cl|spr|wr|fl)ing\b)\w+ing)\b))"), r"\1yoost"),
-    (_keep_case(r"\b((?:" + _PRONOUN + "|" + _PERSON + r")\s+)used(?=\s+to\b)"), r"\1yoost"),
+    # Not for a thing after be: "it is never used to make bread".
+    (_keep_case(r"((?:(?:\b|(?<=\w))" + _BE + r"\s+(?:\w+\s+){0,2})?)\b(" + _PRONOUN + "|" + _PERSON + r")(\s+)used(?=\s+to\b)"), _used_to),
     (_keep_case(r"(?<!\bis )(?<!\bare )(?<!\bwas )(?<!\bwere )(?<!\bbe )(?<!\bbeen )(?<!\bbeing )(?<!['’]s )(?<!['’]re )\bused"
                 r"(?=\s+to\s+(?:be|have|live|like|love|hate|think|want|know|belong|contain|believe)\b)"), "yoost"),
     (re.compile(r"((?:[a-z,]\s+[A-Z][a-z]+|\b(?:Tom|Mary|John|[A-Z][a-z]*[aeiy]))\s+)used(?=\s+to\s+(?!make\b)[a-z])"), r"\1yoost"),
@@ -514,7 +522,7 @@ def correct_english(text: str, phonemes: str, lang: str) -> str:
         return phonemes
     spoken, written = _clauses(phonemes, _READING, _READING_END), _clauses(text, _WORD, _CLAUSE_END)
     if len(spoken) != len(written):
-        spoken, written = [sum(spoken, [])], [sum(written, [])]
+        spoken, written = [list(itertools.chain.from_iterable(spoken))], [list(itertools.chain.from_iterable(written))]
     pieces, done = [], 0
     for sounds, words in zip(spoken, written):
         listed = {}

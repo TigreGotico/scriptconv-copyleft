@@ -18,7 +18,7 @@ port reads the same text.
 import functools
 import re
 from importlib import resources
-from typing import Callable, Dict, FrozenSet, Iterator, List, Tuple, Union
+from typing import Callable, Dict, FrozenSet, List, NamedTuple, Optional, Tuple, Union
 
 _WORD = r"[^\W\d_]+"
 _VOWEL = r"(?=[aâàäeéèêëiîïoôöuûùüyœæh])"
@@ -358,7 +358,8 @@ _BEFORE_ADJECTIVE = (r"(?:un|une|le|la|les|l|d|du|des|de|au|aux|ce|cet|ces|mon|t
                      r"quel|quels|chaque|aucun|quelques|plusieurs|certains|deux|trois|quatre|cinq|six|sept|huit|neuf|dix|et|ou|"
                      r"en|à|par|sans|avec|comme|très|trop|si|plus|moins|aussi|assez|bien|fort|peu|tout|tellement|vraiment|"
                      r"petits?|grands?|gros|beaux?|bons?|jeunes?|vieux|nouveaux?|autres?|premiers?|derniers?|seuls?|vrais?|faux|"
-                     r"même|mêmes|pauvres?|ancien|anciens|tel|tels)")
+                     r"même|mêmes|pauvres?|ancien|anciens|tel|tels|nouvel|bel|vieil|nombreux|nombreuses|divers|diverses|"
+                     r"différents|différentes|multiples|rares|principaux|principales)")
 _LINKED_POSTPOSED = _keep_case(r"(?<![-'’\w])(?!(?:\w+['’])?" + _BEFORE_ADJECTIVE + r"\s)([^\W\d_][-'’\w]*\s+)((?!premier|dernier)" + _TOKEN_TEXT
                                + r")(?=\s+" + _VOWEL + ")")
 # With a capital, the word is a person and not an adjective: "le Français invite".
@@ -366,8 +367,9 @@ _LINKED_PEOPLE = re.compile(r"(\b(?:[Ll]e|[Uu]n|[Cc]e|[Ll]es|[Dd]es|[Cc]es|[Aa]u
                             + _VOWEL + ")")
 _LINKED_BEFORE_VERB = _keep_case(r"()(?<![-'’\w])(" + _TOKEN_TEXT + r")(?=\s+(?:et|ou|est|était|a|avait|aura|sera|ont|étaient|avaient|"
                                  r"sont|à|au|aux|en|aussi|avec|ici|hier|aujourd|encore|alors|une?|il|elle|ils|elles|on|y|où|"
-                                 r"après|avant|arriv\w+|attend\w*|aim(?:e|ait|a)|ador(?:e|ait)|habit(?:e|ait|a)|écout(?:e|ait|a)|"
-                                 r"expliqu\w+|ajout(?:e|ait|a)|appell?\w+)\b(?!-))")
+                                 r"après|avant|arriv(?:e|es|ent|a|ait|aient|era|eront|erait|èrent)|"
+                                 r"attend(?:|s|ent|it|ait|aient|ra|ront|rait|irent)|aim(?:e|ait|a)|ador(?:e|ait)|habit(?:e|ait|a)|écout(?:e|ait|a)|"
+                                 r"expliqu(?:e|ent|a|ait|aient|era|èrent)|ajout(?:e|ait|a)|appel(?:le|lent|a|ait|aient|lera|èrent))\b(?!-))")
 _LINKED_PLURAL = _keep_case(r"()(?<![-'’\w])(?!(?:arts|ponts)\s+et\b)(" + _TOKEN_TEXT + ")" + _AFTER_PLURAL)
 _LINKED_AFTER_PLURAL = _keep_case(r"\b((?:les|des|ces|mes|tes|ses|nos|vos|leurs|quelques|plusieurs|aux|deux|trois)\s+)("
                                   + _TOKEN_TEXT + ")" + _AFTER_PLURAL)
@@ -500,17 +502,26 @@ def respell_french(text: str) -> str:
 
 # A mute e is said where it keeps three consonants apart: "prenez votre temps" is [pʁəne vɔtʁə tɑ̃] (OQLF, « E muet :
 # prononciation »). espeak-ng drops it at the end of every word. The words that end in a stop or a fricative and a liquid,
-# or in [st], [sk], [kt] or [pt], need it before a consonant, and a glide is none: "notre oiseau" is [nɔtʁwazo].
-_THREE_CONSONANTS = re.compile(r"((?:[pbtdkɡfv][ʁl]|s[tk]|[kp]t))(?= [ˈˌ]?[pbtdkɡfvszʃʒmnɲlʁ])")
-_LAST_VOWEL = "aeiouyøœɛɔɑə\u0303ː"
-# Before an aspirated h the e is said too: "notre héros" is [nɔtʁə eʁo], and "notre ami" is [nɔtʁami].
-_TWO_CONSONANTS = re.compile(r"[pbtdkɡfv][ʁl](?= [ˈˌ]?[aeiouyøœɛɔɑ])")
-_WRITTEN_TWO_CONSONANTS = re.compile(r"\b((?:(?:[^\W\d_]|qu)['’])?[^\W\d_]*(?:[bcdfgkptv]|ph|th|qu)[rl])es?\s+([^\W\d_]+)", re.IGNORECASE)
+# or in [st], [sk], [kt] or [pt], need it before a consonant, and a glide is none: "notre oiseau" is [nɔtʁwazo]. Before an
+# aspirated h the e is said too: "notre héros" is [nɔtʁə eʁo], and "notre ami" is [nɔtʁami].
+_SAID_END = re.compile(r"([pbtdkɡfv][ʁl]|s[tk]|[kp]t)([əz])?([,;:.!?…»)\"]*)$")
+_CONSONANTS = "pbtdkɡfvszʃʒmnɲlʁ"
+_VOWEL_SOUND = re.compile("[aeiouyøœɛɔɑə]")
+_WRITTEN_WORD = re.compile(r"(?:\b([^\W\d_]|qu)['’])?\b([^\W\d_]+)(?![-'’\w])", re.IGNORECASE)
+_WRITTEN_LIQUID = re.compile(r"([bcdfgkpqtvhu])([rl])(?:e|es|ent)$")
 # The words written with one of these ends, with the mute e ("reste", "acte", "texte") or with none ("test", "contact").
-_WRITTEN_STOPS = re.compile(r"(?:\b([^\W\d_]|qu)['’])?([^\W\d_]*(?:(s|x)(?:t|k|c|qu)|[ck]t|pt))(e|es|ent|s)?(?![-'’\w])", re.IGNORECASE)
+_WRITTEN_STOP = re.compile(r"((s|x)(?:t|k|c|qu)|[ck]t|pt)(e|es|ent|s)?$")
 _FIRST_SOUNDS = {"c": "ksʃt", "ç": "s", "g": "ɡʒ", "q": "k", "k": "k", "j": "ʒd", "r": "ʁ", "s": "sʃz", "t": "t", "d": "d",
                  "b": "b", "p": "pf", "f": "f", "v": "v", "l": "l", "m": "m", "n": "n", "w": "wv", "x": "ksɡz", "z": "z",
                  "a": "aɑoɔɛe", "à": "a", "e": "eɛəɑœøy", "é": "e", "è": "ɛ", "ê": "ɛ", "i": "iɛj", "o": "oɔuwɑ", "u": "yœ"}
+_STOP_SOUNDS = {"b": "bp", "c": "k", "d": "d", "f": "f", "g": "ɡ", "k": "k", "p": "p", "q": "k", "t": "t", "v": "v", "h": "tfk", "u": "k"}
+# The sounds that a vowel letter can give, alone or with the letters after it: "eau", "eu", "en", "oi", "ui".
+_VOWEL_SOUNDS = {"a": "aɑoɔɛe", "à": "a", "â": "aɑ", "e": "eɛəɑœøoyi", "é": "eɛ", "è": "ɛe", "ê": "ɛe", "ë": "ɛe", "i": "iɛjy",
+                 "î": "i", "ï": "i", "o": "oɔuwɑaœø", "ô": "oɔ", "œ": "œøe", "u": "yœiuɔ", "û": "yu", "y": "iɛ"}
+_WORD_IN_H = re.compile(r"\s+(h[^\W\d_]*)", re.IGNORECASE)
+_LAST_WRITTEN_VOWEL = re.compile(r"(?:(?<=[qg])u(?=[aàâeéèêiîoô]))?([aàâeéèêëiîïoôœuûy]+)[^aàâeéèêëiîïoôœuûy]*$")
+_BAND = 40
+"""How far a word of the text can be from the place that its sounds have among the others."""
 
 
 @functools.lru_cache(maxsize=None)
@@ -518,16 +529,6 @@ def _final_e_of_espeak() -> FrozenSet[str]:
     """The respellings that end in an e which the word itself has not: "este" for "Est", "tauste" for "toast"."""
     return frozenset({"este"} | {part for word, spelling in _words().items() if spelling.endswith("e") and word[-1:] not in "es"
                                  for part in re.split(r"[-'’ ]", spelling.lower())[-1:]} - {"flasque"})
-
-
-def _written_stops(text: str) -> Iterator[Tuple[str, str, bool]]:
-    """The first letter, the last two sounds and whether there is a final e, of each word of *text* that ends in two stops."""
-    for word in _WRITTEN_STOPS.finditer(text):
-        end = word.group(2).lower()
-        last = "k" if end.endswith(("k", "c", "qu")) else "t"
-        before = "s" if word.group(3) else "p" if end.endswith("pt") else "k"
-        mute = (word.group(4) or "").lower() in ("e", "es", "ent") and word.group(2).lower() + "e" not in _final_e_of_espeak()
-        yield (word.group(1) or word.group(2))[0].lower(), before + last, mute
 
 
 @functools.lru_cache(maxsize=None)
@@ -539,37 +540,120 @@ def _aspirated_as_respelled() -> FrozenSet[str]:
     return frozenset(words | shorter | {word for word in respelled if word[:1] == "h"})
 
 
-def _said_before_h(text: str, phonemes: str) -> str:
-    """*phonemes* with the mute e between two consonants and an aspirated h.
+class _WrittenEnd(NamedTuple):
+    """A word of the text that ends in two consonants, with or without a mute e."""
 
-    >>> _said_before_h("notre ami et notre héros", "notʁ amˈi e notʁ eʁˈo")
+    first: str
+    """The sounds that its first letter can give."""
+    vowels: str
+    """The sounds that its last vowels before the end can give. Empty when it has none."""
+    ends: FrozenSet[str]
+    """The two sounds that its end can give."""
+    mute: bool
+    """Whether it is written with a mute e."""
+    before_h: bool
+    """Whether an aspirated h comes next."""
+    ends_line: bool
+    """Whether it is the last word of a line of verse."""
+
+
+def _written_ends(text: str) -> List[_WrittenEnd]:
+    """The words of *text* that end in two consonants, in their order."""
+    found = []
+    for match in _WRITTEN_WORD.finditer(text):
+        word = match.group(2).lower()
+        liquid, stop = _WRITTEN_LIQUID.search(word), _WRITTEN_STOP.search(word)
+        if liquid:
+            start, mute = liquid.start(), True
+            ends = frozenset(sound + ("ʁ" if liquid.group(2) == "r" else "l") for sound in _STOP_SOUNDS[liquid.group(1)])
+        elif stop:
+            end = stop.group(1)
+            start = stop.start()
+            ends = frozenset({("s" if stop.group(2) else "p" if end == "pt" else "k") + ("k" if end.endswith(("k", "c", "qu")) else "t")})
+            mute = stop.group(3) in ("e", "es", "ent") and word[:stop.end(1)] + "e" not in _final_e_of_espeak()
+        else:
+            continue
+        vowels = _LAST_WRITTEN_VOWEL.search(word[:start])
+        after = _WORD_IN_H.match(text, match.end())
+        letter = (match.group(1) or word)[0].lower()
+        found.append(_WrittenEnd(_FIRST_SOUNDS.get(letter, "aeiouyøœɛɔɑəwj"), "".join(_VOWEL_SOUNDS[letter] for letter in vowels.group(1)) if vowels else "", ends, mute,
+                                 after is not None and after.group(1).lower() in _aspirated_as_respelled(),
+                                 text[match.end():match.end() + 1] == VERSE_LINE_END))
+    return found
+
+
+class _HeardEnd(NamedTuple):
+    """The sounds of a word that ends in two consonants."""
+
+    first: str
+    vowel: str
+    end: str
+
+    def fits(self, word: _WrittenEnd) -> bool:
+        """Whether *word* can have these sounds."""
+        return self.end in word.ends and self.first in word.first and (not word.vowels or self.vowel in word.vowels)
+
+
+def _paired(heard: List[_HeardEnd], written: List[_WrittenEnd]) -> List[Optional[_WrittenEnd]]:
+    """The word of the text of each of *heard*, or None: the pairs in order that are the most."""
+    many, words = len(heard), len(written)
+    lows = [max(0, index * words // max(many, 1) - _BAND) for index in range(many)] + [max(0, words - _BAND)]
+    # best[i][j - lows[i]]: how many pairs heard[i:] and written[j:] can make.
+    best: List[List[int]] = [[] for _ in heard] + [[0] * (min(words, lows[-1] + 2 * _BAND) - lows[-1] + 1)]
+
+    def pairs(index: int, at: int) -> int:
+        row, place = best[index], max(at - lows[index], 0)
+        return row[place] if place < len(row) else 0
+
+    for index in range(many - 1, -1, -1):
+        low, high = lows[index], min(words, lows[index] + 2 * _BAND)
+        row = best[index] = [0] * (high - low + 1)
+        for at in range(high, low - 1, -1):
+            most = max(pairs(index + 1, at), row[at + 1 - low] if at < high else 0)
+            if at < words and heard[index].fits(written[at]):
+                most = max(most, 1 + pairs(index + 1, at + 1))
+            row[at - low] = most
+    found: List[Optional[_WrittenEnd]] = []
+    at = 0
+    for index, sound in enumerate(heard):
+        at = max(at, lows[index])
+        while at < words and not (sound.fits(written[at]) and pairs(index, at) == 1 + pairs(index + 1, at + 1)) \
+                and pairs(index, at) == pairs(index, at + 1) and pairs(index, at) > pairs(index + 1, at):
+            at += 1
+        paired = at < words and sound.fits(written[at]) and pairs(index, at) == 1 + pairs(index + 1, at + 1)
+        found.append(written[at] if paired else None)
+        at += paired
+    return found
+
+
+def _said_between_consonants(text: str, phonemes: str) -> str:
+    """*phonemes* with the mute e that parts three consonants, or two and an aspirated h.
+
+    Each word that ends in two consonants is looked for in the text, also where nothing is added: the e of "teste" in "il
+    teste enfin ce test facile" is not the one of "test".
+
+    >>> _said_between_consonants("notre ami et notre héros", "notʁ amˈi e notʁ eʁˈo")
     'notʁ amˈi e notʁə eʁˈo'
     """
-    written = [(word.group(1)[0].lower(), word.group(2).lower()) for word in _overlapping(_WRITTEN_TWO_CONSONANTS, text)]
-    if not any(after in _aspirated_as_respelled() for _, after in written):
-        return phonemes
-    place = 0
-
-    def said(match: "re.Match[str]") -> str:
-        nonlocal place
-        first = re.split(r"\s", phonemes[:match.end()])[-1].lstrip("ˈˌ")[:1]
-        vowel = phonemes[match.end():].lstrip(" ˈˌ")[:1]
-        for index in range(place, len(written)):
-            letter, after = written[index]
-            if first in _FIRST_SOUNDS.get(letter, "aeiouyøœɛɔɑəwj") and vowel in _FIRST_SOUNDS.get(after.lstrip("h")[:1], vowel):
-                place = index + 1
-                return match.group() + "ə" if after in _aspirated_as_respelled() else match.group()
-        return match.group()
-
-    return _TWO_CONSONANTS.sub(said, phonemes)
-
-
-def _overlapping(pattern: "re.Pattern[str]", text: str) -> Iterator["re.Match[str]"]:
-    """The matches of *pattern*, each searched from the last word of the one before: "l'autre pauvre hère"."""
-    match = pattern.search(text)
-    while match:
-        yield match
-        match = pattern.search(text, match.start(2))
+    sounds = list(re.finditer(r"\S+", phonemes))
+    ends = []
+    for index, sound in enumerate(sounds):
+        end = _SAID_END.search(sound.group())
+        vowels = _VOWEL_SOUND.findall(sound.group()[:end.start()]) if end else []
+        if vowels:
+            ends.append((index, end, _HeardEnd(sound.group().lstrip("ˈˌ")[:1], vowels[-1], end.group(1))))
+    pieces, done = [], 0
+    for (index, end, heard), word in zip(ends, _paired([heard for _, _, heard in ends], _written_ends(text))):
+        stop = sounds[index].end()
+        if end.group(2) or end.group(3) or index + 1 == len(sounds) or phonemes[stop:sounds[index + 1].start()] != " ":
+            continue
+        if word is None and heard.end[-1] in "tk" or word is not None and (not word.mute or word.ends_line):
+            continue
+        after = sounds[index + 1].group().lstrip("ˈˌ")[:1]
+        if after in _CONSONANTS or (word is not None and word.before_h):
+            pieces += [phonemes[done:stop], "ə"]
+            done = stop
+    return "".join(pieces) + phonemes[done:]
 
 
 def correct_french(text: str, phonemes: str) -> str:
@@ -587,35 +671,16 @@ def correct_french(text: str, phonemes: str) -> str:
     """
     if VERSE_LINE_END in text:
         phonemes = _said_in_verse(text, phonemes)
-    phonemes = _said_before_h(text, phonemes)
-
-    written = list(_written_stops(text))
-    place = 0
-
-    def said(match: "re.Match[str]") -> str:
-        nonlocal place
-        word = re.split(r"\s", phonemes[:match.start()])[-1]
-        if not any(c in _LAST_VOWEL for c in word):
-            return match.group()
-        if match.group(1)[-1] in "tk":  # "acte manqué" has the e, and "contact direct" has none to say
-            first = word.lstrip("ˈˌ")[:1]
-            fits = [index for index, (letter, end, _) in enumerate(written)
-                    if end == match.group(1) and first in _FIRST_SOUNDS.get(letter, "aeiouyøœɛɔɑəwj")]
-            here = next((index for index in fits if index >= place), fits[-1] if fits else -1)
-            if here < 0:
-                return match.group()
-            place = here + 1
-            if not written[here][2]:
-                return match.group()
-        return match.group() + "ə"
-
-    return _THREE_CONSONANTS.sub(said, phonemes)
+    return _said_between_consonants(text, phonemes)
 
 
 # In a line of verse each mute e before a consonant is a syllable: "Maître Corbeau, sur un arbre perché" has ten. The
 # caller marks verse with a word joiner, which is silent, after the last word of each line.
 VERSE_LINE_END = "\u2060"
 _VERSE_CLAUSE = re.compile(r"[,;:.!?…—–]+(?=\W|$)")
+_SENTENCE_END = re.compile(r"[.!?…]+\s")
+_WORDS_OF_A_LINE = 14
+"""An alexandrine has twelve syllables."""
 _WRITTEN_E = re.compile(r"([^\W\d_])(?:e|es|ent)$", re.IGNORECASE)
 # The sounds that a letter before the final e can give. A word whose sound has another one was not found at its place.
 _LAST_SOUNDS = {"r": "ʁ", "l": "lj", "n": "nɲ", "m": "m", "s": "sz", "z": "z", "t": "ts", "d": "d", "p": "p", "b": "b", "v": "v",
@@ -623,10 +688,37 @@ _LAST_SOUNDS = {"r": "ʁ", "l": "lj", "n": "nɲ", "m": "m", "s": "sz", "z": "z",
 _CONSONANT_START = re.compile(r"[ˈˌ]?[pbtdkɡfvszʃʒmnɲlʁ]")
 
 
-def _verse_clauses(text: str) -> List[List[str]]:
-    """The words of each clause of *text*. A line end stays on the word before it."""
-    clauses = [clause.split() for clause in _VERSE_CLAUSE.split(text)]
-    return [words for words in ([w for w in clause if re.search(r"\w", w)] for clause in clauses) if words]
+def _verse_lines(text: str) -> List[Tuple[int, int]]:
+    """Where each line of verse of *text* starts and ends.
+
+    A line starts after the mark of the line before, or at a line break. The prose before the first line has no mark. When
+    it leaves more words than a line can have, the line starts after the last sentence end.
+    """
+    lines, start = [], 0
+    for mark in re.finditer(VERSE_LINE_END, text):
+        start = max(start, text.rfind("\n", start, mark.start()) + 1)
+        if len(text[start:mark.start()].split()) > _WORDS_OF_A_LINE:
+            start = max([start] + [end.end() for end in _SENTENCE_END.finditer(text, start, mark.start())])
+        lines.append((start, mark.end()))
+        start = mark.end()
+    return lines
+
+
+def _verse_clauses(text: str) -> List[List[Tuple[str, bool]]]:
+    """The words of each clause of *text*, and whether each is in a line of verse. A line end stays on the word before it."""
+    lines, clauses, line = _verse_lines(text), [], 0
+    ends = [end.span() for end in _VERSE_CLAUSE.finditer(text)] + [(len(text), len(text))]
+    start = 0
+    for end, following in ends:
+        words = []
+        for word in re.compile(r"\S*\w\S*").finditer(text, start, end):
+            while line < len(lines) and lines[line][1] <= word.start():
+                line += 1
+            words.append((word.group(), line < len(lines) and lines[line][0] <= word.start()))
+        if words:
+            clauses.append(words)
+        start = following
+    return clauses
 
 
 def _said_in_verse(text: str, phonemes: str) -> str:
@@ -644,7 +736,8 @@ def _said_in_verse(text: str, phonemes: str) -> str:
         if len(sounds) != len(words) or "" in sounds:
             continue
         for place in range(len(words) - 1):
-            mute = _WRITTEN_E.search(words[place])
+            word, in_verse = words[place]
+            mute = _WRITTEN_E.search(word) if in_verse else None
             if (mute and sounds[place][-1] in _LAST_SOUNDS.get(mute.group(1).lower(), "")
                     and _CONSONANT_START.match(sounds[place + 1])):
                 sounds[place] += "ə"

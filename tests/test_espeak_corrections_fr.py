@@ -11,7 +11,7 @@ import time
 import pytest
 
 from scriptconv_copyleft.espeak_corrections import correct, fr, respell
-from scriptconv_copyleft.espeak_corrections.fr import respell_french
+from scriptconv_copyleft.espeak_corrections.fr import correct_french, respell_french
 from scriptconv_copyleft.phonemizers.mul import EspeakPhonemizer
 
 needs_espeak = pytest.mark.skipif(not shutil.which("espeak-ng"), reason="needs the espeak-ng program")
@@ -376,6 +376,7 @@ def test_a_mute_e_is_said_between_three_consonants(text, expected):
 @pytest.mark.parametrize("text, expected", [
     ("notre héros", "notʁə eʁo"), ("quatre héros", "katʁə eʁo"), ("un pauvre hère", "œ̃ povʁə ɛʁ"),
     ("l'autre hibou", "lotʁə ibu"), ("une autre haie", "yn otʁə ɛ"), ("votre huitième place", "votʁə yitjɛm plas"),
+    ("votre haut-parleur", "votʁə opaʁlœʁ"), ("un artiste hongrois", "œ̃n aʁtistə ɔ̃ɡʁwa"),
     # A mute h, and no h.
     ("votre hôtel", "votʁ otɛl"), ("une autre histoire", "yn otʁ istwaʁ"), ("il entre en hâte", "il ɑ̃tʁ ɑ̃ at"),
     ("la table et le meuble haut", "la tabl e lə møblə o"),
@@ -384,6 +385,45 @@ def test_a_mute_e_is_said_between_three_consonants(text, expected):
 def test_a_mute_e_is_said_before_an_aspirated_h(text, expected):
     read = EspeakPhonemizer().phonemize_string(respell(text, "fr"), "fr")
     assert " ".join(re.sub(r"[ˈˌː\-]", "", correct(text, read, "fr")).split()) == expected
+
+
+@needs_espeak
+@pytest.mark.parametrize("text, expected", [
+    # The e of one word is not the e of another.
+    ("il teste enfin ce test facile", "il tɛst ɑ̃fɛ̃ sə tɛst fasil"),
+    ("ce test est fini et il teste demain", "sə tɛst ɛ fini e il tɛstə dəmɛ̃"),
+    ("la canoéiste de France", "la kanɔeistə də fʁɑ̃s"), ("les autres amis d'un autre jour", "lez otʁz ami dœ̃n otʁə ʒuʁ"),
+])
+def test_each_word_is_paired_with_its_own_sounds(text, expected):
+    read = EspeakPhonemizer().phonemize_string(respell(text, "fr"), "fr")
+    assert " ".join(re.sub(r"[ˈˌː\-]", "", correct(text, read, "fr")).split()) == expected
+
+
+@pytest.mark.parametrize("text, expected", [
+    ("les nombreux heureux élus", "les nombreux heureux élus"), ("un nouvel heureux événement", "un nouvel heureux événement"),
+    ("les heureux arrivants", "les heureux arrivants"), ("un homme heureux arrive", "un homme heureu arrive"),
+])
+def test_an_adjective_in_a_chain_links_to_its_noun(text, expected):
+    assert respell_french(text) == expected
+
+
+@pytest.mark.parametrize("text, sounds", [("a", "a"), ("notre héros reste devant notre ami ", "notʁ eʁo ʁɛst dəvɑ̃ notʁ ami "),
+                                          ("notre table\u2060 ", "notʁ tabl ")])
+def test_a_long_reading_is_corrected_in_linear_time(text, sounds):
+    start = time.perf_counter()
+    correct_french(text * (40_000 // len(text)), sounds * (40_000 // len(text)))
+    assert time.perf_counter() - start < 2
+
+
+def test_the_end_of_a_line_of_verse_takes_no_e():
+    assert correct_french("notre table\u2060 notre ami\u2060", "notʁ tabl notʁ ami") == "notʁə tabl notʁ ami"
+
+
+def test_only_the_lines_of_verse_are_read_as_verse():
+    prose, verse = "Le renard voyait la bise du nord passer sur la forêt et sur les champs du village.", "La bise fut venue\u2060."
+    heard = "lə ʁənaʁ vwajɛ la biz dy nɔʁ pase syʁ la fɔʁɛ e syʁ le ʃɑ̃ dy vilaʒ."
+    assert correct_french(f"{prose} {verse}", heard + " la biz fy vəny.") == heard + " la bizə fy vəny."
+    assert correct_french(f"{verse} {prose}", "la biz fy vəny. " + heard) == "la bizə fy vəny. " + heard
 
 
 def test_a_line_of_verse_keeps_its_syllables():

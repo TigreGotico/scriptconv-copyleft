@@ -248,7 +248,8 @@ def test_a_long_text_takes_linear_time(unit):
     assert seconds(80_000) < 9 * seconds(20_000)
 
 
-@pytest.mark.parametrize("words, sounds", [("husband ", "hˈʌsbənd "), ("in the husband ", "ɪnðə hˈʌsbənd "), ("husband. ", "hˈʌsbənd\n")])
+@pytest.mark.parametrize("words, sounds", [("husband ", "hˈʌsbənd "), ("in the husband ", "ɪnðə hˈʌsbənd "), ("husband. ", "hˈʌsbənd\n"),
+                                           ("husband,", "hˈʌsbənd, ")])
 def test_a_long_reading_is_corrected_in_linear_time(words, sounds):
     def seconds(count: int) -> float:
         return min(timeit.repeat(lambda: correct_english(words * count, sounds * count, "en-us"), number=1, repeat=3))
@@ -276,3 +277,11 @@ def test_the_backend_gives_the_phonemes_of_espeak():
     for text in ("Close the door", "She read a book", "my husband"):
         assert espeak.phonemize_string(text, "en-us") == espeak._run_espeak_command(
             ["-q", "-x", "--ipa", "-v", "en-us"], input_text=text)
+
+
+@pytest.mark.parametrize("text, expected", [
+    ("It is never used to make bread.", "It is never used to make bread."), ("It was also used to make bread.", "It was also used to make bread."),
+    ("I never used to make bread.", "I never yoost to make bread."), ("That is what people used to say.", "That is what people yoost to say."),
+])
+def test_used_to_is_no_habit_after_be_and_an_adverb(text, expected):
+    assert respell_english(text) == expected
