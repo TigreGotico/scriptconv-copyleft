@@ -316,13 +316,26 @@ def _clauses(text: str, item: "re.Pattern[str]", end: "re.Pattern[str]") -> List
     return clauses if clauses[-1] else clauses[:-1]
 
 
+def _drift(text: str, words: List["re.Match[str]"]) -> Tuple[List[int], List[int]]:
+    """How far the words before each of *words* can move its reading: to a later place, and to an earlier one.
+
+    A digit is at most two readings, as "1492" has six, and "II" is "roman two". espeak-ng writes together short words
+    ("in the") and the parts of a compound with a hyphen.
+    """
+    more, joins = [0], [0]
+    for word in words:
+        spelled = word.group()
+        more.append(more[-1] + 2 * len(re.findall(r"\d", spelled)) + (len(spelled) > 1 and spelled.isupper()))
+        joins.append(joins[-1] + (len(spelled) < 6 or text[word.end():word.end() + 1] in ("-", "\u2011")))
+    return more, joins
+
+
 def correct_english(text: str, phonemes: str, lang: str) -> str:
     """*phonemes*, which espeak-ng gave for *text*, with the right reading of the words of the table.
 
     Another word can sound like the wrong reading, as "bee" sounds like espeak-ng's "bae". So each word is looked up
     at its own place, clause by clause. espeak-ng writes some words together ("in the") and a number as several. So
-    the place can move by the difference between the words and the readings of a clause and by the size of its
-    numbers, and by no more.
+    the place can move by the numbers and the short words before the word, and by no more.
     """
     # The respelling "inport" gives import, the noun, its stress.
     phonemes = phonemes.replace("ˈɪnpɔː", "ˈɪmpɔː")
@@ -334,9 +347,10 @@ def correct_english(text: str, phonemes: str, lang: str) -> str:
         spoken, written = [sum(spoken, [])], [sum(written, [])]
     changes: Dict[int, Tuple[int, str]] = {}
     for sounds, words in zip(spoken, written):
-        # A digit is at most two readings, as "1492" has six, and "II" is "roman two".
-        room = abs(len(sounds) - len(words)) + sum(
-            2 * len(re.findall(r"\d", word.group())) + (len(word.group()) > 1 and word.group().isupper()) for word in words)
+        more, joins = _drift(text, words)
+        # The readings that the numbers do not explain, and the words that must be written together.
+        extra = max(len(sounds) - len(words) - more[-1], 0)
+        joined = max(len(words) + more[-1] - len(sounds), 0)
         # The places of each reading, and the first of them that is still free: the words keep their order.
         places: Dict[str, List[int]] = {}
         free: Dict[str, int] = {}
@@ -349,12 +363,13 @@ def correct_english(text: str, phonemes: str, lang: str) -> str:
             if word not in places:
                 places[word] = [index for index, sound in enumerate(sounds)
                                 if pattern.fullmatch(sound.group())]
-            place = round(position * len(sounds) / len(words))
+            first, last = position - min(joins[position], joined), position + more[position] + extra
+            place = min(max(round(position * len(sounds) / len(words)), first), last)
             found, nearest = places[word], free.get(word, 0)
             while nearest + 1 < len(found) and abs(found[nearest + 1] - place) < abs(found[nearest] - place):
                 nearest += 1
             free[word] = nearest
-            if nearest == len(found) or abs(found[nearest] - place) > room:
+            if nearest == len(found) or not first <= found[nearest] <= last:
                 continue
             free[word] = nearest + 1
             sound = sounds[found[nearest]]
