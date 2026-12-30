@@ -183,6 +183,8 @@ _CONTEXT_RULES: Tuple[Tuple["re.Pattern[str]", Union[str, Callable]], ...] = (
     (_keep_case(r"\b(d['’]un\s+)bout(?=\s+à\s+l['’]autre\b)"), r"\1boute"),
     # "long" links with [ɡ], as people say it today; [k] is of the most careful speech (OQLF).
     (_keep_case(r"\b((?:un|le|ce|mon|ton|son|du|au|de|très|plus|si)\s+long)\s+" + _LINK_WORD + _NOT_AFTER_ADJECTIVE), r"\1ue "),
+    # "envers" and "dehors" link to nothing: "envers eux", "dehors il pleut".
+    (_keep_case(r"\b(env|deh)(er|or)s(?=\s+" + _VOWEL + ")"), r"\1\2"),
     # "hors" and "à travers" link to nothing, and neither do the names "ver à soie", "moulin à eau".
     (_keep_case(r"\bhors(?=\s+" + _VOWEL + ")"), "or"),
     (_keep_case(r"\b(à\s+)travers(?=\s+" + _VOWEL + ")"), r"\1travère"),
@@ -350,6 +352,22 @@ def _silent() -> Dict[str, Tuple[str, str]]:
 
 _LINKED_NOUN = _keep_case("(" + _SINGULAR + r")(" + _TOKEN_TEXT + r")(?=\s+" + _VOWEL + ")")
 _LINKED_ADJECTIVE = _keep_case("(" + _SINGULAR + r")(" + _TOKEN_TEXT + ")" + _VERB_OR_LINK_WORD)
+# An adjective links only to its noun, which comes after it: "un heureux événement", "un très heureux événement". After its
+# noun or a verb it does not: "un homme heureux arrive", "il est heureux ici".
+_BEFORE_ADJECTIVE = (r"(?:un|une|le|la|les|l|d|du|des|de|au|aux|ce|cet|ces|mon|ton|son|mes|tes|ses|notre|votre|leur|nos|vos|leurs|"
+                     r"quel|quels|chaque|aucun|quelques|plusieurs|certains|deux|trois|quatre|cinq|six|sept|huit|neuf|dix|et|ou|"
+                     r"en|à|par|sans|avec|comme|très|trop|si|plus|moins|aussi|assez|bien|fort|peu|tout|tellement|vraiment|"
+                     r"petits?|grands?|gros|beaux?|bons?|jeunes?|vieux|nouveaux?|autres?|premiers?|derniers?|seuls?|vrais?|faux|"
+                     r"même|mêmes|pauvres?|ancien|anciens|tel|tels)")
+_LINKED_POSTPOSED = _keep_case(r"(?<![-'’\w])(?!(?:\w+['’])?" + _BEFORE_ADJECTIVE + r"\s)([^\W\d_][-'’\w]*\s+)((?!premier|dernier)" + _TOKEN_TEXT
+                               + r")(?=\s+" + _VOWEL + ")")
+# With a capital, the word is a person and not an adjective: "le Français invite".
+_LINKED_PEOPLE = re.compile(r"(\b(?:[Ll]e|[Uu]n|[Cc]e|[Ll]es|[Dd]es|[Cc]es|[Aa]u|[Aa]ux|[Dd]u|[Dd]eux|[Tt]rois)\s+)([A-ZÉ][a-zà-öø-ÿœ-]+[ao]is)(?=\s+"
+                            + _VOWEL + ")")
+_LINKED_BEFORE_VERB = _keep_case(r"()(?<![-'’\w])(" + _TOKEN_TEXT + r")(?=\s+(?:et|ou|est|était|a|avait|aura|sera|ont|étaient|avaient|"
+                                 r"sont|à|au|aux|en|aussi|avec|ici|hier|aujourd|encore|alors|une?|il|elle|ils|elles|on|y|où|"
+                                 r"après|avant|arriv\w+|attend\w*|aim(?:e|ait|a)|ador(?:e|ait)|habit(?:e|ait|a)|écout(?:e|ait|a)|"
+                                 r"expliqu\w+|ajout(?:e|ait|a)|appell?\w+)\b(?!-))")
 _LINKED_PLURAL = _keep_case(r"()(?<![-'’\w])(?!(?:arts|ponts)\s+et\b)(" + _TOKEN_TEXT + ")" + _AFTER_PLURAL)
 _LINKED_AFTER_PLURAL = _keep_case(r"\b((?:les|des|ces|mes|tes|ses|nos|vos|leurs|quelques|plusieurs|aux|deux|trois)\s+)("
                                   + _TOKEN_TEXT + ")" + _AFTER_PLURAL)
@@ -384,8 +402,9 @@ def _unlink(text: str) -> str:
     A name of the word table stays as it is, because its entry has its own final: "Lopes" is no plural.
     """
     silent = _silent()
-    for pattern, kinds in ((_LINKED_SUBJECT, "NP"), (_LINKED_NOUN, "N"), (_LINKED_ADJECTIVE, "NA"), (_LINKED_AFTER_PLURAL, "NAP"), (_LINKED_PLURAL, "NP"),
-                           (_LINKED_VERB, "V"), (_TITLED_NAME, "NAP")):
+    for pattern, kinds in ((_LINKED_SUBJECT, "NPJ"), (_LINKED_NOUN, "N"), (_LINKED_ADJECTIVE, "NA"), (_LINKED_POSTPOSED, "J"),
+                           (_LINKED_BEFORE_VERB, "J"), (_LINKED_PEOPLE, "J"), (_LINKED_AFTER_PLURAL, "NAPJ"), (_LINKED_PLURAL, "NP"),
+                           (_LINKED_VERB, "V"), (_TITLED_NAME, "NAPJ")):
         def spell(match: "re.Match[str]", kinds: str = kinds) -> str:
             if _has_name_entry(match.group(2)):
                 return match.group()

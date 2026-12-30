@@ -38,8 +38,12 @@ MIN_FREQUENCY = 0.0
 
 SOUNDED_FINAL = frozenset({"fils", "est", "tout"})
 """Words with a final that sounds in one reading, or that are most often another word."""
-SILENT_BY_HAND = {"pays": "pèhi", "arrière-pays": "arrière-pèhi", "mois": "moua"}
+SILENT_BY_HAND = {"pays": "pèhi", "arrière-pays": "arrière-pèhi", "mois": "moua", "premier": "premié", "dernier": "dernié",
+                  "avant-dernier": "avant-dernié"}
 """Spellings that no rule of :func:`silent_finals` finds."""
+
+NOT_ADJECTIVES = frozenset({"fait", "trait", "tout-fait", "amont"})
+"""Words that Lexique also has as an adjective, and that are most often another word."""
 
 # The Lexique phoneme code in the IPA that espeak-ng writes, and in a broad form without vowel quality.
 IPA = {"a": "a", "i": "i", "y": "y", "u": "u", "o": "o", "O": "ɔ", "e": "e", "E": "ɛ", "°": "ə", "2": "ø",
@@ -226,7 +230,8 @@ def silent_finals(words: Dict[str, dict], spelled: Dict[str, str]) -> Dict[str, 
 
     French links no singular noun to the word after it (Delattre 1947, liaison
     interdite), and no adjective to "et", "ou" or a verb. A plural noun links to an adjective in careful
-    speech, and not to "et" or "ou". The kinds are N, a singular noun; A, any other singular; P, a plural.
+    speech, and not to "et" or "ou". The kinds are N, a singular noun; P, a plural; J, an adjective, which links
+    only before its noun; A, any other word.
     *spelled* holds the
     respellings of the words that espeak-ng misreads.
     """
@@ -249,11 +254,15 @@ def silent_finals(words: Dict[str, dict], spelled: Dict[str, str]) -> Dict[str, 
         plural = (all(n == "p" for c, n in rows if c in ("NOM", "ADJ"))
                   and all(c in ("NOM", "ADJ", "VER") for c, _ in rows))
         # A word that is also an adjective, an adverb or a determiner links before a noun: "un petit ami".
-        kinds[word] = "P" if plural else "N" if all(c in ("NOM", "VER", "ONO") for c, _ in rows) else "A"
+        classes = {c for c, _ in rows}
+        kinds[word] = ("P" if plural else "N" if classes <= {"NOM", "VER", "ONO"} else
+                       "J" if classes <= {"ADJ", "NOM", "VER", "ONO"} and ("ADJ", "p") not in rows and word not in NOT_ADJECTIVES
+                       else "A")
         stem = spelled.get(word, word)[:-1]
         tries = [SILENT_BY_HAND[word]] if word in SILENT_BY_HAND else [
             stem, stem[:-1], stem + "e", stem.replace("ay", "èh"), stem.replace("oi", "oua"), stem[:-1] + "e",
-            re.sub("er$", "é", stem), stem[:-1] + "t", stem + "h", stem + "d"]
+            re.sub("er$", "é", stem), stem[:-1] + "t", stem + "h", stem + "d",
+            re.sub("gent$", "geant", word), re.sub("ent$", "ant", word)]
         trials += [(word, reading, t) for t in dict.fromkeys(tries) if len(t) > 1 and t not in spelled]
     best: Dict[str, Tuple[bool, str]] = {}
     for (word, reading, spelling), single, together in zip(

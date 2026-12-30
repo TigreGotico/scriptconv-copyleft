@@ -345,6 +345,15 @@ def test_an_aspirated_h_stops_the_liaison(text, expected):
     ("un enfant intelligent", "œ̃n ɑ̃fɑ̃ ɛ̃tɛliʒɑ̃"), ("le loup est là", "lə lu ɛ la"), ("Nantes est belle", "nɑ̃t ɛ bɛl"),
     ("Londres a changé", "lɔ̃dʁ a ʃɑ̃ʒe"), ("un temps affreux", "œ̃ tɑ̃ afʁø"), ("chacun a sa place", "ʃakœ̃ a sa plas"),
     ("tu parles à ta mère", "ty paʁl a ta mɛʁ"),
+    # An adjective links before its noun, and not after it or after a verb.
+    ("un heureux événement", "œ̃n øʁøz evenmɑ̃"), ("un homme heureux entre", "œ̃n ɔm øʁø ɑ̃tʁ"),
+    ("il est heureux ici", "il ɛt øʁø isi"), ("un enfant intelligent arrive", "œ̃n ɑ̃fɑ̃ ɛ̃tɛliʒɑ̃ aʁiv"),
+    ("les Français aiment lire", "le fʁɑ̃sɛ ɛm liʁ"), ("mon premier amour", "mɔ̃ pʁəmjeʁ amuʁ"),
+    ("votre premier ensemble", "votʁ pʁəmjeʁ ɑ̃sɑ̃bl"), ("jusqu'au dernier homme", "ʒysko dɛʁnjeʁ ɔm"),
+    ("le Français invite sa sœur", "lə fʁɑ̃sɛ ɛ̃vit sa sœʁ"), ("un Anglais élégant", "œ̃n ɑ̃ɡlɛ eleɡɑ̃"),
+    ("couronné premier empereur", "kuʁɔne pʁəmjeʁ ɑ̃pʁœʁ"),
+    ("la joie d'un heureux événement", "la ʒwa dœ̃n øʁøz evenmɑ̃"),
+    ("en dernier il parle", "ɑ̃ dɛʁnje il paʁl"), ("juste envers eux", "ʒyst ɑ̃vɛʁ ø"),
 ])
 def test_a_singular_noun_a_name_and_a_pronoun_do_not_link(text, expected):
     assert phonemes(text) == expected
