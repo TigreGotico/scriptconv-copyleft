@@ -18,7 +18,7 @@ port reads the same text.
 import functools
 import re
 from importlib import resources
-from typing import Callable, Dict, FrozenSet, List, Tuple, Union
+from typing import Callable, Dict, FrozenSet, Iterator, List, Tuple, Union
 
 _WORD = r"[^\W\d_]+"
 _VOWEL = r"(?=[aâàäeéèêëiîïoôöuûùüyœæh])"
@@ -503,6 +503,28 @@ def respell_french(text: str) -> str:
 # or in [st], [sk], [kt] or [pt], need it before a consonant, and a glide is none: "notre oiseau" is [nɔtʁwazo].
 _THREE_CONSONANTS = re.compile(r"((?:[pbtdkɡfv][ʁl]|s[tk]|[kp]t))(?= [ˈˌ]?[pbtdkɡfvszʃʒmnɲlʁ])")
 _LAST_VOWEL = "aeiouyøœɛɔɑə\u0303ː"
+# The words written with one of these ends, with the mute e ("reste", "acte", "texte") or with none ("test", "contact").
+_WRITTEN_STOPS = re.compile(r"(?:\b([^\W\d_]|qu)['’])?([^\W\d_]*(?:(s|x)(?:t|k|c|qu)|[ck]t|pt))(e|es|ent|s)?(?![-'’\w])", re.IGNORECASE)
+_FIRST_SOUNDS = {"c": "ksʃt", "ç": "s", "g": "ɡʒ", "q": "k", "k": "k", "j": "ʒd", "r": "ʁ", "s": "sʃz", "t": "t", "d": "d",
+                 "b": "b", "p": "pf", "f": "f", "v": "v", "l": "l", "m": "m", "n": "n", "w": "wv", "x": "ksɡz", "z": "z",
+                 "a": "aɑoɔ", "à": "a", "e": "eɛəɑœøy", "é": "e", "è": "ɛ", "ê": "ɛ", "i": "iɛj", "o": "oɔuwɑ", "u": "yœ"}
+
+
+@functools.lru_cache(maxsize=None)
+def _final_e_of_espeak() -> FrozenSet[str]:
+    """The respellings that end in an e which the word itself has not: "este" for "Est", "tauste" for "toast"."""
+    return frozenset({"este"} | {part for word, spelling in _words().items() if spelling.endswith("e") and word[-1:] not in "es"
+                                 for part in re.split(r"[-'’ ]", spelling.lower())[-1:]} - {"flasque"})
+
+
+def _written_stops(text: str) -> Iterator[Tuple[str, str, bool]]:
+    """The first letter, the last two sounds and whether there is a final e, of each word of *text* that ends in two stops."""
+    for word in _WRITTEN_STOPS.finditer(text):
+        end = word.group(2).lower()
+        last = "k" if end.endswith(("k", "c", "qu")) else "t"
+        before = "s" if word.group(3) else "p" if end.endswith("pt") else "k"
+        mute = (word.group(4) or "").lower() in ("e", "es", "ent") and word.group(2).lower() + "e" not in _final_e_of_espeak()
+        yield (word.group(1) or word.group(2))[0].lower(), before + last, mute
 
 
 def correct_french(text: str, phonemes: str) -> str:
@@ -512,6 +534,8 @@ def correct_french(text: str, phonemes: str) -> str:
 
     >>> correct_french("L'arbre vert, l'autre, juste ciel", "lˈaʁbʁ vˈɛʁ, lˈotʁ, ʒˈyst sjˈɛl")
     'lˈaʁbʁə vˈɛʁ, lˈotʁ, ʒˈystə sjˈɛl'
+    >>> correct_french("un test facile, il reste deux jours", "œ̃ tˈɛst fasˈil, il ʁˈɛst dˈø ʒˈuʁ")
+    'œ̃ tˈɛst fasˈil, il ʁˈɛstə dˈø ʒˈuʁ'
     >>> correct_french("Autant que je dirai\u2060 D'une fourmi peu prêteuse\u2060.",
     ...                "otˈɑ̃ kə ʒə- diʁˈe dˈyn fuʁmˈi pˈø pʁɛtˈøz.")
     'otˈɑ̃ kə ʒə- diʁˈe dˈynə fuʁmˈi pˈø pʁɛtˈøz.'
@@ -519,9 +543,25 @@ def correct_french(text: str, phonemes: str) -> str:
     if VERSE_LINE_END in text:
         phonemes = _said_in_verse(text, phonemes)
 
+    written = list(_written_stops(text))
+    place = 0
+
     def said(match: "re.Match[str]") -> str:
-        before = phonemes[:match.start()].rpartition(" ")[2]
-        return match.group() + ("ə" if any(c in _LAST_VOWEL for c in before) else "")
+        nonlocal place
+        word = re.split(r"\s", phonemes[:match.start()])[-1]
+        if not any(c in _LAST_VOWEL for c in word):
+            return match.group()
+        if match.group(1)[-1] in "tk":  # "acte manqué" has the e, and "contact direct" has none to say
+            first = word.lstrip("ˈˌ")[:1]
+            fits = [index for index, (letter, end, _) in enumerate(written)
+                    if end == match.group(1) and first in _FIRST_SOUNDS.get(letter, "aeiouyøœɛɔɑəwj")]
+            here = next((index for index in fits if index >= place), fits[-1] if fits else -1)
+            if here < 0:
+                return match.group()
+            place = here + 1
+            if not written[here][2]:
+                return match.group()
+        return match.group() + "ə"
 
     return _THREE_CONSONANTS.sub(said, phonemes)
 

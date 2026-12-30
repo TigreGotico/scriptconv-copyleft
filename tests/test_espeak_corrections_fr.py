@@ -363,6 +363,9 @@ def test_a_singular_noun_a_name_and_a_pronoun_do_not_link(text, expected):
 @pytest.mark.parametrize("text, expected", [
     ("notre père", "notʁə pɛʁ"), ("quatre personnes", "katʁə pɛʁsɔn"), ("un autre jour", "œ̃n otʁə ʒuʁ"),
     ("notre ami", "notʁ ami"), ("l'arbre", "laʁbʁ"),
+    # The e is said only where it is written.
+    ("un contact direct par lettre", "œ̃ kɔ̃takt diʁɛkt paʁ lɛtʁ"), ("l'acte manqué", "laktə mɑ̃ke"),
+    ("ce test reste facile", "sə tɛst ʁɛstə fasil"), ("j'accepte votre offre", "ʒaksɛptə votʁ ɔfʁ"),
 ])
 def test_a_mute_e_is_said_between_three_consonants(text, expected):
     read = EspeakPhonemizer().phonemize_string(respell(text, "fr"), "fr")
