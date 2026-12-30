@@ -190,7 +190,7 @@ def test_a_common_word_is_not_taken_for_a_name(text):
 
 
 @pytest.mark.parametrize("text", [
-    "Un petit ami.", "Un grand homme.", "Au premier étage.", "Nous avons un ami.", "De temps en temps.",
+    "Un petit ami.", "Un grand homme.", "Nous avons un ami.", "De temps en temps.",
     "Tout à fait.", "Arts et métiers.", "Un moyen efficace.", "Le vent léger apporte la pluie.",
 ])
 def test_what_espeak_reads_right_is_left_alone(text):
@@ -348,10 +348,15 @@ def test_an_aspirated_h_stops_the_liaison(text, expected):
     # An adjective links before its noun, and not after it or after a verb.
     ("un heureux événement", "œ̃n øʁøz evenmɑ̃"), ("un homme heureux entre", "œ̃n ɔm øʁø ɑ̃tʁ"),
     ("il est heureux ici", "il ɛt øʁø isi"), ("un enfant intelligent arrive", "œ̃n ɑ̃fɑ̃ ɛ̃tɛliʒɑ̃ aʁiv"),
-    ("les Français aiment lire", "le fʁɑ̃sɛ ɛm liʁ"), ("mon premier amour", "mɔ̃ pʁəmjeʁ amuʁ"),
-    ("votre premier ensemble", "votʁ pʁəmjeʁ ɑ̃sɑ̃bl"), ("jusqu'au dernier homme", "ʒysko dɛʁnjeʁ ɔm"),
+    ("le premier étage", "lə pʁəmjɛʁ etaʒ"), ("le dernier roi", "lə dɛʁnje ʁwa"), ("le divin enfant", "lə divin ɑ̃fɑ̃"),
+    ("un soudain éclat", "œ̃ sudɛn ekla"), ("un profond ennui", "œ̃ pʁofɔ̃t ɑ̃nyi"), ("un froid hiver", "œ̃ fʁwat ivɛʁ"),
+    ("un méchant homme", "œ̃ meʃɑ̃t ɔm"), ("un excellent élève", "œ̃n ɛksɛlɑ̃t elɛv"), ("un savant aimable", "œ̃ savɑ̃ ɛmabl"),
+    ("un lis blanc", "œ̃ lis blɑ̃"), ("je le lis bien", "ʒə lə li bjɛ̃"), ("du marc de café", "dy maʁ də kafe"), ("Marc arrive", "maʁk aʁiv"), ("un cassis", "œ̃ kasis"), ("ce dernier étant là", "sə dɛʁnje etɑ̃ la"), ("il finit premier hier", "il fini pʁəmje jɛʁ"), ("un méchant et un gentil", "œ̃ meʃɑ̃ e œ̃ ʒɑ̃ti"), ("un charmant hibou", "œ̃ ʃaʁmɑ̃ ibu"), ("un saint homme", "œ̃ sɛ̃t ɔm"),
+    ("un fœtus", "œ̃ fetys"), ("un foetus", "œ̃ fetys"), ("un chef-d'œuvre", "œ̃ ʃɛdœvʁ"), ("un vœu", "œ̃ vø"), ("Œdipe", "edip"),
+    ("les Français aiment lire", "le fʁɑ̃sɛ ɛm liʁ"), ("mon premier amour", "mɔ̃ pʁəmjɛʁ amuʁ"),
+    ("votre premier ensemble", "votʁ pʁəmjɛʁ ɑ̃sɑ̃bl"), ("jusqu'au dernier homme", "ʒysko dɛʁnjɛʁ ɔm"),
     ("le Français invite sa sœur", "lə fʁɑ̃sɛ ɛ̃vit sa sœʁ"), ("un Anglais élégant", "œ̃n ɑ̃ɡlɛ eleɡɑ̃"),
-    ("couronné premier empereur", "kuʁɔne pʁəmjeʁ ɑ̃pʁœʁ"),
+    ("couronné premier empereur", "kuʁɔne pʁəmjɛʁ ɑ̃pʁœʁ"),
     ("la joie d'un heureux événement", "la ʒwa dœ̃n øʁøz evenmɑ̃"),
     ("en dernier il parle", "ɑ̃ dɛʁnje il paʁl"), ("juste envers eux", "ʒyst ɑ̃vɛʁ ø"),
 ])

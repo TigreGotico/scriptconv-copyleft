@@ -75,6 +75,7 @@ _AFTER_VERB = "".join(rf"(?<!\b{w} )" for w in (
     "est", "sont", "était", "sera", "serait", "être", "fait", "faisait", "sent", "sentait", "tient", "semble", "trop",
     "assez", "pour de", "ah", "à quoi"))
 # The words after "bon" and "plein" that do not make one group with them.
+_BEFORE_NOUN = r"\b((?:un|le|ce|cet|mon|ton|son|notre|votre|leur|quel|du|au|aucun|plus|très|si)\s+)"
 _NOT_AFTER_ADJECTIVE = (r"(?!(?:ici|aujourd|avec|alors|aussi|après\b(?!-)|avant|il|ils|elles?|on|arriv\w+|entre|afin|"
                         r"ailleurs|encore|enfin|hier|en)\b)")
 
@@ -229,7 +230,7 @@ _CONTEXT_RULES: Tuple[Tuple["re.Pattern[str]", Union[str, Callable]], ...] = (
     (_keep_case(_AFTER_VERB + r"\b(bon)\s+" + _LINK_WORD + _NOT_AFTER_ADJECTIVE), r"\1ne "),
     (_keep_case(r"\bbon(?=\s+" + _VOWEL + ")"), "bond"),
     (_keep_case(r"\b((?:(?:un|le|mon|ton|son|ce|en|de|du|au|notre|votre|leur|quel|premier|bon)\s+|[ld]['’]))"
-                r"(ancien|certain|plein|prochain|vilain|lointain|vain|humain)\s+" + _LINK_WORD + _NOT_AFTER_ADJECTIVE),
+                r"(ancien|certain|plein|prochain|vilain|lointain|vain|humain|soudain|divin)\s+" + _LINK_WORD + _NOT_AFTER_ADJECTIVE),
      lambda m: m.group(1) + m.group(2) + ("ne " if m.group(2).lower().endswith("ien") else "e ")),
     (_keep_case(r"\b(proch|cert|vil|loint)ain" + _VERB_OR_LINK_WORD), r"\1in"),
     (_keep_case(r"\bplein" + _VERB_OR_LINK_WORD), "plin"),
@@ -248,6 +249,24 @@ _CONTEXT_RULES: Tuple[Tuple["re.Pattern[str]", Union[str, Callable]], ...] = (
     (_keep_case(r"\b((?:un|le|ce|mon|ton|son|en|de|du|au|très|plus|si)\s+)léger\s+" + _LINK_WORD), r"\1légèr "),
     # A noun or a pronoun makes no liaison with the verb: "le premier est arrivé".
     (_keep_case(r"\b(premi|derni)er" + _VERB_OR_LINK_WORD), r"\1é"),
+    (_keep_case(r"\b(premi|derni)er(?=\s+(?:ils?|elles?|on|ici|avant(?!-)|après(?!-)|entre|enfin|hier|étant|"
+                r"ait|eut|eût|all(?:ait|a)|appel(?:le|a|ait)|accept(?:e|a|ait)|entr(?:a|ait)|ouvr(?:e|it)|utilisé|impliquant)\b)"), r"\1é"),
+    # "marc de café" is [maʁ], and the name Marc is [maʁk].
+    (re.compile(r"\bmarc\b"), "mar"),
+    # The flower sounds its s, and "je lis" does not. "Je le lis" and "tu les lis" are the verb.
+    (_keep_case(r"(?<!\bje )(?<!\btu )(?<!\bne )(?<!\bme )(?<!\bte )\b((?:un|le|les|des|du|ces|trois|sept|fleurs?\s+de)\s+(?:beaux?\s+|grands?\s+)?)lis\b"), r"\1lisse"),
+    # Before its noun the e opens, as in the feminine: "premier étage", "dernier homme".
+    (_keep_case(r"\b(premi|derni)er\s+" + _LINK_WORD + _NOT_AFTER_ADJECTIVE), r"\1èr "),
+    (_keep_case(r"\b((?:un|ce|quel|son)\s+singuli)er\s+" + _LINK_WORD + _NOT_AFTER_ADJECTIVE), r"\1èr "),
+    # "profond ennui" links with [t], and so does "froid" in the two phrases where it stands before its noun.
+    (_keep_case(r"\b((?:un|le|ce|mon|ton|son|du|au|de|si|plus)\s+profon)d\s+" + _LINK_WORD + _NOT_AFTER_ADJECTIVE), r"\1te "),
+    # The present participles that stand before their noun link too: "un charmant enfant", "un excellent élève". Three of
+    # them are also nouns, which link to nothing: "un savant aimable". So these need one of the nouns of the tales.
+    (_keep_case(_BEFORE_NOUN + r"((?:charm|excell|puiss|vaill|brill|import|impos|élég|étonn|amus|ard|réc|fréqu|viol|"
+                r"touch|éclat|raviss|abond)[ae]nt)\s+" + _LINK_WORD + _NOT_AFTER_ADJECTIVE), r"\1\2e "),
+    (_keep_case(_BEFORE_NOUN + r"(sav|méch|innoc|sain)(ant|ent|t)(?=\s+(?:homme|enfant|animal|ours|ogre|oiseau|esprit|ami|"
+                r"époux|empereur|endroit|évêque|ermite|office|apôtre|ange|âne|artisan|abbé|usage|agneau)\b)"), r"\1\2\3e"),
+    (_keep_case(r"\b(froi)d(?=\s+(?:accueil|hiver)\b)"), r"\1te"),
     # Liaison interdite after a pronoun that follows its verb: "ont-ils un chien".
     (_keep_case(r"(-(?:t-)?(?:il|elle))s(?=\s+\w)"), r"\1"),
     # A word in -ent after a pronoun, or in the singular after a plural noun, is a verb with a mute ending:
@@ -320,8 +339,10 @@ _PART = re.compile(_WORD)
 
 
 def _read_table(name: str) -> List[List[str]]:
+    """The rows of a table. It writes "oe", and a text can also write "œ": "foetus" and "fœtus" are one word."""
     text = resources.files(__package__).joinpath(name).read_text(encoding="utf-8")
-    return [line.split("\t") for line in text.splitlines() if line and not line.startswith("#")]
+    rows = [line.split("\t") for line in text.splitlines() if line and not line.startswith("#")]
+    return rows + [[cell.replace("oe", "œ") for cell in row] for row in rows if "oe" in row[0]]
 
 
 @functools.lru_cache(maxsize=None)

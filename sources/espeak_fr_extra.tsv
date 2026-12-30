@@ -1,6 +1,31 @@
 # Words that Lexique 3.83 lacks, or gives in a form that this package does not use.
 # word<TAB>reading in the Lexique phoneme code. A word with a capital is matched with the capital only.
 # A third column gives the spelling itself, where the search of the build finds none. The build checks it too.
+# œ that is [e], [ø] or in a group. "oe" stands for both ways to write it.
+oedème	edEm	édème
+oedèmes	edEm	édème
+oesophage	ezofaZ	éseaufage
+oesophages	ezofaZ	éseaufage
+oesophagite	ezofaZit	éseaufagite
+oenologue	enolog	énologue
+oenologues	enolog	énologue
+oenologie	enoloZi	énologie
+oenologique	enoloZik	énologique
+oenologiques	enoloZik	énologique
+oecuménique	ekymenik	écuménique
+oecuméniques	ekymenik	écuménique
+oecuménisme	ekymenism	écuménisme
+oestrogène	EstRoZEn	estrogène
+oestrogènes	EstRoZEn	estrogène
+oedipe	edip	édipe
+oedipien	edipj5	édipien
+oedipiens	edipj5	édipien
+loess	l9s	leusse
+voeu	v2	voeud
+cassis	kasis	cassisse
+chef-d'oeuvre	SEd9vR	chèdeuvr
+chef d'oeuvre	SEd9vR	chèdeuvr
+chefs d'oeuvre	SEd9vR	chèdeuvr
 # loans and brands
 smartphones	smaRtfOn
 wifi	wifi
