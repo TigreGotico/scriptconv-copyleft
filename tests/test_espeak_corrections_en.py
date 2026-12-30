@@ -90,7 +90,13 @@ def test_a_long_word_before_does_not_move_the_correction_to_another_word():
 
 
 def test_a_word_that_espeak_reads_in_another_way_does_not_change_its_neighbours():
+    assert correct_english("Bae bee", "bˈeɪ bˈiː", "en-us") == "bˈeɪ bˈiː"
     assert correct_english("Bae saw the old bee", "bˈeɪ sˈɔː ðɪ ˈoʊld bˈiː", "en-us") == "bˈeɪ sˈɔː ðɪ ˈoʊld bˈiː"
+
+
+def test_a_number_of_several_readings_keeps_the_place():
+    read = "wˈʌn θˈaʊzənd fˈɔːɹhˈʌndɹɪd nˈaɪnti tˈuː maɪ hˈʌsbənd ænd ɪnðə hˈaʊs ʌvðə kˈɪŋ"
+    assert correct_english("1492 my husband and in the house of the king", read, "en-us") == read.replace("sb", "zb")
 
 
 def test_words_that_espeak_writes_together_keep_the_place():

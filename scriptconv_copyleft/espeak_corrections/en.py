@@ -320,8 +320,9 @@ def correct_english(text: str, phonemes: str, lang: str) -> str:
     """*phonemes*, which espeak-ng gave for *text*, with the right reading of the words of the table.
 
     Another word can sound like the wrong reading, as "bee" sounds like espeak-ng's "bae". So each word is looked up
-    at its own place, clause by clause. espeak-ng writes some words together ("in the") and a number as several, so
-    in a clause with another count of readings than words, the place can move by the difference.
+    at its own place, clause by clause. espeak-ng writes some words together ("in the") and a number as several. So
+    the place can move by the difference between the words and the readings of a clause and by the size of its
+    numbers, and by no more.
     """
     # The respelling "inport" gives import, the noun, its stress.
     phonemes = phonemes.replace("ˈɪnpɔː", "ˈɪmpɔː")
@@ -333,8 +334,12 @@ def correct_english(text: str, phonemes: str, lang: str) -> str:
         spoken, written = [sum(spoken, [])], [sum(written, [])]
     changes: Dict[int, Tuple[int, str]] = {}
     for sounds, words in zip(spoken, written):
-        room = abs(len(sounds) - len(words)) + 1
+        # A digit is at most two readings, as "1492" has six, and "II" is "roman two".
+        room = abs(len(sounds) - len(words)) + sum(
+            2 * len(re.findall(r"\d", word.group())) + (len(word.group()) > 1 and word.group().isupper()) for word in words)
+        # The places of each reading, and the first of them that is still free: the words keep their order.
         places: Dict[str, List[int]] = {}
+        free: Dict[str, int] = {}
         for position, match in enumerate(words):
             word = match.group().lower().replace("’", "'")
             word = word if word in readings else word.rpartition("'")[0]
@@ -343,18 +348,20 @@ def correct_english(text: str, phonemes: str, lang: str) -> str:
             pattern, right = readings[word]
             if word not in places:
                 places[word] = [index for index, sound in enumerate(sounds)
-                                if sound.start() not in changes and pattern.fullmatch(sound.group())]
+                                if pattern.fullmatch(sound.group())]
             place = round(position * len(sounds) / len(words))
-            after = bisect.bisect_left(places[word], place)
-            near = range(max(after - 1, 0), min(after + 1, len(places[word])))
-            nearest = min(near, key=lambda i: abs(places[word][i] - place), default=-1)
-            if nearest < 0 or abs(places[word][nearest] - place) > room:
+            found, nearest = places[word], free.get(word, 0)
+            while nearest + 1 < len(found) and abs(found[nearest + 1] - place) < abs(found[nearest] - place):
+                nearest += 1
+            free[word] = nearest
+            if nearest == len(found) or abs(found[nearest] - place) > room:
                 continue
-            sound = sounds[places[word].pop(nearest)]
+            free[word] = nearest + 1
+            sound = sounds[found[nearest]]
             reading, ending = pattern.fullmatch(sound.group()).groups()
             if right.endswith("ɐ") and reading.endswith("ə"):
                 right = right[:-1] + "ə"
-            changes[sound.start()] = (sound.end(), right + ending)
+            changes.setdefault(sound.start(), (sound.end(), right + ending))
     pieces, done = [], 0
     for start in sorted(changes):
         end, right = changes[start]
