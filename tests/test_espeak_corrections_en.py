@@ -127,6 +127,8 @@ def test_words_that_espeak_writes_together_keep_the_place():
 @pytest.mark.parametrize("text", [
     "Did he really read the letter yesterday?", "Did the teacher read it yesterday?", "Didn't she ever read it last year?",
     "We must import business rules.", "You shouldn't import rules.", "We could import rules.", "They would import price rules.",
+    "I recommend that she read the instructions.", "It is essential that he read this.", "It is important he read this.", "They demanded she read it.",
+    "The teacher required that she read it.",
 ])
 def test_a_verb_after_an_auxiliary_keeps_its_plain_form(text):
     assert respell_english(text) == text
@@ -182,6 +184,7 @@ def test_a_question_with_have_takes_the_participle(text):
     ("Have we never read it?", "Have we never red it?"), ("Has she read it?", "Has she red it?"), ("Do you have read-only access?", "Do you have reed-only access?"),
     ("Had the teacher really read it yesterday?", "Had the teacher really red it yesterday?"),
     ("She had him read it yesterday.", "She had him reed it yesterday."), ("They had read it yesterday.", "They had red it yesterday."),
+    ("I know that she read it.", "I know that she red it."), ("It is surprising that he read it.", "It is surprising that he red it."),
     ("The family read it yesterday.", "The family red it yesterday."),
     ("I read the paper; every day is the same.", "I red the paper; every day is the same."),
     ("I read the paper every day, and I read a book.", "I read the paper every day, and I red a book."),

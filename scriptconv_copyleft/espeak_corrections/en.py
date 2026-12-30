@@ -53,6 +53,8 @@ _PAST_TIME = r"(?:yesterday|last\s+(?:night|week|month|year|summer|winter|spring
 _PLAIN_AFTER = frozenset("""do does did don't doesn't didn't can can't cannot could couldn't will won't would wouldn't
 shall shan't should shouldn't may might must mustn't let make makes made help helps helped see sees saw hear hears heard
 watch watched have has had having suggest suggests suggested recommend recommends recommended insist insists insisted
+require requires required request requests requested demand demands demanded propose proposes proposed ask asks asked
+essential important necessary vital crucial imperative critical
 """.split())
 
 
