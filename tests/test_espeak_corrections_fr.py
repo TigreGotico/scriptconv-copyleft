@@ -270,6 +270,7 @@ def test_a_name_makes_no_liaison(text, expected):
 
 @pytest.mark.parametrize("text", [
     "un petit ami", "Un Petit ami", "Petit à petit", "Mon Petit écolier", "Le Grand Arnaud", "Quel Gros avantage", "Deux Petits enfants",
+    "De Petits enfants", "Vingt Petits enfants", "Cent Petits enfants", "Certains Petits enfants", "Charmants Petits enfants", "Comme Petit enfant",
 ])
 def test_an_adjective_with_a_capital_keeps_its_liaison(text):
     assert respell_french(text) == text
