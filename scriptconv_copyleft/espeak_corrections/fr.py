@@ -20,6 +20,8 @@ import re
 from importlib import resources
 from typing import Any, Callable, Dict, FrozenSet, List, NamedTuple, Optional, Tuple, Union
 
+from scriptconv_copyleft.espeak_corrections.fr_noises import respell_noises
+
 _WORD = r"[^\W\d_]+"
 _VOWEL = r"(?=[aâàäeéèêëiîïoôöuûùüyœæh])"
 # The words that take no liaison though they start with a vowel sound, and every h that is not in _MUTE_H.
@@ -240,6 +242,12 @@ _CONTEXT_RULES: Tuple[Tuple["re.Pattern[str]", Union[str, Callable]], ...] = (
                 r"(?=\s*(?:$|[,;:.!?…])|\s+(?:je|tu|il|elle|on|nous|vous|ils|elles|ce|c['’]|j['’]|ça)(?:\b|(?<=['’])))"), r"\1 fète"),
     (_keep_case(r"((?:^|[.!?…])\s*au)\s+fait\b(?=\s*[,;:.!?…]|\s+(?:tu|vous|je|il|elle|on|j['’]|c['’]|où|que|qu['’]))"), r"\1 fète"),
     (_keep_case(r"^(\s*|.*[.!?,;:]\s*)chut\b"), r"\1chute"),
+    # "Cric, crac, croc" is a noise with its last c, and the "croc" of a dog has none.
+    (_keep_case(r"(?<=\bcrac)([\s,!-]+)croc\b"), r"\1crok"),
+    (_keep_case(r"(?<=\bding)([\s,!-]+)dong\b"), r"\1donng"),
+    (_keep_case(r"\bhum\b"), "heum"),
+    # "Ben oui" is "eh bien, oui" said fast, and Ben is a first name.
+    (re.compile(r"\bben\b|(?<![^\s\"«(—–])Ben(?=\s+(?:oui|non|ouais|si|voyons|quoi|dis|ça|alors|tiens|voilà)\b)"), "bain"),
     # pressent: "il pressent" is pressentir, "ils pressent" is presser.
     (_keep_case(r"\b((?:il|elle|on|qui)\s+(?:(?:ne|le|la|les|nous|vous|se)\s+|l['’])?)pressent\b"), r"\1préssan"),
     # "vingt" links to its noun ("vingt ans") and in "vingt et un", and to no other word after it.
@@ -538,6 +546,7 @@ def respell_french(text: str) -> str:
     """
     # The rules write lower case, so the text tells before them whether it is all in capitals.
     capitals = text.isupper() and len(text.split()) > 1
+    text = respell_noises(text)
     for pattern, replacement in _CONTEXT_RULES:
         text = pattern.sub(replacement, text)
     text = _SAINT.sub(lambda m: m.group(1) + m.group(2) + "t" + (_lookup(m.group(3)) or m.group(3)).lower().lstrip("h"), text)

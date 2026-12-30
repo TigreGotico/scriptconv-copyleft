@@ -12,6 +12,7 @@ import pytest
 
 from scriptconv_copyleft.espeak_corrections import correct, fr, respell
 from scriptconv_copyleft.espeak_corrections.fr import correct_french, respell_french
+from scriptconv_copyleft.espeak_corrections.fr_noises import respell_noises
 from scriptconv_copyleft.phonemizers.mul import EspeakPhonemizer
 
 needs_espeak = pytest.mark.skipif(not shutil.which("espeak-ng"), reason="needs the espeak-ng program")
@@ -549,3 +550,37 @@ def test_no_consonant_goes_over_an_aspirated_h(text, read, expected):
 def test_a_plural_noun_makes_no_link_with_its_verb(text, expected):
     """The verbs that espeak-ng reads right, and those of the word table, are known as verbs too."""
     assert respell(text, "fr") == expected
+
+
+@needs_espeak
+@pytest.mark.parametrize("text, expected", [
+    ("Pfff !", "pf"), ("Pfft !", "pft"), ("Brrr !", "bʁˈø"), ("Grrrr !", "ɡʁˈø"), ("Psst !", "psˈit"), ("Hmmm…", "ˈœm"), ("Mmm !", "ˈœm"),
+    ("Hum…", "ˈœm"), ("Tsss !", "ts"), ("Bzzz !", "bz"), ("Chuuut !", "ʃˈyt"), ("Aaah !", "ˈa"), ("Oooh !", "ˈo"), ("Euuuh…", "ˈœ"),
+    ("Argh !", "ˈaʁɡ"), ("Nooon !", "nˈɔ̃"), ("Ouiii !", "wˈi"), ("Alllez !", "alˈe"), ("Mamaaan !", "mamˈɑ̃"), ("Au secouuurs !", "o səkˈuʁ"),
+    ("Attennntion !", "atɑ̃sjˈɔ̃"), ("Cric, crac, croc !", "kʁˈik kʁˈak kʁˈɔk"), ("Ding dong !", "dˈiŋ dˈɔŋ"), ("Ben oui.", "bˈɛ̃ wˈi"),
+])
+def test_a_noise_or_a_drawn_out_word_is_no_spelling(text, expected):
+    """A tale is full of them, and espeak-ng says the names of the letters of "Pfff" and an English word for "Nooon"."""
+    voice = EspeakPhonemizer.get_lang("fr-FR")
+    text = respell(text, voice)
+    assert " ".join(correct(text, EspeakPhonemizer().phonemize_string(text, "fr-FR"), voice).split()) == expected
+
+
+@pytest.mark.parametrize("text", [
+    "Louis XIII a 3 mm de pluie.", "ZZ Top", "une note AAA", "elle est créée", "la zoologie", "Le chien montre un croc.", "Ben est là.",
+    "la page www.exemple.fr",
+])
+def test_a_text_with_no_noise_is_left_alone(text):
+    assert respell_noises(text) == text
+
+
+@needs_espeak
+@pytest.mark.parametrize("text, expected", [
+    ("Il était une fois", "il etˈɛ tyn fwˈa"), ("Il était une fois une reine", "il etˈɛ tyn fwˈa yn ʁˈɛn"),
+    ("Il y avait une fois un roi", "il i avˈɛ tyn fwˈa œ̃ ʁwˈa"), ("Il était un petit navire", "il etˈɛ tœ̃ pətˈi navˈiʁ"),
+])
+def test_a_tale_starts_with_its_liaison(text, expected):
+    """The verb links to "une", and the singular noun "fois" links to nothing."""
+    voice = EspeakPhonemizer.get_lang("fr-FR")
+    text = respell(text, voice)
+    assert correct(text, EspeakPhonemizer().phonemize_string(text, "fr-FR"), voice).strip() == expected
