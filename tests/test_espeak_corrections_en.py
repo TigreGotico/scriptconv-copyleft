@@ -131,6 +131,25 @@ def test_a_verb_after_an_auxiliary_keeps_its_plain_form(text):
     assert respell_english(text) == text
 
 
+@pytest.mark.parametrize("text", [
+    "She had you read it yesterday.", "I will have you read the text.", "I'll have you read it.", "The teacher had you read it yesterday.",
+    "She has you read it every day.", "They have you read it.", "She had the teacher read it yesterday.", "I want to have you read it.",
+    "Did she have you read it yesterday?", "What did he have you read?", "Having the students read it yesterday was a good idea.",
+    "Has she read-only access to the database?", "She read-only.", "He just read-protected it.", "They just read-protected it.",
+])
+def test_make_somebody_read_and_a_word_with_a_hyphen_stay(text):
+    assert respell_english(text) == text
+
+
+@pytest.mark.parametrize("text", [
+    "Have you read it?", "Why have you read it?", "What books have you read?", "And have you read it?", "Had you read it, you would know.",
+    "Haven't you read it?", "Why hasn\u2019t she read it?", "Which book had you read yesterday?", "Why had the teacher read it yesterday?",
+    "Never have I read such a thing.", "Tell me, have you read it?", "Did it work? Have you read it?", "I know you read it yesterday.",
+])
+def test_a_question_with_have_takes_the_participle(text):
+    assert respell_english(text) == text.replace("read", "red")
+
+
 @pytest.mark.parametrize("text, expected", [
     ("He really read the letter yesterday.", "He really red the letter yesterday."),
     ("If you can, he read it yesterday.", "If you can, he red it yesterday."),

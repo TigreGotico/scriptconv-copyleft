@@ -61,9 +61,44 @@ def _keep_case(pattern: str) -> "re.Pattern[str]":
 
 
 _HAVE = frozenset({"have", "has", "had", "having"})
-_SUBJECTS = frozenset({"i", "we", "they", "he", "she", "you"})
+_HAVE_NOT = frozenset({"haven't", "hasn't", "hadn't"})
+_SUBJECTS = frozenset({"i", "we", "they", "he", "she"})
+_QUESTION_WORDS = frozenset({"what", "which", "who", "whom", "whose", "when", "where", "why", "how", "never", "nor", "neither", "seldom", "rarely"})
+_JOINS_CLAUSES = frozenset({"and", "but", "or", "so", "then"})
+_BEFORE_HAVE = re.compile(r"i|we|they|he|she|you|who|to|not|.*n't|.*'(?:ll|d)|will|would|can|could|cannot|shall|should|may|might|must")
 _ADVERB = re.compile(r"also|then|once|just|only|never|ever|always|often|even|still|(?!family|reply|supply|fly|july)[a-z]+ly")
 _DETERMINER = re.compile(_THE + r"|\w+'s")
+
+
+def _words_before(text: str, end: int) -> List[str]:
+    """The last words and marks of *text* before *end*, in lower case."""
+    return re.findall(r"[\w'’]+|[.!?;:,]", text[max(end - 60, 0):end].lower().replace("’", "'"))
+
+
+def _have_asks(before: List[str], subject: str) -> bool:
+    """Whether the "have" that ends *before* asks a question about *subject*, so that a participle follows.
+
+    "Have you read it?" and "What books have you read?" ask. In "she had you read it" and "I will have you read it",
+    "have" means to make somebody do something, and the verb after it has its plain form.
+    """
+    if subject in _SUBJECTS or before[-1] in _HAVE_NOT:
+        return True
+    if before[-1] == "having" or (subject == "you" and before[-1] == "has"):
+        return False
+    clause = before[:-1]
+    for index in range(len(clause) - 1, -1, -1):
+        if not clause[index][0].isalnum():
+            clause = clause[index + 1:]
+            break
+    if not clause or (subject == "you" and clause[-1] in _JOINS_CLAUSES):
+        return True
+    return not _BEFORE_HAVE.fullmatch(clause[-1]) and not _QUESTION_WORDS.isdisjoint(clause)
+
+
+def _participle(match: "re.Match[str]") -> str:
+    """"red" for the participle in "have you read it?", or the text as it is in "she had you read it"."""
+    asks = _have_asks(_words_before(match.string, match.end("have")), match.group("subject").lower())
+    return match.group(1) + "red" if asks else match.group()
 
 
 def _read_in_the_past(match: "re.Match[str]") -> str:
@@ -72,18 +107,17 @@ def _read_in_the_past(match: "re.Match[str]") -> str:
     An adverb and the subject can stand between the two: "did he really read", "did the teacher read". After "have"
     it is the participle, which sounds as the past tense.
     """
-    before = re.findall(r"[\w'’]+|[.!?;:,]", match.string[max(match.start() - 60, 0):match.end(1)].lower().replace("’", "'"))
+    before = _words_before(match.string, match.end(1))
     while before and _ADVERB.fullmatch(before[-1]):
         before.pop()
-    if before and before[-1] in _PLAIN_AFTER - _HAVE:
+    if before and before[-1] in _PLAIN_AFTER - _HAVE - _HAVE_NOT:
         return match.group()
     subject = before.pop() if before else ""
     if before and _DETERMINER.fullmatch(before[-1]):
         before.pop()
-    if not before or before[-1] not in _PLAIN_AFTER:
+    if not before or before[-1] not in _PLAIN_AFTER | _HAVE_NOT:
         return match.group(1) + "red"
-    # "Have we never read it?" has the participle, and "she had him read it" the plain form.
-    asks = before[-1] in _HAVE and (subject in _SUBJECTS or len(before) == 1 or not before[-2][0].isalnum())
+    asks = before[-1] in _HAVE | _HAVE_NOT and _have_asks(before, subject)
     return match.group(1) + "red" if asks else match.group()
 
 
@@ -174,15 +208,15 @@ _CONTEXT_RULES: Tuple[_Rule, ...] = (
                 r"[\"“]?)excuse(?=\s+(?:me|us|it|him|her|them|my|your|the|our|his|their|this|that|\w+sel(?:f|ves))\b)"),
      r"\1exkuze"),
     # read, the participle in a question: "has she read it", "have we never read it".
-    (_keep_case(r"\b((?:have|has|had)\s+(?:I|you|we|they|he|she)\s+(?:(?:never|ever|just|already|really|even|\w+ly)\s+)?)read\b(?!-)"),
-     r"\1red"),
+    (_keep_case(r"\b((?P<have>(?:have|has|had)(?:n['’]t)?)\s+(?P<subject>I|you|we|they|he|she)\s+"
+                r"(?:(?:never|ever|just|already|really|even|\w+ly)\s+)?)read\b(?!-)"), _participle),
     # read, the past tense. Only the third person or a word for a past time shows it.
-    (_keep_case(r"\b((?:he|she)\s+(?:(?:also|then|once|just|only|never|quickly|slowly|carefully)\s+)?)read\b"),
+    (_keep_case(r"\b((?:he|she)\s+(?:(?:also|then|once|just|only|never|quickly|slowly|carefully)\s+)?)read\b(?!-)"),
      _read_in_the_past),
     (re.compile(r"\b((?!(?:" + _NO_NAME + r")\b)[A-Z][a-z]*[a-rt-z]\s+)read(?=\s+(?:the|an?|his|her|this|that|it|my|their|all|"
                 r"some|about|in)\b)"), _read_in_the_past),
     (_keep_case(r"\b((?:I|you|we|they|it|who|[a-z]+)\s+)read(?=\s[^.!?;]{0,200}\b" + _PAST_TIME + r"\b)"), _read_in_the_past),
-    (_keep_case(r"\b((?:I|we|they)\s+just\s+)read\b"), _read_in_the_past),
+    (_keep_case(r"\b((?:I|we|they)\s+just\s+)read\b(?!-)"), _read_in_the_past),
     (_keep_case(r"\b((?:I|we)\s+)read(?=\s+(?:somewhere|that\s+(?:he|she|it|they|the|you|a|there)|in\s+the\s+(?:news)?papers?)\b)"),
      _read_in_the_past),
     # "I read a menu", with nothing that shows a habit in the clause, tells what happened. "I read the news every day",
