@@ -23,6 +23,8 @@ import re
 from importlib import resources
 from typing import Callable, Dict, List, Tuple, Union
 
+from scriptconv_copyleft.espeak_corrections.en_noises import respell_noises
+
 _THE = r"(?:the|an?|my|your|his|her|its|our|their|this|that|these|those)"
 _OBJECT = (r"(?:the|an?|my|your|his|her|its|our|their|this|that|these|those|it|them|him|us|me|all|each|every|both|"
            r"some|any|one|two|three)\b")
@@ -403,6 +405,7 @@ _CONTEXT_RULES: Tuple[_Rule, ...] = (
 
 def respell_english(text: str) -> str:
     """*text* with each homograph that espeak-ng misreads in a spelling that it reads right."""
+    text = respell_noises(text)
     for rule in _CONTEXT_RULES:
         text = rule(text) if callable(rule) else rule[0].sub(rule[1], text)
     return text

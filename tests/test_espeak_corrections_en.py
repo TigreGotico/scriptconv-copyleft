@@ -12,6 +12,7 @@ import pytest
 
 from scriptconv_copyleft.espeak_corrections import correct, en, respell
 from scriptconv_copyleft.espeak_corrections.en import correct_english, respell_english
+from scriptconv_copyleft.espeak_corrections.en_noises import respell_noises
 from scriptconv_copyleft.phonemizers.mul import EspeakPhonemizer
 
 needs_espeak = pytest.mark.skipif(not shutil.which("espeak-ng"), reason="needs the espeak-ng program")
@@ -236,7 +237,8 @@ def test_every_row_of_the_table_keeps_to_the_phonemes_of_espeak():
     for lang in ("en-us", "en-gb-x-rp"):
         for word, (_, right) in en._readings(lang).items():
             assert not set(right) - allowed, word
-            assert right.count("ˈ") == 1, word
+            # A noise with no vowel, as "shh", has no stress.
+            assert right.count("ˈ") == (word not in {"shh", "ssss", "zzzz", "pff", "pfft"}), word
 
 
 @pytest.mark.parametrize("unit", ["a read ", "read you ", "did he read ", "please very a ", "and I read the book ", "when do we "])
@@ -276,3 +278,22 @@ def test_the_backend_gives_the_phonemes_of_espeak():
     for text in ("Close the door", "She read a book", "my husband"):
         assert espeak.phonemize_string(text, "en-us") == espeak._run_espeak_command(
             ["-q", "-x", "--ipa", "-v", "en-us"], input_text=text)
+
+
+@needs_espeak
+@pytest.mark.parametrize("text, expected", [
+    ("Shh!", "ʃ"), ("Shhhh, my dear.", "ʃ maɪ dˈɪɹ"), ("Hmmm…", "hˈəm"), ("Mmmm, good.", "hˈəm ɡˈʊd"), ("Mhm.", "əmhˈəm"),
+    ("Brrr!", "bˈɜː"), ("Grrr!", "ɡˈɜː"), ("Pssst!", "psst"), ("Pfft!", "pft"), ("Zzz…", "z"), ("Bzzz!", "bˈʌz"), ("Ssss!", "s"),
+    ("Aaah!", "ˈɑː"), ("Oooh!", "ˈuː"), ("Ohhh!", "ˈoʊ"), ("Ow!", "ˈaʊ"), ("Woof!", "wˈʊf"), ("Hooray!", "hʊɹˈeɪ"),
+    ("Nooo!", "nˈoʊ"), ("Yesss!", "jˈɛs"), ("Pleeease!", "plˈiːz"), ("Sweeeet!", "swˈiːt"), ("Hellllo!", "həlˈoʊ"), ("Helllp!", "hˈɛlp"), ("Boo-hooo!", "bˈuːhˈuː"),
+])
+def test_a_noise_or_a_drawn_out_word_is_no_spelling(text, expected):
+    """A tale is full of them, and espeak-ng says the names of the letters of "Shh" and two vowels for "Nooo"."""
+    assert phonemes(text) == expected
+
+
+@pytest.mark.parametrize("text", [
+    "Henry VIII had 3 mm of rain.", "ZZ Top", "a grade of AAA", "the SSS", "too good", "see www.example.com", "The committee will meet.",
+])
+def test_a_text_with_no_noise_is_left_alone(text):
+    assert respell_noises(text) == text
