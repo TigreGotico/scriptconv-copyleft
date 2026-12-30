@@ -64,7 +64,8 @@ _HAVE = frozenset({"have", "has", "had", "having"})
 _HAVE_NOT = frozenset({"haven't", "hasn't", "hadn't"})
 _SUBJECTS = frozenset({"i", "we", "they", "he", "she"})
 _QUESTION_WORDS = frozenset({"what", "which", "who", "whom", "whose", "when", "where", "why", "how"})
-_TURNS_AROUND = frozenset({"never", "nor", "neither", "seldom", "rarely", "only"})
+_TURNS_AROUND = frozenset({"not", "no", "never", "nor", "neither", "seldom", "rarely", "only", "hardly", "scarcely", "barely", "little"})
+_PREPOSITIONS = frozenset("in on at by for from of to with since until till after before during over under this last next".split())
 _AUXILIARIES = frozenset("do does did don't doesn't didn't will would can could shall should may might must".split())
 _JOINS_CLAUSES = frozenset({"and", "but", "or", "so", "then"})
 _BEFORE_HAVE = re.compile(r"i|we|they|he|she|you|who|to|not|.*n't|.*'(?:ll|d)|will|would|can|could|cannot|shall|should|may|might|must")
@@ -98,7 +99,10 @@ def _have_asks(before: List[str], subject: str) -> bool:
         return False
     asks = [index for index, word in enumerate(clause) if word in _QUESTION_WORDS or (word in _TURNS_AROUND and index == 0)]
     if not asks:
-        return False
+        # Somebody before "have" makes the other one read: "the teacher had you read it". A time does not: "since Monday".
+        somebody = _DETERMINER.fullmatch(clause[0]) or (len(clause) > 2 and _DETERMINER.fullmatch(clause[-2])
+                                                        and clause[-3] not in _PREPOSITIONS)
+        return not somebody and (clause[0] in _PREPOSITIONS or before[-1] != "had")
     # Another verb or a subject after the question word: "what did the teacher have you read", "what my boss had you read".
     between = clause[asks[-1] + 1:]
     return _AUXILIARIES.isdisjoint(between) and not (between and _DETERMINER.fullmatch(between[0]))

@@ -137,7 +137,8 @@ def test_a_verb_after_an_auxiliary_keeps_its_plain_form(text):
     "She has you read it every day.", "They have you read it.", "She had the teacher read it yesterday.", "I want to have you read it.",
     "Did she have you read it yesterday?", "What did he have you read?", "Having the students read it yesterday was a good idea.",
     "What did the teacher have you read?", "Why would the teachers have you read it?", "When will my boss have you read it?",
-    "What the teacher had you read was long.", "I liked what my boss had you read.", "The teacher never had you read it.", "She had the teacher read it.",
+    "What the teacher had you read was long.", "I liked what my boss had you read.", "The teacher never had you read it.", "Zoé had you read it.", "Yesterday the teacher had you read it.", "My old boss has the team read it.",
+    "She had the teacher read it.",
     "He had everyone read it.",
     "Has she read-only access to the database?", "She read-only.", "He just read-protected it.", "They just read-protected it.",
 ])
@@ -167,6 +168,8 @@ def test_a_noun_and_an_order_stay(text):
     "Have you read it?", "Why have you read it?", "What books have you read?", "And have you read it?", "Had you read it, you would know.",
     "Haven't you read it?", "Why hasn\u2019t she read it?", "Which book had you read yesterday?", "Why had the teacher read it yesterday?",
     "Which of the books have you read?", "How many of my messages have you read?", "Never before had you read such a thing.",
+    "Not once have you read the instructions.", "Not only have you read it, you liked it.", "No sooner had you read it than it was gone.",
+    "At no time have you read it.", "Hardly had you read it when it was gone.", "Since Monday have you read it?", "In the morning have you read it?",
     "What has the teacher read?", "Has the teacher read it?", "Has anyone read it?", "Hasn't your son ever read it?", "Never have I read such a thing.", "Tell me, have you read it?", "Did it work? Have you read it?", "I know you read it yesterday.",
 ])
 def test_a_question_with_have_takes_the_participle(text):
