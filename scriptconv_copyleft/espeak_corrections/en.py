@@ -59,7 +59,8 @@ _WISHES = frozenset("""recommend recommends recommended require requires require
 demanded propose proposes proposed
 """.split())
 _NEEDS = frozenset("essential important necessary vital crucial imperative critical".split())
-_IS = re.compile(r"is|was|be|been|are|were|seems?|seemed|becomes?|became|(?:it|that|what)'s")
+_SHORT_IS = re.compile(r"(?:it|that|what|there|he|she|who)'s")
+_IS = re.compile(r"is|was|be|been|are|were|seems?|seemed|becomes?|became|" + _SHORT_IS.pattern)
 _ASKS_THAT = frozenset({"ask", "asks", "asked"})
 # These two report a wish or a fact: "I suggest he read it", "the evidence suggests he read it".
 _SUGGESTS = frozenset({"suggest", "suggests", "suggested"})
@@ -70,7 +71,9 @@ manager coach editor librarian tutor mother father mom dad mum parents wife husb
 # A capital can also start the sentence: "Evidence suggests he read it" has no person in it.
 _NO_PERSON = frozenset("""evidence data research testimony history everything nothing something this that it which what
 records logs reports results studies notes letters emails documents facts findings sources signs clues tests
+footage surveillance intelligence paperwork proof context experience legend rumor rumour gossip common
 """.split())
+_FACTS = re.compile(r"\w+(?:tion|sion|[lr]ysis|thesis|ics|ness|ology|graphy)")  # "Analysis", "Documentation"
 _ALREADY_ASKED = frozenset({"as", "if", "when", "where"})
 
 
@@ -138,7 +141,7 @@ def _participle(match: "re.Match[str]") -> str:
 def _is_name(word: str, text: str) -> bool:
     """Whether *word*, in lower case, is written as the name of a person in *text*: "Mary suggested"."""
     name = word[:1].upper() + word[1:]
-    return word not in _NO_PERSON and re.search(r"(?<!\bthe )(?<!\bThe )\b" + re.escape(name) + r"\b", text) is not None
+    return word not in _NO_PERSON and not _FACTS.fullmatch(word) and re.search(r"(?<!\bthe )(?<!\bThe )\b" + re.escape(name) + r"\b", text) is not None
 
 
 def _wishes(before: List[str], subject: str, joined: bool, text: str) -> bool:
@@ -157,15 +160,22 @@ def _wishes(before: List[str], subject: str, joined: bool, text: str) -> bool:
             while rest and (_ADVERB.fullmatch(rest[-1]) or rest[-1] in {"very", "so", "not"}):
                 rest.pop()
             return bool(rest) and _IS.fullmatch(rest[-1]) is not None
-        return rest[-1] not in _ALREADY_ASKED and not _DETERMINER.fullmatch(rest[-1])
+        return _SHORT_IS.fullmatch(rest[-1]) is not None or not (
+            rest[-1] in _ALREADY_ASKED or _DETERMINER.fullmatch(rest[-1]))
     if verb not in _SUGGESTS | _INSISTS:
         return False
+    helped = False
     while rest and (_ADVERB.fullmatch(rest[-1]) or rest[-1] in _PLAIN_AFTER | {"strongly", "to", "not"}):
-        rest.pop()
+        helped = rest.pop() in _PLAIN_AFTER or helped
     speaker = rest[-1].partition("'")[0] if rest else ""
+    if verb in _INSISTS and speaker == subject:
+        return False
     if speaker in _PEOPLE:
-        return verb in _SUGGESTS or speaker != subject
-    return bool(speaker) and _is_name(speaker, text)
+        return True
+    # One name takes "suggests": "Scans suggest he read it" is no name, "Mary and John suggest" and "did Mary suggest" are.
+    many = verb in {"suggest", "insist"} and not helped and rest[-2:-1] != ["and"]
+    asked = len(rest) > 1 and rest[-2] in _AUXILIARIES
+    return bool(speaker) and (asked or not many) and _is_name(speaker, text)
 
 
 def _read_in_the_past(match: "re.Match[str]") -> str:
