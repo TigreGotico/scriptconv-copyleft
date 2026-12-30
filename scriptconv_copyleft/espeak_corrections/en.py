@@ -379,8 +379,10 @@ _CONTEXT_RULES: Tuple[_Rule, ...] = (
                 r"melted|molten)\s+)lead\b(?!\s+(?:the|to|a)\b)"), r"\1led"),
     (_keep_case(r"\blead(?=(?:,|\s+and|\s+or)\s+(?:" + _METAL + r"|gold)\b)"), "led"),
     # wind and wound, to turn.
-    (_keep_case(r"\b((?:" + _PRONOUN + r"|to|will|would|can|could|might|may|['’]ll|['’]d)\s+)wind(s?)(?=\s+(?:up|down)\b)"),
+    (_keep_case(r"\b((?:" + _PRONOUN + r"|to|will|would|can|could|might|may|['’]ll|['’]d)\s+)wind(s?)(?=\s+(?:up|down|(?:a)?round|through|its|his|her|their|the)\b)"),
      r"\1weind\2"),
+    (_keep_case(r"\b((?:roads?|paths?|rivers?|streams?|trails?|lanes?|streets?|stairs?|staircases?|brooks?)\s+(?:that\s+)?)wind(s?)"
+                r"(?=\s+(?:up|down|(?:a)?round|through|along|between|over|into|to|its|past)\b)"), r"\1weind\2"),
     (_keep_case(r"\b((?:he|she|they|we|I|it|who|and)\s+)wound(?=\s+(?:up|down|around|round|through)\b)"), r"\1wownd"),
     (_keep_case(r"\b((?:he|she)\s+)wound(?=\s+(?:the|its|his|her|their|a|it)\b)"), r"\1wownd"),
     (_keep_case(r"(?<!\bthe )(?<!\ba )(?<!\bthis )(?<!\bhis )(?<!\bher )\bwound(?=\s+up\s+(?:in|on|at|with|being|\w+ing|dead)\b)"),

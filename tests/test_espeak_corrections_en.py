@@ -36,6 +36,7 @@ def phonemes(text: str, lang: str = "en-us") -> str:
     ("Present the results", "pɹɪzˈɛnt"), ("Record the song", "ɹᵻkˈɔːɹd"), ("Increase the volume", "ɪŋkɹˈiːs"),
     ("Separate the eggs", "sˈɛpɐɹˌeɪt"), ("Students graduate in June", "ɡɹˈædʒuːˌeɪt"), ("He is an advocate", "ˈædvəkɪt"),
     ("Fresh produce", "pɹˈoʊduːs"), ("A lead pipe", "lˈɛd"), ("Wind the clock", "wˈaɪnd"), ("She wound up in Texas", "wˈaʊnd"),
+    ("It began to wind around the tower", "wˈaɪnd"), ("The path winds through the wood", "wˈaɪndz"),
     ("Tear the paper", "tˈɛɹ"), ("Normal wear and tear", "tˈɛɹ"), ("Take a bow", "bˈaʊ"), ("He dove into the water", "dˈoʊv"),
     ("In minute detail", "maɪnˈuːt"), ("She is content with life", "kəntˈɛnt"), ("Polish your shoes", "pˈɑːlɪʃ"),
     ("Send me your resume.", "ɹˈɛzuːmˌeɪ"), ("I caught a sea bass", "bˈæs"), ("Tom caught a very large bass", "bˈæs"), ("We flew to Nice", "nˈiːs"),
