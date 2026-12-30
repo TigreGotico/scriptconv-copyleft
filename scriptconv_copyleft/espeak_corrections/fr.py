@@ -265,6 +265,14 @@ _LINKED_VERB = _keep_case(r"()(?<![-'’\w])(" + _WORD + r"ent)(?=\s+" + _VOWEL 
 _LINKED_SUBJECT = _keep_case(r"()(?<![-'’\w])(" + _TOKEN_TEXT + r")(?=\s+(?!" + _VERB_OR_ADJECTIVE + r"\b)(?=" + _VOWEL
                              + ")(?P<verb>" + _WORD + r"ent)\b(?!-))")
 
+# A name that is also a common word, after a title or a first name: "Monsieur Petit est là", "Zoé Leblanc".
+_NAME_BEFORE = (r"(?<![-'’\w])(?:[Mm]onsieur|[Mm]adame|[Mm]ademoiselle|[Dd]octeur|[Mm]aître|[Pp]rofesseur|MM?\.|Mmes?|Mlles?|Dre?|Pr|"
+                r"(?!(?:Les?|La|Une?|Des|Du|Ces?|Cette|Cet|Mon|Ton|Son|Mes|Tes|Ses|Nos|Vos|Notre|Votre|Leurs?|Quels?|Quelles?|Très|Plus|"
+                r"Trop|Si|Bien|Assez|Moins|Aux?|En|Dans|Sans|Pour|Par|Avec|Sous|Sur|Chez|Deux|Trois|Quatre|Cinq|Six|Sept|Huit|Neuf|Dix|"
+                r"Aucune?|Chaque|Quelques?|Plusieurs|Mais|Et|Ou|Car|Donc|Tout|Tous|Toutes?|Autres?|Premiers?|Faux|Vrais?|Beaux?|Gros|"
+                r"Petits?|Grands?|Vieux|Nouveaux?|Jeux|Champs|États|Nations)\s)[A-ZÀÂÉÈÊËÎÏÔÖÛÙÜÇŒ][a-zà-öø-ÿœ]+(?:-[A-ZÉ][a-zà-öø-ÿœ]+)?)\s+")
+_TITLED_NAME = re.compile("(" + _NAME_BEFORE + ")(" + r"[A-ZÀÂÉÈÊËÎÏÔÖÛÙÜÇŒ][a-zà-öø-ÿœ]+" + r")(?=\s+" + _VOWEL + ")(?!\\s+[A-ZÉ])")
+
 # A plural that the table lacks, as "choses", whose singular is the same without its s. No pronoun: "elles arrivent".
 _PLURAL_IN_ES = _keep_case(r"(?!(?:\w*[cqtu]?elles|toutes|certaines|quelques)$)[^\W\d_]{3,}es")
 
@@ -281,7 +289,7 @@ def _unlink(text: str) -> str:
     """
     silent = _silent()
     for pattern, kinds in ((_LINKED_SUBJECT, "NP"), (_LINKED_NOUN, "N"), (_LINKED_ADJECTIVE, "NA"), (_LINKED_PLURAL, "NP"),
-                           (_LINKED_VERB, "V")):
+                           (_LINKED_VERB, "V"), (_TITLED_NAME, "NAP")):
         def spell(match: "re.Match[str]", kinds: str = kinds) -> str:
             if _has_name_entry(match.group(2)):
                 return match.group()

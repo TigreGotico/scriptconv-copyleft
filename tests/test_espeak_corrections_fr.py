@@ -249,12 +249,30 @@ def test_any_white_space_tells_a_text_in_capitals_from_an_abbreviation(space):
 
 
 @pytest.mark.parametrize("text, expected", [
-    ("Lopes et Dupont.", "lopèsse et Dupont."), ("LOPES ET DUPONT", "lopèsse ET DUPONT"),
+    ("Lopes et Dupont.", "lopèsse et Dupon."), ("LOPES ET DUPONT", "lopèsse ET Dupon"),
     ("Notre Damas antique.", "Notre damasse antique."), ("Thomas et Marie", "toma et Marie"),
     ("les princes et le roi", "les prince et le roi"),
 ])
 def test_a_name_before_a_link_word_keeps_its_own_entry(text, expected):
     assert respell_french(text) == expected
+
+
+@needs_espeak
+@pytest.mark.parametrize("text, expected", [
+    ("François arrive", "fʁɑ̃swa aʁiv"), ("Lopes et Dupont arrivent", "lopɛs e dypɔ̃ aʁiv"), ("Dubois est là", "dybwa ɛ la"),
+    ("Jean-François a parlé", "ʒɑ̃fʁɑ̃swa a paʁle"), ("Saint-François est loin", "sɛ̃fʁɑ̃swa ɛ lwɛ̃"), ("FRANÇOIS ARRIVE", "fʁɑ̃swa aʁiv"),
+    ("Monsieur Petit est là", "məsjø pəti ɛ la"), ("Zoé Petit arrive demain", "zɔe pəti aʁiv dəmɛ̃"), ("Madame Roux a gagné", "madam ʁu a ɡanje"),
+    ("Martinez arrive", "maʁtinɛz aʁiv"), ("Élias est là", "eljas ɛ la"), ("Nguyen arrive", "nɡijɛn aʁiv"),
+])
+def test_a_name_makes_no_liaison(text, expected):
+    assert phonemes(text) == expected
+
+
+@pytest.mark.parametrize("text", [
+    "un petit ami", "Un Petit ami", "Petit à petit", "Mon Petit écolier", "Le Grand Arnaud", "Quel Gros avantage", "Deux Petits enfants",
+])
+def test_an_adjective_with_a_capital_keeps_its_liaison(text):
+    assert respell_french(text) == text
 
 
 @pytest.mark.parametrize("text", ["du rock-'n-roll", "du rock-\u2019n-roll", "du rock'n'roll"])
