@@ -17,6 +17,7 @@ Both keep to the phoneme inventory that espeak-ng voices were trained on. The
 habits that espeak-ng has in every word of a kind stay as they are, for the
 same reason: [z] in "Mike's", [d] in "faced".
 """
+import bisect
 import functools
 import re
 from importlib import resources
@@ -59,15 +60,80 @@ def _keep_case(pattern: str) -> "re.Pattern[str]":
     return re.compile(pattern, re.IGNORECASE)
 
 
+_HAVE = frozenset({"have", "has", "had", "having"})
+_SUBJECTS = frozenset({"i", "we", "they", "he", "she", "you"})
+_ADVERB = re.compile(r"also|then|once|just|only|never|ever|always|often|even|still|(?!family|reply|supply|fly|july)[a-z]+ly")
+_DETERMINER = re.compile(_THE + r"|\w+'s")
+
+
 def _read_in_the_past(match: "re.Match[str]") -> str:
-    """"red" for the past tense of read, or the text as it is after an auxiliary verb."""
-    before = re.findall(r"[\w'’]+|[.!?;:]", match.string[max(match.start() - 60, 0):match.start()].lower().replace("’", "'"))
-    if before and before[-1] in _PLAIN_AFTER:
+    """"red" for the past tense of read, or the text as it is after an auxiliary verb.
+
+    An adverb and the subject can stand between the two: "did he really read", "did the teacher read". After "have"
+    it is the participle, which sounds as the past tense.
+    """
+    before = re.findall(r"[\w'’]+|[.!?;:,]", match.string[max(match.start() - 60, 0):match.end(1)].lower().replace("’", "'"))
+    while before and _ADVERB.fullmatch(before[-1]):
+        before.pop()
+    if before and before[-1] in _PLAIN_AFTER - _HAVE:
         return match.group()
-    return match.group(1) + "red"
+    subject = before.pop() if before else ""
+    if before and _DETERMINER.fullmatch(before[-1]):
+        before.pop()
+    if not before or before[-1] not in _PLAIN_AFTER:
+        return match.group(1) + "red"
+    # "Have we never read it?" has the participle, and "she had him read it" the plain form.
+    asks = before[-1] in _HAVE and (subject in _SUBJECTS or len(before) == 1 or not before[-2][0].isalnum())
+    return match.group(1) + "red" if asks else match.group()
 
 
-_Rule = Tuple["re.Pattern[str]", Union[str, Callable[["re.Match[str]"], str]]]
+def _next(starts: List[int], position: int) -> int:
+    """The first of the sorted *starts* at *position* or after it, or -1."""
+    index = bisect.bisect_left(starts, position)
+    return starts[index] if index < len(starts) else -1
+
+
+_READ_A_THING = _keep_case(r"((?:^|[.!?;:]\s+|\b(?:and|but|so|then|because|that)\s+)[\"“]?(?:I|we|they)\s+)read"
+                           r"(?=\s+(?:a|an|the|your|his|her|their|my|our|this|that|it|about|some|two|three)\b)")
+_HABIT_WORD = _keep_case(r"\b" + _HABIT + r"\b")
+
+
+def _read_once(text: str) -> str:
+    """*text* with the past tense in "I read a menu", unless a word later in the clause shows a habit."""
+    marks = [mark.start() for mark in re.finditer(r"[.!?;]", text)]
+    habits = [habit.start() for habit in _HABIT_WORD.finditer(text)]
+
+    def spell(match: "re.Match[str]") -> str:
+        habit, mark = _next(habits, match.end()), _next(marks, match.end())
+        return match.group() if habit >= 0 and (mark < 0 or habit < mark) else _read_in_the_past(match)
+
+    return _READ_A_THING.sub(spell, text)
+
+
+_WHEN_DO = _keep_case(r"\b(?:when|what\s+time|how\s+(?:late|early))\s+(?:do|does|did|will|would|should|can)\s+")
+_CLOSE_VERB = _keep_case(r"\bclose(?=\s*(?:$|[?.!])|\s+(?:today|tonight|tomorrow|on|at|for|in|down)\b)")
+
+
+def _close_in_a_question(text: str) -> str:
+    """*text* with the verb in "When does the shop close?": the first close that fits after the question word."""
+    marks = [mark.start() for mark in re.finditer(r"[.?!;]", text)]
+    questions = [(question.start(), question.end()) for question in _WHEN_DO.finditer(text)]
+    starts = [start for start, _ in questions]
+    pieces, done = [], 0
+    for close in _CLOSE_VERB.finditer(text):
+        first = bisect.bisect_left(starts, done)
+        if first == len(questions) or questions[first][1] > close.start():
+            continue
+        # The last question word before the verb is the one that shares its clause, if any does.
+        asked = questions[bisect.bisect_left(starts, close.start()) - 1]
+        mark = _next(marks, asked[1])
+        if asked[1] <= close.start() and (mark < 0 or mark >= close.start()):
+            pieces += [text[done:close.start()], "cloze"]
+            done = close.end()
+    return "".join(pieces) + text[done:]
+
+
+_Rule = Union[Tuple["re.Pattern[str]", Union[str, Callable[["re.Match[str]"], str]]], Callable[[str], str]]
 
 
 def _orders(words: str) -> List[_Rule]:
@@ -84,8 +150,7 @@ _CONTEXT_RULES: Tuple[_Rule, ...] = (
     # close: "the shops close at nine".
     (_keep_case(r"\b((?:shops|stores|banks|offices|schools|markets|doors|gates|bars|restaurants|pubs|museums|libraries|"
                 r"borders|polls|windows|eyes)\s+)close\b(?!\s+(?:to|by|together|enough)\b)"), r"\1cloze"),
-    (_keep_case(r"\b((?:when|what\s+time|how\s+(?:late|early))\s+(?:do|does|did|will|would|should|can)\s+[^.?!;]*?)\bclose"
-                r"(?=\s*(?:$|[?.!])|\s+(?:today|tonight|tomorrow|on|at|for|in|down)\b)"), r"\1cloze"),
+    _close_in_a_question,
     # use: a verb before an object, and at the start of a sentence unless "of" or a verb comes next.
     (_keep_case(r"(?<!\bthe )(?<!\ban )(?<!\ba )(?<!\bno )(?<!\bin )(?<!\bof )(?<!\bany )(?<!\bits )(?<!\bthis )"
                 r"(?<!\bfor )(?<!\bmuch )(?<!\bgood )(?<!\bbest )(?<!\bmake )(?<!-)\buse(?=\s+" + _OBJECT + ")"), "uze"),
@@ -108,6 +173,9 @@ _CONTEXT_RULES: Tuple[_Rule, ...] = (
     (_keep_case(r"((?:^|[.!?,]\s+|\b(?:please|to|you|we|I|they|not|will|would|can|could|must|should|may|might|n['’]t)\s+|n['’]t\s+)"
                 r"[\"“]?)excuse(?=\s+(?:me|us|it|him|her|them|my|your|the|our|his|their|this|that|\w+sel(?:f|ves))\b)"),
      r"\1exkuze"),
+    # read, the participle in a question: "has she read it", "have we never read it".
+    (_keep_case(r"\b((?:have|has|had)\s+(?:I|you|we|they|he|she)\s+(?:(?:never|ever|just|already|really|even|\w+ly)\s+)?)read\b(?!-)"),
+     r"\1red"),
     # read, the past tense. Only the third person or a word for a past time shows it.
     (_keep_case(r"\b((?:he|she)\s+(?:(?:also|then|once|just|only|never|quickly|slowly|carefully)\s+)?)read\b"),
      _read_in_the_past),
@@ -119,9 +187,7 @@ _CONTEXT_RULES: Tuple[_Rule, ...] = (
      _read_in_the_past),
     # "I read a menu", with nothing that shows a habit in the clause, tells what happened. "I read the news every day",
     # "I read books" and an order after "and" keep the plain form.
-    (_keep_case(r"((?:^|[.!?;:]\s+|\b(?:and|but|so|then|because|that)\s+)[\"“]?(?:I|we|they)\s+)read"
-                r"(?=\s+(?:a|an|the|your|his|her|their|my|our|this|that|it|about|some|two|three)\b(?![^.!?;]*\b" + _HABIT + r"\b))"),
-     _read_in_the_past),
+    _read_once,
     # increase and decrease after a plural noun are verbs: "prices increase every year". "A sales increase" is a noun.
     (_keep_case(r"((?:^|[.!?;:,]\s*|\b(?:the|these|those|our|their|your|my|his|her|its|all|most|many|some|if|as|when|that|"
                 r"and|while|because|[a-z]+[^aeious\W]al|food|gas|house|energy|oil|fuel|rent|water)\s+)(?!this\b|his\b|is\b|was\b|has\b|news\b|sales\s+(?:in|de)crease\s+(?:over|during|after|from|by)\b)"
@@ -131,7 +197,8 @@ _CONTEXT_RULES: Tuple[_Rule, ...] = (
      lambda m: m.group(1) + ("inkreece" if m.group(2).lower() == "in" else "decreese")),
     (_keep_case(r"\b((?:to|will|would|can|could|may|might|should|must|not|n['’]t|I|we|they|you)\s+)increase\b"), r"\1inkreece"),
     # import, the noun before another noun: "import taxes", "an import ban".
-    (_keep_case(r"(?<!\bI )(?<!\bwe )(?<!\bthey )(?<!\byou )(?<!\bto )(?<!\bwill )(?<!\bcan )(?<!\bnot )(?<!\bwho )\bimport(?=\s+(?:tax(?:es)?|dut(?:y|ies)|tariffs?|bans?|quotas?|business(?:es)?|rules?|prices?|costs?|"
+    (_keep_case(r"(?<!\bI )(?<!\bwe )(?<!\bthey )(?<!\byou )(?<!\bto )(?<!\bwill )(?<!\bcan )(?<!\bmust )(?<!\bshould )(?<!\bcould )(?<!\bwould )(?<!\bmay )"
+                r"(?<!\bmight )(?<!\bshall )(?<!\bcannot )(?<!n['’]t )(?<!\bnot )(?<!\bwho )\bimport(?=\s+(?:tax(?:es)?|dut(?:y|ies)|tariffs?|bans?|quotas?|business(?:es)?|rules?|prices?|costs?|"
                 r"restrictions?|licen[cs]es?|permits?|volumes?|controls?|markets?|trade|growth|demand)\b)"), "inport"),
     # A verb in -ate after a plural noun: "experts estimate that", "students graduate in June".
     (_keep_case(r"\b([a-z]+[^s\W]s\s+)(?<!\bthis )(?<!\bis )(?<!\bwas )estimate(?=\s+(?:that|the|it|there|a)\b)"), r"\1estimaite"),
@@ -206,16 +273,20 @@ _CONTEXT_RULES: Tuple[_Rule, ...] = (
     (re.compile(r"\b((?:in|to|from|near|of|at|around|via|through|visit(?:ed)?|and)\s+)Nice\b(?!\s+[A-Z])"), r"\1Neece"),
     (re.compile(r"\bNice(?=,\s+France\b)"), "Neece"),
 )
-"""Each rule is a pattern and its replacement. They run in this order."""
-
-_WORD = re.compile(r"[^\W\d_]+")
-
+"""Each rule is a pattern and its replacement, or a function of the text. They run in this order."""
 
 def respell_english(text: str) -> str:
     """*text* with each homograph that espeak-ng misreads in a spelling that it reads right."""
-    for pattern, replacement in _CONTEXT_RULES:
-        text = pattern.sub(replacement, text)
+    for rule in _CONTEXT_RULES:
+        text = rule(text) if callable(rule) else rule[0].sub(rule[1], text)
     return text
+
+
+# A word of the text with its possessive, or a number. A clause ends at a line break, or at a mark before a space.
+_WORD = re.compile(r"[^\W_]+(?:['’][^\W_]+)*")
+_CLAUSE_END = re.compile(r"[,;:.!?]+(?=\W*(?:\s|$))|\n")
+_READING = re.compile(r"[^\s,;:.!?]+")
+_READING_END = re.compile(r"[,;:.!?\n]+")
 
 
 @functools.lru_cache(maxsize=None)
@@ -226,33 +297,67 @@ def _readings(lang: str) -> Dict[str, Tuple["re.Pattern[str]", str]]:
         return {}
     text = resources.files(__package__).joinpath("en_words.tsv").read_text(encoding="utf-8")
     rows = (line.split("\t") for line in text.splitlines() if line and not line.startswith("#"))
-    # A linking r, the ending of a possessive or a clause symbol can follow the word. Before it, en-gb-x-rp has [ə] for a final [ɐ].
-    return {row[0]: (re.compile(r"(?<!\S)" + re.sub("ɐ$", "[ɐə]", row[column]) + r"(?=(?:[szɹ]|[ᵻɪ]z)?(?![^\s,;:.!?]))"),
-                     row[column + 1])
+    # A linking r or the ending of a possessive can follow the word. Before it, en-gb-x-rp has [ə] for a final [ɐ].
+    return {row[0]: (re.compile("(" + re.sub("ɐ$", "[ɐə]", row[column]) + ")((?:[szɹ]|[ᵻɪ]z)?)"), row[column + 1])
             for row in rows if len(row) > column}
+
+
+def _clauses(text: str, item: "re.Pattern[str]", end: "re.Pattern[str]") -> List[List["re.Match[str]"]]:
+    """The matches of *item* in each clause of *text*, with no empty clause."""
+    clauses: List[List["re.Match[str]"]] = [[]]
+    ends = [match.start() for match in end.finditer(text)]
+    passed = 0
+    for match in item.finditer(text):
+        while passed < len(ends) and ends[passed] < match.start():
+            passed += 1
+            if clauses[-1]:
+                clauses.append([])
+        clauses[-1].append(match)
+    return clauses if clauses[-1] else clauses[:-1]
 
 
 def correct_english(text: str, phonemes: str, lang: str) -> str:
     """*phonemes*, which espeak-ng gave for *text*, with the right reading of the words of the table.
 
-    Another word can sound like the wrong reading, as "bee" sounds like espeak-ng's "bae". So the reading that
-    changes is the one nearest to the place of the word in the text.
+    Another word can sound like the wrong reading, as "bee" sounds like espeak-ng's "bae". So each word is looked up
+    at its own place, clause by clause. espeak-ng writes some words together ("in the") and a number as several, so
+    in a clause with another count of readings than words, the place can move by the difference.
     """
     # The respelling "inport" gives import, the noun, its stress.
     phonemes = phonemes.replace("ˈɪnpɔː", "ˈɪmpɔː")
     readings = _readings(lang.lower())
     if not readings:
         return phonemes
-    words = [word.lower() for word in _WORD.findall(text)]
-    for position, word in enumerate(words):
-        if word not in readings:
-            continue
-        pattern, right = readings[word]
-        found = list(pattern.finditer(phonemes))
-        if found:
-            place = position / len(words) * len(phonemes)
-            nearest = min(found, key=lambda match: abs(match.start() - place))
-            if right.endswith("ɐ") and nearest.group().endswith("ə"):
+    spoken, written = _clauses(phonemes, _READING, _READING_END), _clauses(text, _WORD, _CLAUSE_END)
+    if len(spoken) != len(written):
+        spoken, written = [sum(spoken, [])], [sum(written, [])]
+    changes: Dict[int, Tuple[int, str]] = {}
+    for sounds, words in zip(spoken, written):
+        room = abs(len(sounds) - len(words)) + 1
+        places: Dict[str, List[int]] = {}
+        for position, match in enumerate(words):
+            word = match.group().lower().replace("’", "'")
+            word = word if word in readings else word.rpartition("'")[0]
+            if word not in readings:
+                continue
+            pattern, right = readings[word]
+            if word not in places:
+                places[word] = [index for index, sound in enumerate(sounds)
+                                if sound.start() not in changes and pattern.fullmatch(sound.group())]
+            place = round(position * len(sounds) / len(words))
+            after = bisect.bisect_left(places[word], place)
+            near = range(max(after - 1, 0), min(after + 1, len(places[word])))
+            nearest = min(near, key=lambda i: abs(places[word][i] - place), default=-1)
+            if nearest < 0 or abs(places[word][nearest] - place) > room:
+                continue
+            sound = sounds[places[word].pop(nearest)]
+            reading, ending = pattern.fullmatch(sound.group()).groups()
+            if right.endswith("ɐ") and reading.endswith("ə"):
                 right = right[:-1] + "ə"
-            phonemes = phonemes[:nearest.start()] + right + phonemes[nearest.end():]
-    return phonemes
+            changes[sound.start()] = (sound.end(), right + ending)
+    pieces, done = [], 0
+    for start in sorted(changes):
+        end, right = changes[start]
+        pieces += [phonemes[done:start], right]
+        done = end
+    return "".join(pieces) + phonemes[done:]

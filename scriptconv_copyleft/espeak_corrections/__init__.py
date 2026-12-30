@@ -2,8 +2,13 @@
 
 ``EspeakPhonemizer`` gives the phonemes of espeak-ng, which voices learned, and
 applies nothing of this package. A caller that wants the corrections puts them
-around the backend: the text frontend of scriptconv takes them as
-``FrontendConfig(corrections=espeak_corrections())``.
+around the backend::
+
+    spelled = respell(text, "en-us")
+    phonemes = correct(spelled, espeak.phonemize_string(spelled, "en-us"), "en-us")
+
+An option of the text frontend of scriptconv that does this is planned
+(TigreGotico/scriptconv#608), and no released version has it.
 
 Both functions take the name of an espeak-ng voice, such as ``fr`` or
 ``en-us``, and leave the text and the phonemes of any other language as they

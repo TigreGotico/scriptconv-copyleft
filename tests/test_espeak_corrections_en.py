@@ -3,7 +3,6 @@
 The expected phonemes are those of espeak-ng 1.52.0. Each word was checked against the CMU Pronouncing
 Dictionary and the dictionary of misaki, and it is in the table only when espeak-ng differs from both.
 """
-import re
 import shutil
 import timeit
 
@@ -84,6 +83,44 @@ def test_the_correction_changes_the_reading_nearest_to_the_word():
     assert correct_english("Bae and the bee", "bˈiː ænd ðə bˈiː", "en-us") == "bˈeɪ ænd ðə bˈiː"
 
 
+def test_a_long_word_before_does_not_move_the_correction_to_another_word():
+    read = "kˌɑːɹdɪˈoʊlədʒˌɪst\nbˈiː\n"
+    assert correct_english("cardiologist. bee. Bae.", read + "bˈiː", "en-us").split()[1:] == ["bˈiː", "bˈeɪ"]
+    assert correct_english("cardiologist bee Bae", (read + "bˈiː").replace("\n", " "), "en-us").split()[1:] == ["bˈiː", "bˈeɪ"]
+
+
+def test_a_word_that_espeak_reads_in_another_way_does_not_change_its_neighbours():
+    assert correct_english("Bae saw the old bee", "bˈeɪ sˈɔː ðɪ ˈoʊld bˈiː", "en-us") == "bˈeɪ sˈɔː ðɪ ˈoʊld bˈiː"
+
+
+def test_words_that_espeak_writes_together_keep_the_place():
+    assert correct_english("in the bee and Bae", "ɪnðə bˈiː ænd bˈiː", "en-us") == "ɪnðə bˈiː ænd bˈeɪ"
+
+
+@pytest.mark.parametrize("text", [
+    "Did he really read the letter yesterday?", "Did the teacher read it yesterday?", "Didn't she ever read it last year?",
+    "We must import business rules.", "You shouldn't import rules.", "We could import rules.", "They would import price rules.",
+])
+def test_a_verb_after_an_auxiliary_keeps_its_plain_form(text):
+    assert respell_english(text) == text
+
+
+@pytest.mark.parametrize("text, expected", [
+    ("He really read the letter yesterday.", "He really red the letter yesterday."),
+    ("If you can, he read it yesterday.", "If you can, he red it yesterday."),
+    ("Have we never read it?", "Have we never red it?"), ("Has she read it?", "Has she red it?"), ("Do you have read-only access?", "Do you have read-only access?"),
+    ("Had the teacher really read it yesterday?", "Had the teacher really red it yesterday?"),
+    ("She had him read it yesterday.", "She had him read it yesterday."), ("They had read it yesterday.", "They had red it yesterday."),
+    ("The family read it yesterday.", "The family red it yesterday."),
+    ("I read the paper; every day is the same.", "I red the paper; every day is the same."),
+    ("I read the paper every day, and I read a book.", "I read the paper every day, and I red a book."),
+    ("When do we close, and what time does the bank close today?", "When do we close, and what time does the bank cloze today?"),
+    ("When does it close? The shop is close.", "When does it cloze? The shop is close."),
+])
+def test_a_rule_reads_only_its_own_clause(text, expected):
+    assert respell_english(text) == expected
+
+
 def test_a_reading_or_an_accent_out_of_the_table_is_left_alone():
     assert correct_english("my husband", "maɪ hˈʌzbənd", "en-us") == "maɪ hˈʌzbənd"
     assert correct_english("my husband", "maɪ hˈʌsbənd", "en-gb-scotland") == "maɪ hˈʌsbənd"
@@ -115,13 +152,21 @@ def test_every_row_of_the_table_keeps_to_the_phonemes_of_espeak():
             assert right.count("ˈ") == 1, word
 
 
-@pytest.mark.parametrize("unit", ["a read ", "read you ", "did he read ", "please very a "])
+@pytest.mark.parametrize("unit", ["a read ", "read you ", "did he read ", "please very a ", "and I read the book ", "when do we "])
 def test_a_long_text_takes_linear_time(unit):
     def seconds(length: int) -> float:
         text = unit * (length // len(unit))
         return min(timeit.repeat(lambda: respell_english(text), number=1, repeat=3))
     # four times the text takes sixteen times as long when the time grows with the square
     assert seconds(80_000) < 9 * seconds(20_000)
+
+
+@pytest.mark.parametrize("words, sounds", [("husband ", "hˈʌsbənd "), ("in the husband ", "ɪnðə hˈʌsbənd "), ("husband. ", "hˈʌsbənd\n")])
+def test_a_long_reading_is_corrected_in_linear_time(words, sounds):
+    def seconds(count: int) -> float:
+        return min(timeit.repeat(lambda: correct_english(words * count, sounds * count, "en-us"), number=1, repeat=3))
+    assert correct_english(words * 500, sounds * 500, "en-us") == sounds.replace("s", "z") * 500
+    assert seconds(8_000) < 9 * seconds(2_000)
 
 
 def test_only_english_text_is_respelled():
@@ -134,6 +179,7 @@ def test_only_english_text_is_respelled():
 @pytest.mark.parametrize("mark", [",", ";", ":", ".", "!", "?"])
 def test_a_clause_symbol_can_follow_the_word(mark):
     assert correct_english(f"My husband{mark} now", f"maɪ hˈʌsbənd{mark} nˈaʊ", "en-us") == f"maɪ hˈʌzbənd{mark} nˈaʊ"
+    assert correct_english(f"now{mark} husband", f"nˈaʊ{mark}hˈʌsbənd", "en-us") == f"nˈaʊ{mark}hˈʌzbənd"
 
 
 @needs_espeak
