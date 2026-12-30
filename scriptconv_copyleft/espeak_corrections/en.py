@@ -52,10 +52,20 @@ _PAST_TIME = r"(?:yesterday|last\s+(?:night|week|month|year|summer|winter|spring
 # After one of these the verb has its plain form: "did he read", "let her read".
 _PLAIN_AFTER = frozenset("""do does did don't doesn't didn't can can't cannot could couldn't will won't would wouldn't
 shall shan't should shouldn't may might must mustn't let make makes made help helps helped see sees saw hear hears heard
-watch watched have has had having suggest suggests suggested recommend recommends recommended insist insists insisted
-require requires required request requests requested demand demands demanded propose proposes proposed ask asks asked
-essential important necessary vital crucial imperative critical
+watch watched have has had having
 """.split())
+# A wish or a need: "we recommend she read it", "it is essential that he read this".
+_WISHES = frozenset("""recommend recommends recommended require requires required request requests requested demand demands
+demanded propose proposes proposed essential important necessary vital crucial imperative critical
+""".split())
+_ASKS_THAT = frozenset({"ask", "asks", "asked"})
+# These two report a wish or a fact: "I suggest he read it", "the evidence suggests he read it".
+_SUGGESTS = frozenset({"suggest", "suggests", "suggested"})
+_INSISTS = frozenset({"insist", "insists", "insisted"})
+_PEOPLE = frozenset("""i we you they he she everyone teacher teachers professor doctor doctors nurse therapist lawyer boss
+manager coach editor librarian tutor mother father mom dad mum parents wife husband sister brother friend friends
+""".split())
+_ALREADY_ASKED = frozenset({"as", "if", "when", "where"})
 
 
 def _keep_case(pattern: str) -> "re.Pattern[str]":
@@ -119,6 +129,24 @@ def _participle(match: "re.Match[str]") -> str:
     return match.group(1) + ("red" if asks else "reed")
 
 
+def _wishes(before: List[str], subject: str, joined: bool) -> bool:
+    """Whether *before*, the words before *subject*, ends with a wish or a need, so that the verb has its plain form.
+
+    *joined* says that "that" stood between the two. "As requested, she read it" is no wish. "Suggest" and "insist" are
+    one when a person says so of somebody else: "the evidence suggests he read it" and "he insists he read it" tell what
+    happened.
+    """
+    verb, rest = before[-1], before[:-1]
+    if verb in _WISHES or (joined and verb in _ASKS_THAT):
+        return joined or not rest or rest[-1] not in _ALREADY_ASKED
+    if verb not in _SUGGESTS | _INSISTS:
+        return False
+    while rest and (_ADVERB.fullmatch(rest[-1]) or rest[-1] in _PLAIN_AFTER | {"strongly", "to"}):
+        rest.pop()
+    speaker = rest[-1].partition("'")[0] if rest else ""
+    return speaker in _PEOPLE and (verb in _SUGGESTS or speaker != subject)
+
+
 def _read_in_the_past(match: "re.Match[str]") -> str:
     """"red" for the past tense of read, or the text as it is after an auxiliary verb.
 
@@ -131,9 +159,14 @@ def _read_in_the_past(match: "re.Match[str]") -> str:
     if before and before[-1] in _PLAIN_AFTER - _HAVE - _HAVE_NOT:
         return match.group()
     subject = before.pop() if before else ""
-    if before and _DETERMINER.fullmatch(before[-1]):
+    if before and subject not in _SUBJECTS and _DETERMINER.fullmatch(before[-1]):
         before.pop()
-    if not before or before[-1] not in _PLAIN_AFTER | _HAVE_NOT:
+    joined = bool(before) and before[-1] == "that"
+    if joined:
+        before.pop()
+    if before and _wishes(before, subject, joined):
+        return match.group()
+    if joined or not before or before[-1] not in _PLAIN_AFTER | _HAVE_NOT:
         return match.group(1) + "red"
     if before[-1] in _HAVE | _HAVE_NOT:
         return match.group(1) + ("red" if _have_asks(before, subject) else "reed")
