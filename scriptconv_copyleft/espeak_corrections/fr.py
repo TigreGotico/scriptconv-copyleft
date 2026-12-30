@@ -267,8 +267,11 @@ _LINKED_SUBJECT = _keep_case(r"()(?<![-'’\w])(" + _TOKEN_TEXT + r")(?=\s+(?!" 
 
 # A name that is also a common word, after a title or a first name: "Monsieur Petit est là", "Zoé Leblanc".
 _NAME_BEFORE = (r"(?<![-'’\w])(?:[Mm]onsieur|[Mm]adame|[Mm]ademoiselle|[Dd]octeur|[Mm]aître|[Pp]rofesseur|MM?\.|Mmes?|Mlles?|Dre?|Pr|"
-                r"(?!(?:Les?|La|Une?|Des|Du|Ces?|Cette|Cet|Mon|Ton|Son|Mes|Tes|Ses|Nos|Vos|Notre|Votre|Leurs?|Quels?|Quelles?|Très|Plus|"
+                r"(?!(?:Les?|La|Une?|De|Des|Du|Ces?|Cette|Cet|Mon|Ton|Son|Mes|Tes|Ses|Nos|Vos|Notre|Votre|Leurs?|Quels?|Quelles?|Très|Plus|"
                 r"Trop|Si|Bien|Assez|Moins|Aux?|En|Dans|Sans|Pour|Par|Avec|Sous|Sur|Chez|Deux|Trois|Quatre|Cinq|Six|Sept|Huit|Neuf|Dix|"
+                r"Onze|Douze|Treize|Quatorze|Quinze|Seize|Vingt|Trente|Quarante|Cinquante|Soixante|Cent|Mille|Certaine?s?|Divers|Différents|"
+                r"Comme|Entre|Contre|Vers|Après|Avant|Depuis|Pendant|Selon|Malgré|Même|Encore|Toujours|Jamais|Que|Qui|Quand|Dont|Voici|"
+                r"Voilà|Sont|Est|Était|Ni|Hors|Dès|Lors|Beaucoup|Peu|Combien|Tant|Tellement|Vraiment|Aussi|Ici|Puis|Alors|"
                 r"Aucune?|Chaque|Quelques?|Plusieurs|Mais|Et|Ou|Car|Donc|Tout|Tous|Toutes?|Autres?|Premiers?|Faux|Vrais?|Beaux?|Gros|"
                 r"Petits?|Grands?|Vieux|Nouveaux?|Jeux|Champs|États|Nations)\s)[A-ZÀÂÉÈÊËÎÏÔÖÛÙÜÇŒ][a-zà-öø-ÿœ]+(?:-[A-ZÉ][a-zà-öø-ÿœ]+)?)\s+")
 _TITLED_NAME = re.compile("(" + _NAME_BEFORE + ")(" + r"[A-ZÀÂÉÈÊËÎÏÔÖÛÙÜÇŒ][a-zà-öø-ÿœ]+" + r")(?=\s+" + _VOWEL + ")(?!\\s+[A-ZÉ])")
@@ -294,6 +297,8 @@ def _unlink(text: str) -> str:
             if _has_name_entry(match.group(2)):
                 return match.group()
             kind, spelling = silent.get(match.group(2).lower(), ("", ""))
+            if pattern is _TITLED_NAME and match.group(2)[-1] == "s" and match.group(2)[:-1].lower() in silent:
+                return match.group()  # a plural, and a family name has none: "De Petits enfants"
             if pattern is _LINKED_SUBJECT:
                 if silent.get(match.group("verb").lower(), ("",))[0] != "V":
                     return match.group()
