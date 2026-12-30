@@ -238,6 +238,30 @@ def test_repeated_clitics_take_linear_time(unit):
     assert time.perf_counter() - start < 5
 
 
+@pytest.mark.parametrize("space", [" ", "\n", "\t", "\u00a0"])
+def test_any_white_space_tells_a_text_in_capitals_from_an_abbreviation(space):
+    assert respell_french(f"LE{space}DOS") == f"LE{space}dau"
+    assert respell_french(f"DOS{space}") == f"DOS{space}"
+
+
+@pytest.mark.parametrize("text, expected", [
+    ("Lopes et Dupont.", "lopèsse et Dupont."), ("LOPES ET DUPONT", "lopèsse ET DUPONT"),
+    ("Notre Damas antique.", "Notre damasse antique."), ("Thomas et Marie", "toma et Marie"),
+    ("les princes et le roi", "les prince et le roi"),
+])
+def test_a_name_before_a_link_word_keeps_its_own_entry(text, expected):
+    assert respell_french(text) == expected
+
+
+@pytest.mark.parametrize("text", ["du rock-'n-roll", "du rock-\u2019n-roll", "du rock'n'roll"])
+def test_a_hyphen_and_an_apostrophe_can_come_together(text):
+    assert respell_french(text) == "du roquènrole"
+
+
+def test_every_word_of_the_table_is_one_token():
+    assert [word for word in fr._words() if " " not in word and not fr._TOKEN.fullmatch(word)] == []
+
+
 def test_an_abbreviation_is_not_a_word():
     assert respell_french("le BEN et la LED") == "le BEN et la lède"
 
