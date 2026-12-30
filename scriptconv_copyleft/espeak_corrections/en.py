@@ -63,7 +63,9 @@ def _keep_case(pattern: str) -> "re.Pattern[str]":
 _HAVE = frozenset({"have", "has", "had", "having"})
 _HAVE_NOT = frozenset({"haven't", "hasn't", "hadn't"})
 _SUBJECTS = frozenset({"i", "we", "they", "he", "she"})
-_QUESTION_WORDS = frozenset({"what", "which", "who", "whom", "whose", "when", "where", "why", "how", "never", "nor", "neither", "seldom", "rarely"})
+_QUESTION_WORDS = frozenset({"what", "which", "who", "whom", "whose", "when", "where", "why", "how"})
+_TURNS_AROUND = frozenset({"never", "nor", "neither", "seldom", "rarely", "only"})
+_AUXILIARIES = frozenset("do does did don't doesn't didn't will would can could shall should may might must".split())
 _JOINS_CLAUSES = frozenset({"and", "but", "or", "so", "then"})
 _BEFORE_HAVE = re.compile(r"i|we|they|he|she|you|who|to|not|.*n't|.*'(?:ll|d)|will|would|can|could|cannot|shall|should|may|might|must")
 _ADVERB = re.compile(r"also|then|once|just|only|never|ever|always|often|even|still|(?!family|reply|supply|fly|july)[a-z]+ly")
@@ -92,7 +94,14 @@ def _have_asks(before: List[str], subject: str) -> bool:
             break
     if not clause or (subject == "you" and clause[-1] in _JOINS_CLAUSES):
         return True
-    return not _BEFORE_HAVE.fullmatch(clause[-1]) and not _QUESTION_WORDS.isdisjoint(clause)
+    if _BEFORE_HAVE.fullmatch(clause[-1]):
+        return False
+    asks = [index for index, word in enumerate(clause) if word in _QUESTION_WORDS or (word in _TURNS_AROUND and index == 0)]
+    if not asks:
+        return False
+    # Another verb or a subject after the question word: "what did the teacher have you read", "what my boss had you read".
+    between = clause[asks[-1] + 1:]
+    return _AUXILIARIES.isdisjoint(between) and not (between and _DETERMINER.fullmatch(between[0]))
 
 
 def _participle(match: "re.Match[str]") -> str:
@@ -209,6 +218,9 @@ _CONTEXT_RULES: Tuple[_Rule, ...] = (
      r"\1exkuze"),
     # read, the participle in a question: "has she read it", "have we never read it".
     (_keep_case(r"\b((?P<have>(?:have|has|had)(?:n['’]t)?)\s+(?P<subject>I|you|we|they|he|she)\s+"
+                r"(?:(?:never|ever|just|already|really|even|\w+ly)\s+)?)read\b(?!-)"), _participle),
+    # "Has the teacher read it?" Not "have", which is an order in "Have your son read this".
+    (_keep_case(r"\b((?P<have>ha[sd](?:n['’]t)?)\s+(?P<subject>(?:" + _THE + r"\s+\w+|any(?:one|body)|every(?:one|body)))\s+"
                 r"(?:(?:never|ever|just|already|really|even|\w+ly)\s+)?)read\b(?!-)"), _participle),
     # read, the past tense. Only the third person or a word for a past time shows it.
     (_keep_case(r"\b((?:he|she)\s+(?:(?:also|then|once|just|only|never|quickly|slowly|carefully)\s+)?)read\b(?!-)"),
