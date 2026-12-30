@@ -197,7 +197,8 @@ _CONTEXT_RULES: Tuple[Tuple["re.Pattern[str]", Union[str, Callable]], ...] = (
 )
 
 _TOKEN_TEXT = _WORD + r"(?:-" + _WORD + ")*"
-_TOKEN = re.compile(_WORD + r"(?:[-'’]" + _WORD + r")*")
+# A hyphen and an apostrophe can come together: "rock-'n-roll".
+_TOKEN = re.compile(_WORD + r"(?:(?:-['’]|[-'’])" + _WORD + r")*")
 _PART = re.compile(_WORD)
 
 
@@ -238,12 +239,22 @@ _LINKED_SUBJECT = _keep_case(r"()(?<![-'’\w])(" + _TOKEN_TEXT + r")(?=\s+(?!" 
 _PLURAL_IN_ES = _keep_case(r"(?!(?:\w*[cqtu]?elles|toutes|certaines|quelques)$)[^\W\d_]{3,}es")
 
 
+def _has_name_entry(word: str) -> bool:
+    """Whether the word table has an entry for *word* as a name, with its capital: "Lopes", and "LOPES"."""
+    return word != word.lower() and (word in _words() or (word.isupper() and word.capitalize() in _words()))
+
+
 def _unlink(text: str) -> str:
-    """*text* with the nouns and the verbs that make no liaison spelled without their silent final."""
+    """*text* with the nouns and the verbs that make no liaison spelled without their silent final.
+
+    A name of the word table stays as it is, because its entry has its own final: "Lopes" is no plural.
+    """
     silent = _silent()
     for pattern, kinds in ((_LINKED_SUBJECT, "NP"), (_LINKED_NOUN, "N"), (_LINKED_ADJECTIVE, "NA"), (_LINKED_PLURAL, "NP"),
                            (_LINKED_VERB, "V")):
         def spell(match: "re.Match[str]", kinds: str = kinds) -> str:
+            if _has_name_entry(match.group(2)):
+                return match.group()
             kind, spelling = silent.get(match.group(2).lower(), ("", ""))
             if pattern is _LINKED_SUBJECT:
                 if silent.get(match.group("verb").lower(), ("",))[0] != "V":
@@ -319,7 +330,7 @@ def respell_french(text: str) -> str:
     'Il est vingt-et-une heures trente.'
     """
     # The rules write lower case, so the text tells before them whether it is all in capitals.
-    capitals = text.isupper() and " " in text.strip()
+    capitals = text.isupper() and len(text.split()) > 1
     for pattern, replacement in _CONTEXT_RULES:
         text = pattern.sub(replacement, text)
     text = _SAINT.sub(lambda m: m.group(1) + m.group(2) + "t" + (_lookup(m.group(3)) or m.group(3)).lower().lstrip("h"), text)

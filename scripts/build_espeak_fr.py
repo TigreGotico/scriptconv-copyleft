@@ -14,7 +14,8 @@ It needs the espeak-ng program. Not written:
 - words that differ in a way that a French speaker makes without a choice, and
   that espeak-ng makes in every such word: the voicing of b in "absolu" or of
   s in "tourisme", an open or closed e and o, a silent schwa;
-- the rows of ``sources/espeak_fr_reject.txt``;
+- the rows of ``sources/espeak_fr_reject.txt``, in ``fr_words.tsv``. They keep the reading of espeak-ng, and
+  ``fr_silent.tsv`` still has them, because a liaison is wrong with any reading: "les lords et les ladies";
 - rare words (below :data:`MIN_FREQUENCY`), except words read with the English
   voice and verbs in -ent read with a nasal vowel.
 
