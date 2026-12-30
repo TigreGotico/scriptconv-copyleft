@@ -132,7 +132,7 @@ def test_the_verb_est_stays_a_verb(text, expected):
 
 
 @pytest.mark.parametrize("text", [
-    "Quel Est Le Problème ?", "Jean Est Là", "Jean Est là", "Marie Est à la maison", "Le Chat Est dans la cuisine", "Zoé Est contente", "La route Est fermée", "L'autoroute Est bloquée ce soir.",
+    "Quel Est Le Problème ?", "Jean Est Là", "Jean Est là", "Marie Est à la maison", "Le Chat Est dans la cuisine", "Zoé Est contente", "La route Est fermée", "La ligne Est fermée", "L'autoroute Est bloquée ce soir.",
     "La porte Est très lourde", "La gare Est ouverte", "Où Est Charlie ?", "La sortie est de l'autre côté.",
     "La direction est de la responsabilité du maire.", "La côte est de l'autre côté.",
 ])
