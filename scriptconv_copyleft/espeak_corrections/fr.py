@@ -253,6 +253,9 @@ _CONTEXT_RULES: Tuple[Tuple["re.Pattern[str]", Union[str, Callable]], ...] = (
                 r"ait|eut|eût|all(?:ait|a)|appel(?:le|a|ait)|accept(?:e|a|ait)|entr(?:a|ait)|ouvr(?:e|it)|utilisé|impliquant)\b)"), r"\1é"),
     # "marc de café" is [maʁ], and the name Marc is [maʁk].
     (re.compile(r"\bmarc\b"), "mar"),
+    # "sens dessus dessous" is [sɑ̃], and "é" before "je" is open: "dussé-je", "puissé-je".
+    (_keep_case(r"\bsens(?=\s+dessus\s+dessous\b)"), "sans"),
+    (_keep_case(r"(?<=[^\W\d_])é(?=-je\b)"), "è"),
     # The flower sounds its s, and "je lis" does not. "Je le lis" and "tu les lis" are the verb.
     (_keep_case(r"(?<!\bje )(?<!\btu )(?<!\bne )(?<!\bme )(?<!\bte )\b((?:un|le|les|des|du|ces|trois|sept|fleurs?\s+de)\s+(?:beaux?\s+|grands?\s+)?)lis\b"), r"\1lisse"),
     # Before its noun the e opens, as in the feminine: "premier étage", "dernier homme".
