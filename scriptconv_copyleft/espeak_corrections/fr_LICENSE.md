@@ -1,6 +1,7 @@
-# Licence of fr_words.tsv and fr_silent.tsv
+# Licence of the fr_*.tsv files
 
-The French readings in these two files come from Lexique 3.83, by Boris New,
+The French readings in `fr_words.tsv`, `fr_silent.tsv`, `fr_verbs.tsv` and
+`fr_aspirated.tsv` come from Lexique 3.83, by Boris New,
 Christophe Pallier, Ludovic Ferrand and Rafael Matos (http://www.lexique.org),
 under the Creative Commons Attribution-ShareAlike 4.0 International licence
 (CC BY-SA 4.0): https://creativecommons.org/licenses/by-sa/4.0/
@@ -25,4 +26,10 @@ The names of `sources/espeak_fr_names.txt` were picked among the most frequent o
 Licence Ouverte 2.0 (https://www.etalab.gouv.fr/licence-ouverte-open-licence).
 Only the names are used, and family names of Québec were added.
 
-The two files are under CC BY-SA 4.0. The code that reads them is Apache-2.0.
+The marks of `sources/espeak_fr_h.txt`, which say whether the h of a word is
+aspirated or mute, come from the French Wiktionnaire, under CC BY-SA 4.0.
+Changes: one mark for each family of words, checked against the list of the
+Office québécois de la langue française, and the words that dictionaries give
+both ways left out.
+
+The four files are under CC BY-SA 4.0. The code that reads them is Apache-2.0.

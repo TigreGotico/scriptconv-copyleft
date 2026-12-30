@@ -28,3 +28,9 @@ Ramet Raoux Raux Ravaux Reboux Renaut Renaux Renoux Richeux Richez Rieux Rigaut 
 Rougemont Sagnes Salgues Saudemont Saux Savreux Scelles Seux Sirois Sâles Telliez Ternois Thibaut Thiebaut Thépaut
 Tourneux Vallez Vallières Vallois Valognes Valois Vaugeois Veilleux Vignaux Vignolles Vigouroux Vigreux Vigroux
 Villiers Vimont Wadoux
+# Towns, regions and countries with a silent final.
+Nantes Rennes Angers Nîmes Tours Limoges Amiens Orléans Roubaix Poitiers Versailles Calais Bourges Antibes Cannes Sarcelles
+Cholet Vannes Arles Cahors Castres Tarbes Soissons Nevers Moulins Saintes Châteauroux Chartres Évreux Lisieux Morlaix
+Carhaix Langres Sarreguemines Bruges Montreux Trois-Rivières Outremont Londres Athènes Naples Ardennes Vosges Cévennes
+Pyrénées Alpes Landes Flandres Cornouailles Deux-Sèvres Yvelines Pays-Bas Seychelles Maldives Comores Guéret Périgueux
+Saguenay Sept-Îles Thèbes Mycènes Syracuse Syrtes Charentes Asturies Canaries Baléares Antilles Marquises Philippines

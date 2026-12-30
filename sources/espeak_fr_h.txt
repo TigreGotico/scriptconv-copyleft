@@ -1,0 +1,85 @@
+# The French words that start with an h, by lemma. An aspirated h takes no liaison and no elision, and a mute h takes both.
+# The marks "h aspiré" and "h muet" come from the French Wiktionnaire, CC BY-SA 4.0, https://fr.wiktionary.org. A word
+# without a mark follows its family, and the list of the Office québécois de la langue française ("Prononciation du h
+# aspiré", Banque de dépannage linguistique). The words that dictionaries give both ways, as "hyène", are not here.
+# aspirated
+end et few hachard hache hache-paille hacher hachette hacheur hachis hachisch hachoir
+hachure hachurer haché hack hacker haddock hadj hadji hagard haggis haha haie
+haillon haillonneux haine haineusement haineux haire halage halal hale haler haletant haleter
+haleur half-track hall halle hallebarde hallebardier hallier halo halogène halon halopéridol halothane
+halte halter haltère haltérophile haltérophilie halva halètement hamac hamada hambourgeois hamburger hameau
+hammam hampe hamster han hanap hanche hancher handball handicap handicapant handicapeur hangar
+hanneton hanovrien hanter hanteur hantise hanté happe happement happening happer happeur happy
+haque haquenée haquet hara-kiri harangue haranguer haras harassant harassement harasser harassé harcelant
+harceler harceleur harcèlement hard harde harder hardi hardiesse hardiment hare harem hareng
+harenguier harengère haret harfang hargne hargneusement hargneux haricot haridelle harissa harki harmattan
+harnachement harnacher harnaché harnais harnois haro harpe harper harpie harpin harpiste harpon
+harponnage harponner harponneur harpye hart hasard hasarder hasardeusement hasardeux hasardé hasch haschich
+haschisch hase hassidim hassidisme hauban haubaner haubert hausse haussement hausser haussière haut
+haut-commissaire haut-commissariat haut-de-chausse haut-de-chausses haut-de-forme haut-fond haut-fourneau haut-le-coeur haut-le-corps haut-parleur haut-relief hautain
+hautainement hautbois haute haute-fidélité hautement hautesse hauteur hautin hauturier havane haveneau haver
+havrais havre havresac hayon haï haïk haïku haïr haïssable heaume hein hem
+hennin hennir hennissant hennissement henné henry hep herniaire hernie hernieux herse herser
+hertz hertzien hetman heu heurt heurter heurtoir heurté hi-fi hi-han hiatal hibou
+hic hickory hideur hideusement hideux high-life high-tech highlander hile hip hip-hop hippie
+hippy hisse hisser hit hit-parade hittite hiérarchie hiérarchique hiérarchiquement hiérarchisation hiérarchiser hiérarchisé
+hiératique hiéroglyphe hiérophante hobby hobereau hochement hochepot hocher hochet hocheur hockey hockeyeur
+hodja hold-up holding hollandais hollandaise hollande hollywoodien holster holà homard home homeland
+hon hongkongais hongre hongrois hongroise honnir honte honteusement honteux hooligan hop hopi
+hoplite hoquet hoqueter horde horion hormis hors hors-bord hors-jeu hors-la-loi hors-piste hors-série
+horse-guard hot hot-dog hotline hotte hottée hotu hou houblon houblonner houe houer
+houhou houille houiller houillère houle houler houlette houleux houligan houliganisme houlque houlà
+houp houppe houppelande houppette hourd hourdis houri hourra hourrah hourvari housard house
+houseau houspiller housse housser houx hoyau huard huart hublot huche huchet hue
+huer huguenot huit huit-reflets huitaine huitième hulotte hululer hum humer hun hune
+hunier huppe huppé hure hurlant hurlement hurler hurleur huron hurrah hurricane huskies
+husky hussard hutte hutter huée hystéro hâblerie hâbleur hâle hâler hâlé hâte
+hâter hâtif hâtivement hâve hère héler héliporté héraut hérissement hérisser hérisson hérissé
+héron héros hérédo hêtraie hêtre nunc
+# mute
+causa habile habilement habileté habilitation habiliter habilité habillage habillement habiller habilleur habillé
+habit habitabilité habitable habitacle habitant habitat habitation habiter habitude habituel habituellement habituer
+habitus habitué habité hacienda hagiographe hagiographie haleine halieutique hallali hallucination halluciner halluciné
+hameçon hameçonner harmonica harmonie harmonieusement harmonieux harmonique harmonisateur harmonisation harmoniser harmonium haruspice
+hawaïen haïtien hebdo hebdomadaire hebdomadairement hectare hecto hectolitre hectomètre hellène hellénique helléniser
+hellénisme helléniste hellénistique helminthe helvelle helvète helvétien helvétique heptagone heptaméron herbage herbager
+herbe herber herbette herbeux herbicide herbier herbivore herboriser herboriste herboristerie herbu hercule
+herculéen hercynien hermaphrodisme hermaphrodite hermine herminette herminé hermès hermétique hermétiquement hermétisme hermétiste
+herpès heur heure heureusement heureux hexagonal hexagone hexamètre hibernation hiberner hibiscus hidalgo
+hilarant hilare hilarité hilote himalayen himalayenne hindou hindouisme hippique hippo hippocampe hippocratique
+hippodrome hippogriffe hippomobile hippophagique hippopotame hippopotamesque hirondeau hirondelle hirsute hispanique hispanisant hispano-américain
+hispano-mauresque histamine histocompatibilité histoire histologie histologique historicité historien historier historiette historiographie historique
+historiquement historié histrion hitlérien hitlérisme hiver hivernage hivernal hivernant hiverner hoirie holistique
+holocauste hologramme holographie holographique holothurie holoèdre hom hombre homicide hominien hominisation hommage
+hommasse homme homme-chien homme-femme homme-grenouille homme-loup homme-oiseau homme-orchestre homme-robot homme-sandwich homme-serpent homo
+homogène homogénéisateur homogénéisation homogénéiser homogénéisé homogénéité homologable homologation homologue homologuer homologué homoncule
+homonyme homonymie homonymique homophile homophilie homophobe homophonie homosexualité homosexuel homosexuelle homuncule homélie
+homéopathe homéopathie homéopathique homérique honneur honnête honnêtement honnêteté honorabilité honorable honorablement honoraire
+honorer honorifique honoris honoré horaire horizon horizontal horizontale horizontalement horizontalité horloge horloger
+horlogerie hormonal hormone hormoner horoscope horreur horrible horriblement horrifiant horrifier horrifique horrifié
+horripilant horripilation horripiler hortensia horticole horticulteur horticulture hortillonnage hosanna hosannah hospice hospitalier
+hospitalisation hospitaliser hospitalité hospodar hostau hostellerie hostie hostile hostilement hostilité hosto hugolien
+huile huiler huileux huilier huilé huis huisserie huissier humain humainement humanisation humaniser
+humanisme humaniste humanitaire humanitarisme humanité humanoïde humble humblement humectant humecter humeur humide
+humidement humidificateur humidifier humidité humiliant humiliation humilier humilité humilié humoral humoriste humoristique
+humour humus humérus hurluberlu huître huîtrier huîtrière hyacinthe hyade hybridation hybride hydne
+hydratant hydratation hydrate hydrater hydraulique hydravion hydre hydrique hydro hydro-électrique hydrocarbure hydrochlorique
+hydrocution hydrocèle hydrocéphale hydroglisseur hydrographe hydrographie hydrographique hydrogène hydrolase hydromel hydromètre hydrophile
+hydrophobie hydrophone hydropique hydropisie hydropneumatique hydroponique hydroquinone hydrostatique hydrothérapie hydroxyde hydroélectrique hygiaphone
+hygiène hygiénique hygiéniquement hygiéniste hygromètre hygrométrie hygrométrique hylémorphique hymen hymne hyménoptère hyménée
+hyoïde hypallage hyperactif hyperactivité hyperbare hyperbole hyperbolique hyperboliquement hyperborée hyperboréen hypercalcémie hyperespace
+hyperesthésie hyperglycémie hyperlipidémie hypermarché hypermnésie hypernerveux hyperréalisme hyperréaliste hypersensibilité hypersensible hypersustentateur hypertendu
+hypertension hyperthermie hypertonique hypertrophie hypertrophier hypertrophique hypertrophié hyperventilation hyperémotivité hypholome hypnagogique hypnogène
+hypnose hypnotique hypnotiquement hypnotiser hypnotiseur hypnotisme hypoallergénique hypocauste hypocondre hypocondriaque hypocondrie hypocras
+hypocrisie hypocrite hypocritement hypoderme hypodermique hypoglycémie hypoglycémique hypogée hypokhâgne hyponatrémie hyponomeute hypophysaire
+hypophyse hypostase hyposulfite hypotaupe hypotendu hypotension hypothalamus hypothermie hypothèque hypothèse hypothécaire hypothéquer
+hypothétique hypothétiquement hypoténuse hypoxie hypoxique hysope hystérectomie hystérie hystérique hystériquement hébergement héberger
+hébertisme hébraïque hébraïquement hébraïsant hébreu hébreux hébétement hébéter hébétude hébété hécatombe hédonisme
+hédoniste hégire hégélianisme hégélien hégémonie hélas hélianthe hélice hélicoptère hélicoïdal hélio héliogravure
+héliophanie héliotrope héliport héliporter hélium hélix hématie hématine hématite hématocrite hématocèle hématologie
+hématologue hématome hématopoïèse hématose hémicycle hémiplégie hémiplégique hémiptère hémisphère hémisphérique hémistiche hémièdre
+hémoculture hémoglobine hémogramme hémolyse hémolytique hémophile hémophilie hémoptysie hémorragie hémorragique hémorroïde hémostase
+hémostatique héparine hépatique hépatite héraclitéen héraldique héritage hériter héritier héroïde héroïque héroïquement
+héroïne héroïne héroïnes héroïsme héréditaire héréditairement hérédité hérésiarque hérésie hérétique hésitant hésitation hésiter hétaïre hétéro
+hétéroclite hétérodoxe hétérodoxie hétérogène hétérogénéité hétéroptère hétérosexualité hétérosexuel hétérozygote hévéa hôpital hôte
+hôtel hôtel-restaurant hôtelier hôtellerie hôtesse

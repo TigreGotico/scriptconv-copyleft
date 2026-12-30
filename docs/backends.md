@@ -64,7 +64,7 @@ voice, and they keep to the phonemes that espeak-ng writes for it:
 >>> respell("Allez-y, j'ai mal au dos.", "fr")
 "Allez-zy, j'ai mal au dau."
 >>> respell("Il est neuf heures vingt à Montréal.", "fr")
-'Il est neuf heures vint à Montréal.'
+'Il est nœuve heures vint à Montréal.'
 
 ```
 
@@ -81,8 +81,29 @@ Names of people, brands and places are in the table too: espeak-ng reads
 "iPhone" with a French rule that does not fit. A row with a capital fits only
 the word with its capital, so "damas", the fabric, keeps its own reading.
 
+The rules follow the grammar of the sentence. A determiner, a pronoun or an
+adjective links to the next word ("les petits‿enfants", "ils‿ont"), and a noun
+or a name in the singular does not ("un enfant | intelligent"). An aspirated h
+stops the liaison ("les | héros"), and a mute h does not ("les‿héroïnes"). Six,
+huit and dix lose their last sound before a consonant, and a number that ends
+the group or names a date keeps it.
+
+`correct` gives back the e that French says between three consonants ("notre
+père" is [nɔtʁə pɛʁ]). It also reads verse: put the character U+2060 (word
+joiner) after the last word of each line, and each e that counts as a syllable
+of the line is said:
+
+```python
+>>> from scriptconv_copyleft.espeak_corrections import correct
+>>> correct("notre père", "notʁ pˈɛʁ", "fr")
+'notʁə pˈɛʁ'
+
+```
+
 `fr_words.tsv` holds the words, and the rules of `fr.py` read the words around
-a homograph or a liaison. To correct a word, add a row to
+a homograph or a liaison. `fr_silent.tsv` has the words with a silent final,
+`fr_verbs.tsv` the plural and first-person verbs, and `fr_aspirated.tsv` the
+words with an aspirated h. To correct a word, add a row to
 `sources/espeak_fr_extra.tsv`, or name a wrong row in
 `sources/espeak_fr_reject.txt`, and run `scripts/build_espeak_fr.py` with
 `Lexique383.tsv` from http://www.lexique.org and the espeak-ng program. The

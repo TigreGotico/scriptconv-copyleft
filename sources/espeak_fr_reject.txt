@@ -17,3 +17,5 @@ corner scanner boxer sprinter
 airbag airbags jackpot jackpots bretzel bretzels
 # espeak-ng reads the usual [ɔsile] and [kɥijʁe], where Lexique gives the older [ɔsije] and [kɥijeʁe]
 cuillerée cuillerées oscilla oscillaient oscillait oscillant oscillation oscillations osciller oscillèrent
+# A name with another reading than the common word, or only the first half of a set phrase ("afin d'").
+hart dams mos burg ber i.e. mailer

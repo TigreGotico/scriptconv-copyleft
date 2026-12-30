@@ -1,4 +1,4 @@
-"""Build ``fr_words.tsv`` and ``fr_silent.tsv``, the French readings that espeak-ng gets wrong.
+"""Build the ``fr_*.tsv`` tables, the French readings that espeak-ng gets wrong.
 
 espeak-ng reads some French words with its English voice ("dos", "rythme",
 "menthe") and some with a wrong French rule ("huitième", "testament"). This
@@ -16,7 +16,7 @@ It needs the espeak-ng program. Not written:
   s in "tourisme", an open or closed e and o, a silent schwa;
 - the rows of ``sources/espeak_fr_reject.txt``, in ``fr_words.tsv``. They keep the reading of espeak-ng, and
   ``fr_silent.tsv`` still has them, because a liaison is wrong with any reading: "les lords et les ladies";
-- rare words (below :data:`MIN_FREQUENCY`), except words read with the English
+- words below :data:`MIN_FREQUENCY`, except words read with the English
   voice and verbs in -ent read with a nasal vowel.
 
 ``sources/espeak_fr_extra.tsv`` adds words that Lexique lacks, in its phoneme code.
@@ -33,7 +33,7 @@ from typing import Dict, Iterable, List, Tuple
 ROOT = Path(__file__).resolve().parent.parent
 DATA = ROOT / "scriptconv_copyleft" / "espeak_corrections"
 SOURCES = ROOT / "sources"
-MIN_FREQUENCY = 0.35
+MIN_FREQUENCY = 0.0
 """Occurrences per million words, films plus books."""
 
 SOUNDED_FINAL = frozenset({"fils", "est", "tout"})
@@ -167,7 +167,8 @@ def respellings(readings: Dict[str, str], given: Dict[str, str], rounds: int = 8
 def lexique(path: Path) -> Dict[str, dict]:
     """Per word of Lexique: its frequency, its readings by frequency and its word classes."""
     words: Dict[str, dict] = collections.defaultdict(
-        lambda: {"freq": 0.0, "codes": collections.Counter(), "classes": set(), "rows": []})
+        lambda: {"freq": 0.0, "codes": collections.Counter(), "classes": set(), "rows": [], "lemmas": set(),
+                 "persons": set()})
     with path.open(encoding="utf-8") as rows:
         for row in csv.DictReader(rows, delimiter="\t", quoting=csv.QUOTE_NONE):
             entry, freq = words[row["ortho"]], float(row["freqfilms2"]) + float(row["freqlivres"])
@@ -175,6 +176,13 @@ def lexique(path: Path) -> Dict[str, dict]:
             entry["codes"][row["phon"]] += freq + 1e-6
             entry["classes"].add(row["cgram"])
             entry["rows"].append((row["cgram"], row["nombre"]))
+            entry["lemmas"].add(row["lemme"])
+            entry["persons"].update(tense[-2:] for tense in row["infover"].split(";") if tense)
+    for word, entry in words.items():
+        # Lexique has [sj] in some words of its [tj] families: "châtié" beside "châtier", and "ratières".
+        family = [code for lemma in entry["lemmas"] if lemma in words for code in words[lemma]["codes"]]
+        if "ti" in word and ("tièr" in word or (family and all("tj" in code for code in family))):
+            entry["codes"] = collections.Counter({code.replace("sj", "tj"): n for code, n in entry["codes"].items()})
     return words
 
 
@@ -200,7 +208,7 @@ def read_reject() -> set:
 
 def misread(words: Dict[str, dict]) -> Dict[str, str]:
     """The words that espeak-ng reads unlike every Lexique reading, with the most frequent reading."""
-    forms = [w for w in words if len(w) > 1 and not w.endswith("'")]
+    forms = [w for w in words if len(w) > 1 and not w.endswith("'") and not re.search(r" (?:d|l|qu)$", w)]
     found = {}
     for word, ipa in zip(forms, espeak(forms)):
         entry = words[word]
@@ -223,7 +231,7 @@ def silent_finals(words: Dict[str, dict], spelled: Dict[str, str]) -> Dict[str, 
     respellings of the words that espeak-ng misreads.
     """
     out: Dict[str, Tuple[str, str]] = {}
-    pool = [w for w, e in words.items() if e["freq"] >= 1 and w[-1:] in "sxztdpr" and len(w) > 2 and " " not in w
+    pool = [w for w, e in words.items() if e["freq"] >= 0.1 and w[-1:] in "sxztdpr" and len(w) > 2 and " " not in w
             and {c for c, _ in e["rows"]} & {"NOM", "ADJ"}]
     pool = [w for w in pool if w not in SOUNDED_FINAL]
     texts = [spelled.get(w, w) for w in pool]
@@ -245,7 +253,7 @@ def silent_finals(words: Dict[str, dict], spelled: Dict[str, str]) -> Dict[str, 
         stem = spelled.get(word, word)[:-1]
         tries = [SILENT_BY_HAND[word]] if word in SILENT_BY_HAND else [
             stem, stem[:-1], stem + "e", stem.replace("ay", "èh"), stem.replace("oi", "oua"), stem[:-1] + "e",
-            re.sub("er$", "é", stem), stem[:-1] + "t"]
+            re.sub("er$", "é", stem), stem[:-1] + "t", stem + "h", stem + "d"]
         trials += [(word, reading, t) for t in dict.fromkeys(tries) if len(t) > 1 and t not in spelled]
     best: Dict[str, Tuple[bool, str]] = {}
     for (word, reading, spelling), single, together in zip(
@@ -296,6 +304,68 @@ def unlinked_names(names: List[str], spelled: Dict[str, str]) -> Dict[str, str]:
         if right and "(en)" not in ipa and plain(ipa) == reading:
             out.setdefault(name, spelling)
     return out
+
+
+def read_h() -> Tuple[set, set]:
+    """The lemmas of ``sources/espeak_fr_h.txt`` that start with an aspirated h, and those with a mute h."""
+    aspirated, mute = (SOURCES / "espeak_fr_h.txt").read_text(encoding="utf-8").split("# aspirated\n")[1].split("# mute\n")
+    return set(aspirated.split()), set(mute.split())
+
+
+def linked_by_h(words: Dict[str, dict], spelled: Dict[str, str]) -> Tuple[Dict[str, str], List[str]]:
+    """The words in h whose liaison espeak-ng gets wrong, respelled, and all the words with an aspirated h.
+
+    "les hormones" links and "les hameaux" does not. A mute h goes away, and an aspirated h is written twice.
+    """
+    aspirated, mute = read_h()
+    forms = {w: bool(e["lemmas"] & aspirated) for w, e in words.items()
+             if w[0] == "h" and " " not in w and len(e["lemmas"] & (aspirated | mute)) == len(e["lemmas"])}
+    forms.update({w: True for w in aspirated if w not in forms})
+    forms.update({w: False for w in mute if w in words})  # "héroïne" is mute, and its lemma in Lexique is "héros"
+    out: Dict[str, str] = {}
+    names = list(forms)
+    now = [spelled.get(w, w) for w in names]
+    alone, linked = espeak(now), espeak([f"les {t}" for t in now])
+    trials = []
+    for word, text, single, together in zip(names, now, alone, linked):
+        links = plain(together) == "lez" + plain(single)
+        if links == forms[word]:
+            trials.append((word, "h" + text if forms[word] else text.lstrip("h"), plain(single)))
+    singles, groups = espeak([t for _, t, _ in trials]), espeak([f"les {t}" for _, t, _ in trials])
+    for (word, text, reading), single, together in zip(trials, singles, groups):
+        if plain(single) == reading and plain(together) == ("le" if forms[word] else "lez") + reading:
+            out[word] = text
+    return out, sorted(w for w, h in forms.items() if h and "-" not in w)
+
+
+def second_persons(words: Dict[str, dict], spelled: Dict[str, str]) -> Dict[str, Tuple[str, str]]:
+    """Verbs in -s or -x after "tu", spelled without it: "tu aimes aller" has no liaison.
+
+    The Banque de dépannage linguistique gives this liaison as interdite. The kind is T.
+    """
+    pool = [w for w, e in words.items() if w[-1] in "sx" and e["freq"] >= 0.05 and " " not in w and len(w) > 2
+            and e["persons"] & {"1s", "2s"}]
+    best: Dict[str, Tuple[int, str]] = {}
+
+    def attempt(options: Dict[str, List[str]]) -> None:
+        trials = [(word, words[word]["codes"].most_common(1)[0][0], t) for word, tries in options.items()
+                  for t in dict.fromkeys(tries) if len(t) > 1]
+        texts = [t for _, _, t in trials]
+        for (word, code, spelling), group, other in zip(
+                trials, espeak([f"tu {t} aller" for t in texts]), espeak([f"tu {t} un" for t in texts])):
+            reading = target(code)
+            if "(en)" in group + other or broad(plain(group)) != broad("ty" + reading + "ale") or \
+                    broad(plain(other)) != broad("ty" + reading + "œ̃"):
+                continue
+            miss = int(plain(group) != plain("ty" + reading + "ale"))
+            if word not in best or miss < best[word][0]:
+                best[word] = (miss, spelling)
+
+    bases = {word: spelled.get(word, word) for word in pool}
+    attempt({word: [base[:-1], base[:-2] + "è" if base.endswith("ais") else base[:-1] + "e", base[:-2]]
+             for word, base in bases.items()})
+    attempt({word: candidates(words[word]["codes"].most_common(1)[0][0], 24) for word in pool if word not in best})
+    return {word: ("T", spelling) for word, (_, spelling) in best.items()}
 
 
 def silent_verbs(words: Dict[str, dict], spelled: Dict[str, str]) -> Dict[str, Tuple[str, str]]:
@@ -351,10 +421,16 @@ def main() -> None:
               "Readings of people and brands from the French Wiktionnaire, CC BY-SA 4.0, https://fr.wiktionary.org.")
     names = read_names()
     unlinked = unlinked_names(names, spelled)
+    by_h, aspirated = linked_by_h(words, spelled)
+    spelled.update(by_h)
     write(DATA / "fr_words.tsv", credit, sorted({**spelled, **unlinked}.items()))
+    write(DATA / "fr_aspirated.tsv", credit, ((word,) for word in aspirated))
     silent = {**silent_verbs(words, spelled), **silent_finals(words, spelled)}
+    persons = second_persons(words, spelled)
+    write(DATA / "fr_verbs.tsv", credit, sorted((w, s) for w, (_, s) in persons.items()))
     write(DATA / "fr_silent.tsv", credit, sorted((w, k, s) for w, (k, s) in silent.items()))
     print(f"{len(spelled)} respellings, {len(silent)} silent finals, {len(missing)} without a spelling")
+    print(f"{len(by_h)} words in h, {len(aspirated)} aspirated, {len(persons)} verbs after tu")
     print(f"{len(unlinked)} names that do not link, of {len(names)}")
     print("no spelling:", ", ".join(w for w in missing if words.get(w, {"freq": 9})["freq"] >= 1))
 

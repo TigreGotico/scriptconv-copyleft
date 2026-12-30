@@ -316,3 +316,56 @@ def test_only_french_text_is_respelled():
     assert respell("Allez-y", "fr-be") == "Allez-zy"
     assert respell("Allez-y", "en-us") == "Allez-y"
     assert correct("cent ans", "sˈɑ̃ tˈɑ̃", "fr") == "sˈɑ̃ tˈɑ̃"
+
+
+@needs_espeak
+@pytest.mark.parametrize("text, expected", [
+    # A number before a noun, alone, and in a date.
+    ("dix haricots", "di aʁiko"), ("dix héros", "di eʁo"), ("huit jours", "yi ʒuʁ"), ("huit enfants", "yit ɑ̃fɑ̃"),
+    ("il y en a dix de trop", "il i ɑ̃n a dis də tʁo"), ("neuf enfants", "nœf ɑ̃fɑ̃"), ("neuf ans", "nœv ɑ̃"),
+    ("Le deux avril", "lə dø avʁil"), ("Trois habitent ici", "tʁwa abit isi"), ("les onze joueurs", "le ɔ̃z ʒwœʁ"),
+    ("cinq cents", "sɛ̃ sɑ̃"),
+])
+def test_a_number_follows_its_place_in_the_sentence(text, expected):
+    assert phonemes(text) == expected
+
+
+@needs_espeak
+@pytest.mark.parametrize("text, expected", [
+    # Aspirated, then mute.
+    ("les héros", "le eʁo"), ("les haricots", "le aʁiko"), ("un hibou", "œ̃ ibu"), ("en haut", "ɑ̃ o"),
+    ("les héroïnes", "lez eʁɔin"), ("les hommes", "lez ɔm"), ("un hôtel", "œ̃n otɛl"), ("les habits", "lez abi"),
+])
+def test_an_aspirated_h_stops_the_liaison(text, expected):
+    assert phonemes(text) == expected
+
+
+@needs_espeak
+@pytest.mark.parametrize("text, expected", [
+    ("un enfant intelligent", "œ̃n ɑ̃fɑ̃ ɛ̃tɛliʒɑ̃"), ("le loup est là", "lə lu ɛ la"), ("Nantes est belle", "nɑ̃t ɛ bɛl"),
+    ("Londres a changé", "lɔ̃dʁ a ʃɑ̃ʒe"), ("un temps affreux", "œ̃ tɑ̃ afʁø"), ("chacun a sa place", "ʃakœ̃ a sa plas"),
+    ("tu parles à ta mère", "ty paʁl a ta mɛʁ"),
+])
+def test_a_singular_noun_a_name_and_a_pronoun_do_not_link(text, expected):
+    assert phonemes(text) == expected
+
+
+@needs_espeak
+@pytest.mark.parametrize("text, expected", [
+    ("notre père", "notʁə pɛʁ"), ("quatre personnes", "katʁə pɛʁsɔn"), ("un autre jour", "œ̃n otʁə ʒuʁ"),
+    ("notre ami", "notʁ ami"), ("l'arbre", "laʁbʁ"),
+])
+def test_a_mute_e_is_said_between_three_consonants(text, expected):
+    read = EspeakPhonemizer().phonemize_string(respell(text, "fr"), "fr")
+    assert " ".join(re.sub(r"[ˈˌː\-]", "", correct(text, read, "fr")).split()) == expected
+
+
+def test_a_line_of_verse_keeps_its_syllables():
+    text = "Se trouva fort dépourvue\u2060 Quand la bise fut venue\u2060."
+    read = "sə tʁuvˈa fˈɔʁ depuʁvˈy kɑ̃ la bˈiz fˈy vənˈy."
+    assert correct(text, read, "fr") == "sə tʁuvˈa fˈɔʁ depuʁvˈy kɑ̃ la bˈizə fˈy vənˈy."
+    assert correct(text.replace("\u2060", ""), read, "fr") == read
+
+
+def test_a_name_in_es_keeps_its_final():
+    assert "lossândjèlèsse" in respell("Il vit à Los Angeles aujourd'hui.", "fr")
