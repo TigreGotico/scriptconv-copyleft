@@ -38,6 +38,11 @@ _AFTER_PLURAL = (r"(?=[,;:\"”»)]*\s+(?:[\"“«(]+\s*)?(?:et|ou|ont|avaient|a
                  r"une?|il|elle|ils|elles|on|y|où|après|avant)\b(?!-))")
 _SINGULAR = (r"\b(?:un|le|du|au|ce|mon|ton|son|notre|votre|leur|chaque|aucun|quel|même|premier|dernier|"
              r"prochain|petit|grand|gros|autre|seul|bon|beau|nouveau|vieux|la|une|cette|ma|ta|sa)\s+")
+# The verbs of a tale that start with a vowel: "le premier entra", "le grand ouvrit la porte". The nouns in -a are out.
+_TOLD_VERB = (r"(?:(?!(?:op[ée]ra|agenda|alinéa|aléa|extra|aura|iota|aréna|alpaga|acacia|anaconda|angora|harmonica|"
+              r"hosanna|euréka|impala)\b)(?!h)[aàâeéèêiîoôuœ][^\W\d_]+(?:a|èrent)|ouvrit|offrit|entendit|attendit|"
+              r"étendit|éteignit|atteignit|interrompit|accourut|aperçut|obtint|eut|eurent|ouvrait|entrait|allait|"
+              r"avançait|attendait|écoutait|habitait|aimait)\b")
 # The nouns that a number counts. In speech none of them links: "deux heures et demie", "trois ans après".
 _UNIT = (r"(?:heures|minutes|secondes|jours|semaines|ans|années|euros|dollars|francs|centimes|mètres|kilomètres|"
          r"centimètres|millimètres|grammes|kilos|kilogrammes|litres|degrés|pour cents|personnes|fois)")
@@ -232,9 +237,15 @@ _CONTEXT_RULES: Tuple[Tuple["re.Pattern[str]", Union[str, Callable]], ...] = (
     (_keep_case(_AFTER_VERB + r"\b(bon)\s+" + _LINK_WORD + _NOT_AFTER_ADJECTIVE), r"\1ne "),
     (_keep_case(r"\bbon(?=\s+" + _VOWEL + ")"), "bond"),
     (_keep_case(r"\b((?:(?:un|le|mon|ton|son|ce|en|de|du|au|notre|votre|leur|quel|premier|bon)\s+|[ld]['’]))"
-                r"(ancien|certain|plein|prochain|vilain|lointain|vain|humain|soudain|divin)\s+" + _LINK_WORD + _NOT_AFTER_ADJECTIVE),
+                r"(ancien|certain|plein|prochain|vilain|lointain|vain|humain|soudain|divin)\s+(?!" + _TOLD_VERB + ")"
+                + _LINK_WORD + _NOT_AFTER_ADJECTIVE),
      lambda m: m.group(1) + m.group(2) + ("ne " if m.group(2).lower().endswith("ien") else "e ")),
     (_keep_case(r"\b(proch|cert|vil|loint)ain" + _VERB_OR_LINK_WORD), r"\1in"),
+    # The noun links to nothing: "dans le lointain une lumière", "le vilain ouvrit la porte", "le petit entra".
+    (_keep_case(r"\b(proch|cert|vil|loint)ain(?=\s+(?:une?\b|" + _TOLD_VERB + "))"), r"\1in"),
+    (_keep_case(r"\b((?:le|les|ce|ces|mon|ton|son|du|au)\s+(?:gran(?=d)|peti(?=t)|gro(?=s)|vieu(?=x)))"
+                r"[dtsx](?=\s+" + _TOLD_VERB + ")"), r"\1"),
+    (_keep_case(r"\b((?:le|ce)\s+)second(?=\s+" + _TOLD_VERB + ")"), r"\1segon"),
     (_keep_case(r"\bplein" + _VERB_OR_LINK_WORD), "plin"),
     (_keep_case(r"\b(moyen)([\s-]+)(âge|orient)\b"), r"\1ne\2\3"),
     # "en fait" and "au fait" sound their t, and the verb "il en fait" does not.
@@ -257,6 +268,7 @@ _CONTEXT_RULES: Tuple[Tuple["re.Pattern[str]", Union[str, Callable]], ...] = (
     (_keep_case(r"\b((?:un|le|ce|mon|ton|son|en|de|du|au|très|plus|si)\s+)léger\s+" + _LINK_WORD), r"\1légèr "),
     # A noun or a pronoun makes no liaison with the verb: "le premier est arrivé".
     (_keep_case(r"\b(premi|derni)er" + _VERB_OR_LINK_WORD), r"\1é"),
+    (_keep_case(r"\b(premi|derni)er(?=\s+" + _TOLD_VERB + ")"), r"\1é"),
     (_keep_case(r"\b(premi|derni)er(?=\s+(?:ils?|elles?|on|ici|avant(?!-)|après(?!-)|entre|enfin|hier|étant|"
                 r"ait|eut|eût|all(?:ait|a)|appel(?:le|a|ait)|accept(?:e|a|ait)|entr(?:a|ait)|ouvr(?:e|it)|utilisé|impliquant)\b)"), r"\1é"),
     # "marc de café" is [maʁ], and the name Marc is [maʁk].

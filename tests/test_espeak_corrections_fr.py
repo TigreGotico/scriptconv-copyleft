@@ -584,3 +584,17 @@ def test_a_tale_starts_with_its_liaison(text, expected):
     voice = EspeakPhonemizer.get_lang("fr-FR")
     text = respell(text, voice)
     assert correct(text, EspeakPhonemizer().phonemize_string(text, "fr-FR"), voice).strip() == expected
+
+
+@needs_espeak
+@pytest.mark.parametrize("text, expected", [
+    ("dans le lointain une petite lumière", "dɑ̃ lə lwɛ̃tɛ̃ yn pətit lymjɛʁ"),
+    ("un lointain ami", "œ̃ lwɛ̃tɛn ami"),
+    ("le premier avala tout", "lə pʁəmje avala tu"), ("le premier opéra", "lə pʁəmjɛʁ opeʁa"),
+    ("le grand ouvrit la porte", "lə ɡʁɑ̃ uvʁi la pɔʁt"), ("un grand homme", "œ̃ ɡʁɑ̃t ɔm"),
+    ("le petit entra", "lə pəti ɑ̃tʁa"), ("le petit enfant", "lə pətit ɑ̃fɑ̃"),
+    ("le vilain ouvrit la porte", "lə vilɛ̃ uvʁi la pɔʁt"), ("le second arriva", "lə səɡɔ̃ aʁiva"),
+])
+def test_an_adjective_used_as_a_noun_links_to_nothing(text, expected):
+    """Liaison interdite after a singular noun (Delattre, 1947): "le premier | entra", but "le premier‿acte"."""
+    assert phonemes(text) == expected
