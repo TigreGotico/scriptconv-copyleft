@@ -135,6 +135,33 @@ To correct a word, add a row to `en_words.tsv`: the word, then the reading of
 espeak-ng and the right one for each accent. The tests check that espeak-ng
 still gives the readings of the table.
 
+### Noises and exclamations
+
+espeak-ng spells a noise with no vowel letter by letter ("Zzz", "Hmph"), and
+it reads others by the rules of common words ("hihi" as [ji], "la, la" as
+[læ]). `respell` knows them in any length ("brr", "BRRRRR!"), with hyphens,
+spaces or commas between them ("cot-cot-codet", "Cot, cot, codet !"). The
+lists are in `fr_noises.py` and `en_noises.py`, with rows for English in
+`en_words.tsv`. The readings come from the French Wiktionnaire and the TLFi,
+and from the English Wiktionary, the CMU Pronouncing Dictionary and the
+dictionary of misaki. A noise with no reading there stays as espeak-ng reads
+it ("tadam", "mouahaha"). French laughs have no [h]: the Wiktionnaire gives
+one for "ha", and espeak-ng has none in its French.
+
+`correct` holds a consonant that is long in the dictionary, with the length
+mark that espeak-ng writes after vowels. Give it the respelled text:
+
+```python
+>>> from scriptconv_copyleft.espeak_corrections import correct, respell
+>>> respell("Zzz… Hihihi ! Pouet !", "fr")
+'zze… Hi hi hi ! pouète !'
+>>> correct("zze", "zz", "fr")
+'zː'
+>>> respell("Bow-wow! La, la, la!", "en-us")
+'bough-wow! lah, lah, lah!'
+
+```
+
 ## Downloads on first use
 
 Three backends download files the first time they run. The others use data

@@ -239,10 +239,11 @@ def test_every_row_of_the_table_keeps_to_the_phonemes_of_espeak():
         for word, (_, right) in en._readings(lang).items():
             assert not set(right) - allowed, word
             # A noise with no vowel, as "shh", has no stress.
-            assert right.count("ˈ") == (word not in {"shh", "ssss", "zzzz", "pff", "pfft"}), word
+            assert right.count("ˈ") == (word not in {"shh", "ssss", "zzzz", "mmmm", "pff", "pfft"}), word
 
 
-@pytest.mark.parametrize("unit", ["a read ", "read you ", "did he read ", "please very a ", "and I read the book ", "when do we "])
+@pytest.mark.parametrize("unit", ["a read ", "read you ", "did he read ", "please very a ", "and I read the book ", "when do we ",
+                                  "hm ", "la, ", "mm-", "tra-la "])
 def test_a_long_text_takes_linear_time(unit):
     def seconds(length: int) -> float:
         text = unit * (length // len(unit))
@@ -310,8 +311,8 @@ def test_used_to_is_no_habit_after_be_and_an_adverb(text, expected):
 
 @needs_espeak
 @pytest.mark.parametrize("text, expected", [
-    ("Shh!", "ʃ"), ("Shhhh, my dear.", "ʃ maɪ dˈɪɹ"), ("Hmmm…", "hˈəm"), ("Mmmm, good.", "hˈəm ɡˈʊd"), ("Mhm.", "əmhˈəm"),
-    ("Brrr!", "bˈɜː"), ("Grrr!", "ɡˈɜː"), ("Pssst!", "psst"), ("Pfft!", "pft"), ("Zzz…", "z"), ("Bzzz!", "bˈʌz"), ("Ssss!", "s"),
+    ("Shh!", "ʃː"), ("Shhhh, my dear.", "ʃː maɪ dˈɪɹ"), ("Hmmm…", "hˈəm"), ("Mmmm, good.", "mː ɡˈʊd"), ("Mhm.", "əmhˈəm"),
+    ("Brrr!", "bˈɜː"), ("Grrr!", "ɡˈɜː"), ("Pssst!", "psst"), ("Pfft!", "pft"), ("Zzz…", "zː"), ("Bzzz!", "bˈʌz"), ("Ssss!", "sː"),
     ("Aaah!", "ˈɑː"), ("Oooh!", "ˈuː"), ("Ohhh!", "ˈoʊ"), ("Ow!", "ˈaʊ"), ("Woof!", "wˈʊf"), ("Hooray!", "hʊɹˈeɪ"),
     ("Nooo!", "nˈoʊ"), ("Yesss!", "jˈɛs"), ("Pleeease!", "plˈiːz"), ("Sweeeet!", "swˈiːt"), ("Hellllo!", "həlˈoʊ"), ("Helllp!", "hˈɛlp"), ("Boo-hooo!", "bˈuːhˈuː"),
 ])
@@ -320,8 +321,41 @@ def test_a_noise_or_a_drawn_out_word_is_no_spelling(text, expected):
     assert phonemes(text) == expected
 
 
+# The readings of the English Wiktionary (https://en.wiktionary.org), of the CMU Pronouncing Dictionary and of the dictionary
+# of misaki. "hahaha", "mwahaha" and "tra-la-la" have no reading there, and take those of "ha", "mwah" and "la".
+@needs_espeak
+@pytest.mark.parametrize("text, expected", [
+    ("Hahaha!", "hˈɑːhˈɑːhˈɑː"), ("HAHAHAHA!", "hˈɑːhˈɑːhˈɑːhˈɑː"), ("hahah", "hˈɑːhˈɑː"), ("Hehehe!", "hiːhiːhˈiː"), ("hohoho", "hˈoʊhˈoʊhˈoʊ"),
+    ("Mwahaha!", "mwˈɑː hˈɑː hˈɑː"), ("Mwa-ha-ha!", "mwˈɑː hˈɑːhˈɑː"), ("Muahahaha!", "mwˈɑː hˈɑː hˈɑː hˈɑː"), ("heh-heh", "hˈɛ hˈɛ"),
+    ("Oho!", "ˌoʊhˈoʊ"), ("Ta-da!", "tədˈɑː"), ("TA-DAAA!", "tədˈɑː"), ("Hmph!", "hˈəmf"), ("Harrumph!", "hɚɹˈʌmf"), ("Yippeee!", "jɪpˈiː"),
+    ("Hm…", "hˈəm"), ("Hm, yes.", "hˈəm jˈɛs"), ("mm-hmm", "əmhˈəm"), ("Mm-hm.", "əmhˈəm"), ("mmhmm", "əmhˈəm"), ("Mm, yes.", "mː jˈɛs"),
+    ("MMM!", "mː"), ("ZZZ!", "zː"), ("zzzzzzz", "zː"), ("zzz-zzz", "zː zː"), ("Sss…", "sː"), ("Sh! He sleeps.", "ʃː hiː slˈiːps"), ("SH!", "ʃː"),
+    ("La, la, la!", "lˈɑː lˈɑː lˈɑː"), ("la-la-la", "lˈɑːlˈɑːlˈɑː"), ("Tra-la-la!", "tɹˈɑːlˈɑːlˈɑː"), ("tralala", "tɹˈɑːlˈɑːlˈɑː"),
+    ("Bow-wow!", "bˈaʊwˈaʊ"), ("bow wow", "bˈaʊwˈaʊ"), ("Tu-whit, tu-whoo!", "tʊwˈɪt tʊwˈuː"), ("To-whit! To-whoooo!", "tʊwˈɪt tʊwˈuː"),
+    ("Cuckoo!", "kˈuːkuː"), ("Kerplunk!", "kɚplˈʌŋk"), ("Atishoo!", "ɐtˈɪʃuː"),
+])
+def test_an_onomatopoeia_has_its_dictionary_reading(text, expected):
+    assert phonemes(text) == expected
+
+
+@needs_espeak
+@pytest.mark.parametrize("text, expected", [
+    ("He went to the store.", "hiː wɛnt tə ðə stˈɔːɹ"), ("hee-hee", "hˈiːhˈiː"), ("hehe", "hiːhˈiː"), ("he-he", "hiːhˈiː"), ("Oh!", "ˈoʊ"),
+    ("take a bow", "tˈeɪk ɐ bˈaʊ"), ("La Jolla", "lɐhˈɔɪə"),
+])
+def test_an_ordinary_word_or_a_right_laugh_is_left_alone(text, expected):
+    assert phonemes(text) == expected
+
+
+@needs_espeak
+def test_a_british_onomatopoeia_has_its_own_reading():
+    assert phonemes("Cuckoo!", "en-gb") == "kˈʊkuː"
+    assert phonemes("Harrumph! Oho!", "en-gb") == "həɹˈʌmf ˌəʊhˈəʊ"
+
+
 @pytest.mark.parametrize("text", [
     "Henry VIII had 3 mm of rain.", "ZZ Top", "a grade of AAA", "the SSS", "too good", "see www.example.com", "The committee will meet.",
+    "HM Treasury", "a path of 5 hm", "from LA, LA is far", "to who", "Tada said so.", "run the sh command", "He, he said, is here.",
 ])
 def test_a_text_with_no_noise_is_left_alone(text):
     assert respell_noises(text) == text

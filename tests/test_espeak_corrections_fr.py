@@ -554,10 +554,10 @@ def test_a_plural_noun_makes_no_link_with_its_verb(text, expected):
 
 @needs_espeak
 @pytest.mark.parametrize("text, expected", [
-    ("Pfff !", "pf"), ("Pfft !", "pft"), ("Brrr !", "bʁˈø"), ("Grrrr !", "ɡʁˈø"), ("Psst !", "psˈit"), ("Hmmm…", "ˈœm"), ("Mmm !", "ˈœm"),
-    ("Hum…", "ˈœm"), ("Tsss !", "ts"), ("Bzzz !", "bz"), ("Chuuut !", "ʃˈyt"), ("Aaah !", "ˈa"), ("Oooh !", "ˈo"), ("Euuuh…", "ˈœ"),
+    ("Pfff !", "pf"), ("Pfft !", "pft"), ("Brrr !", "bʁː"), ("Grrrr !", "ɡʁː"), ("Psst !", "pst"), ("Hmmm…", "mː"), ("Mmm !", "mː"),
+    ("Hum…", "ˈœm"), ("Tsss !", "ts"), ("Bzzz !", "bz"), ("Chuuut !", "ʃˈyt"), ("Aaah !", "ˈa"), ("Oooh !", "ˈo"), ("Euuuh…", "ˈø"),
     ("Argh !", "ˈaʁɡ"), ("Nooon !", "nˈɔ̃"), ("Ouiii !", "wˈi"), ("Alllez !", "alˈe"), ("Mamaaan !", "mamˈɑ̃"), ("Au secouuurs !", "o səkˈuʁ"),
-    ("Attennntion !", "atɑ̃sjˈɔ̃"), ("Cric, crac, croc !", "kʁˈik kʁˈak kʁˈɔk"), ("Ding dong !", "dˈiŋ dˈɔŋ"), ("Ben oui.", "bˈɛ̃ wˈi"),
+    ("Attennntion !", "atɑ̃sjˈɔ̃"), ("Cric, crac, croc !", "kʁˈik kʁˈak kʁˈɔk"), ("Ding dong !", "dˈiŋ dˈɔ̃ɡ"), ("Ben oui.", "bˈɛ̃ wˈi"),
 ])
 def test_a_noise_or_a_drawn_out_word_is_no_spelling(text, expected):
     """A tale is full of them, and espeak-ng says the names of the letters of "Pfff" and an English word for "Nooon"."""
@@ -566,9 +566,51 @@ def test_a_noise_or_a_drawn_out_word_is_no_spelling(text, expected):
     assert " ".join(correct(text, EspeakPhonemizer().phonemize_string(text, "fr-FR"), voice).split()) == expected
 
 
+def said(text: str) -> str:
+    """What espeak gives for French *text* with the corrections, with the stress and on one line."""
+    voice = EspeakPhonemizer.get_lang("fr-FR")
+    text = respell(text, voice)
+    return " ".join(correct(text, EspeakPhonemizer().phonemize_string(text, "fr-FR"), voice).split())
+
+
+# The readings of the French Wiktionnaire (https://fr.wiktionary.org), each in the entry of its word, but for the ones with
+# another source. espeak-ng writes [nj] for [ɲ], and a closed [o] or [e] where it is open, in every word.
+@needs_espeak
+@pytest.mark.parametrize("text, expected", [
+    ("hihi", "ˈi ˈi"), ("Hihihi !", "ˈi ˈi ˈi"), ("hi-hi-hi !", "ˈi ˈi ˈi"), ("HIHI !", "ˈi ˈi"), ("hi, hi !", "ˈi ˈi"),
+    ("hi-han !", "ˈi ˈɑ̃"), ("les hi-hans", "le- ˈi ˈɑ̃"), ("Hiii-haaan !", "ˈi ˈɑ̃"),
+    ("Niark, niark !", "njˈaʁk njˈaʁk"), ("Oups !", "ˈups"), ("Ouuups !", "ˈups"), ("Gloups !", "ɡlˈups"), ("Eurêka !", "øʁekˈa"),
+    ("Euh…", "ˈø"), ("Peuh !", "pˈø"),  # TLFi (https://www.cnrtl.fr), « euh » and « peuh »
+    ("Meuh !", "mˈø"), ("MEUUUH !", "mˈø"), ("Beuh !", "bˈø"), ("Bêê !", "bɛˈɛ"), ("Bêêêê !", "bɛˈɛ"), ("Bê !", "bˈɛ"),
+    ("Coâ ! Coâ !", "kwˈa kwˈa"), ("croa-croa", "kʁwˈakʁwˈa"), ("Pouet ! Pouet !", "pwˈɛt pwˈɛt"), ("pouët-pouët", "pwˈɛtpwˈɛt"),
+    ("Cot, cot, codet !", "kˈɔt kˈɔt kodˈɛt"), ("Cot-cot-codet !", "kˈɔtkˈɔtkodˈɛt"), ("COT COT COT !", "kˈɔt kˈɔt kˈɔt"),
+    ("Cling !", "klˈiŋ"), ("Ding, dang, dong !", "dˈiŋ dˈɑ̃ɡ dˈɔ̃ɡ"),
+    ("Brr", "bʁː"), ("BRRRRRR !", "bʁː"), ("brrr-brrr", "bʁː bʁː"), ("grrrrr…", "ɡʁː"), ("Zzz… zzz…", "zː zː"), ("ZZZ !", "zː"),
+    ("zzzzzzz", "zː"), ("Sss…", "sː"), ("Hm, oui.", "mː wˈi"), ("HMMM !", "mː"), ("Mmmmh !", "mː"), ("tss-tss", "ts ts"),
+    ("Le chien fait « grrr » et mord.", "lə- ʃjˈɛ̃ fˈɛ ɡʁː e mˈɔʁ"),
+])
+def test_an_onomatopoeia_has_its_dictionary_reading(text, expected):
+    assert said(text) == expected
+
+
+@needs_espeak
+@pytest.mark.parametrize("text, expected", [
+    ("Ha ! Ha ! Ha !", "ˈa ˈa ˈa"), ("ha-ha", "ˈaˈa"), ("Hahaha !", "aaˈa"), ("ho ho ho", "ˈo ˈo ˈo"), ("hé hé", "ˈe ˈe"), ("Hum !", "ˈœm"),
+    ("cui-cui", "kyˈikyˈi"), ("Slurp !", "slˈyʁp"), ("un codet", "œ̃ kodˈɛ"), ("un peu", "œ̃ pˈø"),
+])
+def test_an_onomatopoeia_that_espeak_reads_right_is_left_alone(text, expected):
+    """The h of "ha" is not said, as espeak-ng has no [h] in French, and it writes [y] for [ɥ] in every word."""
+    assert said(text) == expected
+
+
+def test_only_a_noise_of_the_text_is_held():
+    assert correct_french("bre", "bʁ") == "bʁː"
+    assert correct_french("un m, un s", "œ̃ m, œ̃ s") == "œ̃ m, œ̃ s"
+
+
 @pytest.mark.parametrize("text", [
     "Louis XIII a 3 mm de pluie.", "ZZ Top", "une note AAA", "elle est créée", "la zoologie", "Le chien montre un croc.", "Ben est là.",
-    "la page www.exemple.fr",
+    "la page www.exemple.fr", "MM. Dupont et Martin", "5 hm", "Le codet est faux.", "Il a pris la cote.", "Il est à Hihifo.", "les SS !",
 ])
 def test_a_text_with_no_noise_is_left_alone(text):
     assert respell_noises(text) == text

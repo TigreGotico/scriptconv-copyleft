@@ -20,7 +20,7 @@ import re
 from importlib import resources
 from typing import Any, Callable, Dict, FrozenSet, List, NamedTuple, Optional, Tuple, Union
 
-from scriptconv_copyleft.espeak_corrections.fr_noises import respell_noises
+from scriptconv_copyleft.espeak_corrections.fr_noises import hold_noises, respell_noises
 
 _WORD = r"[^\W\d_]+"
 _VOWEL = r"(?=[aâàäeéèêëiîïoôöuûùüyœæh])"
@@ -255,7 +255,6 @@ _CONTEXT_RULES: Tuple[Tuple["re.Pattern[str]", Union[str, Callable]], ...] = (
     (_keep_case(r"^(\s*|.*[.!?,;:]\s*)chut\b"), r"\1chute"),
     # "Cric, crac, croc" is a noise with its last c, and the "croc" of a dog has none.
     (_keep_case(r"(?<=\bcrac)([\s,!-]+)croc\b"), r"\1crok"),
-    (_keep_case(r"(?<=\bding)([\s,!-]+)dong\b"), r"\1donng"),
     (_keep_case(r"\bhum\b"), "heum"),
     # "Ben oui" is "eh bien, oui" said fast, and Ben is a first name.
     (re.compile(r"\bben\b|(?<![^\s\"«(—–])Ben(?=\s+(?:oui|non|ouais|si|voyons|quoi|dis|ça|alors|tiens|voilà)\b)"), "bain"),
@@ -831,6 +830,7 @@ def correct_french(text: str, phonemes: str) -> str:
     >>> correct_french("Prends-en un autre.", "pʁˈɑ̃zˈɑ̃ œ̃n ˈotʁ.")
     'pʁˈɑ̃zˈɑ̃ ˈœ̃ nˈotʁ.'
     """
+    phonemes = hold_noises(text, phonemes)
     if VERSE_LINE_END in text:
         phonemes = _said_in_verse(text, phonemes)
     if _ORDER_EN_UN.search(text):
