@@ -259,6 +259,7 @@ accoutumances	P	accoutumance
 accoutument	V	accoutume
 accoutumées	P	accoutumée
 accoutumés	P	accoutumé
+accras	P	accra
 accrochages	P	accrochage
 accrochaient	V	accrochè
 accroche-coeurs	P	accroche-coeur
@@ -1347,7 +1348,6 @@ appartenances	P	appartenance
 appartiendraient	V	appartiendrè
 appartiennent	V	appartienne
 appartinssent	V	appartinsse
-apparts	P	appar
 apparurent	V	apparure
 apparussent	V	apparusse
 appas	P	appa
@@ -2426,6 +2426,7 @@ baluchons	P	baluchon
 balustrades	P	balustrade
 balustres	P	balustre
 bambines	P	bambine
+bambinos	P	bambino
 bambins	P	bambin
 bambocheurs	P	bambocheur
 bambous	P	bambou
@@ -2761,6 +2762,8 @@ bien-aimées	P	bien-aimée
 bien-aimés	P	bien-aimé
 bien-pensants	P	bien-pensant
 bien-portants	P	bien-portant
+bienfaisantes	P	bienfaisante
+bienfaisants	P	bienfaisant
 bienfait	N	bienfaie
 bienfaiteurs	P	bienfaiteur
 bienfaits	P	bienfaie
@@ -3572,6 +3575,7 @@ budgétaires	P	budgétaire
 bues	P	bue
 buffets	P	buffet
 buffles	P	buffle
+bugs	P	bug
 buis	N	bui
 buissonneux	P	buissonneu
 buissonnières	P	buissonnière
@@ -4436,6 +4440,7 @@ chamaillent	V	chamaille
 chamailleries	P	chamaillerie
 chamailleurs	P	chamailleur
 chamaillèrent	V	chamaillère
+chamans	P	chaman
 chamarrées	P	chamarrée
 chamarrés	P	chamarré
 chambellans	P	chambellan
@@ -4560,6 +4565,7 @@ charmants	P	charmant
 charment	V	charme
 charmes	P	charme
 charmeurs	P	charmeur
+charmilles	P	charmille
 charmés	P	charmé
 charnelles	P	charnelle
 charnels	P	charnel
@@ -4654,7 +4660,6 @@ chavirèrent	V	chavirère
 chaînes	P	chaîne
 chaînettes	P	chaînette
 chaînons	P	chaînon
-chef-d'oeuvres	N	chef-d'oeuvre
 chefs	P	chef
 chefs-lieux	P	chefs-lieu
 cheftaines	P	cheftaine
@@ -5975,6 +5980,7 @@ contactent	V	contacte
 contacts	P	contact
 contagieux	J	contagieu
 contaient	V	contè
+containers	P	container
 contaminaient	V	contaminè
 contaminants	P	contaminant
 contaminations	P	contamination
@@ -6531,7 +6537,7 @@ crachotements	P	crachotement
 crachotent	V	crachote
 crachèrent	V	crachère
 crachés	P	craché
-crackers	P	crackerh
+crackers	P	cracker
 cracks	P	crack
 crades	P	crade
 cradingues	P	cradingue
@@ -7040,6 +7046,7 @@ dauphines	P	dauphine
 dauphinois	J	dauphinoi
 dauphins	P	dauphin
 daurades	P	daurade
+daïmios	P	daïmio
 dealaient	V	dilaie
 dealent	V	dile
 dedans	A	dedan
@@ -7097,6 +7104,7 @@ densités	P	densité
 dentaires	P	dentaire
 dentales	P	dentale
 dentelles	P	dentelle
+dentelures	P	dentelure
 dentelées	P	dentelée
 dentelés	P	dentelé
 dentiers	P	dentier
@@ -7477,6 +7485,7 @@ distendaient	V	distendè
 distendent	V	distende
 distendues	P	distendue
 distillaient	V	distillè
+distillateurs	P	distillateur
 distillent	V	distille
 distilleries	P	distillerie
 distinctes	P	distincte
@@ -8398,6 +8407,7 @@ délétères	P	délétère
 démagogiques	P	démagogique
 démagogues	P	démagogue
 démangeaient	V	démangeè
+démangeaisons	P	démangeaison
 démangent	V	démange
 démantibulent	V	démantibule
 démantèlent	V	démantèle
@@ -10901,7 +10911,7 @@ fiévreux	J	fiévreu
 flaches	P	flache
 flacons	P	flacon
 flagellaient	V	flagellè
-flagellants	P	flagellan
+flagellants	P	flagellant
 flagellations	P	flagellation
 flagellent	V	flagelle
 flagellées	P	flagellée
@@ -11714,6 +11724,7 @@ gaffes	P	gaffe
 gagas	P	gaga
 gageaient	V	gageè
 gages	P	gage
+gageures	P	gageure
 gagnaient	V	gagnè
 gagnantes	P	gagnante
 gagnants	P	gagnant
@@ -12576,6 +12587,7 @@ guérets	P	guéret
 guéridons	P	guéridon
 guéries	P	guérie
 guérillas	P	guérilla
+guérilleros	P	guérillero
 guérisons	P	guérison
 guérissables	P	guérissable
 guérissaient	V	guérissè
@@ -12925,6 +12937,7 @@ hiérarchiques	P	hiérarchique
 hiérarchisés	P	hiérarchisé
 hiératiques	P	hiératique
 hiéroglyphes	P	hiéroglyphe
+hobbies	P	hobbie
 hobereaux	P	hobereau
 hochaient	V	hochè
 hochements	P	hochement
@@ -13806,6 +13819,7 @@ inefficaces	P	inefficace
 inemployées	P	inemployée
 ineptes	P	inepte
 inertes	P	inerte
+inerties	P	inertie
 inespérées	P	inespérée
 inesthétiques	P	inesthétique
 inestimables	P	inestimable
@@ -14402,6 +14416,7 @@ involontaires	P	involontaire
 invoquaient	V	invoquè
 invoquent	V	invoque
 invraisemblables	P	invraisemblable
+invraisemblances	P	invraisemblance
 invulnérables	P	invulnérable
 invérifiables	P	invérifiable
 invétérées	P	invétérée
@@ -14520,7 +14535,7 @@ jacasseraient	V	jacasserè
 jacasseries	P	jacasserie
 jacasses	P	jacasse
 jachères	P	jachère
-jacks	P	jac
+jackets	P	jacket
 jacobins	P	jacobin
 jacobites	P	jacobite
 jacquemarts	P	jacquemart
@@ -14760,7 +14775,6 @@ kangourous	P	kangourou
 kapos	P	kapo
 katangais	J	katangaie
 kazakhs	P	kazakh
-kebabs	P	kebabe
 kermesses	P	kermesse
 keufs	P	keuf
 khans	P	khan
@@ -15030,7 +15044,6 @@ leurrent	V	leurre
 leurres	P	leurre
 levaient	V	levè
 levantins	P	levantin
-levers	P	leverh
 leviers	P	levier
 levèrent	V	levère
 levées	P	levée
@@ -15090,6 +15103,7 @@ lieutenants	P	lieutenant
 lieux	P	lieu
 lieux-dits	P	lieux-dit
 liftiers	P	liftier
+lifts	P	lift
 ligaments	P	ligament
 ligatures	P	ligature
 lignes	P	ligne
@@ -15226,6 +15240,7 @@ loches	P	loche
 locomotives	P	locomotive
 locos	P	loco
 locutions	P	locution
+lofts	P	loft
 logeaient	V	logeè
 logeassent	V	logeasse
 logements	P	logement
@@ -15303,7 +15318,7 @@ loueraient	V	louerè
 loueurs	P	loueur
 loufiats	P	loufiat
 loufoques	P	loufoque
-louis-philippards	P	louis-philippar
+louis-philippards	P	louis-philippard
 loukoums	P	loukoum
 loulous	P	loulou
 louloutes	P	louloute
@@ -16401,6 +16416,7 @@ modérées	P	modérée
 modérés	P	modéré
 moelles	P	moelle
 moelleux	J	moelleu
+moellons	P	moellon
 moeurs	P	moeur
 moignons	P	moignon
 moindres	P	moindre
@@ -17554,9 +17570,6 @@ oeilletons	P	oeilleton
 oeillets	P	oeillet
 oeillères	P	oeillère
 oeils	P	oeil
-oenologues	P	oenologue
-oesophages	P	oesophage
-oestrogènes	P	oestrogène
 oeuvraient	V	oeuvrè
 oeuvrent	V	oeuvre
 oeuvres	P	oeuvre
@@ -17841,6 +17854,7 @@ ortolans	P	ortolan
 osaient	V	osè
 oscars	P	oscar
 oscillaient	V	oscillaient
+oscillants	P	oscillant
 oscillations	P	oscillation
 oscillent	V	ociille
 oscillèrent	V	oscillèrent
@@ -18379,6 +18393,7 @@ patins	P	patin
 patois	N	patoi
 patriarcales	P	patriarcale
 patriarcaux	P	patriarcau
+patriarches	P	patriarche
 patriciennes	P	patricienne
 patriciens	P	patricien
 patries	P	patrie
@@ -19467,6 +19482,8 @@ potages	P	potage
 potagères	P	potagère
 potassent	V	potasse
 poteaux	P	poteau
+potelées	P	potelée
+potelés	P	potelé
 potences	P	potence
 potentielles	P	potentielle
 potentiels	P	potentiel
@@ -19821,6 +19838,7 @@ promoteurs	P	promoteur
 promotionnelles	P	promotionnelle
 promotions	P	promotion
 promouvaient	V	promouvè
+prompteurs	P	prompteur
 prompts	P	prompt
 promues	P	promue
 promènent	V	promène
@@ -20502,7 +20520,6 @@ querellent	V	querelle
 querelles	P	querelle
 querelleurs	P	querelleur
 querellèrent	V	querellère
-questeurs	P	questeure
 questionnaient	V	questionnè
 questionnaires	P	questionnaire
 questionnements	P	questionnement
@@ -23105,7 +23122,7 @@ scribes	P	scribe
 scribouillards	P	scribouillard
 scripts	P	script
 scrofuleux	J	scrofuleu
-scrubs	P	scrubh
+scrubs	P	scrub
 scrupules	P	scrupule
 scrupuleux	J	scrupuleu
 scrutaient	V	scrutè
@@ -23282,6 +23299,7 @@ sexuels	P	sexuel
 seyantes	P	seyante
 seyants	P	seyant
 shakos	P	shako
+shamans	P	shaman
 shampoings	P	shampoing
 sherpas	P	sherpa
 shootent	V	choute
@@ -23379,7 +23397,6 @@ singeaient	V	singeè
 singent	V	singe
 singeries	P	singerie
 singes	J	singe
-singles	P	singl
 singularités	P	singularité
 singuliers	P	singulier
 singulières	P	singulière
@@ -23512,6 +23529,7 @@ somatiques	P	somatique
 sombraient	V	sombrè
 sombrent	V	sombre
 sombreraient	V	sombrerè
+sombreros	P	sombrero
 sombres	P	sombre
 sombrèrent	V	sombrère
 sommaires	P	sommaire
@@ -24011,6 +24029,7 @@ subordonnaient	V	subordonnè
 subordonnées	P	subordonnée
 subordonnés	P	subordonné
 subreptices	P	subreptice
+subsides	P	subside
 subsistaient	V	subsistè
 subsistances	P	subsistance
 subsistent	V	subsiste
@@ -24744,7 +24763,6 @@ tentures	P	tenture
 tentèrent	V	tentère
 tentés	P	tenté
 tenues	P	tenue
-tequilas	P	tequilah
 tergiversaient	V	tergiversè
 tergiversations	P	tergiversation
 termes	P	terme
@@ -27514,6 +27532,7 @@ zézettes	P	zézette
 étrennes	P	étrenne
 étriers	P	étrier
 étrillaient	V	étrillè
+étrilles	P	étrille
 étripaient	V	étripè
 étripent	V	étripe
 étripèrent	V	étripère

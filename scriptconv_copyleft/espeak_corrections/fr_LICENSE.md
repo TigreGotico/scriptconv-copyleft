@@ -12,9 +12,14 @@ Computers, 36 (3), 516-524.
 
 Changes: `scripts/build_espeak_fr.py` keeps the words that espeak-ng 1.52.0
 misreads, and writes each reading as a French spelling that espeak-ng reads
-right. It also tries each row of `sources/espeak_fr_extra.tsv`, and adds the
-ones for which it finds such a spelling: 18 of the 1,826 rows have none, such
-as "schtroumpf", and are not in the table.
+right. A plural that Lexique reads unlike its singular takes the reading of the
+singular. The script also tries each row of `sources/espeak_fr_extra.tsv`, and
+adds the ones for which it finds such a spelling: 17 of the 1,924 rows have
+none, such as "schtroumpf", and are not in the table.
+
+The nouns and plurals at the top of `sources/espeak_fr_extra.tsv` replace wrong
+readings of Lexique with those of the French Wiktionnaire and of WikiPron
+(https://github.com/CUNY-CL/wikipron, from Wiktionary), CC BY-SA.
 
 Most readings of people and brands in `sources/espeak_fr_extra.tsv` come from
 the French Wiktionnaire (https://fr.wiktionary.org), by its contributors, under
