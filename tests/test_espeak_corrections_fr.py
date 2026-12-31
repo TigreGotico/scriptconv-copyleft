@@ -58,6 +58,17 @@ def test_a_plural_sounds_as_its_singular(text, expected):
 
 @needs_espeak
 @pytest.mark.parametrize("text, expected", [
+    ("il est exempté", "il ɛt ɛɡzɑ̃te"), ("ils sont exemptés", "il sɔ̃t ɛɡzɑ̃te"), ("une exemption", "yn ɛɡzɑ̃psjɔ̃"),
+    ("un lion dompté", "œ̃ ljɔ̃ dɔ̃te"), ("des lions domptés", "de ljɔ̃ dɔ̃te"), ("le dompteur", "lə dɔ̃tœʁ"),
+    ("ils domptent les lions", "il dɔ̃t le ljɔ̃"), ("un cheval indomptable", "œ̃ ʃəval ɛ̃dɔ̃tabl"),
+])
+def test_the_p_of_dompter_and_exempter_is_mute(text, expected):
+    """TLFi: [dɔ̃te], [ɛɡzɑ̃te]. The p of "exemption" sounds."""
+    assert phonemes(text) == expected
+
+
+@needs_espeak
+@pytest.mark.parametrize("text, expected", [
     ("les ladies arrivent", "le lɛjdi aʁiv"), ("les ranches ouvrent", "le ʁɑ̃tʃ uvʁ"),
 ])
 def test_a_plural_of_the_table_keeps_its_reading_before_a_verb(text, expected):
