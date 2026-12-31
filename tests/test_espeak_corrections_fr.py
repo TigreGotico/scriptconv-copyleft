@@ -58,6 +58,15 @@ def test_a_plural_sounds_as_its_singular(text, expected):
 
 @needs_espeak
 @pytest.mark.parametrize("text, expected", [
+    ("les ladies arrivent", "le lɛjdi aʁiv"), ("les ranches ouvrent", "le ʁɑ̃tʃ uvʁ"),
+])
+def test_a_plural_of_the_table_keeps_its_reading_before_a_verb(text, expected):
+    """The rule that takes the mute s off a plural left "ladie", which the table has not."""
+    assert phonemes(text) == expected
+
+
+@needs_espeak
+@pytest.mark.parametrize("text, expected", [
     ("un fœtus", "œ̃ fetys"), ("un phœnix", "œ̃ feniks"), ("ma belle-sœur", "ma bɛlsœʁ"), ("un bœuf", "œ̃ bœf"),
     ("un hors-d'œuvre", "œ̃ ɔʁdœvʁ"), ("un chef-d'œuvre", "œ̃ ʃɛdœvʁ"), ("des chefs-d’œuvre", "de ʃɛdœvʁ"),
     ("ils manœuvrent", "il manœvʁ"),
