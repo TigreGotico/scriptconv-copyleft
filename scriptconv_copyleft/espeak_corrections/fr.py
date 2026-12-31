@@ -287,6 +287,12 @@ def _has_name_entry(word: str) -> bool:
     return word != word.lower() and (word in _words() or (word.isupper() and word.capitalize() in _words()))
 
 
+def _without_mute_s(plural: str) -> str:
+    """A *plural* in -es without its s. One that the word table spells without its s stays for the table: "ladies"."""
+    spelling = _words().get(plural.lower(), plural)
+    return spelling[:-1] if spelling.endswith("es") else plural
+
+
 def _unlink(text: str) -> str:
     """*text* with the nouns and the verbs that make no liaison spelled without their silent final.
 
@@ -305,7 +311,7 @@ def _unlink(text: str) -> str:
                 if silent.get(match.group("verb").lower(), ("",))[0] != "V":
                     return match.group()
                 if not kind and _PLURAL_IN_ES.fullmatch(match.group(2)):
-                    return match.group(2)[:-1]
+                    return _without_mute_s(match.group(2))
             return match.group(1) + spelling if kind and kind in kinds else match.group()
         text = pattern.sub(spell, text)
     return text
