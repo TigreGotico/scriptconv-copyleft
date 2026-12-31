@@ -586,7 +586,7 @@ def said(text: str) -> str:
     ("Cot, cot, codet !", "kˈɔt kˈɔt kodˈɛt"), ("Cot-cot-codet !", "kˈɔtkˈɔtkodˈɛt"), ("COT COT COT !", "kˈɔt kˈɔt kˈɔt"),
     ("Cling !", "klˈiŋ"), ("Ding, dang, dong !", "dˈiŋ dˈɑ̃ɡ dˈɔ̃ɡ"),
     ("Brr", "bʁː"), ("BRRRRRR !", "bʁː"), ("brrr-brrr", "bʁː bʁː"), ("grrrrr…", "ɡʁː"), ("Zzz… zzz…", "zː zː"), ("ZZZ !", "zː"),
-    ("zzzzzzz", "zː"), ("Sss…", "sː"), ("Hm, oui.", "mː wˈi"), ("HMMM !", "mː"), ("Mmmmh !", "mː"), ("tss-tss", "ts ts"),
+    ("zzzzzzz", "zː"), ("Sss…", "sː"), ("Hm, oui.", "mː wˈi"), ("HMMM !", "mː"), ("Mmmmh !", "mː"), ("Mmm", "mː"), ("MMMM", "mː"), ("NOOON !", "nˈɔ̃"), ("tss-tss", "ts ts"),
     ("Le chien fait « grrr » et mord.", "lə- ʃjˈɛ̃ fˈɛ ɡʁː e mˈɔʁ"),
 ])
 def test_an_onomatopoeia_has_its_dictionary_reading(text, expected):
@@ -603,6 +603,20 @@ def test_an_onomatopoeia_that_espeak_reads_right_is_left_alone(text, expected):
     assert said(text) == expected
 
 
+@needs_espeak
+@pytest.mark.parametrize("words", ["Il fait Brrr. ", "Psst ! ", "Pfft… ", "Il est là. "])
+def test_many_words_that_end_in_no_consonants_do_not_hide_a_mute_e(words):
+    """They end in two written consonants and pair with no sound, and a word is looked for near its place only."""
+    assert said(words * 81 + "Il reste facile.").endswith("il ʁˈɛstə fasˈil")
+
+
+@pytest.mark.parametrize("text, sounds, expected", [
+    ("İzmir", "izmˈiʁ", "izmˈiʁ"), ("ı", "ˈi", "ˈi"), ("Il va à İzmir, une haie", "il va a izmˈiʁ, yn ˈɛ", "il va a izmˈiʁ, ynə- ˈɛ"),
+])
+def test_a_turkish_i_is_an_i(text, sounds, expected):
+    assert correct_french(text, sounds) == expected
+
+
 def test_only_a_noise_of_the_text_is_held():
     assert correct_french("bre", "bʁ") == "bʁː"
     assert correct_french("un m, un s", "œ̃ m, œ̃ s") == "œ̃ m, œ̃ s"
@@ -611,6 +625,8 @@ def test_only_a_noise_of_the_text_is_held():
 @pytest.mark.parametrize("text", [
     "Louis XIII a 3 mm de pluie.", "ZZ Top", "une note AAA", "elle est créée", "la zoologie", "Le chien montre un croc.", "Ben est là.",
     "la page www.exemple.fr", "MM. Dupont et Martin", "5 hm", "Le codet est faux.", "Il a pris la cote.", "Il est à Hihifo.", "les SS !",
+    "3  mm !", "3 \u00a0 mm…", "5   hm", "Au XVIIIe siècle", "le XIIIe arrondissement", "IIIe République", "le XVIIIème", "au xviiie siècle",
+    "page xviii", "Chapitre viii", "la SSSI", "l'AAAS", "la CCCP", "taille XXXL",
 ])
 def test_a_text_with_no_noise_is_left_alone(text):
     assert respell_noises(text) == text

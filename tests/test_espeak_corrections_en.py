@@ -329,7 +329,7 @@ def test_a_noise_or_a_drawn_out_word_is_no_spelling(text, expected):
     ("Mwahaha!", "mwˈɑː hˈɑː hˈɑː"), ("Mwa-ha-ha!", "mwˈɑː hˈɑːhˈɑː"), ("Muahahaha!", "mwˈɑː hˈɑː hˈɑː hˈɑː"), ("heh-heh", "hˈɛ hˈɛ"),
     ("Oho!", "ˌoʊhˈoʊ"), ("Ta-da!", "tədˈɑː"), ("TA-DAAA!", "tədˈɑː"), ("Hmph!", "hˈəmf"), ("Harrumph!", "hɚɹˈʌmf"), ("Yippeee!", "jɪpˈiː"),
     ("Hm…", "hˈəm"), ("Hm, yes.", "hˈəm jˈɛs"), ("mm-hmm", "əmhˈəm"), ("Mm-hm.", "əmhˈəm"), ("mmhmm", "əmhˈəm"), ("Mm, yes.", "mː jˈɛs"),
-    ("MMM!", "mː"), ("ZZZ!", "zː"), ("zzzzzzz", "zː"), ("zzz-zzz", "zː zː"), ("Sss…", "sː"), ("Sh! He sleeps.", "ʃː hiː slˈiːps"), ("SH!", "ʃː"),
+    ("MMM!", "mː"), ("Mmm", "mː"), ("MMMM", "mː"), ("Chapter 3\nMm!", "tʃˈæptɚ θɹˈiː mː"), ("Miiist!", "mˈɪst"), ("NOOO!", "nˈoʊ"), ("ZZZ!", "zː"), ("zzzzzzz", "zː"), ("zzz-zzz", "zː zː"), ("Sss…", "sː"), ("Sh! He sleeps.", "ʃː hiː slˈiːps"), ("SH!", "ʃː"),
     ("La, la, la!", "lˈɑː lˈɑː lˈɑː"), ("la-la-la", "lˈɑːlˈɑːlˈɑː"), ("Tra-la-la!", "tɹˈɑːlˈɑːlˈɑː"), ("tralala", "tɹˈɑːlˈɑːlˈɑː"),
     ("Bow-wow!", "bˈaʊwˈaʊ"), ("bow wow", "bˈaʊwˈaʊ"), ("Tu-whit, tu-whoo!", "tʊwˈɪt tʊwˈuː"), ("To-whit! To-whoooo!", "tʊwˈɪt tʊwˈuː"),
     ("Cuckoo!", "kˈuːkuː"), ("Kerplunk!", "kɚplˈʌŋk"), ("Atishoo!", "ɐtˈɪʃuː"),
@@ -356,6 +356,8 @@ def test_a_british_onomatopoeia_has_its_own_reading():
 @pytest.mark.parametrize("text", [
     "Henry VIII had 3 mm of rain.", "ZZ Top", "a grade of AAA", "the SSS", "too good", "see www.example.com", "The committee will meet.",
     "HM Treasury", "a path of 5 hm", "from LA, LA is far", "to who", "Tada said so.", "run the sh command", "He, he said, is here.",
+    "3  mm!", "3 \u00a0 mm…", "a path of 5   hm", "3  mm hmm", "chapter viii", "page xiii", "the XVIIIth century", "the XXXIInd", "the xxxist",
+    "an SSSI", "the AAAS", "the IEEE", "the CCCP", "size XXXL",
 ])
 def test_a_text_with_no_noise_is_left_alone(text):
     assert respell_noises(text) == text

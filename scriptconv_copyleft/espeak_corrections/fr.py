@@ -592,7 +592,8 @@ _FIRST_SOUNDS = {"c": "ksʃt", "ç": "s", "g": "ɡʒ", "q": "k", "k": "k", "j": 
 _STOP_SOUNDS = {"b": "bp", "c": "k", "d": "d", "f": "f", "g": "ɡ", "k": "k", "p": "p", "q": "k", "t": "t", "v": "v", "h": "tfk", "u": "k"}
 # The sounds that a vowel letter can give, alone or with the letters after it: "eau", "eu", "en", "oi", "ui".
 _VOWEL_SOUNDS = {"a": "aɑoɔɛe", "à": "a", "â": "aɑ", "e": "eɛəɑœøoyi", "é": "eɛ", "è": "ɛe", "ê": "ɛe", "ë": "ɛe", "i": "iɛjy",
-                 "î": "i", "ï": "i", "o": "oɔuwɑaœø", "ô": "oɔ", "œ": "œøe", "u": "yœiuɔ", "û": "yu", "y": "iɛ"}
+                 "î": "i", "ï": "i", "o": "oɔuwɑaœø", "ô": "oɔ", "œ": "œøe", "u": "yœiuɔ", "û": "yu", "y": "iɛ",
+                 "ı": "iɛjy"}  # Turkish
 # The words that start with the sound of a vowel, and those sounds. "Hier", "oiseau", "yeux" and "ouest" start with a glide.
 _WRITTEN_START = re.compile(r"(?<![^\s\"«“(—–-])h*(?!i[aeéèêo]|y[aeèo]|oi|oy|ou[aeéè][^\W\d_]|oui(?!ll))([aàâeéèêëiîïoôœuûy]+)([^\W\d_]?)[^\W\d_]*", re.IGNORECASE)
 _VOWEL_START = re.compile(r"(?<!\S)[ˈˌ]?([aeiouyøœɛɔɑ])(\u0303)?ː?([^\W\d_aeiouyøœɛɔɑəˈˌ]?)")
@@ -601,6 +602,7 @@ _NEXT_SOUNDS = {"c": "ksʃ", "ç": "s", "g": "ɡʒ", "q": "k", "j": "ʒ", "r": "
 _MUTE_BEFORE = re.compile(r"[^\W\d_]*[bcdfghjklmnpqrstuvxzç](?:e|es)\s+$", re.IGNORECASE)
 _WORD_IN_H = re.compile(r"\s+(h[^\W\d_]*)", re.IGNORECASE)
 _LAST_WRITTEN_VOWEL = re.compile(r"(?:(?<=[qg])u(?=[aàâeéèêiîoô]))?([aàâeéèêëiîïoôœuûy]+)[^aàâeéèêëiîïoôœuûy]*$")
+_ANY_VOWEL = re.compile("[aeiouyœæıàáâäãåèéêëìíîïòóôöõøùúûüýÿ]")
 _LONGEST_WORD = 40
 _BAND = 40
 """How far a word of the text can be from the place that its sounds have among the others."""
@@ -657,6 +659,8 @@ def _written_ends(text: str) -> List[_WrittenEnd]:
             mute = stop.group(3) in ("e", "es", "ent") and word[:stop.end(1)] + "e" not in _final_e_of_espeak()
         else:
             continue
+        if word == "est" or not _ANY_VOWEL.search(word[:start]):
+            continue  # "est" ends in a vowel sound, and "bre" and "pste", the noises, have none: they pair with no sounds
         vowels = _LAST_WRITTEN_VOWEL.search(word[:start])
         after = _WORD_IN_H.match(text, match.end())
         letter = (match.group(1) or word)[0].lower()
@@ -773,10 +777,11 @@ def _aspirated_places(text: str, phonemes: str) -> Dict[int, bool]:
     """
     written = []
     for match in _WRITTEN_START.finditer(text):
+        # "İ" is two characters in lower case: an i, and a dot that has no sound.
         word, vowels, after = match.group().lower(), match.group(1).lower(), match.group(2).lower()
         aspirated = word[0] == "h" and word in _aspirated_as_respelled() or word.startswith("onz")
         mute = aspirated and _MUTE_BEFORE.search(text, max(0, match.start() - _LONGEST_WORD), match.start())
-        written.append(_WrittenStart("".join(_VOWEL_SOUNDS[letter] for letter in vowels), _NEXT_SOUNDS.get(after, after),
+        written.append(_WrittenStart("".join(_VOWEL_SOUNDS.get(letter, "") for letter in vowels), _NEXT_SOUNDS.get(after, after),
                                      aspirated, bool(mute)))
     if not any(word.aspirated for word in written):
         return {}

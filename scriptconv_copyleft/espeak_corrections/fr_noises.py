@@ -29,13 +29,18 @@ _ALWAYS = frozenset("""
 pst pft hm arg argh euh peuh meuh beuh niark gniark oups gloups pouet pouët cling coâ croa croâ eurêka
 """.split())
 _WORD = re.compile(r"(?<![\w'’@/.])[^\W\d_]+(?![\w@/]|[.'’]\w)")
-_ROMAN = re.compile(r"[IVXLCDM]+")
+# Capitals, and a well-formed number in any case with its ordinal ending: "XVIII", "xviii", "XVIIIe".
+# A word of m alone is a noise.
+_CAPITAL_ROMAN = re.compile(r"(?!M+$)[IVXLCDM]+")
+_ROMAN = re.compile(r"(?!m+$)(?=[mdclxvi])m{0,3}(?:cm|cd|d?c{0,3})(?:xc|xl|l?x{0,3})(?:ix|iv|v?i{0,3})"
+                    r"(?:es?|[eè]?mes?)?", re.IGNORECASE)
+# "SSSI", "AAAS". In four capitals of a word that is drawn out, as "NOOO", the long letter is seldom the first one.
+_ACRONYM = re.compile(r"([A-Z])\1\1(?!\1)[A-Z]|IEEE")
 _SAME = re.compile(r"([^\W\d_])\1+", re.IGNORECASE)
 _THREE = re.compile(r"([^\W\d_])\1{2,}", re.IGNORECASE)
 _VOWELS = "aàâeéèêëiîïoôuùûüyœ"
 # "ZZZ !" and "MMM…" are noises, and "une note AAA" and "3 mm" are none.
 _CRIED = re.compile(r"\s*(?:!|…|\.{2,})")
-_AFTER_NUMBER = re.compile(r"\d\s?$")
 # "hihi" is [i.i] and "hi-han" is [i.ɑ̃] (Wiktionnaire). espeak-ng reads the first i as [j], but not in a word alone.
 _HI = re.compile(r"(?<![\w'’-])(?:hi+-?)+(?:hi+|ha+n+s?)(?![\w'’])", re.IGNORECASE)
 # The cry of the hen, [kɔt kɔt kɔ.dɛt] (Wiktionnaire). "codet" alone is another word, [kɔ.dɛ].
@@ -46,6 +51,13 @@ _TWICE = re.compile(rf"(?<![\w-])(?:{_NO_VOWEL})(?:-(?:{_NO_VOWEL}))+(?![\w-])")
 # The spellings above whose consonant is held, and what espeak-ng gives for them.
 _HELD_SPELLING = re.compile(r"(?<!\w)(?:bre|gre|hme|zze|sse)(?!\w)")
 _HELD_SOUND = re.compile(r"(?<![\w\u0303-])(bʁ|ɡʁ|m|z|s)z?(?![\w\u0303-])")
+
+
+def _after_number(text: str, start: int) -> bool:
+    """Whether a number comes before *start* on the same line, with any spaces between: the "mm" of "3  mm" is a unit."""
+    while start and text[start - 1].isspace() and text[start - 1] != "\n":
+        start -= 1
+    return start > 0 and text[start - 1].isdecimal()
 
 
 def _shorter(match: "re.Match[str]") -> str:
@@ -62,18 +74,20 @@ def _said(match: "re.Match[str]") -> str:
     if once == low and once not in _ALWAYS:
         return word
     cried = _CRIED.match(match.string, match.end()) is not None
-    after_number = _AFTER_NUMBER.search(match.string, max(0, match.start() - 2), match.start()) is not None
+    after_number = _after_number(match.string, match.start())
     if low in ("hm", "mm") and (after_number or word.isupper() and not cried
                                 or low == "mm" and not (cried or word == "Mm")):
         return word  # "3 mm", "MM. Dupont et Martin"
     if once in _LONG_NOISES and (cried and len(low) > 2 or low == "mm"):
         return _LONG_NOISES[once]
-    if low == "www" or (word.isupper() and (_ROMAN.fullmatch(word) or (len(word) < 4 and len(set(word)) == 1))):
+    if low == "www" or (word.isupper() and (_CAPITAL_ROMAN.fullmatch(word) or (len(word) < 4 and len(set(word)) == 1))):
         return word  # "Louis XIII", "une note AAA"
     if once in _NOISES:
         return _NOISES[once] if _NOISES[once] != low else word
     if once in _LONG_NOISES and len(low) > 2:
         return _LONG_NOISES[once]
+    if _ROMAN.fullmatch(word) or _ACRONYM.fullmatch(word):
+        return word  # "le XVIIIe siècle", "page xviii", "la SSSI"
     return _THREE.sub(_shorter, word)
 
 
