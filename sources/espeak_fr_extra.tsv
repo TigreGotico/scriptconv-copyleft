@@ -1,6 +1,41 @@
 # Words that Lexique 3.83 lacks, or gives in a form that this package does not use.
 # word<TAB>reading in the Lexique phoneme code. A word with a capital is matched with the capital only.
 # A third column gives the spelling itself, where the search of the build finds none. The build checks it too.
+# œ that espeak-ng reads [ø]
+chef-d'oeuvre	SEd9vR	chèdeuvr
+chef d'oeuvre	SEd9vR	chèdeuvr
+chefs d'oeuvre	SEd9vR	chèdeuvr
+chef-d'oeuvres	SEd9vR	chèdeuvr
+# Nouns that Lexique reads wrong, with the reading of the French Wiktionnaire or of WikiPron (CC BY-SA 4.0). Their
+# plural takes the reading of its singular in the build.
+afrikaner	afRikanER
+bunker	bunk9R	bounekeur
+house-boat	awzbOt	hâwzbote
+nunchaku	nunSaku	noune-chakou
+ottoman	otom@
+pound	pawnd	paounede
+ranch	R@tS
+round	Rund	rounede
+shrapnell	SRapnEl	schrapnelle
+teenager	tinedZ9R
+tender	t@dER
+toundra	tundRa	tounedra
+welter	vEltER
+# Plurals that Lexique reads wrong, and whose singular it lacks or reads as a verb
+blue jeans	bludZin
+choppers	SOp9R
+contentions	k§t@sj§
+walkies-talkies	wOlkitOlki
+ladies	lEjdi
+logos	logo
+ranches	R@tS
+rangers	R@dZ9R
+röntgens	R9ntgEn
+seringueiros	s2R5gEjRo
+snow-boots	snobut
+stupas	stupa
+# Not the plural of "tapa"
+tapas	tapas
 # loans and brands
 smartphones	smaRtfOn
 wifi	wifi
@@ -170,7 +205,6 @@ hollywoodiens	Oliwudj5
 eye-liner	ajlajn9R
 pipeline	piplin
 pipelines	piplin
-toundra	tundRa
 polyester	poljEstER
 polyéthylène	poljetilEn
 sex-shop	sEkSOp

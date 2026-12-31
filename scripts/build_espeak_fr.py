@@ -19,6 +19,9 @@ It needs the espeak-ng program. Not written:
 - rare words (below :data:`MIN_FREQUENCY`), except words read with the English
   voice and verbs in -ent read with a nasal vowel.
 
+Lexique has a wrong reading for some plurals: "étrilles" [etʁil], "cookies" [kukiz]. The plural -s is mute, so a plural
+takes the reading of its singular (:func:`plurals_as_singulars`).
+
 ``sources/espeak_fr_extra.tsv`` adds words that Lexique lacks, in its phoneme code.
 """
 import argparse
@@ -40,6 +43,9 @@ SOUNDED_FINAL = frozenset({"fils", "est", "tout"})
 """Words with a final that sounds in one reading, or that are most often another word."""
 SILENT_BY_HAND = {"pays": "pèhi", "arrière-pays": "arrière-pèhi", "mois": "moua"}
 """Spellings that no rule of :func:`silent_finals` finds."""
+PLURALS_WITH_THEIR_OWN_SOUND = frozenset({"boeufs", "oeufs", "laos", "mes", "news", "peps", "tapas"})
+"""Words in -s that do not sound as the word without it: bœuf [bœf], bœufs [bø]. "tapas" and "news" keep their s, and
+"Laos" is a country."""
 
 # The Lexique phoneme code in the IPA that espeak-ng writes, and in a broad form without vowel quality.
 IPA = {"a": "a", "i": "i", "y": "y", "u": "u", "o": "o", "O": "ɔ", "e": "e", "E": "ɛ", "°": "ə", "2": "ø",
@@ -167,7 +173,7 @@ def respellings(readings: Dict[str, str], given: Dict[str, str], rounds: int = 8
 def lexique(path: Path) -> Dict[str, dict]:
     """Per word of Lexique: its frequency, its readings by frequency and its word classes."""
     words: Dict[str, dict] = collections.defaultdict(
-        lambda: {"freq": 0.0, "codes": collections.Counter(), "classes": set(), "rows": []})
+        lambda: {"freq": 0.0, "codes": collections.Counter(), "classes": set(), "rows": [], "lemmas": set()})
     with path.open(encoding="utf-8") as rows:
         for row in csv.DictReader(rows, delimiter="\t", quoting=csv.QUOTE_NONE):
             entry, freq = words[row["ortho"]], float(row["freqfilms2"]) + float(row["freqlivres"])
@@ -175,7 +181,57 @@ def lexique(path: Path) -> Dict[str, dict]:
             entry["codes"][row["phon"]] += freq + 1e-6
             entry["classes"].add(row["cgram"])
             entry["rows"].append((row["cgram"], row["nombre"]))
+            entry["lemmas"].add(row["lemme"])
     return words
+
+
+def singulars(words: Dict[str, dict]) -> Dict[str, str]:
+    """The singular of each noun or adjective of *words* that is a plural in -s with a mute s: "hobbies" has "hobby".
+
+    "chips" and "thermos" are no plurals of "chip" and "thermo": Lexique gives them a lemma of their own.
+    """
+    found = {}
+    for word, entry in words.items():
+        if word.endswith("s") and word not in PLURALS_WITH_THEIR_OWN_SOUND \
+                and any(number == "p" and c in ("NOM", "ADJ") for c, number in entry["rows"]):
+            for single in (word[:-1], re.sub("ies$", "y", word)):
+                if single != word and single in words and entry["lemmas"] & words[single]["lemmas"]:
+                    found.setdefault(word, single)
+    return found
+
+
+def plurals_as_singulars(words: Dict[str, dict], extra: Dict[str, str], reject: set) -> Dict[str, str]:
+    """Give each plural that Lexique reads unlike its singular the reading of the singular, and return those plurals.
+
+    *extra* holds the readings that replace those of Lexique, and *reject* the words whose reading of Lexique is not used,
+    so their plural does not take it. A singular never changes. A noun in -ers does not take the reading of a verb in
+    -er: "posters", "poster". A plural that is also a verb keeps its own reading too: "dominions".
+    """
+    changed = {}
+    for plural, single in singulars(words).items():
+        if single in reject and single not in extra:
+            continue
+        entry = words[plural]
+        codes = [extra[single]] if single in extra else [code for code, _ in words[single]["codes"].most_common()]
+        if plural.endswith("ers"):
+            codes = [code for code in codes if not code.endswith("e")]
+        if not codes or {assimilated(target(c)) for c in codes} & {assimilated(target(c)) for c in entry["codes"]}:
+            continue
+        kept = entry["codes"] if entry["classes"] - {"NOM", "ADJ"} else {}
+        entry["codes"] = collections.Counter({**kept, codes[0]: entry["freq"] + 1})
+        changed[plural] = single
+    return changed
+
+
+def spelled_as_singulars(plurals: Dict[str, str], codes: Dict[str, str], spelled: Dict[str, str]) -> Dict[str, str]:
+    """The spelling of the singular for each of *plurals* that espeak-ng reads right with it.
+
+    *plurals* holds the singular of each plural, *codes* the readings and *spelled* the respellings found.
+    """
+    words = [w for w in plurals if w in codes]
+    texts = [spelled.get(plurals[w], plurals[w]) for w in words]
+    return {word: text for word, text, ipa in zip(words, texts, espeak(texts))
+            if "(en)" not in ipa and assimilated(plain(ipa)) == assimilated(target(codes[word]))}
 
 
 def no_link(word: str, spelling: str) -> str:
@@ -319,7 +375,8 @@ def silent_verbs(words: Dict[str, dict], spelled: Dict[str, str]) -> Dict[str, T
     singles, groups = espeak([t for _, _, t in trials]), espeak([f"Paul {t} énorme" for _, _, t in trials])
     for (word, reading, spelling), single, together in zip(trials, singles, groups):
         fits = (broad(plain(single)) == broad(reading) or spelling == word) and \
-            broad(plain(together)) == broad("pɔl" + reading + "enɔʁm")
+            broad(plain(together)) == broad("pɔl" + reading + "enɔʁm") and \
+            (spelling == word or plain(single).endswith("j") == reading.endswith("j"))  # broad() has one symbol for [i] and [j]
         if fits and "(en)" not in single + together:
             best.setdefault(word, spelling)
     return {word: ("V", spelling) for word, spelling in best.items() if spelling != word}
@@ -337,9 +394,13 @@ def main() -> None:
     parser.add_argument("lexique", type=Path, help="Lexique383.tsv")
     words = lexique(parser.parse_args().lexique)
     (extra, given), reject = read_extra(), read_reject()
+    changed = plurals_as_singulars(words, extra, reject)
     codes = {w: c for w, c in misread(words).items() if w not in reject and w not in extra}
     codes.update(extra)
     plain_spelled = respellings(codes, given)
+    unspelled = {word: single for word, single in singulars(words).items() if word not in plain_spelled}
+    plain_spelled.update(spelled_as_singulars(
+        {word: single for word, single in {**unspelled, **changed}.items() if word not in given}, codes, plain_spelled))
     spelled = {w: no_link(w.lower(), s) for w, s in plain_spelled.items()}
     for word, ipa in zip(spelled, espeak(list(spelled.values()))):
         if "(en)" in ipa:  # the h can bring the English voice back
@@ -355,6 +416,7 @@ def main() -> None:
     silent = {**silent_verbs(words, spelled), **silent_finals(words, spelled)}
     write(DATA / "fr_silent.tsv", credit, sorted((w, k, s) for w, (k, s) in silent.items()))
     print(f"{len(spelled)} respellings, {len(silent)} silent finals, {len(missing)} without a spelling")
+    print(f"{len(changed)} plurals with the reading of their singular")
     print(f"{len(unlinked)} names that do not link, of {len(names)}")
     print("no spelling:", ", ".join(w for w in missing if words.get(w, {"freq": 9})["freq"] >= 1))
 

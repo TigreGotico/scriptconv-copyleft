@@ -2108,6 +2108,7 @@ brûlés	P	brûlé
 budgets	P	budget
 buffets	P	buffet
 buffles	P	buffle
+bugs	P	bug
 buis	N	bui
 buissons	P	buisson
 bulgares	P	bulgare
@@ -3476,6 +3477,7 @@ contactent	V	contacte
 contacts	P	contact
 contagieux	A	contagieu
 contaient	V	contè
+containers	P	container
 contaminaient	V	contaminè
 contemplaient	V	contemplè
 contemplent	V	contemple
@@ -3809,6 +3811,7 @@ crachent	V	crache
 crachotaient	V	crachotè
 crachotent	V	crachote
 crachèrent	V	crachère
+crackers	P	cracker
 craignaient	V	craignè
 craignent	V	craigne
 craignirent	V	craignire
@@ -3985,6 +3988,7 @@ cueillaient	V	cueillè
 cueillent	V	cueille
 cueillirent	V	cueillire
 cueillissent	V	cueillisse
+cuillerées	P	cuillerée
 cuillères	P	cuillère
 cuirassaient	V	cuirassè
 cuirassent	V	cuirasse
@@ -4961,6 +4965,7 @@ déléguaient	V	déléguè
 délégueraient	V	déléguerè
 délégués	P	délégué
 démangeaient	V	démangeè
+démangeaisons	P	démangeaison
 démangent	V	démange
 démantèlent	V	démantèle
 démaquillaient	V	démaquillè
@@ -7552,6 +7557,7 @@ guitares	P	guitare
 guitaristes	P	guitariste
 guitounes	P	guitoune
 guéridons	P	guéridon
+guérilleros	P	guérillero
 guérissaient	V	guérissè
 guérissent	V	guérisse
 guêpes	P	guêpe
@@ -9616,6 +9622,7 @@ modèlent	V	modèle
 modèles	P	modèle
 modérés	P	modéré
 moelleux	A	moelleu
+moellons	P	moellon
 moeurs	P	moeur
 moignons	P	moignon
 moindres	P	moindre
@@ -10428,7 +10435,7 @@ orties	P	ortie
 ortolans	P	ortolan
 osaient	V	osè
 oscars	P	oscar
-oscillent	V	oscille
+oscillations	P	oscillation
 osent	V	ose
 osselets	P	osselet
 ossements	P	ossement
@@ -11339,6 +11346,7 @@ posées	P	posée
 posés	P	posé
 potassent	V	potasse
 poteaux	P	poteau
+potelées	P	potelée
 potences	P	potence
 potentiels	P	potentiel
 poteries	P	poterie
@@ -14251,6 +14259,7 @@ subodorent	V	subodore
 subodorèrent	V	subodorère
 subordonnaient	V	subordonnè
 subordonnés	P	subordonné
+subsides	P	subside
 subsistaient	V	subsistè
 subsistent	V	subsiste
 subsisteraient	V	subsisterè
@@ -16015,7 +16024,6 @@ zézayaient	V	zézayè
 éducateurs	P	éducateur
 égaieraient	V	égaierè
 égaillaient	V	égaillè
-égaillent	V	éguèie
 égalaient	V	égalè
 égalent	V	égale
 égales	P	égale
