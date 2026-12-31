@@ -233,8 +233,10 @@ _PART = re.compile(_WORD)
 
 
 def _read_table(name: str) -> List[List[str]]:
+    """The rows of a table. It writes "oe", and a text can also write "œ": "foetus" and "fœtus" are one word."""
     text = resources.files(__package__).joinpath(name).read_text(encoding="utf-8")
-    return [line.split("\t") for line in text.splitlines() if line and not line.startswith("#")]
+    rows = [line.split("\t") for line in text.splitlines() if line and not line.startswith("#")]
+    return rows + [[cell.replace("oe", "œ") for cell in row] for row in rows if "oe" in row[0]]
 
 
 @functools.lru_cache(maxsize=None)

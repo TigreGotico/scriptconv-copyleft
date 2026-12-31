@@ -38,6 +38,37 @@ def test_a_misread_word_gets_its_dictionary_reading(text, expected):
 
 @needs_espeak
 @pytest.mark.parametrize("text, expected", [
+    # Lexique has another sound in the plural than in the singular.
+    ("des démangeaisons", "de demɑ̃ʒɛzɔ̃"), ("les étrilles", "lez etʁij"), ("les charmilles", "le ʃaʁmij"),
+    ("des soins bienfaisants", "de swɛ̃ bjɛ̃fəzɑ̃"), ("les footballeurs", "le futbɔlœʁ"), ("les patriarches", "le patʁiaʁʃ"),
+    # The plural -s of a loan is mute.
+    ("des cookies", "de kuki"), ("des bugs", "de bœɡ"), ("trois looks", "tʁwa luk"), ("les blinis", "le blini"),
+    ("les guérilleros", "le ɡeʁijeʁo"), ("les ladys", "le lɛjdi"), ("des insights", "dez insajt"), ("les pesos", "le pezo"),
+    ("des punchs", "de pɔ̃ʃ"), ("les hooligans", "le uliɡan"), ("les ranchs", "le ʁɑ̃tʃ"), ("les tankers", "le tɑ̃kœʁ"),
+    ("les logos", "le loɡo"), ("les levers de soleil", "le ləve də solɛj"), ("les hobbies", "le ɔbi"), ("les toundras", "le tundʁa"),
+    # These keep their s, or have a sound of their own.
+    ("des chips", "de ʃips"), ("des tapas", "de tapas"), ("Los Angeles", "lɔsandʒɛlɛs"), ("Carlos", "kaʁlɔs"), ("Gladys", "ɡladis"),
+    ("McDonald's", "makdɔnalds"), ("des œufs", "dez ø"), ("les bœufs", "le bø"),
+    # A noun in -ers is not the verb in -er.
+    ("les posters", "le pɔstɛʁ"), ("des flippers", "de flipœʁ"),
+])
+def test_a_plural_sounds_as_its_singular(text, expected):
+    assert phonemes(text) == expected
+
+
+@needs_espeak
+@pytest.mark.parametrize("text, expected", [
+    ("un fœtus", "œ̃ fetys"), ("un phœnix", "œ̃ feniks"), ("ma belle-sœur", "ma bɛlsœʁ"), ("un bœuf", "œ̃ bœf"),
+    ("un hors-d'œuvre", "œ̃ ɔʁdœvʁ"), ("un chef-d'œuvre", "œ̃ ʃɛdœvʁ"), ("des chefs-d’œuvre", "de ʃɛdœvʁ"),
+    ("ils manœuvrent", "il manœvʁ"),
+])
+def test_a_word_with_a_ligature_sounds_as_it_does_with_two_letters(text, expected):
+    """Lexique writes "oe" where a text writes "œ"."""
+    assert phonemes(text) == phonemes(text.replace("œ", "oe")) == expected
+
+
+@needs_espeak
+@pytest.mark.parametrize("text, expected", [
     ("les portes ouvertes", "le pɔʁtz uvɛʁt"), ("ils les aiment", "il lez ɛm"), ("elles arrivent", "ɛlz aʁiv"),
     ("allez-y", "alezi"), ("vas-y", "vazi"), ("cent ans", "sɑ̃ tɑ̃"), ("cent euros", "sɑ̃ tøʁo"),
     ("comment allez-vous", "kɔmɑ̃ talevu"), ("un léger accent", "œ̃ leʒɛʁ aksɑ̃"), ("Saint-Étienne", "sɛ̃tetjɛn"),

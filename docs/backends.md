@@ -86,7 +86,9 @@ a homograph or a liaison. To correct a word, add a row to
 `sources/espeak_fr_extra.tsv`, or name a wrong row in
 `sources/espeak_fr_reject.txt`, and run `scripts/build_espeak_fr.py` with
 `Lexique383.tsv` from http://www.lexique.org and the espeak-ng program. The
-script writes a pair only when espeak-ng gives the reading asked for.
+script writes a pair only when espeak-ng gives the reading asked for. A plural
+in -s takes the reading of its singular, because Lexique has some plurals wrong
+("cookies" with a [z]). To correct both, add a row for the singular.
 
 ### English
 
