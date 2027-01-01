@@ -245,7 +245,7 @@ def test_a_plural_verb_does_not_link_its_t(text, expected):
     ("ils voulaient entrer", "il vulɛt ɑ̃tʁe"), ("ils pourraient écouter", "il puʁɛt ekute"),
     # The singular links the same way, and a verb before another word than an infinitive does not.
     ("elle voulait atteindre la branche", "ɛl vulɛt atɛ̃dʁ la bʁɑ̃ʃ"), ("ils allaient ensemble", "ilz alɛ ɑ̃sɑ̃bl"),
-    ("ils savaient hier", "il savɛ jɛʁ"), ("ils allaient entre les arbres", "ilz alɛ ɑ̃tʁ lez aʁbʁ"), ("ils parlaient avec lui", "il paʁlɛ avɛk lyi"),
+    ("ils savaient hier", "il savɛ jɛʁ"), ("elles devaient encore une pomme", "ɛl dəvɛ ɑ̃kɔʁ yn pɔm"), ("ils allaient entre les arbres", "ilz alɛ ɑ̃tʁ lez aʁbʁ"), ("ils parlaient avec lui", "il paʁlɛ avɛk lyi"),
 ])
 def test_a_verb_links_to_its_infinitive(text, expected):
     assert phonemes(text).replace(" ", "") == expected.replace(" ", "")

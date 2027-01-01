@@ -443,7 +443,7 @@ _LINKED_AFTER_PLURAL = _keep_case(r"\b((?:les|des|ces|mes|tes|ses|nos|vos|leurs|
 # A verb of will, duty or movement links to its infinitive in careful reading, in the plural as in the singular:
 # "ils pouvaient atteindre" as "il pouvait atteindre".
 _BEFORE_INFINITIVE = (r"(?:(?:pouv|voul|dev|all|sav|os|sembl)aient|(?:pour|voud|dev|sau)raient)\s+(?:y\s+)?"
-                      r"(?=" + _VOWEL + r")(?!(?:hier|entre|autre|outre)\b)(?:[^\W\d_]{2,}(?:er|ir|re|oir))\b")
+                      r"(?=" + _VOWEL + r")(?!(?:hier|encore|entre|autre|outre|arrière)\b)(?:[^\W\d_]{2,}(?:er|ir|re|oir))\b")
 _LINKED_VERB = _keep_case(r"()(?<![-'’\w])(?!" + _BEFORE_INFINITIVE + ")(" + _WORD + r"ent)(?=\s+" + _VOWEL + ")")
 # A plural noun and the plural verb after it: "les portes ouvrent". The adjectives in -ent do link: "des amis excellents".
 _LINKED_SUBJECT = _keep_case(r"()(?<![-'’\w])(" + _TOKEN_TEXT + r")(?=\s+(?!" + _VERB_OR_ADJECTIVE + r"\b)(?=" + _VOWEL
