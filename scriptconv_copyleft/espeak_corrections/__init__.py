@@ -9,6 +9,8 @@ Both functions take the name of an espeak-ng voice, such as ``fr`` or
 ``en-us``, and leave the text and the phonemes of any other language as they
 are. They keep to the phonemes that espeak-ng writes for that voice.
 """
+import unicodedata
+
 from scriptconv_copyleft.espeak_corrections.fr import respell_french
 
 __all__ = ["respell", "correct"]
@@ -20,10 +22,12 @@ def respell(text: str, voice: str) -> str:
     >>> respell("Il est vingt et une heures trente.", "fr")
     'Il est vingt-et-une heures trente.'
     """
-    language = voice.split("-")[0].lower()
-    if language == "fr":
-        return respell_french(text)
-    return text
+    if voice.split("-")[0].lower() != "fr":
+        return text
+    # The rules and the tables have each accent in one character with its letter. A text can have it as a second one.
+    composed = unicodedata.normalize("NFC", text)
+    spelled = respell_french(composed)
+    return text if spelled == composed else spelled
 
 
 def correct(text: str, phonemes: str, voice: str) -> str:
