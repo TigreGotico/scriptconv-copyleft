@@ -252,7 +252,8 @@ _CONTEXT_RULES: Tuple[Tuple["re.Pattern[str]", Union[str, Callable]], ...] = (
     (_keep_case(r"(?<!\bil )(?<!elle )(?<!\bon )(?<!\bqui )(?<!\bça )(?<!cela )(?<!\btu )(?<!\bne )(?<!tout )\b(en)\s+fait"
                 r"(?=\s*(?:$|[,;:.!?…])|\s+(?:je|tu|il|elle|on|nous|vous|ils|elles|ce|c['’]|j['’]|ça)(?:\b|(?<=['’])))"), r"\1 fète"),
     (_keep_case(r"((?:^|[.!?…])\s*au)\s+fait\b(?=\s*[,;:.!?…]|\s+(?:tu|vous|je|il|elle|on|j['’]|c['’]|où|que|qu['’]))"), r"\1 fète"),
-    (_keep_case(r"^(\s*|.*[.!?,;:]\s*)chut\b"), r"\1chute"),
+    # "chut" is the call for silence and sounds its t. In "il chut" it is the past of "choir", and the t is silent.
+    (_keep_case(r"(?<!\bil )(?<!elle )(?<!\bon )(?<!\bqui )\bchut\b"), "chute"),
     # "Cric, crac, croc" is a noise with its last c, and the "croc" of a dog has none.
     (_keep_case(r"(?<=\bcrac)([\s,!-]+)croc\b"), r"\1crok"),
     (_keep_case(r"\bhum\b"), "heum"),

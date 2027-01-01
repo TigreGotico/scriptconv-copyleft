@@ -611,7 +611,7 @@ def test_a_plural_noun_makes_no_link_with_its_verb(text, expected):
     ("Pfff !", "pf"), ("Pfft !", "pft"), ("Brrr !", "bʁː"), ("Grrrr !", "ɡʁː"), ("Psst !", "pst"), ("Hmmm…", "mː"), ("Mmm !", "mː"),
     ("Hum…", "ˈœm"), ("Tsss !", "ts"), ("Bzzz !", "bz"), ("Chuuut !", "ʃˈyt"), ("Aaah !", "ˈa"), ("Oooh !", "ˈo"), ("Euuuh…", "ˈø"),
     ("Argh !", "ˈaʁɡ"), ("Nooon !", "nˈɔ̃"), ("Ouiii !", "wˈi"), ("Alllez !", "alˈe"), ("Mamaaan !", "mamˈɑ̃"), ("Au secouuurs !", "o səkˈuʁ"),
-    ("Attennntion !", "atɑ̃sjˈɔ̃"), ("Cric, crac, croc !", "kʁˈik kʁˈak kʁˈɔk"), ("Ding dong !", "dˈiŋ dˈɔ̃ɡ"), ("Ben oui.", "bˈɛ̃ wˈi"),
+    ("Attennntion !", "atɑ̃sjˈɔ̃"), ("Cric, crac, croc !", "kʁˈik kʁˈak kʁˈɔk"), ("Chut, chut !", "ʃˈyt ʃˈyt"), ("Dis-lui chut !", "dˈilyˌi ʃˈyt"), ("Il chut du toit.", "il ʃˈy dy- twˈa"), ("Ding dong !", "dˈiŋ dˈɔ̃ɡ"), ("Ben oui.", "bˈɛ̃ wˈi"),
 ])
 def test_a_noise_or_a_drawn_out_word_is_no_spelling(text, expected):
     """A tale is full of them, and espeak-ng says the names of the letters of "Pfff" and an English word for "Nooon"."""
