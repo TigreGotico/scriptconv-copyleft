@@ -360,7 +360,7 @@ def test_a_noise_is_no_spelling(text, expected):
 @pytest.mark.parametrize("text, expected", [
     ("Hahaha!", "hˈɑːhˈɑːhˈɑː"), ("HAHAHAHA!", "hˈɑːhˈɑːhˈɑːhˈɑː"), ("hahah", "hˈɑːhˈɑː"), ("hohoho", "hˈoʊhˈoʊhˈoʊ"),
     ("Mwahaha!", "mwˈɑː hˈɑː hˈɑː"), ("Mwa-ha-ha!", "mwˈɑː hˈɑːhˈɑː"), ("Muahahaha!", "mwˈɑː hˈɑː hˈɑː hˈɑː"),
-    ("Oho!", "ˌoʊhˈoʊ"), ("Ta-da!", "tədˈɑː"), ("TA-DAAA!", "tədˈɑː"), ("Hmph!", "hˈəmf"), ("Harrumph!", "hɚɹˈʌmf"), ("Yippee!", "jɪpˈiː"),
+    ("Heh.", "hˈɛ"), ("heh-heh", "hˈɛ hˈɛ"), ("Oho!", "ˌoʊhˈoʊ"), ("Ta-da!", "tədˈɑː"), ("TA-DAAA!", "tədˈɑː"), ("Hmph!", "hˈəmf"), ("Harrumph!", "hɚɹˈʌmf"), ("Yippee!", "jɪpˈiː"),
     ("Hm…", "hˈəm"), ("Hm, yes.", "hˈəm jˈɛs"), ("mm-hmm", "əmhˈəm"), ("Mm-hm.", "əmhˈəm"), ("mmhmm", "əmhˈəm"), ("Mm, yes.", "mː jˈɛs"),
     ("MMM!", "mː"), ("Mmm", "mː"), ("MMMM", "mː"), ("Chapter 3\nMm!", "tʃˈæptɚ θɹˈiː mː"), ("ZZZ!", "zː"), ("zzzzzzz", "zː"), ("zzz-zzz", "zː zː"), ("Sss…", "sː"), ("Sh! He sleeps.", "ʃː hiː slˈiːps"), ("SH!", "ʃː"),
     ("La, la, la!", "lˈɑː lˈɑː lˈɑː"), ("la-la-la", "lˈɑːlˈɑːlˈɑː"), ("Tra-la-la!", "tɹˈɑːlˈɑːlˈɑː"), ("tralala", "tɹˈɑːlˈɑːlˈɑː"),

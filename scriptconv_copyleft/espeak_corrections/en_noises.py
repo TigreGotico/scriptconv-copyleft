@@ -76,7 +76,7 @@ _PHRASES: List[Tuple["re.Pattern[str]", Union[str, Callable[["re.Match[str]"], s
     (re.compile(_START + r"ker-plunk" + _END, re.IGNORECASE), "kerplunk"),
 ]
 # The word table knows a noise that is a word alone: "shh-shh" is two.
-_TWICE = re.compile(r"(?<![\w-])(?:{0})(?:-(?:{0}))+(?![\w-])".format("shh|ssss|zzzz|mmmm|hmm|hmph|mhm|pff|pfft|psst"), re.IGNORECASE)
+_TWICE = re.compile(r"(?<![\w-])(?:{0})(?:-(?:{0}))+(?![\w-])".format("shh|ssss|zzzz|mmmm|hmm|hmph|mhm|pff|pfft|psst|heh"), re.IGNORECASE)
 
 
 def _after_number(text: str, start: int) -> bool:
