@@ -52,7 +52,9 @@ _VERB_OR_ADJECTIVE = (r"(président|content|excellent|couvent|violent|parent|éq
                       r"affluent|somnolent|influent|expédient|résident|confluent|divergent|convergent|coïncident)")
 _CLITICS = r"(?:(?:ne|se|me|te|le|la|les|nous|vous|lui|leur|y|en)\s+|[nsmtl]['’]\s*)+"
 # What shows a verb after "les" or "le": its subject or "ne", and only pronouns between: "je ne les vis pas", "je vous les lis".
-_SUBJECT_AND_CLITICS = r"\b(?:je|tu|ne|qui)\s+" + _CLITICS
+# A verb has no more than six, and with no limit a long row of them would take time that grows with its square.
+_FEW_CLITICS = _CLITICS[:-1] + "{1,6}"
+_SUBJECT_AND_CLITICS = r"\b(?:je|tu|ne|qui)\s+" + _FEW_CLITICS
 # The verbs that an infinitive follows, with the words that can stand between.
 _CAN = (r"(?:vais|vas|(?<!où\s)va|vont|all(?:ons|ez|ais|ait|aient|er)|ir(?:ai|as|a|ons|ez|ont)|p(?:eux|eut|euvent)|pouv\w+|pourr\w+|"
         r"d(?:ois|oit|oivent)|dev(?:ons|ez|oir|ais|ait|ions|iez|aient|r\w+)|os(?:e|es|ent|er|ez)|sa(?:is|it|vez|urais|voir))")
@@ -168,7 +170,7 @@ def _infinitive(match: "re.Match[str]") -> str:
 
 def _second_infinitive(match: "re.Match[str]") -> str:
     """The same after "et", when the word before it is one of these infinitives."""
-    return _infinitive(match) if _INFINITIVE_BEFORE.search(match.string[:match.start()]) else match.group()
+    return _infinitive(match) if _INFINITIVE_BEFORE.search(match.string[max(match.start() - 40, 0):match.start()]) else match.group()
 
 
 _INFINITIVE_BEFORE = _keep_case(r"\ble\s+(?:scann|corn|box|support|report)é$")
@@ -243,7 +245,7 @@ _CONTEXT_RULES: Tuple[Tuple["re.Pattern[str]", Union[str, Callable], str], ...] 
     # A word in -ent after a pronoun, or in the singular after a plural noun, is a verb with a mute ending:
     # "elles nous content", "les clients affluent". espeak-ng sees the verb only next to ils and elles.
     (_keep_case(r"\b((?:ils|elles)\s+" + _CLITICS + ")" + _VERB_OR_ADJECTIVE + r"\b"), _drop_ent, "Wikt président; Wikt content"),
-    (_keep_case(r"\b((?:les|des|ces|mes|tes|ses|nos|vos|leurs)\s+)([^\W\d_]+[sx]\s+)(" + _CLITICS + ")?"
+    (_keep_case(r"\b((?:les|des|ces|mes|tes|ses|nos|vos|leurs)\s+)([^\W\d_]+[sx]\s+)(" + _FEW_CLITICS + ")?"
                 + _VERB_OR_ADJECTIVE + r"\b"), _drop_ent_after_noun, "Wikt président; Wikt content; OQLF 23550; Delattre 31"),
     # Before "-ils" and "-elles" it is the verb, and its t sounds: "pourquoi affluent-ils".
     (_keep_case("()" + _VERB_OR_ADJECTIVE + r"(?=-(?:ils?|elles?)\b)"), _drop_ent, "OQLF 22513; Delattre 32"),
@@ -299,7 +301,7 @@ _CONTEXT_RULES: Tuple[Tuple["re.Pattern[str]", Union[str, Callable], str], ...] 
     (_keep_case(r"\bjets?\b(?!\s+d(?:e\b|['’]|es\b|u\b))(?=\s+(?:privés?|suprasoniques?|commercia\w+|militaires?|lags?)\b)"),
      "djète", "Wikt jet"),
     # The infinitive, with or without its pronoun: "je vais le scanner", "il faut le boxer", "de le reporter", "les scanner".
-    (_keep_case(r"(?:\b(?:" + _CAN + "|(?P<want>" + _WANT + "))" + _BETWEEN + "(?:" + _CLITICS + r")?|\b(?:de|à|me|te|se)\s+le\s+)"
+    (_keep_case(r"(?:\b(?:" + _CAN + "|(?P<want>" + _WANT + "))" + _BETWEEN + "(?:" + _FEW_CLITICS + r")?|\b(?:de|à|me|te|se)\s+le\s+)"
                 + _NOUN_OR_VERB), _infinitive,
      "Wikt scanner; Wikt boxer; Wikt corner; Wikt supporter; Wikt reporter; Wikt manager; Wikt driver; Wikt dealer"),
     # And the second infinitive of two: "il faut le scanner et le reporter".

@@ -7,6 +7,7 @@ homographs the sources that each rule of ``fr.py`` names.
 import re
 import shutil
 import time
+import timeit
 import unicodedata
 from pathlib import Path
 
@@ -294,6 +295,14 @@ def test_repeated_clitics_take_linear_time(unit):
     start = time.perf_counter()
     respell_french("ils " + unit * 2000 + "xxx")
     assert time.perf_counter() - start < 5
+
+
+@pytest.mark.parametrize("unit", ["ne me ", "les les ", "je ne les ", "peut vraiment ", "est pas ", "le supporter et "])
+def test_a_long_row_of_the_words_of_a_rule_takes_linear_time(unit):
+    def seconds(count: int) -> float:
+        return min(timeit.repeat(lambda: respell_french(unit * count), number=1, repeat=3))
+    # four times the text takes sixteen times as long when the time grows with the square
+    assert seconds(6_000) < 9 * seconds(1_500)
 
 
 @pytest.mark.parametrize("space", [" ", "\n", "\t", "\u00a0"])
