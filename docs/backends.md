@@ -73,8 +73,24 @@ voice, and they keep to the phonemes that espeak-ng writes for it:
 espeak-ng reads some French words with its English voice ("dos", "rythme",
 "week-end"), some with a wrong rule ("huitième", "testament"), and it makes
 liaisons that French forbids ("Ont-ils‿un chien") and drops some that French
-demands ("cent‿ans"). It also links the t of every plural verb ("ouvrent à"
-as [uvʁt a]), which everyday speech does not do.
+demands ("cent‿ans"). It also makes some optional liaisons that everyday
+speech does not make.
+
+The target is everyday speech, and not a careful reading. So `respell` removes
+these optional liaisons ("liaisons facultatives"):
+
+| Optional liaison that is removed | Example | Source |
+| --- | --- | --- |
+| a plural noun and "et", "ou", a preposition or a form of "avoir" or "être" | "les garçons \| ont faim", "les langues \| en danger" | [OQLF 23550](https://vitrinelinguistique.oqlf.gouv.qc.ca/index.php?id=23550) |
+| a plural noun and its verb | "les trains \| arrivent" | OQLF 23550 |
+| a plural verb in -ent and the word after it, except "ont", "sont" and their like | "ils ouvrent \| à neuf heures" | Delattre, page 32 |
+| a counted unit and the word after it | "deux heures \| et demie", "dix ans \| ou plus" | Martinon, page 380 |
+
+Delattre is [Principes de phonétique française](https://archive.org/details/archives_pdelattre)
+(1951), and Martinon is
+[Comment on prononce le français](https://archive.org/details/commentonprononc00martuoft)
+(1913). Any other optional liaison stays as espeak-ng reads it. Each rule of
+`fr.py` names its source.
 
 Names of people, brands and places are in the table too: espeak-ng reads
 "Anthony" and "Facebook" with its English voice, and "Lefebvre", "Damas" and
@@ -85,8 +101,14 @@ the word with its capital, so "damas", the fabric, keeps its own reading.
 a homograph or a liaison. To correct a word, add a row to
 `sources/espeak_fr_extra.tsv`, or name a wrong row in
 `sources/espeak_fr_reject.txt`, and run `scripts/build_espeak_fr.py` with
-`Lexique383.tsv` from http://www.lexique.org and the espeak-ng program. The
-script writes a pair only when espeak-ng gives the reading asked for. A plural
+[`Lexique383.tsv`](https://www.lexique.org/databases/Lexique383/Lexique383.tsv)
+and espeak-ng 1.52.0. The script checks both. A row of `espeak_fr_extra.tsv`
+names the dictionary entry that gives its reading: a word without one does not
+go in. The reading of Lexique is checked against a second source, the French
+Wiktionnaire or WikiPron, in `sources/espeak_fr_second.tsv`. Where the two
+differ, the script takes the Wiktionnaire, and writes nothing when espeak-ng
+already reads the word as the second source does. The script writes a
+pair only when espeak-ng gives the reading asked for. A plural
 in -s takes the reading of its singular, because Lexique has some plurals wrong
 ("cookies" with a [z]). To correct both, add a row for the singular.
 

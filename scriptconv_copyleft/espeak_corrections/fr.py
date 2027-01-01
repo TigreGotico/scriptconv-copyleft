@@ -10,10 +10,14 @@ port reads the same text.
 - :data:`fr_words.tsv` holds the words that are always misread, and
   ``fr_silent.tsv`` the nouns and the plural verbs that espeak-ng links by mistake.
   ``scripts/build_espeak_fr.py`` builds both from Lexique 3.83 (CC BY-SA 4.0).
-- The rules below read the words around: homographs and liaison. The liaison
-  classes are those of Delattre, "La liaison en français, tendances et
-  classification", The French Review 21 (1947): obligatoire, facultative and
-  interdite. A liaison that is facultative is left as espeak-ng reads it.
+- The rules below read the words around: homographs and liaison. Each rule names
+  its source, and :data:`_SOURCES` tells where to open it.
+
+The target is everyday speech. A liaison that French demands is made, and one
+that it forbids is not. Of the optional ones ("facultatives"), some are removed
+where everyday speech does not make them: after a plural noun, after a plural
+verb in -ent, after a counted unit. ``docs/backends.md`` has the list. Any other optional liaison is left
+as espeak-ng reads it.
 """
 import functools
 import re
@@ -117,113 +121,123 @@ def _drop_ent(match: "re.Match[str]") -> str:
     return match.group(1) + match.group(2)[:-3] + "e"
 
 
-# Each rule is a pattern and its replacement. They run in this order, before the word table.
-_CONTEXT_RULES: Tuple[Tuple["re.Pattern[str]", Union[str, Callable]], ...] = (
+# Where to open the sources of the rules. A rule names a source and its place in it: an article of the OQLF, a printed page
+# of a book, or an entry of a dictionary.
+_SOURCES = {
+    "OQLF": "https://vitrinelinguistique.oqlf.gouv.qc.ca/index.php?id={}",  # Banque de dépannage linguistique
+    "Delattre": "https://archive.org/details/archives_pdelattre",  # Principes de phonétique française, 1951, pages 26 to 34
+    "Martinon": "https://archive.org/details/commentonprononc00martuoft",  # Comment on prononce le français, 1913
+    "TLFi": "https://www.cnrtl.fr/definition/{}",  # Trésor de la langue française informatisé
+    "Wikt": "https://fr.wiktionary.org/wiki/{}",  # the French Wiktionnaire
+}
+
+# Each rule is a pattern, its replacement and its sources. They run in this order, before the word table.
+_CONTEXT_RULES: Tuple[Tuple["re.Pattern[str]", Union[str, Callable], str], ...] = (
     # "vingt et une heures" is one number, and a voice can pause at a space. The hyphens of the 1990 spelling give
     # the phonemes of the three words with no space between them.
     (_keep_case(r"\b(vingt|trente|quarante|cinquante|soixante|septante|huitante|octante|nonante)[\s-]+(et)[\s-]+"
-                r"(une?|onze|(?:un|onz)ièmes?)\b"), r"\1-\2-\3"),
+                r"(une?|onze|(?:un|onz)ièmes?)\b"), r"\1-\2-\3", "OQLF 24631"),
     # "allez-y": espeak-ng spells a final y as the letter name, i grec.
-    (_keep_case(r"\b(\w+[^\W\d_])-y\b(?<![tT]-y)(?<=[sSzZ]-y)"), r"\1-zy"),
+    (_keep_case(r"\b(\w+[^\W\d_])-y\b(?<![tT]-y)(?<=[sSzZ]-y)"), r"\1-zy", "OQLF 22514"),
     # Liaison obligatoire of the set phrase "comment allez-vous", the only one that "comment" makes.
-    (_keep_case(r"\b(comment)\s+(all(?:ez|iez|ons|ait))(?=[\s-]+(?:vous|nous|il))"), r"\1 t\2"),
+    (_keep_case(r"\b(comment)\s+(all(?:ez|iez|ons|ait))(?=[\s-]+(?:vous|nous|il))"), r"\1 t\2", "Delattre 34"),
     # A numeral links to the noun it counts, and to no word of _AFTER_NUMBER: "trois et demi", "six à table". There "six"
     # and "dix" sound their s. The set phrases "deux à deux" and "deux en un" link, and "vingt et un" has its own rule.
-    (_keep_case(r"\b(deux|trois)(?!\s+à\s+\1\b)(?!\s+en\s+un\b)" + _AFTER_NUMBER), lambda m: m.group(1)[:-1]),
-    (_keep_case(r"\b(six|dix)(?!\s+à\s+\1\b)" + _AFTER_NUMBER), lambda m: m.group(1)[:-1] + "ss"),
-    (_keep_case(r"\bvingts?(?=\s+(?:ici|aussi)\b)|(?<=quatre[- ])vingts" + _AFTER_NUMBER), "vint"),
-    (_keep_case(r"\bcents?" + _AFTER_NUMBER), "san"),
+    (_keep_case(r"\b(deux|trois)(?!\s+à\s+\1\b)(?!\s+en\s+un\b)" + _AFTER_NUMBER), lambda m: m.group(1)[:-1], "OQLF 23134"),
+    (_keep_case(r"\b(six|dix)(?!\s+à\s+\1\b)" + _AFTER_NUMBER), lambda m: m.group(1)[:-1] + "ss", "OQLF 23137"),
+    (_keep_case(r"\bvingts?(?=\s+(?:ici|aussi)\b)|(?<=quatre[- ])vingts" + _AFTER_NUMBER), "vint", "OQLF 23141"),
+    (_keep_case(r"\bcents?" + _AFTER_NUMBER), "san", "Delattre 34"),
     # Liaison obligatoire of a numeral with its noun: "cent ans". "pour cent" and "cent un" make none.
-    (_keep_case(r"(?<!pour )(?<!pour\u00a0)\b(cent)\s+" + _LINK_WORD), r"\1 t"),
+    (_keep_case(r"(?<!pour )(?<!pour\u00a0)\b(cent)\s+" + _LINK_WORD), r"\1 t", "OQLF 23549; Martinon 364"),
     # "neuf" sounds [nœv] before "heures" and "ans" only, and espeak-ng knows it from the plural spelling only.
-    (_keep_case(r"\bdix-neuf\s+(heure|an)(?:s?(?=\s+" + _VOWEL + r")|\b)"), r"diz-nœuve \1"),
-    (_keep_case(r"(?<!quatre-)\bvingt-neuf\s+(heure|an)(?:s?(?=\s+" + _VOWEL + r")|\b)"), r"vinte-nœuve \1"),
-    (_keep_case(r"\bneuf\s+(heure|an)(?:s?(?=\s+" + _VOWEL + r")|\b)"), r"nœuve \1"),
+    (_keep_case(r"\bdix-neuf\s+(heure|an)(?:s?(?=\s+" + _VOWEL + r")|\b)"), r"diz-nœuve \1", "OQLF 23136"),
+    (_keep_case(r"(?<!quatre-)\bvingt-neuf\s+(heure|an)(?:s?(?=\s+" + _VOWEL + r")|\b)"), r"vinte-nœuve \1", "OQLF 23136"),
+    (_keep_case(r"\bneuf\s+(heure|an)(?:s?(?=\s+" + _VOWEL + r")|\b)"), r"nœuve \1", "OQLF 23136"),
     # A counted unit links to nothing in speech: "deux heures et demie", "cinq euros à payer".
-    (_keep_case(r"\b(" + _NUMBER_WORD + r"\s+" + _UNIT[:-1] + r"))(?=\s+" + _VOWEL + ")"), lambda m: m.group(1)[:-1]),
+    (_keep_case(r"\b(" + _NUMBER_WORD + r"\s+" + _UNIT[:-1] + r"))(?=\s+" + _VOWEL + ")"), lambda m: m.group(1)[:-1], "Martinon 380; Delattre 33"),
     # "bon" and the adjectives in a nasal vowel lose it when they link: "bon ami" sounds as "bonne amie"
-    # (Fouché, Traité de prononciation française, 1959). After a verb "bon" links to nothing.
-    (_keep_case(_AFTER_VERB + r"\b(bon)\s+" + _LINK_WORD + _NOT_AFTER_ADJECTIVE), r"\1ne "),
-    (_keep_case(r"\bbon(?=\s+" + _VOWEL + ")"), "bond"),
+    # After a verb "bon" links to nothing.
+    (_keep_case(_AFTER_VERB + r"\b(bon)\s+" + _LINK_WORD + _NOT_AFTER_ADJECTIVE), r"\1ne ", "OQLF 23545; Delattre 28"),
+    (_keep_case(r"\bbon(?=\s+" + _VOWEL + ")"), "bond", "Martinon 387"),
     (_keep_case(r"\b((?:un|le|mon|ton|son|ce|en|de|du|au|notre|votre|leur|quel|premier|bon)\s+)"
                 r"(ancien|certain|plein|prochain|vilain|lointain|vain|humain)\s+" + _LINK_WORD + _NOT_AFTER_ADJECTIVE),
-     lambda m: m.group(1) + m.group(2) + ("ne " if m.group(2).lower().endswith("ien") else "e ")),
-    (_keep_case(r"\b(proch|cert|vil|loint)ain" + _VERB_OR_LINK_WORD), r"\1in"),
-    (_keep_case(r"\bplein" + _VERB_OR_LINK_WORD), "plin"),
-    (_keep_case(r"\b(moyen)([\s-]+)(âge|orient)\b"), r"\1ne\2\3"),
+     lambda m: m.group(1) + m.group(2) + ("ne " if m.group(2).lower().endswith("ien") else "e "), "OQLF 23545; Martinon 387"),
+    (_keep_case(r"\b(proch|cert|vil|loint)ain" + _VERB_OR_LINK_WORD), r"\1in", "Delattre 27; Martinon 387"),
+    (_keep_case(r"\bplein" + _VERB_OR_LINK_WORD), "plin", "Delattre 27; Martinon 387"),
+    (_keep_case(r"\b(moyen)([\s-]+)(âge|orient)\b"), r"\1ne\2\3", "Wikt moyen âge; OQLF 23545"),
     # "en fait" and "au fait" sound their t, and the verb "il en fait" does not.
     (_keep_case(r"(?<!\bil )(?<!elle )(?<!\bon )(?<!\bqui )(?<!\bça )(?<!cela )(?<!\btu )(?<!\bne )(?<!tout )\b(en)\s+fait"
-                r"(?=\s*(?:$|[,;:.!?…])|\s+(?:je|tu|il|elle|on|nous|vous|ils|elles|ce|c['’]|j['’]|ça)(?:\b|(?<=['’])))"), r"\1 fète"),
-    (_keep_case(r"((?:^|[.!?…])\s*au)\s+fait\b(?=\s*[,;:.!?…]|\s+(?:tu|vous|je|il|elle|on|j['’]|c['’]|où|que|qu['’]))"), r"\1 fète"),
-    (_keep_case(r"^(\s*|.*[.!?,;:]\s*)chut\b"), r"\1chute"),
+                r"(?=\s*(?:$|[,;:.!?…])|\s+(?:je|tu|il|elle|on|nous|vous|ils|elles|ce|c['’]|j['’]|ça)(?:\b|(?<=['’])))"), r"\1 fète", "OQLF 22506"),
+    (_keep_case(r"((?:^|[.!?…])\s*au)\s+fait\b(?=\s*[,;:.!?…]|\s+(?:tu|vous|je|il|elle|on|j['’]|c['’]|où|que|qu['’]))"), r"\1 fète", "OQLF 22506"),
+    (_keep_case(r"^(\s*|.*[.!?,;:]\s*)chut\b"), r"\1chute", "Wikt chut; Martinon 329"),
     # pressent: "il pressent" is pressentir, "ils pressent" is presser.
-    (_keep_case(r"\b((?:il|elle|on|qui)\s+(?:(?:ne|le|la|les|nous|vous|se)\s+|l['’])?)pressent\b"), r"\1préssan"),
+    (_keep_case(r"\b((?:il|elle|on|qui)\s+(?:(?:ne|le|la|les|nous|vous|se)\s+|l['’])?)pressent\b"), r"\1préssan", "Wikt pressent"),
     # "vingt" links to its noun ("vingt ans") and in "vingt et un", and to no other word after it.
-    (_keep_case(r"\bvingt(?=\s+(?:à|au|aux|en|est|était|ou|avec|après|avant|environ|et(?!\s+(?:un|onz)))\b)"), "vint"),
-    (_keep_case(r"\bun(?=\s+et\s+demie?\b)"), "hun"),
+    (_keep_case(r"\bvingt(?=\s+(?:à|au|aux|en|est|était|ou|avec|après|avant|environ|et(?!\s+(?:un|onz)))\b)"), "vint", "OQLF 23141"),
+    (_keep_case(r"\bun(?=\s+et\s+demie?\b)"), "hun", "OQLF 23131"),
     # "léger" opens and links before its noun: [leʒɛʁ].
-    (_keep_case(r"\b((?:un|le|ce|mon|ton|son|en|de|du|au|très|plus|si)\s+)léger\s+" + _LINK_WORD), r"\1légèr "),
+    (_keep_case(r"\b((?:un|le|ce|mon|ton|son|en|de|du|au|très|plus|si)\s+)léger\s+" + _LINK_WORD), r"\1légèr ", "TLFi dernier; Martinon 359"),
     # A noun or a pronoun makes no liaison with the verb: "le premier est arrivé".
-    (_keep_case(r"\b(premi|derni)er" + _VERB_OR_LINK_WORD), r"\1é"),
+    (_keep_case(r"\b(premi|derni)er" + _VERB_OR_LINK_WORD), r"\1é", "Delattre 27; Martinon 365"),
     # Liaison interdite after a pronoun that follows its verb: "ont-ils un chien".
-    (_keep_case(r"(-(?:t-)?(?:il|elle))s(?=\s+\w)"), r"\1"),
+    (_keep_case(r"(-(?:t-)?(?:il|elle))s(?=\s+\w)"), r"\1", "Delattre 32"),
     # A word in -ent after a pronoun, or in the singular after a plural noun, is a verb with a mute ending:
     # "elles nous content", "les clients affluent". espeak-ng sees the verb only next to ils and elles.
-    (_keep_case(r"\b((?:ils|elles)\s+" + _CLITICS + ")" + _VERB_OR_ADJECTIVE + r"\b"), _drop_ent),
+    (_keep_case(r"\b((?:ils|elles)\s+" + _CLITICS + ")" + _VERB_OR_ADJECTIVE + r"\b"), _drop_ent, "Wikt président; Wikt content"),
     (_keep_case(r"\b((?:les|des|ces|mes|tes|ses|nos|vos|leurs)\s+[^\W\d_]+[sx]\s+(?:(?:se|ne|y|en)\s+)?)"
-                + _VERB_OR_ADJECTIVE + r"\b"), _drop_ent),
+                + _VERB_OR_ADJECTIVE + r"\b"), _drop_ent, "Wikt président; Wikt content"),
     # The adjectives of that list which espeak-ng reads as a verb everywhere.
-    (_keep_case(r"(?<!ils )(?<!elles )\b(néglig|émerg)ent\b"), r"\1eant"),
-    (_keep_case(r"(?<!ils )(?<!elles )\b(coïncid)ent\b"), r"\1ant"),
+    (_keep_case(r"(?<!ils )(?<!elles )\b(néglig|émerg)ent\b"), r"\1eant", "Wikt négligent; Wikt émergent"),
+    (_keep_case(r"(?<!ils )(?<!elles )\b(coïncid)ent\b"), r"\1ant", "Wikt coïncident"),
     # est, the point of the compass: [ɛst], and not the verb [ɛ].
-    (_keep_case(r"(" + _EAST_BEFORE + r"l['’])est\b(?!-)"), r"\1este"),
-    (re.compile(r"\b([lL]['’])Est\b(?!-)"), r"\1este"),
-    (_keep_case(r"(\b(?:ouest|nord|sud)\s*(?:,|et|ou|comme)\s+l['’])est\b(?!-)"), r"\1este"),
-    (_keep_case(r"\b(l['’])est(?=\s*(?:,|et|ou)\s+(?:l['’]ouest|(?:le|du|au)\s+(?:nord|sud))\b)"), r"\1este"),
-    (_keep_case(r"^(\s*l['’])est\b(?!-|\s+(?:pas|plus|aussi|encore|déjà|toujours|vraiment)\b)"), r"\1este"),
+    (_keep_case(r"(" + _EAST_BEFORE + r"l['’])est\b(?!-)"), r"\1este", "Wikt est"),
+    (re.compile(r"\b([lL]['’])Est\b(?!-)"), r"\1este", "Wikt est"),
+    (_keep_case(r"(\b(?:ouest|nord|sud)\s*(?:,|et|ou|comme)\s+l['’])est\b(?!-)"), r"\1este", "Wikt est"),
+    (_keep_case(r"\b(l['’])est(?=\s*(?:,|et|ou)\s+(?:l['’]ouest|(?:le|du|au)\s+(?:nord|sud))\b)"), r"\1este", "Wikt est"),
+    (_keep_case(r"^(\s*l['’])est\b(?!-|\s+(?:pas|plus|aussi|encore|déjà|toujours|vraiment)\b)"), r"\1este", "Wikt est"),
     # "nord-est" also with spaces around the hyphen or a no-break space. "Le nord est froid" has the verb.
-    (_keep_case(r"\b(le\s+)(nor|su)d(?=\s+est\b" + _VERB_AFTER_EAST + ")"), _nord_and_verb),
-    (_keep_case(r"\b(nord|sud)(?:\s*[-\u2010\u2011\u2013]\s*|\s+)est\b(?!-ce)"), r"\1-este"),
-    (_keep_case(r"\best(?=[-\u2010\u2011\u2013](?:nord|sud)\b)"), "este"),
-    (re.compile(r"(?<=\w)-Est\b"), "-este"),
+    (_keep_case(r"\b(le\s+)(nor|su)d(?=\s+est\b" + _VERB_AFTER_EAST + ")"), _nord_and_verb, "Wikt nord-est; OQLF 23556"),
+    (_keep_case(r"\b(nord|sud)(?:\s*[-\u2010\u2011\u2013]\s*|\s+)est\b(?!-ce)"), r"\1-este", "Wikt nord-est; OQLF 23556"),
+    (_keep_case(r"\best(?=[-\u2010\u2011\u2013](?:nord|sud)\b)"), "este", "Wikt nord-est; OQLF 23556"),
+    (re.compile(r"(?<=\w)-Est\b"), "-este", "Wikt est"),
     # A capital inside a sentence: "le boulevard Saint-Joseph Est", "l'autoroute 40 Est". A title has a capital on the
     # word after it too, and there it is the verb: "Où Est Charlie", "Jean Est Là". So is "Jean Est là".
-    (re.compile(_NOT_A_TITLE + r"(?<=[\w,]\s)Est\b(?!-|\s+[A-ZÀ-Ý])"), _east_with_a_capital),
+    (re.compile(_NOT_A_TITLE + r"(?<=[\w,]\s)Est\b(?!-|\s+[A-ZÀ-Ý])"), _east_with_a_capital, "Wikt est"),
     # A side of a place: "la côte est", "la partie est de la ville", "direction est".
-    (_keep_case(r"(?<!\boù )(?<!\boù la )(?<!\boù le )\b(" + _SIDES + r"\s+)est\b" + _END_OF_SIDE), r"\1este"),
+    (_keep_case(r"(?<!\boù )(?<!\boù la )(?<!\boù le )\b(" + _SIDES + r"\s+)est\b" + _END_OF_SIDE), r"\1este", "Wikt est"),
     (_keep_case(r"(?<!\boù )(?<!\boù la )(?<!\boù le )\b(" + _OPENINGS + r"\s+)est\b(?=\s*" + _END_OF_PHRASE + ")"),
-     r"\1este"),
+     r"\1este", "Wikt est"),
     (_keep_case(r"\b((?:rue|boulevard|avenue|autoroute|chemin|route)\s+(?:[\w’'-]+\s+){1,3})est\b(?=\s*(?:$|[.,;:!?)]))"),
-     r"\1este"),
-    (_keep_case(r"((?:^|[.,;:])\s*(?:vents?|cap)\s+)est\b(?!-)"), r"\1este"),
+     r"\1este", "Wikt est"),
+    (_keep_case(r"((?:^|[.,;:])\s*(?:vents?|cap)\s+)est\b(?!-)"), r"\1este", "Wikt est"),
     # A list of the points, and the word alone: "nord, sud, est, ouest", "Vent : est."
-    (_keep_case(r"(\b(?:nord|sud|ouest)\s*(?:,|et|ou)\s+)est\b(?=\s*(?:$|[.,;:!?)]|(?:et|ou|à)\b))"), r"\1este"),
-    (_keep_case(r"\best(?=\s*(?:,|et|ou)\s+(?:nord|sud|ouest)\b)"), "este"),
-    (_keep_case(r"((?:^|:)\W{0,5})est(?=\s*(?:$|[.,;!?)]))"), r"\1este"),
+    (_keep_case(r"(\b(?:nord|sud|ouest)\s*(?:,|et|ou)\s+)est\b(?=\s*(?:$|[.,;:!?)]|(?:et|ou|à)\b))"), r"\1este", "Wikt est"),
+    (_keep_case(r"\best(?=\s*(?:,|et|ou)\s+(?:nord|sud|ouest)\b)"), "este", "Wikt est"),
+    (_keep_case(r"((?:^|:)\W{0,5})est(?=\s*(?:$|[.,;!?)]))"), r"\1este", "Wikt est"),
     # os: [ɔs] in the singular, [o] in the plural.
     (_keep_case(r"\b((?:des|les|mes|tes|ses|nos|vos|leurs|ces|aux|deux|trois|quelques|aux|vieux|gros|petits)\s+)os\b"),
-     r"\1eaux"),
+     r"\1eaux", "OQLF 23067; Wikt os"),
     # fils, the sons: after a possessive or a number, or with "de" and no word of thread after it. Else threads.
-    (_keep_case(r"\b((?:mes|tes|ses|nos|vos|leurs|deux|trois|quatre)\s+)fils\b(?!" + _THREADS[3:-1] + r")"), r"\1fisse"),
+    (_keep_case(r"\b((?:mes|tes|ses|nos|vos|leurs|deux|trois|quatre)\s+)fils\b(?!" + _THREADS[3:-1] + r")"), r"\1fisse", "Wikt fils"),
     (_keep_case(r"\b((?:les|ces|aux)\s+)fils(?!" + _THREADS[3:-1] + r")(?=\s+(?:d(?:e|u|es)\b|d['’]|et\s+(?:les\s+)?filles))"),
-     r"\1fisse"),
+     r"\1fisse", "Wikt fils"),
     # plus: the s sounds for more, at the end of a group or between two numbers.
-    (_keep_case(r"\b(" + _NUMBER_WORD + r"\s+)plus(?=\s+" + _NUMBER_WORD + r"\b)"), r"\1plusse"),
-    (_keep_case(r"^(\s*)plus(?=\s+(?!une?\b)" + _NUMBER_WORD + r"\b)"), r"\1plusse"),
-    (_keep_case(r"\b((?:en|au|de|le|et|ou)\s+)plus(?=\s*(?:$|[.,;:!?…)»\"]))"), r"\1plusse"),
-    (_keep_case(r"(?<!plus )\b((?:en|au|le)\s+)plus(?=\s+d(?:e\b|es\b|u\b|['’]))"), r"\1plusse"),
+    (_keep_case(r"\b(" + _NUMBER_WORD + r"\s+)plus(?=\s+" + _NUMBER_WORD + r"\b)"), r"\1plusse", "OQLF 23066"),
+    (_keep_case(r"^(\s*)plus(?=\s+(?!une?\b)" + _NUMBER_WORD + r"\b)"), r"\1plusse", "OQLF 23066"),
+    (_keep_case(r"\b((?:en|au|de|le|et|ou)\s+)plus(?=\s*(?:$|[.,;:!?…)»\"]))"), r"\1plusse", "OQLF 23066"),
+    (_keep_case(r"(?<!plus )\b((?:en|au|le)\s+)plus(?=\s+d(?:e\b|es\b|u\b|['’]))"), r"\1plusse", "OQLF 23066"),
     # vis: a screw, or a form of vivre and voir.
-    (_keep_case(r"(?<!je )(?<!tu )\b((?:une|des|les|ces|cette|de)\s+)vis\b(?!-)"), r"\1visse"),
+    (_keep_case(r"(?<!je )(?<!tu )\b((?:une|des|les|ces|cette|de)\s+)vis\b(?!-)"), r"\1visse", "Wikt vis"),
     # fier: the verb, or the adjective.
-    (_keep_case(r"\b((?:se|me|te|y|s['’]y|m['’]y|t['’]y|nous|vous)\s+)fier\b"), r"\1fié"),
+    (_keep_case(r"\b((?:se|me|te|y|s['’]y|m['’]y|t['’]y|nous|vous)\s+)fier\b"), r"\1fié", "Wikt se fier"),
     # jet: a spray or a throw is [ʒɛ], as espeak-ng reads it, and the plane is [dʒɛt].
     (_keep_case(r"\bjets?\b(?!\s+d(?:e\b|['’]|es\b|u\b))(?=\s+(?:privés?|suprasoniques?|commercia\w+|militaires?|lags?)\b)"),
-     "djète"),
-    (_keep_case(r"\b((?:un|le|du|au|ce|mon|ton|son)\s+(?:scann|corn|box))er\b"), r"\1èr"),
+     "djète", "Wikt jet"),
+    (_keep_case(r"\b((?:un|le|du|au|ce|mon|ton|son)\s+(?:scann|corn|box))er\b"), r"\1èr", "Wikt scanner; Wikt corner; Wikt boxer"),
     # A supporter, a reporter: nouns in [ɛʁ]. "le supporter" is most often the verb with its pronoun.
-    (_keep_case(r"\b((?:un|du|au|ce|mon|ton|son|chaque|jeune|grand|ancien|fidèle)\s+(?:support|report))er\b"), r"\1èr"),
-    (_keep_case(r"((?:^|[.!?;:]|\bque|\bet)\s*le\s+(?:support|report))er\b"), r"\1èr"),
-    (_keep_case(r"\b(le\s+report)er(?=\s+(?:a|est|et|était|avait|de|du)\b)"), r"\1èr"),
+    (_keep_case(r"\b((?:un|du|au|ce|mon|ton|son|chaque|jeune|grand|ancien|fidèle)\s+(?:support|report))er\b"), r"\1èr", "Wikt supporter; Wikt reporter"),
+    (_keep_case(r"((?:^|[.!?;:]|\bque|\bet)\s*le\s+(?:support|report))er\b"), r"\1èr", "Wikt supporter; Wikt reporter"),
+    (_keep_case(r"\b(le\s+report)er(?=\s+(?:a|est|et|était|avait|de|du)\b)"), r"\1èr", "Wikt reporter"),
 )
 
 _TOKEN_TEXT = _WORD + r"(?:-" + _WORD + ")*"
@@ -278,6 +292,16 @@ _NAME_BEFORE = (r"(?<![-'’\w])(?:[Mm]onsieur|[Mm]adame|[Mm]ademoiselle|[Dd]oct
                 r"Petits?|Grands?|Vieux|Nouveaux?|Jeux|Champs|États|Nations)\s)[A-ZÀÂÉÈÊËÎÏÔÖÛÙÜÇŒ][a-zà-öø-ÿœ]+(?:-[A-ZÉ][a-zà-öø-ÿœ]+)?)\s+")
 _TITLED_NAME = re.compile("(" + _NAME_BEFORE + ")(" + r"[A-ZÀÂÉÈÊËÎÏÔÖÛÙÜÇŒ][a-zà-öø-ÿœ]+" + r")(?=\s+" + _VOWEL + ")(?!\\s+[A-ZÉ])")
 
+# The patterns of the words that link by mistake, with the kinds of fr_silent.tsv that each one takes, and its sources.
+_LINKED: Tuple[Tuple["re.Pattern[str]", str, str], ...] = (
+    (_LINKED_SUBJECT, "NP", "OQLF 23550; Delattre 31"),
+    (_LINKED_NOUN, "N", "OQLF 23552; Delattre 33"),
+    (_LINKED_ADJECTIVE, "NA", "OQLF 23552; Delattre 33"),
+    (_LINKED_PLURAL, "NP", "OQLF 23550; Delattre 33"),
+    (_LINKED_VERB, "V", "Delattre 32; Martinon 364"),
+    (_TITLED_NAME, "NAP", "Delattre 31; Martinon 373"),
+)
+
 # A plural that the table lacks, as "choses", whose singular is the same without its s. No pronoun: "elles arrivent".
 _PLURAL_IN_ES = _keep_case(r"(?!(?:\w*[cqtu]?elles|toutes|certaines|quelques)$)[^\W\d_]{3,}es")
 
@@ -299,8 +323,7 @@ def _unlink(text: str) -> str:
     A name of the word table stays as it is, because its entry has its own final: "Lopes" is no plural.
     """
     silent = _silent()
-    for pattern, kinds in ((_LINKED_SUBJECT, "NP"), (_LINKED_NOUN, "N"), (_LINKED_ADJECTIVE, "NA"), (_LINKED_PLURAL, "NP"),
-                           (_LINKED_VERB, "V"), (_TITLED_NAME, "NAP")):
+    for pattern, kinds, _ in _LINKED:
         def spell(match: "re.Match[str]", kinds: str = kinds) -> str:
             if _has_name_entry(match.group(2)):
                 return match.group()
@@ -345,7 +368,7 @@ def _lookup(word: str, capitals: bool = False) -> str:
 _NAMES = frozenset({"Ben", "Jean"})
 
 
-# "saint" links to the name after it: Saint-Étienne, Saint-Ouen, Saint-Hyacinthe.
+# "saint" links to the name after it: Saint-Étienne, Saint-Ouen, Saint-Hyacinthe (Martinon 368; Wikt Saint-Étienne).
 # The capital after it tells a name from the adjective: "le saint empire" stays. In "SAINT ET SAUF" it tells nothing, so
 # capitals need the hyphen.
 _SAINT = re.compile(r"\b(?=[Ss]aint|SAINT-)((?i:saint))([- ])((?:[AEIOUÀÂÉÈÊÎÔŒ]|Y(?i:ves|rieix)|"
@@ -382,7 +405,7 @@ def respell_french(text: str) -> str:
     """
     # The rules write lower case, so the text tells before them whether it is all in capitals.
     capitals = text.isupper() and len(text.split()) > 1
-    for pattern, replacement in _CONTEXT_RULES:
+    for pattern, replacement, _ in _CONTEXT_RULES:
         text = pattern.sub(replacement, text)
     text = _SAINT.sub(lambda m: m.group(1) + m.group(2) + "t" + (_lookup(m.group(3)) or m.group(3)).lower().lstrip("h"), text)
     text = _unlink(text)
