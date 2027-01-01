@@ -1,18 +1,18 @@
 """The readings of English that espeak-ng gets wrong, and that the respelling and the word table correct.
 
-The expected phonemes are those of espeak-ng 1.52.0. Each word was checked against the CMU Pronouncing
-Dictionary and the dictionary of misaki, and it is in the table only when espeak-ng differs from both.
+The expected phonemes are those of espeak-ng 1.52.0. Each word of the table names the dictionary entry that gives its
+reading, and each family of homographs in ``en.py`` names its entry of the English Wiktionary.
 """
 import random
 import re
 import shutil
 import timeit
+from pathlib import Path
 
 import pytest
 
 from scriptconv_copyleft.espeak_corrections import correct, en, respell
 from scriptconv_copyleft.espeak_corrections.en import correct_english, respell_english
-from scriptconv_copyleft.espeak_corrections.en_noises import respell_noises
 from scriptconv_copyleft.phonemizers.mul import EspeakPhonemizer
 
 needs_espeak = pytest.mark.skipif(not shutil.which("espeak-ng"), reason="needs the espeak-ng program")
@@ -37,6 +37,7 @@ def phonemes(text: str, lang: str = "en-us") -> str:
     ("Present the results", "pɹɪzˈɛnt"), ("Record the song", "ɹᵻkˈɔːɹd"), ("Increase the volume", "ɪŋkɹˈiːs"),
     ("Separate the eggs", "sˈɛpɐɹˌeɪt"), ("Students graduate in June", "ɡɹˈædʒuːˌeɪt"), ("He is an advocate", "ˈædvəkɪt"),
     ("Fresh produce", "pɹˈoʊduːs"), ("A lead pipe", "lˈɛd"), ("Wind the clock", "wˈaɪnd"), ("She wound up in Texas", "wˈaʊnd"),
+    ("It began to wind around the tower", "wˈaɪnd"), ("The path winds through the wood", "wˈaɪndz"),
     ("Tear the paper", "tˈɛɹ"), ("Normal wear and tear", "tˈɛɹ"), ("Take a bow", "bˈaʊ"), ("He dove into the water", "dˈoʊv"),
     ("In minute detail", "maɪnˈuːt"), ("She is content with life", "kəntˈɛnt"), ("Polish your shoes", "pˈɑːlɪʃ"),
     ("Send me your resume.", "ɹˈɛzuːmˌeɪ"), ("I caught a sea bass", "bˈæs"), ("Tom caught a very large bass", "bˈæs"), ("We flew to Nice", "nˈiːs"),
@@ -237,8 +238,7 @@ def test_every_row_of_the_table_keeps_to_the_phonemes_of_espeak():
     for lang in ("en-us", "en-gb-x-rp"):
         for word, (_, right) in en._readings(lang).items():
             assert not set(right) - allowed, word
-            # A noise with no vowel, as "shh", has no stress.
-            assert right.count("ˈ") == (word not in {"shh", "ssss", "zzzz", "pff", "pfft"}), word
+            assert right.count("ˈ") == 1, word
 
 
 @pytest.mark.parametrize("unit", ["a read ", "read you ", "did he read ", "please very a ", "and I read the book ", "when do we "])
@@ -250,7 +250,8 @@ def test_a_long_text_takes_linear_time(unit):
     assert seconds(80_000) < 9 * seconds(20_000)
 
 
-@pytest.mark.parametrize("words, sounds", [("husband ", "hˈʌsbənd "), ("in the husband ", "ɪnðə hˈʌsbənd "), ("husband. ", "hˈʌsbənd\n")])
+@pytest.mark.parametrize("words, sounds", [("husband ", "hˈʌsbənd "), ("in the husband ", "ɪnðə hˈʌsbənd "), ("husband. ", "hˈʌsbənd\n"),
+                                           ("husband,", "hˈʌsbənd, ")])
 def test_a_long_reading_is_corrected_in_linear_time(words, sounds):
     def seconds(count: int) -> float:
         return min(timeit.repeat(lambda: correct_english(words * count, sounds * count, "en-us"), number=1, repeat=3))
@@ -280,20 +281,59 @@ def test_the_backend_gives_the_phonemes_of_espeak():
             ["-q", "-x", "--ipa", "-v", "en-us"], input_text=text)
 
 
-@needs_espeak
 @pytest.mark.parametrize("text, expected", [
-    ("Shh!", "ʃ"), ("Shhhh, my dear.", "ʃ maɪ dˈɪɹ"), ("Hmmm…", "hˈəm"), ("Mmmm, good.", "hˈəm ɡˈʊd"), ("Mhm.", "əmhˈəm"),
-    ("Brrr!", "bˈɜː"), ("Grrr!", "ɡˈɜː"), ("Pssst!", "psst"), ("Pfft!", "pft"), ("Zzz…", "z"), ("Bzzz!", "bˈʌz"), ("Ssss!", "s"),
-    ("Aaah!", "ˈɑː"), ("Oooh!", "ˈuː"), ("Ohhh!", "ˈoʊ"), ("Ow!", "ˈaʊ"), ("Woof!", "wˈʊf"), ("Hooray!", "hʊɹˈeɪ"),
-    ("Nooo!", "nˈoʊ"), ("Yesss!", "jˈɛs"), ("Pleeease!", "plˈiːz"), ("Sweeeet!", "swˈiːt"), ("Hellllo!", "həlˈoʊ"), ("Helllp!", "hˈɛlp"), ("Boo-hooo!", "bˈuːhˈuː"),
+    ("It is never used to make bread.", "It is never used to make bread."), ("It was also used to make bread.", "It was also used to make bread."),
+    ("I never used to make bread.", "I never yoost to make bread."), ("That is what people used to say.", "That is what people yoost to say."),
+    ("This room is also used to have meetings.", "This room is also used to have meetings."),
+    ("I never used to have meetings.", "I never yoost to have meetings."),
+    ("That is what I always used to say.", "That is what I always yoost to say."),
+    ("The town is bigger than it used to be.", "The town is bigger than it yoost to be."),
+    ("This used to be my home.", "This yoost to be my home."), ("Chris used to live here.", "Chris yoost to live here."),
+    ("The square used to be a park.", "The square yoost to be a park."),
+    ("Where the mall is now used to be a field.", "Where the mall is now yoost to be a field."),
+    ("Where the mall is now used to have a fountain.", "Where the mall is now yoost to have a fountain."),
+    ("Where the bank is now used to live a baker.", "Where the bank is now yoost to live a baker."),
+    ("What the mall is now used to be was a field.", "What the mall is now yoost to be was a field."),
+    ("A fake name is used to be anonymous.", "A fake name is used to be anonymous."),
+    ("Where are you? This mask is used to be unseen.", "Where are you? This mask is used to be unseen."),
+    ("This room is now used to have meetings.", "This room is now used to have meetings."),
+    ("The room where we met is now used to have meetings.", "The room where we met is now used to have meetings."),
+    ("What equipment is used to have video calls?", "What equipment is used to have video calls?"),
+    ("Where we met is now used to have meetings.", "Where we met is now used to have meetings."),
+    ("The room where we meet is now used to be a shop.", "The room where we meet is now yoost to be a shop."),
+    ("What is now a park used to be a lake.", "What is now a park yoost to be a lake."),
 ])
-def test_a_noise_or_a_drawn_out_word_is_no_spelling(text, expected):
-    """A tale is full of them, and espeak-ng says the names of the letters of "Shh" and two vowels for "Nooo"."""
-    assert phonemes(text) == expected
+def test_used_to_is_no_habit_after_be_and_an_adverb(text, expected):
+    assert respell_english(text) == expected
 
 
-@pytest.mark.parametrize("text", [
-    "Henry VIII had 3 mm of rain.", "ZZ Top", "a grade of AAA", "the SSS", "too good", "see www.example.com", "The committee will meet.",
+def test_every_right_reading_names_its_dictionary_entry():
+    """Column 6 is the source of the American reading, and column 7 that of the British one."""
+    lines = (Path(en.__file__).parent / "en_words.tsv").read_text(encoding="utf-8").splitlines()
+    for line in lines:
+        if line.startswith("#"):
+            continue
+        word, _, american, _, british, american_source, british_source = line.split("\t")
+        assert american or british, word
+        for reading, source in ((american, american_source), (british, british_source)):
+            assert bool(reading) == bool(re.fullmatch(r"(?:cmudict|britfone|wikt):\S.*", source)), word
+
+
+@pytest.mark.parametrize("voice", ["en", "en-gb"])
+def test_a_voice_with_other_phonemes_gets_no_word_correction(voice):
+    """The docs say so. The homographs are spelled for every English voice."""
+    assert correct("my husband", "maɪ hˈʌsbənd", voice) == "maɪ hˈʌsbənd"
+    assert respell("Close the door.", voice) == "cloze the door."
+
+
+def test_err_is_a_word():
+    assert respell("To err is human.", "en-us") == "To err is human."
+
+
+@needs_espeak
+@pytest.mark.parametrize("text, lang, expected", [
+    ("Kudos.", "en-us", "kˈuːdoʊs"), ("Mugabe.", "en-us", "muːɡˈɑːbeɪ"), ("Vuitton.", "en-gb-x-rp", "vɪtˈɒn"), ("McMahon.", "en-gb-x-rp", "məkmˈɑːn"),
+    ("McCarthy.", "en-us", "məkˈɑːɹθi"), ("MacArthur.", "en-us", "məkˈɑːɹθɚ"),
 ])
-def test_a_text_with_no_noise_is_left_alone(text):
-    assert respell_noises(text) == text
+def test_a_corrected_word_has_the_reading_of_its_source(text, lang, expected):
+    assert phonemes(text, lang) == expected

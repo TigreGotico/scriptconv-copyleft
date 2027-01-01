@@ -98,7 +98,9 @@ these another spelling. espeak-ng also has a wrong sound in words such as
 "husband" and "coup", and a wrong stress in words such as "multiply" and
 "trustee". No spelling moves a stress, so `correct` changes the phonemes of
 the words in `en_words.tsv`. It knows `en-us` and `en-gb-x-rp`, the voice that
-`en-GB` finds.
+`en-GB` finds. The voices `en` and `en-gb` of espeak-ng get no word correction,
+only the homographs: they write other phonemes (`[bˈaθ]` for "bath"), and the
+table has none of theirs. Use `en-gb-x-rp` for British English.
 
 ```python
 >>> from scriptconv_copyleft.espeak_corrections import correct, respell
@@ -110,7 +112,9 @@ the words in `en_words.tsv`. It knows `en-us` and `en-gb-x-rp`, the voice that
 ```
 
 To correct a word, add a row to `en_words.tsv`: the word, then the reading of
-espeak-ng and the right one for each accent. The tests check that espeak-ng
+espeak-ng and the right one for each accent, and the dictionary entry that gives
+each right one. The header of the file tells which dictionaries. An accent with no
+entry in them stays as espeak-ng reads it. The tests check that espeak-ng
 still gives the readings of the table.
 
 ## Downloads on first use

@@ -11,7 +11,9 @@ reads "to close the door" right, and "Close the door", "She read a book" and
 - :func:`correct_english` changes the phonemes after. No spelling moves a
   stress in espeak-ng, so ``en_words.tsv`` has the phonemes that
   espeak-ng gives for a word and the right ones, for ``en-us`` and for
-  ``en-gb-x-rp``. A reading that is not in the table is left alone.
+  ``en-gb-x-rp``, with the dictionary entry of each. A reading that is not in
+  the table is left alone. The voices ``en`` and ``en-gb`` get no correction of
+  this kind: espeak-ng writes other phonemes for them, and the table has none.
 
 Both keep to the phoneme inventory that espeak-ng voices were trained on. The
 habits that espeak-ng has in every word of a kind stay as they are, for the
@@ -19,11 +21,10 @@ same reason: [z] in "Mike's", [d] in "faced".
 """
 import bisect
 import functools
+import itertools
 import re
 from importlib import resources
 from typing import Callable, Dict, List, Tuple, Union
-
-from scriptconv_copyleft.espeak_corrections.en_noises import respell_noises
 
 _THE = r"(?:the|an?|my|your|his|her|its|our|their|this|that|these|those)"
 _OBJECT = (r"(?:the|an?|my|your|his|her|its|our|their|this|that|these|those|it|them|him|us|me|all|each|every|both|"
@@ -234,6 +235,37 @@ _WHEN_DO = _keep_case(r"\b(?:when|what\s+time|how\s+(?:late|early))\s+(?:do|does
 _CLOSE_VERB = _keep_case(r"\bclose(?=\s*(?:$|[?.!])|\s+(?:today|tonight|tomorrow|on|at|for|in|down)\b)")
 
 
+_OTHER_SUBJECT = r"(?!(?:I|you|he|she|it|we|they|people|what|that|which|who|how|why|where|when)\b)"
+"""A word after be that starts another clause: "that is what I always used to say"."""
+
+
+def _used_to(match: "re.Match[str]") -> str:
+    """"used" as the habit after a person or an adverb, and as it is in "it is never used to make bread"."""
+    served = match.group(1) and re.fullmatch(r"always|never|also|really|once", match.group(2), re.IGNORECASE)
+    return match.group() if served else match.group(1) + match.group(2) + match.group(3) + "yoost"
+
+
+_TO_BE = re.compile(r"\s+to\s+be\b", re.IGNORECASE)
+_PLACE_CLAUSE = re.compile(r"\b(?:where|what|who)\b[^.?!;:,]*$", re.IGNORECASE)
+_HABIT = re.compile(r"\s+to\s+(?:have|live|like|love|hate|want|belong)\b", re.IGNORECASE)
+_PLACE_ONLY = re.compile(r"\b(?:where|what|who)\s+(?:the|an?|my|your|his|her|its|our|their|this|that)\s+(?:\w+\s+){1,2}$", re.IGNORECASE)
+"""A clause of a place and be alone: "where the mall is". In "the room where we met is used to have meetings" be serves."""
+_CLAUSE_LENGTH = 80
+"""How far before the verb the word that starts its clause is looked for."""
+
+
+def _used_to_be(match: "re.Match[str]") -> str:
+    """"used" as it is in "a fake name is used to be anonymous", and as the habit in "where the mall is now used to be".
+
+    The verb be before it belongs to "used", unless "where", "what" or "who" has started a clause that ends in it. A
+    thing can serve "to have meetings", so before another verb than be that clause must hold no verb of its own."""
+    start = match.start()
+    before = match.string[max(0, start - _CLAUSE_LENGTH):start]
+    ends_a_clause = (_TO_BE.match(match.string, match.end()) and _PLACE_CLAUSE.search(before)
+                     or _HABIT.match(match.string, match.end()) and _PLACE_ONLY.search(before))
+    return match.group() if match.group(1) and not ends_a_clause else match.group(1) + "yoost"
+
+
 def _close_in_a_question(text: str) -> str:
     """*text* with the verb in "When does the shop close?": the first close that fits after the question word."""
     marks = [mark.start() for mark in re.finditer(r"[.?!;]", text)]
@@ -262,38 +294,46 @@ def _orders(words: str) -> List[_Rule]:
     return [(_keep_case(_ORDER + word + r"(?=\s+" + _OBJECT + ")"), r"\1" + spelling) for word, spelling in pairs]
 
 
+# Each family of rules names its entry of the English Wiktionary, https://en.wiktionary.org/wiki/<entry>, which gives both
+# readings of the homograph.
 _CONTEXT_RULES: Tuple[_Rule, ...] = (
-    # Orders. espeak-ng reads the noun or the adjective in each of these.
+    # Orders. espeak-ng reads the noun or the adjective in each of these (Wiktionary: close, present, perfect, record,
+    # contract, separate, estimate, coordinate, moderate, increase, house, transfer, insult, wind).
     *_orders("close=cloze present=presentt perfect=perfectt record=recorde contract=contractt separate=separaite "
              "estimate=estimaite coordinate=coordinaite moderate=moderaite increase=inkreece house=howze "
              "transfer=transferr insult=insultt wind=weind"),
-    # close: "the shops close at nine".
+    # close: "the shops close at nine" (Wiktionary: close).
     (_keep_case(r"\b((?:shops|stores|banks|offices|schools|markets|doors|gates|bars|restaurants|pubs|museums|libraries|"
                 r"borders|polls|windows|eyes)\s+)close\b(?!\s+(?:to|by|together|enough)\b)"), r"\1cloze"),
     _close_in_a_question,
-    # use: a verb before an object, and at the start of a sentence unless "of" or a verb comes next.
+    # use: a verb before an object, and at the start of a sentence unless "of" or a verb comes next (Wiktionary: use).
     (_keep_case(r"(?<!\bthe )(?<!\ban )(?<!\ba )(?<!\bno )(?<!\bin )(?<!\bof )(?<!\bany )(?<!\bits )(?<!\bthis )"
                 r"(?<!\bfor )(?<!\bmuch )(?<!\bgood )(?<!\bbest )(?<!\bmake )(?<!-)\buse(?=\s+" + _OBJECT + ")"), "uze"),
     (_keep_case(r"((?:^|[.!?]\s+|\b(?:please|only|n['’]t|not|always|never|also|often|people|users|customers)\s+)[\"“]?)use"
                 r"(?=\s+(?!of\b|is\b|was\b|has\b|cases?\b|by\b|and\b|or\b|in\b|cars?\b|to\b)\w)"), r"\1uze"),
-    # "used to" is [juːst] for a habit and after be, get and become, and [juːzd] for a thing that serves to do something.
+    # "used to" is [juːst] for a habit and after be, get and become, and [juːzd] for a thing that serves to do something
+    # (Wiktionary: used, used to).
     (_keep_case(r"\b((?:get|gets|got|gotten|getting|become|becomes|became|grow|grew|grown)\s+(?:(?:quite|so|very|more|really|pretty)\s+)?)used(?=\s+to\b)"), r"\1yoost"),
-    (_keep_case(r"((?:\b|(?<=\w))" + _BE + r"\s+(?:(?:not|so|very|quite|more|now|already|still|just|well|yet|also|all|\w+ly)\s+){0,3})used"
+    (_keep_case(r"(\b" + _BE + r"\s+(?:(?:not|so|very|quite|more|now|already|still|just|well|yet|also|all|\w+ly)\s+){0,3})used"
                 r"(?=\s+to(?:\s*(?:[.,;!?]|$)|\s+(?:it|this|that|these|those|the|an?|my|your|his|her|their|our|him|them|you|me|us|such|"
                 r"(?!(?:br|s|r|str|sw|st|cl|spr|wr|fl)ing\b)\w+ing)\b))"), r"\1yoost"),
-    (_keep_case(r"\b((?:" + _PRONOUN + "|" + _PERSON + r")\s+)used(?=\s+to\b)"), r"\1yoost"),
-    (_keep_case(r"(?<!\bis )(?<!\bare )(?<!\bwas )(?<!\bwere )(?<!\bbe )(?<!\bbeen )(?<!\bbeing )(?<!['’]s )(?<!['’]re )\bused"
-                r"(?=\s+to\s+(?:be|have|live|like|love|hate|think|want|know|belong|contain|believe)\b)"), "yoost"),
+    # Not for a thing after be: "it is never used to make bread".
+    (_keep_case(r"((?:\b" + _BE + r"\s+(?:" + _OTHER_SUBJECT + r"\w+\s+){0,2})?)\b(" + _PRONOUN + "|" + _PERSON + r")(\s+)used(?=\s+to\b)"), _used_to),
+    # Not for a thing after be here either: "this room is also used to have meetings".
+    (_keep_case(r"((?:\b" + _BE + r"\s+(?:(?:not|also|never|always|really|once|now|often|still|already|sometimes|only|"
+                r"just|\w+ly)\s+){0,3})?)\bused(?=\s+to\s+(?:be|have|live|like|love|hate|think|want|know|belong|contain|believe)\b)"),
+     _used_to_be),
     (re.compile(r"((?:[a-z,]\s+[A-Z][a-z]+|\b(?:Tom|Mary|John|[A-Z][a-z]*[aeiy]))\s+)used(?=\s+to\s+(?!make\b)[a-z])"), r"\1yoost"),
     (re.compile(r"\b([A-Z][a-z]+\s+)used(?=\s+to\s+(?:work|go|play|say|get|come|do|eat|drink|smoke|teach|swim|sing|study|own|"
                 r"visit|ask|hang|ride|give|walk|call|run|tell|buy|write|help|date|dance|cook|drive|sleep|wear|sit|spend|feel|"
                 r"see|read|speak|watch|travel|wait|call|take)\b)"), r"\1yoost"),
     (_keep_case(r"\b((?:had|has|have)\s+to\s+)use(?=\s+(?!of\b|by\b|in\b|as\b)\w)"), r"\1uze"),
-    # excuse, the verb.
+    # excuse, the verb (Wiktionary: excuse).
     (_keep_case(r"((?:^|[.!?,]\s+|\b(?:please|to|you|we|I|they|not|will|would|can|could|must|should|may|might|n['’]t)\s+|n['’]t\s+)"
                 r"[\"“]?)excuse(?=\s+(?:me|us|it|him|her|them|my|your|the|our|his|their|this|that|\w+sel(?:f|ves))\b)"),
      r"\1exkuze"),
-    # read, the plain form: "read-only", and "she had him read it". espeak-ng reads the participle after any "have".
+    # read, the plain form: "read-only", and "she had him read it". espeak-ng reads the participle after any "have"
+    # (Wiktionary: read, for this and the rules down to _read_once).
     (_keep_case(r"(?<![-\w])read(?=-\w)"), "reed"),
     (_keep_case(r"\b((?:have|has|had|having)\s+(?:(?:him|me|us)|(?:her|them)(?=\s+read\s+" + _OBJECT + r"))\s+)read\b(?!-)"),
      r"\1reed"),
@@ -316,7 +356,8 @@ _CONTEXT_RULES: Tuple[_Rule, ...] = (
     # "I read a menu", with nothing that shows a habit in the clause, tells what happened. "I read the news every day",
     # "I read books" and an order after "and" keep the plain form.
     _read_once,
-    # increase and decrease after a plural noun are verbs: "prices increase every year". "A sales increase" is a noun.
+    # increase and decrease after a plural noun are verbs: "prices increase every year". "A sales increase" is a noun
+    # (Wiktionary: increase, decrease).
     (_keep_case(r"((?:^|[.!?;:,]\s*|\b(?:the|these|those|our|their|your|my|his|her|its|all|most|many|some|if|as|when|that|"
                 r"and|while|because|[a-z]+[^aeious\W]al|food|gas|house|energy|oil|fuel|rent|water)\s+)(?!this\b|his\b|is\b|was\b|has\b|news\b|sales\s+(?:in|de)crease\s+(?:over|during|after|from|by)\b)"
                 r"[a-z]+[^s\W]s\s+(?:will\s+|could\s+|may\s+|would\s+|can\s+|might\s+|should\s+|often\s+|always\s+|usually\s+)?)"
@@ -324,40 +365,43 @@ _CONTEXT_RULES: Tuple[_Rule, ...] = (
                 r"sharply|rapidly|steadily|significantly|faster|the|your|our|their|from|because|after|and)\b)"),
      lambda m: m.group(1) + ("inkreece" if m.group(2).lower() == "in" else "decreese")),
     (_keep_case(r"\b((?:to|will|would|can|could|may|might|should|must|not|n['’]t|I|we|they|you)\s+)increase\b"), r"\1inkreece"),
-    # import, the noun before another noun: "import taxes", "an import ban".
+    # import, the noun before another noun: "import taxes", "an import ban" (Wiktionary: import).
     (_keep_case(r"(?<!\bI )(?<!\bwe )(?<!\bthey )(?<!\byou )(?<!\bto )(?<!\bwill )(?<!\bcan )(?<!\bmust )(?<!\bshould )(?<!\bcould )(?<!\bwould )(?<!\bmay )"
                 r"(?<!\bmight )(?<!\bshall )(?<!\bcannot )(?<!n['’]t )(?<!\bnot )(?<!\bwho )\bimport(?=\s+(?:tax(?:es)?|dut(?:y|ies)|tariffs?|bans?|quotas?|business(?:es)?|rules?|prices?|costs?|"
                 r"restrictions?|licen[cs]es?|permits?|volumes?|controls?|markets?|trade|growth|demand)\b)"), "inport"),
-    # A verb in -ate after a plural noun: "experts estimate that", "students graduate in June".
+    # A verb in -ate after a plural noun: "experts estimate that", "students graduate in June" (Wiktionary:
+    # estimate, graduate).
     (_keep_case(r"\b([a-z]+[^s\W]s\s+)(?<!\bthis )(?<!\bis )(?<!\bwas )estimate(?=\s+(?:that|the|it|there|a)\b)"), r"\1estimaite"),
     (_keep_case(r"((?:^|\b(?:please|people|[a-z]+[^s\W]s)\s+)(?<!\bthis )(?<!\bis )(?<!\bwas )(?<!['’]s ))graduate"
                 r"(?=\s+(?:from|in|with|this|next|at|on|early|every)\b)"), r"\1grajooate"),
-    # The nouns and adjectives in -ate that espeak-ng reads as a verb.
+    # The nouns and adjectives in -ate that espeak-ng reads as a verb (Wiktionary: advocate, duplicate, delegate).
     (_keep_case(_A + r"(?<!to )advocate(?!d?\s+" + _OBJECT + r")\b"), r"\1advoket"),
     (_keep_case(r"\b(" + _ADVOCATE_KINDS + r"\s+)advocate(s?)\b"), r"\1advoket\2"),
     (_keep_case(r"\badvocates(?=\s+(?:say|said|argue|argued|are|were|have|had|claim|believe|who|warn|hope|want)\b)"), "advokets"),
     (_keep_case(r"\b((?:an?|the|this|each|one|every|another)\s+)(du|de)(plic|leg)ate(?!\s+" + _OBJECT + r")\b"),
      lambda m: m.group(1) + (m.group(2) + m.group(3)).replace("deleg", "delleg") + ("ket" if m.group(2).lower() == "du" else "et")),
     (_keep_case(r"\b((?:the|these|those|many|some|all|\d+)\s+)delegates\b"), r"\1dellegets"),
-    # produce, the food.
+    # produce, the food (Wiktionary: produce).
     (_keep_case(r"\b((?:fresh|organic|local|locally\s+grown|farm|garden|seasonal|agricultural|raw|home-?grown)\s+)produce\b"
                 r"(?!\s+" + _OBJECT + ")"), r"\1prohdooce"),
-    # refuse, the waste.
+    # refuse, the waste (Wiktionary: refuse).
     (_keep_case(r"\brefuse(?=\s+(?:collect(?:ion|ors?)|bins?|trucks?|dumps?|disposal|sacks?|heaps?|containers?)\b)"), "reffuce"),
-    # lead, the metal.
+    # lead, the metal (Wiktionary: lead).
     (_keep_case(r"\blead(?=(?:\s+(?:pipes?|paints?|poisoning|pencils?|acetate|bullets?|crystal|weights?|solder|oxide|ions?|"
                 r"levels|contamination|exposure|content|mines?|ore)|-(?:acid|free|based|lined))\b)"), "led"),
     (_keep_case(r"\b((?:" + _METAL + r"(?:\s+and|\s+or|,(?:\s+and|\s+or)?)|contain(?:s|ed|ing)?|made\s+of|traces\s+of|levels\s+of|"
                 r"melted|molten)\s+)lead\b(?!\s+(?:the|to|a)\b)"), r"\1led"),
     (_keep_case(r"\blead(?=(?:,|\s+and|\s+or)\s+(?:" + _METAL + r"|gold)\b)"), "led"),
-    # wind and wound, to turn.
-    (_keep_case(r"\b((?:" + _PRONOUN + r"|to|will|would|can|could|might|may|['’]ll|['’]d)\s+)wind(s?)(?=\s+(?:up|down)\b)"),
+    # wind and wound, to turn (Wiktionary: wind, wound).
+    (_keep_case(r"\b((?:" + _PRONOUN + r"|to|will|would|can|could|might|may|['’]ll|['’]d)\s+)wind(s?)(?=\s+(?:up|down|(?:a)?round|through|its|his|her|their|the)\b)"),
      r"\1weind\2"),
+    (_keep_case(r"\b((?:roads?|paths?|rivers?|streams?|trails?|lanes?|streets?|stairs?|staircases?|brooks?)\s+(?:that\s+)?)wind(s?)"
+                r"(?=\s+(?:up|down|(?:a)?round|through|along|between|over|into|to|its|past)\b)"), r"\1weind\2"),
     (_keep_case(r"\b((?:he|she|they|we|I|it|who|and)\s+)wound(?=\s+(?:up|down|around|round|through)\b)"), r"\1wownd"),
     (_keep_case(r"\b((?:he|she)\s+)wound(?=\s+(?:the|its|his|her|their|a|it)\b)"), r"\1wownd"),
     (_keep_case(r"(?<!\bthe )(?<!\ba )(?<!\bthis )(?<!\bhis )(?<!\bher )\bwound(?=\s+up\s+(?:in|on|at|with|being|\w+ing|dead)\b)"),
      "wownd"),
-    # tear, to rip. The drop in the eye is the default, and so is "tear up", to weep.
+    # tear, to rip. The drop in the eye is the default, and so is "tear up", to weep (Wiktionary: tear).
     (_keep_case(r"(?<!\ba )(?<!\bthe )(?<!\bsingle )(?<!\bone )\btear(?=\s+(?:up\s+(?!a\s+(?:little|bit|lot)\b))?"
                 r"(?:every(?:body|one|thing)|" + _OBJECT + "))"), "teir"),
     (_keep_case(r"\btear(?=\s+(?:down|off|apart|open|out|it|them)\b|(?:\s+in\s+(?:the|an?|my|your|his|her)\s+"
@@ -365,47 +409,57 @@ _CONTEXT_RULES: Tuple[_Rule, ...] = (
      "teir"),
     (_keep_case(r"\b((?:wear\s+and|wear\s*&|muscle|ligament|tendon|meniscus|retinal|ACL)\s+)tear\b"), r"\1teir"),
     (_keep_case(r"\b((?:he|she|it|who)\s+)tears(?=\s+(?:" + _OBJECT + r"|up|down|off|apart|open|out)\b)"), r"\1teirs"),
-    # bow, to bend: "take a bow". The weapon and the ribbon are the default.
+    # bow, to bend: "take a bow". The weapon and the ribbon are the default (Wiktionary: bow).
     (_keep_case(r"\b(t(?:ake|akes|ook|aking)\s+(?:an?|his|her|their|your|my|one\s+last)\s+(?:final\s+|last\s+)?)bow\b(?!\s+(?:and|tie)\b)"),
      r"\1bhow"),
     (_keep_case(r"\b((?:polite|deep|slight|respectful|courteous|stiff|formal|low)\s+)bow\b(?!\s+(?:and|tie)\b)"), r"\1bhow"),
     (_keep_case(r"\bbow(s?)(?=\s+(?:(?:his|her|their|your|my|our)\s+heads?|down)\b)"), r"bhow\1"),
     (_keep_case(r"\bbow(?=\s+of\s+(?:the|a|his|her|our)\s+(?:ship|boat|vessel|canoe|yacht|submarine)\b|\s+(?:and|to)\s+stern\b)"), "bhow"),
-    # dove, the American past of dive.
+    # dove, the American past of dive (Wiktionary: dove).
     (_keep_case(r"(?<!\ba )(?<!\bthe )(?<!\bwhite )(?<!\bthis )\bdove(?=\s+(?:into|headfirst|head\s+first|under|down|off|for\s+cover|"
                 r"right\s+in|straight|deep|in\s+(?:to|after|and)|from\s+the)\b)"), "dohve"),
-    # minute, very small.
+    # minute, very small (Wiktionary: minute).
     (_keep_case(r"(?<!-)(?<!last )(?<!\d )(?<!five )(?<!ten )\bminute(?=\s+(?:details?|amounts?|quantit(?:y|ies)|particles?|differences?|traces?|fractions?|changes?|"
                 r"variations?|scale)\b)"), "my-newt"),
-    # content, pleased.
+    # content, pleased (Wiktionary: content).
     (_keep_case(r"\b((?:am|are|is|was|were|be|been|feel|feels|felt|seem|seems|seemed|perfectly|quite|very|not|fairly|more)\s+)"
                 r"content(?=\s+(?:with|to|just|enough)\b)"), r"\1contente"),
     (_keep_case(r"(['’](?:m|re)\s+)content\b(?!\s+(?:creat|market))"), r"\1contente"),
     (_keep_case(r"((?:^|[.!?,]\s*))content(?=\s+with\b)"), r"\1contente"),
-    # object, to protest.
+    # object, to protest (Wiktionary: object).
     (_keep_case(r"((?:^|[.!?]\s+|\b(?:please|not|never|always|n['’]t)\s+|n['’]t\s+)[\"“]?)object(?=\s+to\b)"), r"\1abjekt"),
-    # Polish at the start of a sentence is the verb before an object. The nail polish is no nationality either.
+    # Polish at the start of a sentence is the verb before an object. The nail polish is no nationality either
+    # (Wiktionary: Polish, polish).
     (re.compile(r"\bPolish(?=\s+(?:the|your|my|it|up|his|her|their|its|them)\b)"), "polish"),
     (re.compile(r"\b((?:[Nn]ail|[Ss]hoe|[Ff]loor|[Ff]urniture|[Ss]ilver|[Cc]ar)\s+)Polish\b"), r"\1polish"),
-    # resume, the document.
+    # resume, the document (Wiktionary: resume).
     (_keep_case(r"\b((?:my|your|his|her|an?|their|our|\w+['’]s)\s+(?:(?:new|updated|current|old|impressive|good)\s+)?)resume"
                 r"(?=\s*(?:$|[.,;:!?)])|\s+(?:and|or|for|is|was|with|that|to|on|in|at|by)\b)"), r"\1résumé"),
-    # bass, the fish.
+    # bass, the fish (Wiktionary: bass).
     (_keep_case(r"\b((?:sea|striped|largemouth|smallmouth|black|grilled|fried)\s+)bass\b"), r"\1bhass"),
     (_keep_case(r"\b((?:catch(?:es|ing)?|caught)\s+(?:(?:a|an|the|some|two|three|very|big|huge|giant|large|small|\w+-pound)\s+)*)bass\b"
                 r"(?!\s+(?:player|guitar|line|drum|note|clef|sound|solo))"), r"\1bhass"),
     (_keep_case(r"\bbass(?=\s+(?:fish(?:ing|erman|ermen)|boats?|lures?)\b)"), "bhass"),
-    # upbringing has no stress at all after "the" and "my", and the wrong one alone.
+    # upbringing has no stress at all after "the" and "my", and the wrong one alone (Wiktionary: upbringing).
     (_keep_case(r"\bupbringing\b"), "uppbringing"),
-    # Nice, the city.
+    # Nice, the city (Wiktionary: Nice, nice).
     (re.compile(r"\b((?:in|to|from|near|of|at|around|via|through|visit(?:ed)?|and)\s+)Nice\b(?!\s+[A-Z])"), r"\1Neece"),
     (re.compile(r"\bNice(?=,\s+France\b)"), "Neece"),
 )
 """Each rule is a pattern and its replacement, or a function of the text. They run in this order."""
 
+_INNER_CAPITAL = re.compile(r"\b(Ma?c)([A-Z][a-z]+)\b")
+
+
+def _one_word(match: "re.Match[str]") -> str:
+    """A name of the table in Mc or Mac without its inner capital: espeak-ng reads "McMahon" as two words."""
+    joined = match.group(1) + match.group(2).lower()
+    return joined if joined.lower() in _readings("en-us") else match.group()
+
+
 def respell_english(text: str) -> str:
     """*text* with each homograph that espeak-ng misreads in a spelling that it reads right."""
-    text = respell_noises(text)
+    text = _INNER_CAPITAL.sub(_one_word, text)
     for rule in _CONTEXT_RULES:
         text = rule(text) if callable(rule) else rule[0].sub(rule[1], text)
     return text
@@ -428,7 +482,7 @@ def _readings(lang: str) -> Dict[str, Tuple["re.Pattern[str]", str]]:
     rows = (line.split("\t") for line in text.splitlines() if line and not line.startswith("#"))
     # A linking r or the ending of a possessive can follow the word. Before it, en-gb-x-rp has [ə] for a final [ɐ].
     return {row[0]: (re.compile("(" + re.sub("ɐ$", "[ɐə]", row[column]) + ")((?:[szɹ]|[ᵻɪ]z)?)"), row[column + 1])
-            for row in rows if len(row) > column}
+            for row in rows if row[column]}
 
 
 def _clauses(text: str, item: "re.Pattern[str]", end: "re.Pattern[str]") -> List[List["re.Match[str]"]]:
@@ -517,7 +571,7 @@ def correct_english(text: str, phonemes: str, lang: str) -> str:
         return phonemes
     spoken, written = _clauses(phonemes, _READING, _READING_END), _clauses(text, _WORD, _CLAUSE_END)
     if len(spoken) != len(written):
-        spoken, written = [sum(spoken, [])], [sum(written, [])]
+        spoken, written = [list(itertools.chain.from_iterable(spoken))], [list(itertools.chain.from_iterable(written))]
     pieces, done = [], 0
     for sounds, words in zip(spoken, written):
         listed = {}

@@ -70,11 +70,12 @@ and 0.11.
 ## The files of this package
 
 The SPDX expression of the package is
-`Apache-2.0 AND GPL-3.0-only AND GPL-3.0-or-later AND CC-BY-4.0 AND CC-BY-SA-4.0 AND MIT`. Every file
+`Apache-2.0 AND GPL-3.0-only AND GPL-3.0-or-later AND CC-BY-4.0 AND CC-BY-SA-4.0 AND MIT AND BSD-2-Clause`. Every file
 is Apache-2.0, with the notice in `LICENSE`, except these:
 
 | Files | Licence | Notice |
 | --- | --- | --- |
+| `scriptconv_copyleft/espeak_corrections/en_words.tsv` | CC-BY-SA-4.0 AND BSD-2-Clause AND MIT | Readings of the English Wiktionary (https://en.wiktionary.org), CMUdict 0.7b (https://github.com/Alexir/CMUdict, BSD-2-Clause) and Britfone 3.0.1 (https://github.com/JoseLlarena/Britfone, MIT). Each row names its entry. `en_LICENSE.md` in that directory. |
 | `scriptconv_copyleft/espeak_corrections/fr_words.tsv`, `scriptconv_copyleft/espeak_corrections/fr_silent.tsv` | CC-BY-SA-4.0 | Built from Lexique 3.83 (http://www.lexique.org), with readings of names from the French Wiktionnaire (https://fr.wiktionary.org). `fr_LICENSE.md` in that directory. |
 | `scriptconv_copyleft/phonemizers/_vendored/kog2p/` | GPL-3.0-only | `LICENSE.md` and `COPYING` in that directory. KoG2P (scarletcho/KoG2P) ships the GPL version 3 text and gives no "or later" grant. |
 | `scriptconv_copyleft/phonemizers/lt.py`, `scriptconv_copyleft/phonemizers/_vendored/reginute/lt_raides.tsv`, `scriptconv_copyleft/phonemizers/_vendored/reginute/lt_kreipiniai.tsv` | GPL-3.0-only | Ported or copied from Reginutė (RobertasTa/reginute), whose code is GPL-3.0-only. `COPYING` and `SOURCE` in `_vendored/reginute/`. |
