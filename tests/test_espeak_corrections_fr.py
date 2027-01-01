@@ -606,6 +606,54 @@ def test_the_readings_that_a_review_found_wrong(text, expected):
     assert phonemes(text).replace(" ", "") == expected.replace(" ", "")
 
 
+@pytest.mark.parametrize("text, read, expected", [
+    ("Il habite au nord", "il abˈit o nˈɔʁ", "il abˈi to nˈɔʁ"), ("Puis elle part", "pyˈiz ɛl pˈaʁ", "pyˈi zɛl pˈaʁ"),
+    ("Les amis ont un chien", "le-z amˈi ˈɔ̃t œ̃ ʃjˈɛ̃", "le- zamˈi ˈɔ̃ tœ̃ ʃjˈɛ̃"), ("On aime", "ɔ̃n ˈɛm", "ɔ̃ nˈɛm"),
+    # Not before a consonant or a mark, and not a sound that is a word of its own.
+    ("Il quitte Paris", "il kˈit paʁˈi", "il kˈit paʁˈi"), ("Il quitte, et part", "il kˈit, e pˈaʁ", "il kˈit, e pˈaʁ"),
+    ("t a", "t a", "t a"),
+])
+def test_a_linking_sound_starts_the_next_word(text, read, expected):
+    assert correct_french(text, read) == expected
+
+
+def test_un_after_an_order_is_stressed():
+    """Voices trained on espeak-ng say an [n] between the nasal vowels of "prends-en un autre" when "un" has no stress."""
+    assert correct("Prends-en un autre.", "pʁˈɑ̃zˈɑ̃ œ̃n ˈotʁ.", "fr") == "pʁˈɑ̃zˈɑ̃ ˈœ̃ nˈotʁ."
+    assert correct("Un enfant un peu triste.", "œ̃n ɑ̃fˈɑ̃ œ̃ pˈø tʁˈist.", "fr") == "œ̃ nɑ̃fˈɑ̃ œ̃ pˈø tʁˈist."
+
+
+@pytest.mark.parametrize("text, read, expected", [
+    # No consonant goes over an aspirated h, and the mute e before it is said: "une grande haie" is [yngʁɑ̃dəɛ] (OQLF 22203).
+    ("une haie", "yn ˈɛ", "ynə- ˈɛ"),
+    ("cette haine", "sɛt ˈɛn", "sɛtə- ˈɛn"),
+    ("une grande haie", "yn ɡʁˈɑ̃d ˈɛ", "yn ɡʁˈɑ̃də- ˈɛ"),
+    ("Une onzième idée.", "yn ɔ̃zjˈɛm idˈe.", "ynə- ɔ̃zjˈɛm idˈe."),
+    ("sept hiboux", "sˈɛt ibˈu", "sˈɛt ibˈu"),
+    # The other words of the sentence keep their links, and so does a mute h.
+    ("une amie", "yn amˈi", "y namˈi"),
+    ("Une huile et une housse.", "yn yˈil e yn ˈus.", "y nyˈil e ynə- ˈus."),
+    ("Elle a une haute estime de cet homme.", "ɛl a yn ˈot ɛstˈim də- sɛt ˈɔm.", "ɛl a ynə- ˈo tɛstˈim də- sɛ tˈɔm."),
+    ("très haut et loin", "tʁˈɛ ˈot e lwˈɛ̃", "tʁˈɛ ˈo te lwˈɛ̃"),
+    ("Un oiseau, une hyène, une hanche et une ombre.", "œ̃n wazˈo, yn jˈɛn, yn ˈɑ̃ʃ e yn ˈɔ̃bʁ.", "œ̃n wazˈo, yn jˈɛn, ynə- ˈɑ̃ʃ e y nˈɔ̃bʁ."),
+])
+def test_no_consonant_goes_over_an_aspirated_h(text, read, expected):
+    """An aspirated h takes no consonant from the word before it."""
+    assert correct(text, read, "fr") == expected
+
+
+@needs_espeak
+@pytest.mark.parametrize("text, expected", [
+    ("Il était une fois", "il etˈɛ tyn fwˈa"), ("Il était une fois une reine", "il etˈɛ tyn fwˈa yn ʁˈɛn"),
+    ("Il y avait une fois un roi", "il i avˈɛ tyn fwˈa œ̃ ʁwˈa"), ("Il était un petit navire", "il etˈɛ tœ̃ pətˈi navˈiʁ"),
+])
+def test_a_tale_starts_with_its_liaison(text, expected):
+    """The verb links to "une", and the singular noun "fois" links to nothing."""
+    voice = EspeakPhonemizer.get_lang("fr-FR")
+    text = respell(text, voice)
+    assert correct(text, EspeakPhonemizer().phonemize_string(text, "fr-FR"), voice).strip() == expected
+
+
 def rows(name: str) -> list:
     """The rows of a file of ``sources/``."""
     lines = (SOURCES / name).read_text(encoding="utf-8").splitlines()

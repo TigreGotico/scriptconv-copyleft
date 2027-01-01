@@ -112,12 +112,19 @@ link ("tu vas | à Montréal"), and "tu es" does ("tu es‿ici").
 `correct` gives back the mute e that French says between three consonants, or
 before an aspirated h: "notre père" is [nɔtʁə pɛʁ], and "notre héros" is
 [nɔtʁə eʁo] ([OQLF 24496](https://vitrinelinguistique.oqlf.gouv.qc.ca/index.php?id=24496)).
-espeak-ng drops it at the end of every word:
+espeak-ng drops it at the end of every word. `correct` also puts a last [t], [z]
+or [n] at the start of the next word when that one starts with a vowel, as in
+speech: "habite au" is [abi to] and "puis elle" is [pɥi zɛl] ([OQLF
+23541](https://vitrinelinguistique.oqlf.gouv.qc.ca/index.php?id=23541)). Voices
+trained on the phonemes of espeak-ng often swallow the sound where espeak-ng
+writes it. No consonant goes over an aspirated h: "une haie" is [ynə ɛ]:
 
 ```python
 >>> from scriptconv_copyleft.espeak_corrections import correct
 >>> correct("notre père", "notʁ pˈɛʁ", "fr")
 'notʁə pˈɛʁ'
+>>> correct("Puis elle part", "pyˈiz ɛl pˈaʁ", "fr")
+'pyˈi zɛl pˈaʁ'
 
 ```
 

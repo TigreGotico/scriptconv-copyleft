@@ -13,7 +13,7 @@ port reads the same text.
   ``fr_aspirated.tsv`` the words with an aspirated h.
   ``scripts/build_espeak_fr.py`` builds them from Lexique 3.83 (CC BY-SA 4.0).
 - :func:`correct_french` changes the phonemes after: no spelling makes espeak-ng
-  say the mute e of "notre père".
+  say the mute e of "notre père", or put the [t] of "habite au" in its syllable.
 - The rules below read the words around: homographs and liaison. Each rule names
   its source, and :data:`_SOURCES` tells where to open it.
 
@@ -619,6 +619,10 @@ def respell_french(text: str) -> str:
 _SAID_END = re.compile(r"([pbtdkɡfv][ʁl]|s[tk]|[kp]t)([əz])?([,;:.!?…»)\"]*)$")
 _CONSONANTS = "pbtdkɡfvszʃʒmnɲlʁ"
 _VOWEL_SOUND = re.compile("[aeiouyøœɛɔɑə]")
+# French joins the last consonant of a word to the vowel of the next one: "habite au" is [a.bi.to], "puis elle" is
+# [pɥi.zɛl] (OQLF 23541 for a liaison; Delattre 26 for a consonant that is always said). espeak-ng writes it at the end of
+# its word, where voices trained on its phonemes often swallow a [t] or an [n] and say a weak [z].
+_LINKED_SOUND = re.compile(r"(?<=[^\s\d,;:.!?…ˈˌ])(-?)([" + _CONSONANTS + r"]) (?=[ˈˌ]?[aeiouyøœɛɔɑ])")
 # "Prends-en un autre" has no link, and voices trained on espeak-ng say an [n] between the two nasal vowels, unless the
 # second one is stressed.
 _ORDER_EN_UN = re.compile(r"[-'’][ae]n un\b", re.IGNORECASE)
@@ -635,9 +639,16 @@ _STOP_SOUNDS = {"b": "bp", "c": "k", "d": "d", "f": "f", "g": "ɡ", "k": "k", "p
 _VOWEL_SOUNDS = {"a": "aɑoɔɛe", "à": "a", "â": "aɑ", "e": "eɛəɑœøoyi", "é": "eɛ", "è": "ɛe", "ê": "ɛe", "ë": "ɛe", "i": "iɛjy",
                  "î": "i", "ï": "i", "o": "oɔuwɑaœø", "ô": "oɔ", "œ": "œøe", "u": "yœiuɔ", "û": "yu", "y": "iɛ",
                  "ı": "iɛjy"}  # Turkish
+# The words that start with the sound of a vowel, and those sounds. "Hier", "oiseau", "yeux" and "ouest" start with a glide.
+_WRITTEN_START = re.compile(r"(?<![^\s\"«“(—–-])h*(?!i[aeéèêo]|y[aeèo]|oi|oy|ou[aeéè][^\W\d_]|oui(?!ll))([aàâeéèêëiîïoôœuûy]+)([^\W\d_]?)[^\W\d_]*", re.IGNORECASE)
+_VOWEL_START = re.compile(r"(?<!\S)[ˈˌ]?([aeiouyøœɛɔɑ])(\u0303)?ː?([^\W\d_aeiouyøœɛɔɑəˈˌ]?)")
+_NEXT_SOUNDS = {"c": "ksʃ", "ç": "s", "g": "ɡʒ", "q": "k", "j": "ʒ", "r": "ʁ", "s": "szʃ", "t": "ts", "p": "pf", "x": "ksɡz",
+                "z": "zs", "l": "lj", "n": "nɲ\u0303", "w": "wv", "h": "", "b": "bp", "d": "d", "f": "f", "k": "k", "m": "m\u0303", "v": "v"}
+_MUTE_BEFORE = re.compile(r"[^\W\d_]*[bcdfghjklmnpqrstuvxzç](?:e|es)\s+$", re.IGNORECASE)
 _WORD_IN_H = re.compile(r"\s+(h[^\W\d_]*)", re.IGNORECASE)
 _LAST_WRITTEN_VOWEL = re.compile(r"(?:(?<=[qg])u(?=[aàâeéèêiîoô]))?([aàâeéèêëiîïoôœuûy]+)[^aàâeéèêëiîïoôœuûy]*$")
 _ANY_VOWEL = re.compile("[aeiouyœæıàáâäãåèéêëìíîïòóôöõøùúûüýÿ]")
+_LONGEST_WORD = 40
 _BAND = 40
 """How far a word of the text can be from the place that its sounds have among the others."""
 
@@ -713,6 +724,31 @@ class _HeardEnd(NamedTuple):
         return self.end in word.ends and self.first in word.first and (not word.vowels or self.vowel in word.vowels)
 
 
+class _WrittenStart(NamedTuple):
+    """A word of the text that starts with a vowel or with an h."""
+
+    vowels: str
+    """The sounds that its first vowels can give."""
+    after: str
+    """The sounds that the consonant after them can give. Empty when it has none."""
+    aspirated: bool
+    """Whether its h is aspirated."""
+    after_mute: bool
+    """Whether the word before it is written with a mute e."""
+
+
+class _HeardStart(NamedTuple):
+    """The first sounds of a word that starts with a vowel."""
+
+    vowel: str
+    after: str
+    """The consonant after the vowel, or the tilde of a nasal vowel. Empty when a vowel or the end of the word comes next."""
+
+    def fits(self, word: _WrittenStart) -> bool:
+        """Whether *word* can have these sounds. A consonant can be silent."""
+        return self.vowel in word.vowels and (not self.after or not word.after or self.after in word.after or self.after in "wjɥ")
+
+
 def _paired(heard: List[Any], written: List[Any]) -> List[Any]:
     """The word of the text of each of *heard*, or None: the pairs in order that are the most."""
     many, words = len(heard), len(written)
@@ -775,6 +811,46 @@ def _said_between_consonants(text: str, phonemes: str) -> str:
     return "".join(pieces) + phonemes[done:]
 
 
+def _aspirated_places(text: str, phonemes: str) -> Dict[int, bool]:
+    """Where a word with an aspirated h starts in *phonemes*, and whether the word before it is written with a mute e.
+
+    >>> _aspirated_places("une amie et une haie", "yn amˈi e yn ˈɛ")
+    {13: True}
+    """
+    written = []
+    for match in _WRITTEN_START.finditer(text):
+        # "İ" is two characters in lower case: an i, and a dot that has no sound.
+        word, vowels, after = match.group().lower(), match.group(1).lower(), match.group(2).lower()
+        aspirated = word[0] == "h" and word in _aspirated_as_respelled() or word.startswith("onz")
+        mute = aspirated and _MUTE_BEFORE.search(text, max(0, match.start() - _LONGEST_WORD), match.start())
+        written.append(_WrittenStart("".join(_VOWEL_SOUNDS.get(letter, "") for letter in vowels), _NEXT_SOUNDS.get(after, after),
+                                     aspirated, bool(mute)))
+    if not any(word.aspirated for word in written):
+        return {}
+    sounds = list(_VOWEL_START.finditer(phonemes))
+    pairs = _paired([_HeardStart(sound.group(1), sound.group(2) or sound.group(3)) for sound in sounds], written)
+    return {sound.start(): word.after_mute for sound, word in zip(sounds, pairs) if word is not None and word.aspirated}
+
+
+def _linked(text: str, phonemes: str) -> str:
+    """*phonemes* with each last [t], [z] or [n] at the start of the next word, when that one starts with a vowel.
+
+    An aspirated h takes no consonant, and the mute e before it is said (OQLF 22203): "une amie"
+    is [y nami], and "une grande haie" is [yn ɡʁɑ̃də ɛ]. The hyphen is the one that espeak-ng writes after a word
+    without stress, as in [lə-]: with it, voices say this e shorter and cleaner.
+    """
+    aspirated = _aspirated_places(text, phonemes)
+
+    def link(match: "re.Match[str]") -> str:
+        """The consonant at its place between the two words."""
+        mute = aspirated.get(match.end())
+        if mute is None:
+            return f"{match.group(1)} {match.group(2)}" if match.group(2) in "tzn" else match.group()
+        return match.group().rstrip() + ("ə- " if mute else " ")
+
+    return _LINKED_SOUND.sub(link, phonemes)
+
+
 def correct_french(text: str, phonemes: str) -> str:
     """*phonemes*, which espeak-ng gave for *text*, with the mute e that parts three consonants.
 
@@ -783,11 +859,19 @@ def correct_french(text: str, phonemes: str) -> str:
     >>> correct_french("un test facile, il reste deux jours", "œ̃ tˈɛst fasˈil, il ʁˈɛst dˈø ʒˈuʁ")
     'œ̃ tˈɛst fasˈil, il ʁˈɛstə dˈø ʒˈuʁ'
 
+    A last [t], [z] or [n] is the start of the next word when that one starts with a vowel, as in speech.
+
+    >>> correct_french("Il habite au nord. Puis elle part.", "il abˈit o nˈɔʁ. pyˈiz ɛl pˈaʁ.")
+    'il abˈi to nˈɔʁ. pyˈi zɛl pˈaʁ.'
+
+    >>> correct_french("Une amie dans une haie.", "yn amˈi dɑ̃z yn ˈɛ.")
+    'y namˈi dɑ̃ zynə- ˈɛ.'
+
     An order that ends in "en" makes no link with "un", which is stressed.
 
     >>> correct_french("Prends-en un autre.", "pʁˈɑ̃zˈɑ̃ œ̃n ˈotʁ.")
-    'pʁˈɑ̃zˈɑ̃ ˈœ̃n ˈotʁ.'
+    'pʁˈɑ̃zˈɑ̃ ˈœ̃ nˈotʁ.'
     """
     if _ORDER_EN_UN.search(text):
         phonemes = _NASALS_APART.sub("ɑ̃ ˈ", phonemes)
-    return _said_between_consonants(text, phonemes)
+    return _linked(text, _said_between_consonants(text, phonemes))
