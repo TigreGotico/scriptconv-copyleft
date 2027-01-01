@@ -239,6 +239,26 @@ def test_a_plural_verb_does_not_link_its_t(text, expected):
     assert phonemes(text).replace(" ", "") == expected.replace(" ", "")
 
 
+@needs_espeak
+@pytest.mark.parametrize("text, expected", [
+    ("ils ne pouvaient atteindre la ville", "il nə puvɛt atɛ̃dʁ la vil"), ("elles devaient aller au bois", "ɛl dəvɛt ale o bwa"),
+    ("ils voulaient entrer", "il vulɛt ɑ̃tʁe"), ("ils pourraient écouter", "il puʁɛt ekute"),
+    # The singular links the same way, and a verb before another word than an infinitive does not.
+    ("elle voulait atteindre la branche", "ɛl vulɛt atɛ̃dʁ la bʁɑ̃ʃ"), ("ils allaient ensemble", "ilz alɛ ɑ̃sɑ̃bl"),
+    ("ils savaient hier", "il savɛ jɛʁ"), ("ils allaient entre les arbres", "ilz alɛ ɑ̃tʁ lez aʁbʁ"), ("ils parlaient avec lui", "il paʁlɛ avɛk lyi"),
+])
+def test_a_verb_links_to_its_infinitive(text, expected):
+    assert phonemes(text).replace(" ", "") == expected.replace(" ", "")
+
+
+@needs_espeak
+@pytest.mark.parametrize("text, expected", [
+    ("vous allez à Paris", "vuz ale a paʁi"), ("allez à table", "ale a tabl"), ("le nez et la bouche", "lə ne e la buʃ"),
+])
+def test_a_word_in_ez_keeps_its_closed_e(text, expected):
+    assert phonemes(text).replace(" ", "") == expected.replace(" ", "")
+
+
 @pytest.mark.parametrize("text", ["Le damas de la nappe.", "Un lot de cartes.", "Zoé Bérubé est là."])
 def test_a_common_word_is_not_taken_for_a_name(text):
     assert respell_french(text) == text

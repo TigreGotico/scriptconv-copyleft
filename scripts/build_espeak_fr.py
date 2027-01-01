@@ -316,7 +316,7 @@ def silent_finals(words: Dict[str, dict], spelled: Dict[str, str]) -> Dict[str, 
         stem = spelled.get(word, word)[:-1]
         tries = [SILENT_BY_HAND[word]] if word in SILENT_BY_HAND else [
             stem, stem[:-1], stem + "e", stem.replace("ay", "èh"), stem.replace("oi", "oua"), stem[:-1] + "e",
-            re.sub("er$", "é", stem), stem[:-1] + "t", stem + "h", stem + "d",
+            re.sub("er$", "é", stem), re.sub("ez$", "é", word), stem[:-1] + "t", stem + "h", stem + "d",
             re.sub("gent$", "geant", word), re.sub("ent$", "ant", word)]
         trials += [(word, reading, t) for t in dict.fromkeys(tries) if len(t) > 1 and t not in spelled]
     best: Dict[str, Tuple[bool, str]] = {}
