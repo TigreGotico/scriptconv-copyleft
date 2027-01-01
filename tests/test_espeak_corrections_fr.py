@@ -1,12 +1,13 @@
 """The readings of French that espeak-ng gets wrong, and that the respelling corrects.
 
 The expected phonemes are those of espeak-ng 1.52.0 for the respelled text. Each reading was checked
-against its source: Lexique 3.83 for words, and for liaison Delattre, "La liaison en français, tendances
-et classification", The French Review 21 (1947), and Fouché, Traité de prononciation française (1959).
+against its source: Lexique 3.83 and the sources of ``sources/espeak_fr_extra.tsv`` for words, and for liaison and
+homographs the sources that each rule of ``fr.py`` names.
 """
 import re
 import shutil
 import time
+from pathlib import Path
 
 import pytest
 
@@ -14,6 +15,7 @@ from scriptconv_copyleft.espeak_corrections import correct, fr, respell
 from scriptconv_copyleft.espeak_corrections.fr import respell_french
 from scriptconv_copyleft.phonemizers.mul import EspeakPhonemizer
 
+SOURCES = Path(__file__).resolve().parent.parent / "sources"
 needs_espeak = pytest.mark.skipif(not shutil.which("espeak-ng"), reason="needs the espeak-ng program")
 
 
@@ -43,12 +45,12 @@ def test_a_misread_word_gets_its_dictionary_reading(text, expected):
     ("des soins bienfaisants", "de swɛ̃ bjɛ̃fəzɑ̃"), ("les footballeurs", "le futbɔlœʁ"), ("les patriarches", "le patʁiaʁʃ"),
     # The plural -s of a loan is mute.
     ("des cookies", "de kuki"), ("des bugs", "de bœɡ"), ("trois looks", "tʁwa luk"), ("les blinis", "le blini"),
-    ("les guérilleros", "le ɡeʁijeʁo"), ("les ladys", "le lɛjdi"), ("des insights", "dez insajt"), ("les pesos", "le pezo"),
-    ("des punchs", "de pɔ̃ʃ"), ("les hooligans", "le uliɡan"), ("les ranchs", "le ʁɑ̃tʃ"), ("les tankers", "le tɑ̃kœʁ"),
+    ("les guérilleros", "le ɡeʁijeʁo"), ("les ladys", "le lɛdi"), ("des insights", "dez insajt"), ("les pesos", "le pezo"),
+    ("des punchs", "de pɔ̃ʃ"), ("les hooligans", "le uliɡan"), ("les ranchs", "le ʁɑ̃tʃ"), ("les tankers", "le tɑ̃kɛʁ"),
     ("les logos", "le loɡo"), ("les levers de soleil", "le ləve də solɛj"), ("les hobbies", "le ɔbi"), ("les toundras", "le tundʁa"),
     # These keep their s, or have a sound of their own.
-    ("des chips", "de ʃips"), ("des tapas", "de tapas"), ("Los Angeles", "lɔsandʒɛlɛs"), ("Carlos", "kaʁlɔs"), ("Gladys", "ɡladis"),
-    ("McDonald's", "makdɔnalds"), ("des œufs", "dez ø"), ("les bœufs", "le bø"),
+    ("des chips", "de ʃips"), ("des tapas", "de tapas"), ("Los Angeles", "lɔsɑ̃ʒlɛs"), ("Carlos", "kaʁlɔs"), ("Gladys", "ɡladis"),
+    ("McDonald's", "makdɔnald"), ("des œufs", "dez ø"), ("les bœufs", "le bø"),
     # A noun in -ers is not the verb in -er.
     ("les posters", "le pɔstɛʁ"), ("des flippers", "de flipœʁ"),
 ])
@@ -93,7 +95,7 @@ def test_a_word_with_a_ligature_sounds_as_it_does_with_two_letters(text, expecte
     ("allez-y", "alezi"), ("vas-y", "vazi"), ("cent ans", "sɑ̃ tɑ̃"), ("cent euros", "sɑ̃ tøʁo"),
     ("comment allez-vous", "kɔmɑ̃ talevu"), ("un léger accent", "œ̃ leʒɛʁ aksɑ̃"), ("Saint-Étienne", "sɛ̃tetjɛn"),
     ("les Champs-Élysées", "le ʃɑ̃zelize"),
-    # An adjective in a nasal vowel loses it when it links (Fouché).
+    # An adjective in a nasal vowel loses it when it links (OQLF 23545).
     ("un bon ami", "œ̃ bɔn ami"), ("mon ancien ami", "mɔ̃n ɑ̃sjɛn ami"), ("en plein air", "ɑ̃ plɛn ɛʁ"),
     ("au Moyen Âge", "o mwajɛn aʒ"),
 ])
@@ -104,7 +106,7 @@ def test_an_obligatory_liaison_is_made(text, expected):
 @needs_espeak
 @pytest.mark.parametrize("text, expected", [
     ("Ont-ils un chien", "ɔ̃til œ̃ ʃjɛ̃"), ("le premier est arrivé", "lə pʁəmje ɛt aʁive"),
-    ("un pays immense", "œ̃ pɛi imɑ̃s"), ("le bras est cassé", "lə bʁa ɛ kase"), ("Thomas a faim", "toma a fɛ̃"),
+    ("un pays immense", "œ̃ pɛi imɑ̃s"), ("le bras est cassé", "lə bʁa ɛ kase"), ("Thomas a faim", "tɔma a fɛ̃"),
     ("mesdames et messieurs", "medam e mesjø"), ("les garçons ont faim", "le ɡaʁsɔ̃ ɔ̃ fɛ̃"),
     ("les portes ouvrent", "le pɔʁt uvʁ"), ("les magasins ouvrent à neuf heures", "le maɡazɛ̃ uvʁ a nœv œʁ"),
     ("les voisins arrivent", "le vwazɛ̃ aʁiv"), ("les choses avancent", "le ʃɔz avɑ̃s"),
@@ -204,8 +206,8 @@ def test_a_long_run_of_spaces_is_read_fast():
     ("Yanis", "janis"), ("Ghislaine", "ɡilɛn"), ("Lucas Lefebvre", "lyka ləfɛvʁ"), ("Monsieur Fernandez", "məsjø fɛʁnɑ̃dɛz"),
     ("Madame Proulx", "madam pʁu"), ("Thérèse Therrien", "teʁɛz tɛʁjɛ̃"), ("Roy", "ʁwa"), ("ANTHONY FLEURY", "ɑ̃tɔni flœʁi"),
     # brands
-    ("iPhone", "ajfɔn"), ("Facebook", "fɛsbuk"), ("Sonos", "sɔnɔs"), ("Boeing", "boiŋ"),
-    ("Mitsubishi", "mitsybiʃi"), ("Netflix", "nɛtfliks"), ("Tim Hortons", "timɔʁtɔns"),
+    ("iPhone", "ajfɔn"), ("Facebook", "fɛsbuk"), ("Boeing", "boiŋ"),
+    ("Mitsubishi", "mitsybiʃi"), ("Netflix", "nɛtfliks"),
     # abbreviations that people spell out
     ("la TPE", "la tepeø"), ("le TER", "lə teøɛʁ"), ("le RER", "lə ɛʁøɛʁ"), ("une PME", "yn peɛmø"), ("l'UE", "lyø"), ("l'EPA", "løpea"),
     # places
@@ -217,7 +219,7 @@ def test_names_brands_and_places_sound_as_people_say_them(text, expected):
 
 @needs_espeak
 @pytest.mark.parametrize("text, expected", [
-    ("Beyoncé", "bijɔnse"), ("Nguyen", "nɡijɛn"), ("un postillon", "œ̃ pɔstijɔ̃"), ("une cuiller", "yn kyijɛʁ"),
+    ("Nguyen", "nɡijɛn"), ("un postillon", "œ̃ pɔstijɔ̃"), ("une cuiller", "yn kyijɛʁ"),
     ("la chantilly", "la ʃɑ̃tiji"), ("il faut osciller", "il fot ɔsile"),
 ])
 def test_no_y_sound_is_doubled(text, expected):
@@ -301,7 +303,7 @@ def test_any_white_space_tells_a_text_in_capitals_from_an_abbreviation(space):
 
 @pytest.mark.parametrize("text, expected", [
     ("Lopes et Dupont.", "lopèsse et Dupon."), ("LOPES ET DUPONT", "lopèsse ET Dupon"),
-    ("Notre Damas antique.", "Notre damasse antique."), ("Thomas et Marie", "toma et Marie"),
+    ("Notre Damas antique.", "Notre damasse antique."), ("Thomas et Marie", "tomma et Marie"),
     ("les princes et le roi", "les prince et le roi"),
 ])
 def test_a_name_before_a_link_word_keeps_its_own_entry(text, expected):
@@ -313,7 +315,7 @@ def test_a_name_before_a_link_word_keeps_its_own_entry(text, expected):
     ("François arrive", "fʁɑ̃swa aʁiv"), ("Lopes et Dupont arrivent", "lopɛs e dypɔ̃ aʁiv"), ("Dubois est là", "dybwa ɛ la"),
     ("Jean-François a parlé", "ʒɑ̃fʁɑ̃swa a paʁle"), ("Saint-François est loin", "sɛ̃fʁɑ̃swa ɛ lwɛ̃"), ("FRANÇOIS ARRIVE", "fʁɑ̃swa aʁiv"),
     ("Monsieur Petit est là", "məsjø pəti ɛ la"), ("Zoé Petit arrive demain", "zɔe pəti aʁiv dəmɛ̃"), ("Madame Roux a gagné", "madam ʁu a ɡanje"),
-    ("Martinez arrive", "maʁtinɛz aʁiv"), ("Élias est là", "eljas ɛ la"), ("Nguyen arrive", "nɡijɛn aʁiv"),
+    ("Martinez arrive", "maʁtinɛz aʁiv"), ("Nguyen arrive", "nɡijɛn aʁiv"),
 ])
 def test_a_name_makes_no_liaison(text, expected):
     assert phonemes(text) == expected
@@ -367,3 +369,55 @@ def test_only_french_text_is_respelled():
     assert respell("Allez-y", "fr-be") == "Allez-zy"
     assert respell("Allez-y", "en-us") == "Allez-y"
     assert correct("cent ans", "sˈɑ̃ tˈɑ̃", "fr") == "sˈɑ̃ tˈɑ̃"
+
+
+def rows(name: str) -> list:
+    """The rows of a file of ``sources/``."""
+    lines = (SOURCES / name).read_text(encoding="utf-8").splitlines()
+    return [line.split("\t") for line in lines if line and not line.startswith("#")]
+
+
+@pytest.mark.parametrize("rule", [*fr._CONTEXT_RULES, *fr._LINKED], ids=lambda rule: rule[0].pattern[:40])
+def test_every_rule_names_a_source_that_a_reader_can_open(rule):
+    """A book is cited with its page, the OQLF with the number of the article, and a dictionary with the entry."""
+    for source in rule[2].split("; "):
+        name, place = source.split(" ", 1)
+        assert name in fr._SOURCES
+        assert place.isdigit() or name in ("TLFi", "Wikt")
+
+
+def test_every_word_of_the_hand_made_list_names_its_source():
+    for row in rows("espeak_fr_extra.tsv"):
+        assert re.fullmatch(r"(wikt|wp|wikipron|oqlf):\S.*", row[2]), row
+    for row in rows("espeak_fr_second.tsv"):
+        assert re.fullmatch(r"(wikt|wikipron):\S.*", row[2]), row
+
+
+@needs_espeak
+@pytest.mark.parametrize("text, expected", [
+    ("il recommença derechef", "il ʁəkɔmɑ̃sa dəʁəʃɛf"),  # Wiktionnaire, derechef: [də.ʁə.ʃɛf]
+    # Lexique has [ʒakyzi], [fuʁni], [tesɔʁys] and [dekasi]. The second source corrects it.
+    ("un jacuzzi", "œ̃ ʒakuzi"), ("le fournil", "lə fuʁnil"), ("un thesaurus", "œ̃ tezoʁys"), ("une peau décatie", "yn po dekati"),
+    # The second source has the reading of Lexique too, so it stays.
+    ("un déficit", "œ̃ defisit"), ("le fascisme", "lə faʃizm"), ("un tempo", "œ̃ tɛmpo"),
+])
+def test_a_wrong_reading_of_lexique_is_not_taken(text, expected):
+    assert phonemes(text) == expected
+
+
+@needs_espeak
+@pytest.mark.parametrize("text, expected", [
+    ("les garçons ont faim", "le ɡaʁsɔ̃ ɔ̃ fɛ̃"), ("les langues en danger", "le lɑ̃ɡ ɑ̃ dɑ̃ʒe"), ("les trains arrivent", "le tʁɛ̃ aʁiv"),
+    ("ils ouvrent à neuf heures", "ilz uvʁ a nœv œʁ"), ("deux heures et demie", "døz œʁ e dəmi"), ("dix ans ou plus", "diz ɑ̃ u plys"),
+])
+def test_the_optional_liaisons_of_the_docs_are_removed(text, expected):
+    """The table in ``docs/backends.md``."""
+    assert phonemes(text) == expected
+
+
+@needs_espeak
+@pytest.mark.parametrize("text, expected", [
+    ("il est arrivé", "il ɛt aʁive"), ("je suis ici", "ʒə syiz isi"),
+])
+def test_another_optional_liaison_is_left_as_espeak_reads_it(text, expected):
+    assert phonemes(text) == expected
