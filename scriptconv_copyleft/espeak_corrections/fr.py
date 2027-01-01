@@ -684,10 +684,12 @@ class _WrittenEnd(NamedTuple):
     """Whether it is written with a mute e."""
     before_h: bool
     """Whether an aspirated h comes next."""
+    ends_line: bool
+    """Whether it is the last word of a line of verse."""
 
 
-def _written_ends(text: str) -> List[_WrittenEnd]:
-    """The words of *text* that end in two consonants, in their order."""
+def _written_ends(text: str, verse: bool) -> List[_WrittenEnd]:
+    """The words of *text*, which can be *verse*, that end in two consonants, in their order."""
     found = []
     for match in _WRITTEN_WORD.finditer(text):
         word = match.group(2).lower()
@@ -708,7 +710,8 @@ def _written_ends(text: str) -> List[_WrittenEnd]:
         after = _WORD_IN_H.match(text, match.end())
         letter = (match.group(1) or word)[0].lower()
         found.append(_WrittenEnd(_FIRST_SOUNDS.get(letter, "aeiouyøœɛɔɑəwj"), "".join(_VOWEL_SOUNDS[letter] for letter in vowels.group(1)) if vowels else "", ends, mute,
-                                 after is not None and after.group(1).lower() in _aspirated_as_respelled()))
+                                 after is not None and after.group(1).lower() in _aspirated_as_respelled(),
+                                 verse and _ENDS_LINE.match(text, match.end()) is not None))
     return found
 
 
@@ -781,7 +784,7 @@ def _paired(heard: List[Any], written: List[Any]) -> List[Any]:
     return found
 
 
-def _said_between_consonants(text: str, phonemes: str) -> str:
+def _said_between_consonants(text: str, phonemes: str, verse: bool = False) -> str:
     """*phonemes* with the mute e that parts three consonants, or two and an aspirated h.
 
     Each word that ends in two consonants is looked for in the text, also where nothing is added: the e of "teste" in "il
@@ -798,11 +801,11 @@ def _said_between_consonants(text: str, phonemes: str) -> str:
         if vowels:
             ends.append((index, end, _HeardEnd(sound.group().lstrip("ˈˌ")[:1], vowels[-1], end.group(1))))
     pieces, done = [], 0
-    for (index, end, heard), word in zip(ends, _paired([heard for _, _, heard in ends], _written_ends(text))):
+    for (index, end, heard), word in zip(ends, _paired([heard for _, _, heard in ends], _written_ends(text, verse))):
         stop = sounds[index].end()
         if end.group(2) or end.group(3) or index + 1 == len(sounds) or phonemes[stop:sounds[index + 1].start()] != " ":
             continue
-        if word is None and heard.end[-1] in "tk" or word is not None and not word.mute:
+        if word is None and heard.end[-1] in "tk" or word is not None and (not word.mute or word.ends_line):
             continue
         after = sounds[index + 1].group().lstrip("ˈˌ")[:1]
         if after in _CONSONANTS or (word is not None and word.before_h):
@@ -851,13 +854,19 @@ def _linked(text: str, phonemes: str) -> str:
     return _LINKED_SOUND.sub(link, phonemes)
 
 
-def correct_french(text: str, phonemes: str) -> str:
+def correct_french(text: str, phonemes: str, verse: bool = False) -> str:
     """*phonemes*, which espeak-ng gave for *text*, with the mute e that parts three consonants.
 
     >>> correct_french("L'arbre vert, l'autre, juste ciel", "lˈaʁbʁ vˈɛʁ, lˈotʁ, ʒˈyst sjˈɛl")
     'lˈaʁbʁə vˈɛʁ, lˈotʁ, ʒˈystə sjˈɛl'
     >>> correct_french("un test facile, il reste deux jours", "œ̃ tˈɛst fasˈil, il ʁˈɛst dˈø ʒˈuʁ")
     'œ̃ tˈɛst fasˈil, il ʁˈɛstə dˈø ʒˈuʁ'
+
+    When *verse* is true, *text* is a poem with a line break after each line. There the mute e at the end
+    of a word is said before a consonant, but not at the end of a line.
+
+    >>> correct_french("La bise fut venue\\nEt la terre dormait", "la bˈiz fy vənˈy e la tˈɛʁ dɔʁmˈɛ", verse=True)
+    'la bˈizə fy vənˈy e la tˈɛʁə dɔʁmˈɛ'
 
     A last [t], [z] or [n] is the start of the next word when that one starts with a vowel, as in speech.
 
@@ -872,6 +881,57 @@ def correct_french(text: str, phonemes: str) -> str:
     >>> correct_french("Prends-en un autre.", "pʁˈɑ̃zˈɑ̃ œ̃n ˈotʁ.")
     'pʁˈɑ̃zˈɑ̃ ˈœ̃ nˈotʁ.'
     """
+    if verse:
+        phonemes = _said_in_verse(text, phonemes)
     if _ORDER_EN_UN.search(text):
         phonemes = _NASALS_APART.sub("ɑ̃ ˈ", phonemes)
-    return _linked(text, _said_between_consonants(text, phonemes))
+    return _linked(text, _said_between_consonants(text, phonemes, verse))
+
+
+# In a line of verse each mute e before a consonant is a syllable: "Sombres jours ! l'empereur revenait lentement" has twelve
+# (Martinon 184). Only the e at the end of a word is given back, so "lentement" keeps the two syllables of espeak-ng. The last
+# word of a line keeps its mute e mute.
+_VERSE_CLAUSE = re.compile(r"[,;:.!?…—–]+(?=\W|$)")
+_VERSE_TOKEN = re.compile(r"\S+")
+_ENDS_LINE = re.compile(r"[^\w\n]*(?:\n|$)")
+_WRITTEN_E = re.compile(r"([^\W\d_])(?:e|es|ent)$", re.IGNORECASE)
+# The sounds that a letter before the final e can give. A word whose sound has another one was not found at its place.
+_LAST_SOUNDS = {"r": "ʁ", "l": "lj", "n": "nɲ", "m": "m", "s": "sz", "z": "z", "t": "ts", "d": "d", "p": "p", "b": "b", "v": "v",
+                "f": "f", "g": "ʒ", "c": "s", "u": "kɡ", "x": "ks", "h": "ʃfk", "ç": "s", "k": "k", "j": "ʒ"}
+_CONSONANT_START = re.compile(r"[ˈˌ]?[pbtdkɡfvszʃʒmnɲlʁ]")
+
+
+def _verse_clauses(text: str) -> List[List[Tuple[str, bool]]]:
+    """The words of each clause of the verse *text*, and whether each is the last one of its line."""
+    clauses, start = [], 0
+    for end, following in [end.span() for end in _VERSE_CLAUSE.finditer(text)] + [(len(text), len(text))]:
+        words = [(word.group(), _ENDS_LINE.match(text, word.end()) is not None)
+                 for word in _VERSE_TOKEN.finditer(text, start, end) if re.search(r"\w", word.group())]
+        if words:
+            clauses.append(words)
+        start = following
+    return clauses
+
+
+def _said_in_verse(text: str, phonemes: str) -> str:
+    """*phonemes* of the verse *text* with its mute e's, in each clause whose words and sounds are as many."""
+    parts = re.split(r"([,;:.!?…]+\s*)", phonemes)
+    spoken = [index for index in range(0, len(parts), 2) if parts[index].strip()]
+    written = _verse_clauses(text)
+    sizes, counts = [len(parts[i].split()) for i in spoken], [len(words) for words in written]
+    if not sizes or len(counts) < len(sizes):
+        return phonemes
+    # The phonemes can be of one sentence of the text: the place where most clauses have the same number of words.
+    at = max(range(len(counts) - len(sizes) + 1), key=lambda i: sum(a == b for a, b in zip(sizes, counts[i:])))
+    for index, words in zip(spoken, written[at:]):
+        sounds = re.split(r"(\s+)", parts[index])
+        places = [place for place, sound in enumerate(sounds) if sound.strip()]
+        if len(places) != len(words):
+            continue
+        for (word, ends_line), place, following in zip(words, places, places[1:]):
+            mute = None if ends_line else _WRITTEN_E.search(word)
+            if (mute and sounds[place][-1] in _LAST_SOUNDS.get(mute.group(1).lower(), "")
+                    and _CONSONANT_START.match(sounds[following])):
+                sounds[place] += "ə"
+        parts[index] = "".join(sounds)
+    return "".join(parts)

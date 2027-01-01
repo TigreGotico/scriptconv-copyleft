@@ -128,6 +128,18 @@ writes it. No consonant goes over an aspirated h: "une haie" is [ynə ɛ]:
 
 ```
 
+In a poem each mute e before a consonant is a syllable (Martinon, page 184). Give
+`verse=True` and a line break after each line, and `correct` says the
+ones at the end of a word, but not at the end of a line. The ones inside a word
+("lentement") stay as espeak-ng reads them. It is off by default, because a text
+does not tell that it is a poem:
+
+```python
+>>> correct("Quand la bise fut venue", "kɑ̃ la bˈiz fˈy vənˈy", "fr", verse=True)
+'kɑ̃ la bˈizə fˈy vənˈy'
+
+```
+
 `fr_words.tsv` holds the words, and the rules of `fr.py` read the words around
 a homograph or a liaison. `fr_silent.tsv` has the words with a silent final,
 `fr_verbs.tsv` the verbs of the present after "tu", and `fr_aspirated.tsv` the

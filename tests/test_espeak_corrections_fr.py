@@ -654,6 +654,52 @@ def test_a_tale_starts_with_its_liaison(text, expected):
     assert correct(text, EspeakPhonemizer().phonemize_string(text, "fr-FR"), voice).strip() == expected
 
 
+LINES = "Se trouva fort dépourvue\nQuand la bise fut venue."
+READ = "sə tʁuvˈa fˈɔʁ depuʁvˈy kɑ̃ la bˈiz fˈy vənˈy."
+
+
+def test_a_line_of_verse_keeps_its_syllables():
+    assert correct(LINES, READ, "fr", verse=True) == "sə tʁuvˈa fˈɔʁ depuʁvˈy kɑ̃ la bˈizə fˈy vənˈy."
+
+
+def test_a_text_is_no_verse_by_default():
+    """A line break alone tells nothing: many texts are cut in lines."""
+    assert correct(LINES, READ, "fr") == READ
+
+
+def test_the_end_of_a_line_of_verse_takes_no_e():
+    assert correct_french("notre table\nnotre ami", "notʁ tabl notʁ ami", verse=True) == "notʁə tabl notʁ ami"
+    assert correct_french("notre table\nnotre ami", "notʁ tabl notʁ ami") == "notʁə tablə notʁ ami"
+    assert correct_french("La terre\nLa mer", "la tˈɛʁ la mˈɛʁ", verse=True) == "la tˈɛʁ la mˈɛʁ"
+
+
+def test_the_phonemes_can_be_of_one_sentence_of_the_poem():
+    assert correct_french("Il part.\nLa bise fut venue.", "la biz fy vəny.", verse=True) == "la bizə fy vəny."
+
+
+def test_english_has_no_mute_e_in_verse():
+    assert correct("The time they came", "ðə tˈaɪm ðeɪ kˈeɪm", "en-us", verse=True) == "ðə tˈaɪm ðeɪ kˈeɪm"
+
+
+@needs_espeak
+@pytest.mark.parametrize("line, syllables", [
+    # A line of Victor Hugo that Martinon counts (page 185), and one of La Fontaine.
+    ("Mais ne me dis jamais que je ne t'aime pas", 12),
+    ("Quand la bise fut venue", 7),
+])
+def test_a_line_of_verse_has_the_syllables_of_its_metre(line, syllables):
+    spelled = respell(line, "fr")
+    read = correct(spelled, EspeakPhonemizer().phonemize_string(spelled, "fr"), "fr", verse=True)
+    assert len(re.findall(r"[aeiouyøœɛɔɑə]\u0303?", read)) == syllables, read
+
+
+def test_a_row_of_marks_before_verse_takes_no_time():
+    text = "*" * 40000 + "\nLa bise fut venue."
+    start = time.perf_counter()
+    assert correct_french(text, "la biz fy vəny.", verse=True) == "la bizə fy vəny."
+    assert time.perf_counter() - start < 2
+
+
 def rows(name: str) -> list:
     """The rows of a file of ``sources/``."""
     lines = (SOURCES / name).read_text(encoding="utf-8").splitlines()
