@@ -1,7 +1,8 @@
 # Built by scripts/build_espeak_fr.py. Do not edit.
 # Readings from Lexique 3.83 (New, Pallier, Ferrand, Matos), CC BY-SA 4.0, http://www.lexique.org;
-# changed: respelled for espeak-ng, with the rows of sources/espeak_fr_extra.tsv added.
-# Readings of people and brands from the French Wiktionnaire, CC BY-SA 4.0, https://fr.wiktionary.org.
+# changed: respelled for espeak-ng, with the rows of sources/espeak_fr_extra.tsv added, and checked against
+# sources/espeak_fr_second.tsv: the French Wiktionnaire and WikiPron, CC BY-SA 4.0, https://fr.wiktionary.org.
+# Lexique383.tsv sha256 637ba37a767a66679c48371d673ece50cbf541b49a4e40e598963d4f3fbce52b, eSpeak NG 1.52.0.
 end
 et
 few

@@ -1,16 +1,17 @@
 """The readings of English that espeak-ng gets wrong, and that the respelling and the word table correct.
 
-The expected phonemes are those of espeak-ng 1.52.0. Each word was checked against the CMU Pronouncing
-Dictionary and the dictionary of misaki, and it is in the table only when espeak-ng differs from both.
+The expected phonemes are those of espeak-ng 1.52.0. Each word of the table names the dictionary entry that gives its
+reading, and each family of homographs in ``en.py`` names its entry of the English Wiktionary.
 """
 import random
 import re
 import shutil
 import timeit
+from pathlib import Path
 
 import pytest
 
-from scriptconv_copyleft.espeak_corrections import correct, en, respell
+from scriptconv_copyleft.espeak_corrections import correct, en, en_noises, respell
 from scriptconv_copyleft.espeak_corrections.en import correct_english, respell_english
 from scriptconv_copyleft.espeak_corrections.en_noises import respell_noises
 from scriptconv_copyleft.phonemizers.mul import EspeakPhonemizer
@@ -309,27 +310,59 @@ def test_used_to_is_no_habit_after_be_and_an_adverb(text, expected):
     assert respell_english(text) == expected
 
 
+def test_every_right_reading_names_its_dictionary_entry():
+    """Column 6 is the source of the American reading, and column 7 that of the British one."""
+    lines = (Path(en.__file__).parent / "en_words.tsv").read_text(encoding="utf-8").splitlines()
+    for line in lines:
+        if line.startswith("#"):
+            continue
+        word, _, american, _, british, american_source, british_source = line.split("\t")
+        assert american or british, word
+        for reading, source in ((american, american_source), (british, british_source)):
+            assert bool(reading) == bool(re.fullmatch(r"(?:cmudict|britfone|wikt|webster1913):\S.*", source)), word
+
+
+@pytest.mark.parametrize("voice", ["en", "en-gb"])
+def test_a_voice_with_other_phonemes_gets_no_word_correction(voice):
+    """The docs say so. The homographs are spelled for every English voice."""
+    assert correct("my husband", "maɪ hˈʌsbənd", voice) == "maɪ hˈʌsbənd"
+    assert respell("Close the door.", voice) == "cloze the door."
+
+
+def test_err_is_a_word():
+    assert respell("To err is human.", "en-us") == "To err is human."
+
+
+@needs_espeak
+@pytest.mark.parametrize("text, lang, expected", [
+    ("Kudos.", "en-us", "kˈuːdoʊs"), ("Mugabe.", "en-us", "muːɡˈɑːbeɪ"), ("Vuitton.", "en-gb-x-rp", "vɪtˈɒn"), ("McMahon.", "en-gb-x-rp", "məkmˈɑːn"),
+    ("McCarthy.", "en-us", "məkˈɑːɹθi"), ("MacArthur.", "en-us", "məkˈɑːɹθɚ"),
+])
+def test_a_corrected_word_has_the_reading_of_its_source(text, lang, expected):
+    assert phonemes(text, lang) == expected
+
+
 @needs_espeak
 @pytest.mark.parametrize("text, expected", [
     ("Shh!", "ʃː"), ("Shhhh, my dear.", "ʃː maɪ dˈɪɹ"), ("Hmmm…", "hˈəm"), ("Mmmm, good.", "mː ɡˈʊd"), ("Mhm.", "əmhˈəm"),
-    ("Brrr!", "bˈɜː"), ("Grrr!", "ɡˈɜː"), ("Pssst!", "psst"), ("Pfft!", "pft"), ("Zzz…", "zː"), ("Bzzz!", "bˈʌz"), ("Ssss!", "sː"),
+    ("Brrr!", "bˈɜː"), ("Grrr!", "ɡˈɜː"), ("Pssst!", "psst"), ("Pfft!", "pft"), ("Zzz…", "zː"), ("Ssss!", "sː"),
     ("Aaah!", "ˈɑː"), ("Oooh!", "ˈuː"), ("Ohhh!", "ˈoʊ"), ("Ow!", "ˈaʊ"), ("Woof!", "wˈʊf"), ("Hooray!", "hʊɹˈeɪ"),
-    ("Nooo!", "nˈoʊ"), ("Yesss!", "jˈɛs"), ("Pleeease!", "plˈiːz"), ("Sweeeet!", "swˈiːt"), ("Hellllo!", "həlˈoʊ"), ("Helllp!", "hˈɛlp"), ("Boo-hooo!", "bˈuːhˈuː"),
+    ("Boo-hooo!", "bˈuːhˈuː"),
 ])
-def test_a_noise_or_a_drawn_out_word_is_no_spelling(text, expected):
-    """A tale is full of them, and espeak-ng says the names of the letters of "Shh" and two vowels for "Nooo"."""
+def test_a_noise_is_no_spelling(text, expected):
+    """A tale is full of them, and espeak-ng says the names of the letters of "Shh"."""
     assert phonemes(text) == expected
 
 
-# The readings of the English Wiktionary (https://en.wiktionary.org), of the CMU Pronouncing Dictionary and of the dictionary
-# of misaki. "hahaha", "mwahaha" and "tra-la-la" have no reading there, and take those of "ha", "mwah" and "la".
+# ``en_noises.py`` and ``en_words.tsv`` name the entry of each. "hahaha", "mwahaha" and "tra-la-la" have no transcription, and
+# take the sounds of "ha", "mwah" and "la".
 @needs_espeak
 @pytest.mark.parametrize("text, expected", [
-    ("Hahaha!", "hˈɑːhˈɑːhˈɑː"), ("HAHAHAHA!", "hˈɑːhˈɑːhˈɑːhˈɑː"), ("hahah", "hˈɑːhˈɑː"), ("Hehehe!", "hiːhiːhˈiː"), ("hohoho", "hˈoʊhˈoʊhˈoʊ"),
-    ("Mwahaha!", "mwˈɑː hˈɑː hˈɑː"), ("Mwa-ha-ha!", "mwˈɑː hˈɑːhˈɑː"), ("Muahahaha!", "mwˈɑː hˈɑː hˈɑː hˈɑː"), ("heh-heh", "hˈɛ hˈɛ"),
-    ("Oho!", "ˌoʊhˈoʊ"), ("Ta-da!", "tədˈɑː"), ("TA-DAAA!", "tədˈɑː"), ("Hmph!", "hˈəmf"), ("Harrumph!", "hɚɹˈʌmf"), ("Yippeee!", "jɪpˈiː"),
+    ("Hahaha!", "hˈɑːhˈɑːhˈɑː"), ("HAHAHAHA!", "hˈɑːhˈɑːhˈɑːhˈɑː"), ("hahah", "hˈɑːhˈɑː"), ("hohoho", "hˈoʊhˈoʊhˈoʊ"),
+    ("Mwahaha!", "mwˈɑː hˈɑː hˈɑː"), ("Mwa-ha-ha!", "mwˈɑː hˈɑːhˈɑː"), ("Muahahaha!", "mwˈɑː hˈɑː hˈɑː hˈɑː"),
+    ("Oho!", "ˌoʊhˈoʊ"), ("Ta-da!", "tədˈɑː"), ("TA-DAAA!", "tədˈɑː"), ("Hmph!", "hˈəmf"), ("Harrumph!", "hɚɹˈʌmf"), ("Yippee!", "jɪpˈiː"),
     ("Hm…", "hˈəm"), ("Hm, yes.", "hˈəm jˈɛs"), ("mm-hmm", "əmhˈəm"), ("Mm-hm.", "əmhˈəm"), ("mmhmm", "əmhˈəm"), ("Mm, yes.", "mː jˈɛs"),
-    ("MMM!", "mː"), ("Mmm", "mː"), ("MMMM", "mː"), ("Chapter 3\nMm!", "tʃˈæptɚ θɹˈiː mː"), ("Miiist!", "mˈɪst"), ("NOOO!", "nˈoʊ"), ("ZZZ!", "zː"), ("zzzzzzz", "zː"), ("zzz-zzz", "zː zː"), ("Sss…", "sː"), ("Sh! He sleeps.", "ʃː hiː slˈiːps"), ("SH!", "ʃː"),
+    ("MMM!", "mː"), ("Mmm", "mː"), ("MMMM", "mː"), ("Chapter 3\nMm!", "tʃˈæptɚ θɹˈiː mː"), ("ZZZ!", "zː"), ("zzzzzzz", "zː"), ("zzz-zzz", "zː zː"), ("Sss…", "sː"), ("Sh! He sleeps.", "ʃː hiː slˈiːps"), ("SH!", "ʃː"),
     ("La, la, la!", "lˈɑː lˈɑː lˈɑː"), ("la-la-la", "lˈɑːlˈɑːlˈɑː"), ("Tra-la-la!", "tɹˈɑːlˈɑːlˈɑː"), ("tralala", "tɹˈɑːlˈɑːlˈɑː"),
     ("Bow-wow!", "bˈaʊwˈaʊ"), ("bow wow", "bˈaʊwˈaʊ"), ("Tu-whit, tu-whoo!", "tʊwˈɪt tʊwˈuː"), ("To-whit! To-whoooo!", "tʊwˈɪt tʊwˈuː"),
     ("Cuckoo!", "kˈuːkuː"), ("Kerplunk!", "kɚplˈʌŋk"), ("Atishoo!", "ɐtˈɪʃuː"),
@@ -357,7 +390,21 @@ def test_a_british_onomatopoeia_has_its_own_reading():
     "Henry VIII had 3 mm of rain.", "ZZ Top", "a grade of AAA", "the SSS", "too good", "see www.example.com", "The committee will meet.",
     "HM Treasury", "a path of 5 hm", "from LA, LA is far", "to who", "Tada said so.", "run the sh command", "He, he said, is here.",
     "3  mm!", "3 \u00a0 mm…", "a path of 5   hm", "3  mm hmm", "chapter viii", "page xiii", "the XVIIIth century", "the XXXIInd", "the xxxist",
-    "an SSSI", "the AAAS", "the IEEE", "the CCCP", "size XXXL",
+    "an SSSI", "the ssh key", "an SSH key", "9 am PST", "an HMM", "To err is human.", "the AAAS", "the IEEE", "the CCCP", "size XXXL",
 ])
 def test_a_text_with_no_noise_is_left_alone(text):
     assert respell_noises(text) == text
+
+
+@pytest.mark.parametrize("text", ["Nooo!", "Yesss!", "Pleeease!", "Sweeeet!", "Hellllo!", "Miiist!", "it is sooo cold"])
+def test_a_word_that_is_drawn_out_is_no_noise(text):
+    """To write it as a word is the work of the program that prepares the text."""
+    assert respell_noises(text) == text
+
+
+def test_every_noise_names_the_entry_that_gives_its_reading():
+    lines = Path(en_noises.__file__).read_text(encoding="utf-8").splitlines()
+    table = (Path(en.__file__).parent / "en_words.tsv").read_text(encoding="utf-8")
+    for noise, spelled in {**en_noises._NOISES, **en_noises._LONG_NOISES}.items():
+        named = any(line.startswith(f'    "{noise}":') and re.search(r"# (?:wikt|cmudict) ", line) for line in lines)
+        assert named or f"\n{spelled}\t" in table, noise

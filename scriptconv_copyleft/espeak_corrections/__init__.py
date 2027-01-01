@@ -12,7 +12,11 @@ An option of the text frontend of scriptconv that does this is planned
 
 Both functions take the name of an espeak-ng voice, such as ``fr`` or
 ``en-us``, and leave the text and the phonemes of any other language as they
-are. They keep to the phonemes that espeak-ng writes for that voice.
+are. They keep to the phonemes that espeak-ng writes for that voice, with one
+exception: the held consonant of a noise, as [zː] in "Zzz". espeak-ng has
+``z`` and ``ː``, and never writes the mark after a consonant. The sequences are
+``bʁː``, ``ɡʁː``, ``mː``, ``zː`` and ``sː`` in French, and ``ʃː``, ``mː``,
+``zː`` and ``sː`` in English.
 """
 from scriptconv_copyleft.espeak_corrections.en import correct_english, respell_english
 from scriptconv_copyleft.espeak_corrections.fr import correct_french, respell_french
@@ -34,19 +38,23 @@ def respell(text: str, voice: str) -> str:
     return text
 
 
-def correct(text: str, phonemes: str, voice: str) -> str:
+def correct(text: str, phonemes: str, voice: str, verse: bool = False) -> str:
     """*phonemes*, which espeak-ng gave for the respelled *text*, with what no spelling can fix.
 
-    *phonemes* can hold the clause symbols of the text.
+    *phonemes* can hold the clause symbols of the text. When *verse* is true, a French *text* is a poem, with a line break
+    after each line, and the mute e at the end of a word is said where it counts as a syllable of the line. English has no
+    such e.
 
     >>> correct("my husband, Tom", "maɪ hˈʌsbənd, tˈɑːm", "en-us")
     'maɪ hˈʌzbənd, tˈɑːm'
     >>> correct("notre père", "notʁ pˈɛʁ", "fr")
     'notʁə pˈɛʁ'
+    >>> correct("La bise fut venue", "la bˈiz fy vənˈy", "fr", verse=True)
+    'la bˈizə fy vənˈy'
     """
     language = voice.split("-")[0].lower()
     if language == "en":
         return correct_english(text, phonemes, voice)
     if language == "fr":
-        return correct_french(text, phonemes)
+        return correct_french(text, phonemes, verse)
     return phonemes

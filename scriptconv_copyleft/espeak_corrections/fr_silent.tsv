@@ -1,7 +1,8 @@
 # Built by scripts/build_espeak_fr.py. Do not edit.
 # Readings from Lexique 3.83 (New, Pallier, Ferrand, Matos), CC BY-SA 4.0, http://www.lexique.org;
-# changed: respelled for espeak-ng, with the rows of sources/espeak_fr_extra.tsv added.
-# Readings of people and brands from the French Wiktionnaire, CC BY-SA 4.0, https://fr.wiktionary.org.
+# changed: respelled for espeak-ng, with the rows of sources/espeak_fr_extra.tsv added, and checked against
+# sources/espeak_fr_second.tsv: the French Wiktionnaire and WikiPron, CC BY-SA 4.0, https://fr.wiktionary.org.
+# Lexique383.tsv sha256 637ba37a767a66679c48371d673ece50cbf541b49a4e40e598963d4f3fbce52b, eSpeak NG 1.52.0.
 abaissaient	V	abaissè
 abaissent	V	abaisse
 abaisseraient	V	abaisserè
@@ -340,6 +341,7 @@ achètent	V	achète
 achèteraient	V	achèterè
 achèvent	V	achève
 achèveraient	V	achèverè
+achélèmes	P	achélème
 acides	P	acide
 acidités	P	acidité
 acidulées	P	acidulée
@@ -3575,6 +3577,7 @@ budgétaires	P	budgétaire
 bues	P	bue
 buffets	P	buffet
 buffles	P	buffle
+buffleteries	P	buffleterie
 bugs	P	bug
 buis	N	bui
 buissonneux	P	buissonneu
@@ -5093,6 +5096,7 @@ clignotements	P	clignotement
 clignotent	V	clignote
 clignotèrent	V	clignotère
 clignèrent	V	clignère
+clilles	P	clille
 climatiques	P	climatique
 climatiseurs	P	climatiseur
 climatisées	P	climatisée
@@ -7198,7 +7202,7 @@ devisaient	V	devisè
 devisent	V	devise
 devisèrent	V	devisère
 devoirs	P	devoir
-devons	P	devonh
+devons	P	devon
 devraient	V	devrè
 diableries	P	diablerie
 diables	P	diable
@@ -7615,7 +7619,7 @@ dominicaines	P	dominicaine
 dominicains	P	dominicain
 dominicales	P	dominicale
 dominicaux	P	dominicau
-dominions	P	dominionh
+dominions	P	dominion
 dominos	P	domino
 dominèrent	V	dominère
 dommageables	P	dommageable
@@ -7752,6 +7756,7 @@ droguets	P	droguet
 droguistes	P	droguiste
 droguées	P	droguée
 drogués	P	drogué
+droicos	P	droico
 droites	P	droite
 droitiers	P	droitier
 droits	P	droit
@@ -10650,6 +10655,7 @@ faux-fuyants	P	faux-fuyant
 faux-monnayeurs	P	faux-monnayeur
 faux-pas	N	faux-pa
 faux-semblants	P	faux-semblant
+favelas	P	favelah
 faveurs	P	faveur
 favorables	P	favorable
 favorisaient	V	favorisè
@@ -10691,6 +10697,7 @@ fentes	P	fente
 fenêtres	P	fenêtre
 feraient	V	ferè
 ferblantiers	P	ferblantier
+ferias	P	feria
 fermages	P	fermage
 fermaient	V	fermè
 fermentaient	V	fermentè
@@ -12088,7 +12095,6 @@ gnards	P	gnard
 gniards	P	gniard
 gnomes	P	gnome
 gnons	P	gnon
-gnostiques	P	gnostique
 gnous	P	gnou
 gobages	P	gobage
 gobaient	V	gobè
@@ -13007,6 +13013,7 @@ hospitaliers	P	hospitalier
 hospitalisations	P	hospitalisation
 hospitalières	P	hospitalière
 hospodars	P	hospodar
+hostelleries	P	hostellerie
 hosties	P	hostie
 hostiles	P	hostile
 hostilités	P	hostilité
@@ -13039,6 +13046,7 @@ huilés	P	huilé
 huis	N	ui
 huisseries	P	huisserie
 huissiers	P	huissier
+huit-reflets	N	huit-reflet
 hulottes	P	hulotte
 hululaient	V	hululè
 hululements	P	hululement
@@ -13084,6 +13092,7 @@ hurlent	V	hurle
 hurleraient	V	hurlerè
 hurleurs	P	hurleur
 hurlèrent	V	hurlère
+hurricanes	P	hurricane
 huskies	P	huskie
 hussards	P	hussard
 husseinites	P	husseinite
@@ -15869,6 +15878,7 @@ marquants	P	marquant
 marquent	V	marque
 marqueraient	V	marquerè
 marques	P	marque
+marqueteries	P	marqueterie
 marqueurs	P	marqueur
 marquis	N	marqui
 marquisiens	P	marquisien
@@ -17938,6 +17948,7 @@ ovins	P	ovin
 ovocytes	P	ovocyte
 ovoïdes	P	ovoïde
 ovules	P	ovule
+oxfords	P	oxford
 oxydes	P	oxyde
 oxygènent	V	oxygène
 oxygénés	P	oxygéné
@@ -17949,6 +17960,7 @@ pacifiques	P	pacifique
 pacifistes	P	pacifiste
 packs	P	pack
 pacotilles	P	pacotille
+pacsifs	P	pacsif
 pactes	P	pacte
 pactisaient	V	pactisè
 pactoles	P	pactole
@@ -18753,6 +18765,7 @@ pharmacies	P	pharmacie
 philatélistes	P	philatéliste
 philippines	P	philippine
 philippins	P	philippin
+philodendrons	P	philodendron
 philologues	P	philologue
 philosophaient	V	philosophè
 philosophes	P	philosophe
@@ -20495,6 +20508,7 @@ qualifiées	P	qualifiée
 qualifiés	P	qualifié
 qualités	P	qualité
 quant	N	quan
+quantiques	P	quantiqu
 quantités	P	quantité
 quartaut	N	quartau
 quarterons	P	quarteron
@@ -20960,6 +20974,7 @@ rayons	P	rayon
 rayures	P	rayure
 rayées	P	rayée
 rayés	P	rayé
+razzias	P	razzia
 re-retirent	V	re-retire
 rebaisent	V	rebaise
 rebattent	V	rebatte
@@ -23085,7 +23100,6 @@ schizophrènes	P	schizophrène
 schnaps	N	schnap
 schnocks	P	schnock
 schnoques	P	schnoque
-schtroumpfs	P	schtroumpf
 schémas	P	schéma
 schématiques	P	schématique
 sciaient	V	sciè
@@ -23918,6 +23932,7 @@ stipendiés	P	stipendié
 stipulations	P	stipulation
 stipulent	V	stipule
 stipulées	P	stipulée
+stock-options	P	stock-option
 stockaient	V	stockè
 stockent	V	stocke
 stocks	P	stock
@@ -23958,7 +23973,6 @@ structurels	P	structurel
 structurent	V	structure
 structures	P	structure
 structurés	P	structuré
-strudels	P	strudel
 stucs	P	stuc
 studieux	J	studieu
 studios	P	studio
@@ -24540,6 +24554,7 @@ talbins	P	talbin
 talents	P	talent
 talentueux	J	talentueu
 talibans	P	taliban
+talismans	P	talisman
 talochaient	V	talochè
 taloches	P	taloche
 talonnent	V	talonne
@@ -25794,6 +25809,7 @@ tétines	P	tétine
 tétins	P	tétin
 tétons	P	téton
 tétrarques	P	tétrarque
+tétras	N	tétra
 tétèrent	V	tétère
 tétées	P	tétée
 têtards	P	têtard
@@ -26602,6 +26618,7 @@ yougoslaves	P	yougoslave
 yourtes	P	yourte
 youyous	P	youyou
 yoyos	P	yoyo
+yuccas	P	yuccah
 yèbles	P	yèble
 yéyés	P	yéyé
 zazous	P	zazou
