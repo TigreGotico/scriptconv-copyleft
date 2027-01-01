@@ -1,7 +1,8 @@
 # The French words that start with an h, by lemma. An aspirated h takes no liaison and no elision, and a mute h takes both.
 # The marks "h aspiré" and "h muet" come from the French Wiktionnaire, CC BY-SA 4.0, https://fr.wiktionary.org. A word
-# without a mark follows its family, and the list of the Office québécois de la langue française ("Prononciation du h
-# aspiré", Banque de dépannage linguistique). The words that dictionaries give both ways, as "hyène", are not here.
+# without a mark follows its family, and the list of the Office québécois de la langue française ("La prononciation du h
+# aspiré", https://vitrinelinguistique.oqlf.gouv.qc.ca/index.php?id=22203). The words that dictionaries give both ways, as
+# "hyène", are not here.
 # aspirated
 end et few hachard hache hache-paille hacher hachette hacheur hachis hachisch hachoir
 hachure hachurer haché hack hacker haddock hadj hadji hagard haggis haha haie

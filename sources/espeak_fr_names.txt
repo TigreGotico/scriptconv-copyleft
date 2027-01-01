@@ -1,7 +1,9 @@
 # Family names and first names with a silent final that espeak-ng links to the next word: "Dupont arrive" with a [t].
-# A name makes no liaison. The build finds a spelling with the same reading and no liaison for each one.
-# Taken from the most frequent names of INSEE (Fichier des noms, Fichier des prénoms, Licence Ouverte 2.0) and from
-# family names of Québec. A name that is also a common word, as "Petit", is not here.
+# A name makes no liaison (Delattre, Principes de phonétique française, 1951, page 31,
+# https://archive.org/details/archives_pdelattre). The build finds a spelling with the same reading and no liaison for
+# each one. This list says only that a word is a name. No reading comes from it: the reading stays that of espeak-ng.
+# Most are frequent names of INSEE (Fichier des noms, Fichier des prénoms, Licence Ouverte 2.0). A name that is also a
+# common word, as "Petit", is not here.
 Agez Alaux Amet Amouroux Anciaux Andrieux Anquez Arnoux Audoux Aumont Aupetit Auroux Azais Baheux Bailleux Barbieux
 Bardoux Baroux Barrois Batteux Baudoux Beaumont Beauvais Beauvois Benois Bergougnoux Berlemont Berlémont Bertaux
 Berteaux Bertoux Bescond Besombes Bessières Betremieux Bisiaux Blais Blois Bondoux Bonnafoux Bonnefont Bordeaux Bories
