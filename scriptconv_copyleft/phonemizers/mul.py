@@ -1,6 +1,7 @@
 """multilingual phonemizers"""
 
 import json
+import logging
 import os
 import re
 import subprocess
@@ -9,6 +10,8 @@ from typing import List, Optional, Tuple
 
 from scriptconv.phonemizers.enums import Alphabet
 from scriptconv.phonemizers.base import BasePhonemizer, _check_alphabet
+
+LOG = logging.getLogger(__name__)
 
 
 # Hong Kong and Macau Cantonese. A bare "yue" means mainland Cantonese in
@@ -467,6 +470,67 @@ def _import_curated_transformers_without_torchscript():
         del torch.jit.script
 
 
+class _MisakiEspeakFallback:
+    """Reads the English words that misaki's lexicon lacks, with espeak-ng, in misaki's symbols.
+
+    A port of ``EspeakFallback`` in ``misaki/espeak.py`` (misaki 0.9.4,
+    Apache-2.0): the same voices, tie bar and replacements. Upstream runs
+    espeak-ng through ``phonemizer`` and ``espeakng_loader``; this class runs the
+    engine of :class:`EspeakPhonemizer`, so misaki needs no second copy.
+    """
+
+    # Longest first, as upstream orders them.
+    E2M = sorted({
+        "ʔˌn\u0329": "ʔn", "ʔn\u0329": "ʔn", "a^ɪ": "I", "a^ʊ": "W", "d^ʒ": "ʤ", "e^ɪ": "A", "e": "A",
+        "t^ʃ": "ʧ", "ɔ^ɪ": "Y", "ə^l": "ᵊl", "ʲo": "jo", "ʲə": "jə", "ʲ": "", "ɚ": "əɹ", "r": "ɹ",
+        "x": "k", "ç": "k", "ɐ": "ə", "ɬ": "l", "\u0303": "",
+    }.items(), key=lambda kv: -len(kv[0]))
+    _US = (("o^ʊ", "O"), ("ɜːɹ", "ɜɹ"), ("ɜː", "ɜɹ"), ("ɪə", "iə"), ("ː", ""))
+    _GB = (("e^ə", "ɛː"), ("iə", "ɪə"), ("ə^ʊ", "Q"))
+    # espyak has no tie bar option, so the pairs that espeak-ng ties are tied here.
+    _TIED = re.compile("a[ɪʊ]|dʒ|e[ɪə]|tʃ|ɔɪ|əl|[oə]ʊ")
+
+    def __init__(self, british: bool):
+        self.british = british
+        self.espeak = EspeakPhonemizer()
+        self.warned = False
+
+    def _espeak(self, word: str) -> str:
+        """espeak-ng's IPA of *word* on one line, with ``^`` as the tie bar."""
+        lang = "en-gb" if self.british else "en-us"
+        word = _respell_for_espeak(word, lang)
+        if self.espeak._has_binary():
+            ipa = self.espeak._run_espeak_command(["-q", "--ipa", "--tie=^", "-v", lang], input_text=word)
+        else:
+            ipa = self._TIED.sub(lambda pair: "^".join(pair.group()), self.espeak._espyak_phonemize(word, lang))
+        # the (lang) flags surround a word that espeak-ng reads with another voice
+        return " ".join(re.sub(r"\([^)]+\)", "", ipa).split())
+
+    def __call__(self, token) -> Tuple[Optional[str], Optional[int]]:
+        """The phonemes of a misaki token and misaki's rating of the source, or ``(None, None)`` for no reading."""
+        if not any(char.isalnum() for char in token.text):
+            # spaCy tags a dash as a word in some sentences; a mark is no word to read
+            marks = "".join(char for char in token.text if char in ";:,.!?—…\"“”()")
+            return marks or ("—" if token.text in ("–", "-", "--") else ""), 3
+        try:
+            ps = self._espeak(token.text)
+        except (EspeakError, ImportError) as e:
+            if not self.warned:
+                LOG.warning("misaki does not know %r, and espeak-ng cannot read it (%s). "
+                            "Install espeak-ng or espyak; until then such words are silent.", token.text, e)
+                self.warned = True
+            return None, None
+        if not ps:
+            return None, None
+        for old, new in self.E2M:
+            ps = ps.replace(old, new)
+        ps = re.sub(r"(\S)\u0329", r"ᵊ\1", ps).replace("\u0329", "")
+        for old, new in self._GB if self.british else self._US:
+            ps = ps.replace(old, new)
+        ps = ps.replace("o", "ɔ")  # for espeak < 1.52
+        return ps.replace("ɾ", "T").replace("ʔ", "t").replace("^", ""), 2
+
+
 class MisakiPhonemizer(BasePhonemizer):
     """
     https://github.com/hexgrad/misaki
@@ -542,13 +606,13 @@ class MisakiPhonemizer(BasePhonemizer):
                 if self.g2p_en_gb is None:
                     from misaki import en
                     _import_curated_transformers_without_torchscript()
-                    self.g2p_en_gb = en.G2P(british=True)
+                    self.g2p_en_gb = en.G2P(british=True, fallback=_MisakiEspeakFallback(british=True), unk="")
                 return self.g2p_en_gb
             else:
                 if self.g2p_en is None:
                     from misaki import en
                     _import_curated_transformers_without_torchscript()
-                    self.g2p_en = en.G2P(british=False)
+                    self.g2p_en = en.G2P(british=False, fallback=_MisakiEspeakFallback(british=False), unk="")
                 return self.g2p_en
         except ImportError as e:
             raise ImportError(
@@ -556,6 +620,17 @@ class MisakiPhonemizer(BasePhonemizer):
                 "Install it with 'pip install misaki' "
                 "(or 'pip install scriptconv[misaki]')."
             ) from e
+
+    def _engine_revision(self, lang: str) -> str:
+        """misaki, and for English the engine that reads the words its lexicon lacks, when one is installed."""
+        revision = super()._engine_revision(lang)
+        if self.get_lang(lang) in ("en-US", "en-GB"):
+            try:
+                name, release = EspeakPhonemizer()._engine_release()
+            except (EspeakError, metadata.PackageNotFoundError):
+                return revision
+            revision += f";{name}=={release}"
+        return revision
 
     def phonemize_string(self, text: str, lang: str) -> str:
         pho = self._get_phonemizer(lang)
@@ -574,13 +649,15 @@ class MisakiPhonemizer(BasePhonemizer):
 # (sharing the dispatch base). The base class above remains a back-compat
 # dispatcher for the legacy ``misaki`` phoneme type.
 class MisakiEnPhonemizer(MisakiPhonemizer):
-    """misaki English (curated us/gb lexicons + spacy; espeak only as OOV fallback).
+    """misaki English (curated us/gb lexicons + spacy; espeak-ng reads the words the lexicons lack).
 
     misaki writes IPA with its own codes for diphthongs and affricates (``A``, ``I``,
     ``O``, ``ʤ``). ``Alphabet.MISAKI`` names those codes; ``Alphabet.IPA`` gives the
     same output, as the voices trained on it expect.
     """
     MISAKI_LANGS = ['en-US', 'en-GB']
+    # misaki reads punctuated text and gives the marks back, and its voices learned them so
+    writes_marks = True
 
     def __init__(self, alphabet: Alphabet = Alphabet.IPA):
         _check_alphabet(self, alphabet, [Alphabet.IPA, Alphabet.MISAKI])

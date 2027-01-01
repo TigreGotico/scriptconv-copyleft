@@ -1,5 +1,14 @@
 # Changelog
 
+## [0.7.3a1](https://github.com/TigreGotico/scriptconv-copyleft/tree/0.7.3a1) (2026-12-31)
+
+[Full Changelog](https://github.com/TigreGotico/scriptconv-copyleft/compare/0.7.2a1...0.7.3a1)
+
+**Merged pull requests:**
+
+- fix: publish the alpha after the merge of a fork pull request [\#51](https://github.com/TigreGotico/scriptconv-copyleft/pull/51) ([openvoiceos-bot](https://github.com/openvoiceos-bot))
+- fix\(misaki\): read the English words the lexicon lacks and keep the marks of the text [\#46](https://github.com/TigreGotico/scriptconv-copyleft/pull/46) ([goldyfruit](https://github.com/goldyfruit))
+
 ## [0.7.2a1](https://github.com/TigreGotico/scriptconv-copyleft/tree/0.7.2a1) (2026-12-22)
 
 [Full Changelog](https://github.com/TigreGotico/scriptconv-copyleft/compare/0.7.1a3...0.7.2a1)

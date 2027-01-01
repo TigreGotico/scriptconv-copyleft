@@ -284,7 +284,14 @@ The alphabets:
   diphthongs and `ʤ`, `ʧ` for affricates. It takes `Alphabet.MISAKI`, which
   names those codes, or `Alphabet.IPA`, which gives the same output. Any other
   alphabet raises ValueError. `en-GB` loads the British lexicon of misaki, and
-  `en-US` the American one.
+  `en-US` the American one. A word that the lexicon lacks (`Paul`, `résumé`,
+  `Kubernetes`) is read by espeak-ng with the `en-gb` or `en-us` voice and
+  written in the misaki codes, as the `EspeakFallback` of misaki does; without
+  the program, espyak reads it. When neither is installed, the word is silent
+  and the log says so once. The unknown-word mark `❓` never reaches the output.
+  With `keep_punctuation`, and a scriptconv that has `writes_marks`, misaki reads the whole sentence and its marks stay
+  as written, `—`, `…` and brackets included, because the Kokoro voices have a
+  symbol for each.
 - The other languages write IPA.
 
 The Japanese reader of misaki is cutlet on fugashi. misaki imports the
