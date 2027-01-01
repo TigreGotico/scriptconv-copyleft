@@ -18,10 +18,18 @@ exception: the held consonant of a noise, as [zː] in "Zzz". espeak-ng has
 ``bʁː``, ``ɡʁː``, ``mː``, ``zː`` and ``sː`` in French, and ``ʃː``, ``mː``,
 ``zː`` and ``sː`` in English.
 """
+
+import unicodedata
+
 from scriptconv_copyleft.espeak_corrections.en import correct_english, respell_english
 from scriptconv_copyleft.espeak_corrections.fr import correct_french, respell_french
 
 __all__ = ["respell", "correct"]
+
+
+def _composed(text: str) -> str:
+    """*text* with each accent in one character with its letter, as the rules and the tables have it."""
+    return unicodedata.normalize("NFC", text)
 
 
 def respell(text: str, voice: str) -> str:
@@ -30,12 +38,12 @@ def respell(text: str, voice: str) -> str:
     >>> respell("Il est vingt et une heures trente.", "fr")
     'Il est vingt-et-une heures trente.'
     """
-    language = voice.split("-")[0].lower()
-    if language == "fr":
-        return respell_french(text)
-    if language == "en":
-        return respell_english(text)
-    return text
+    rules = {"fr": respell_french, "en": respell_english}.get(voice.split("-")[0].lower())
+    if rules is None:
+        return text
+    composed = _composed(text)
+    spelled = rules(composed)
+    return text if spelled == composed else spelled
 
 
 def correct(text: str, phonemes: str, voice: str, verse: bool = False) -> str:
@@ -54,7 +62,7 @@ def correct(text: str, phonemes: str, voice: str, verse: bool = False) -> str:
     """
     language = voice.split("-")[0].lower()
     if language == "en":
-        return correct_english(text, phonemes, voice)
+        return correct_english(_composed(text), phonemes, voice)
     if language == "fr":
-        return correct_french(text, phonemes, verse)
+        return correct_french(_composed(text), phonemes, verse)
     return phonemes

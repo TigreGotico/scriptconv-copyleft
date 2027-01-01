@@ -67,6 +67,20 @@ _EN_VERB = (r"\ben\s+(?:a|ai|as|avons|avez|ont|avait|avais|avaient|aura|eut|rest
 _VERB_OR_ADJECTIVE = (r"(président|content|excellent|couvent|violent|parent|équivalent|ferment|négligent|émergent|"
                       r"affluent|somnolent|influent|expédient|résident|confluent|divergent|convergent|coïncident)")
 _CLITICS = r"(?:(?:ne|se|me|te|le|la|les|nous|vous|lui|leur|y|en)\s+|[nsmtl]['’]\s*)+"
+# What shows a verb after "les" or "le": its subject or "ne", and only pronouns between: "je ne les vis pas", "je vous les lis".
+# A verb has no more than six, and with no limit a long row of them would take time that grows with its square.
+_FEW_CLITICS = _CLITICS[:-1] + "{1,6}"
+_SUBJECT_AND_CLITICS = r"\b(?:je|tu|ne|qui)\s+" + _FEW_CLITICS
+# The verbs that an infinitive follows, with the words that can stand between.
+_CAN = (r"(?:vais|vas|(?<!où\s)va|vont|all(?:ons|ez|ais|ait|aient|er)|ir(?:ai|as|a|ons|ez|ont)|p(?:eux|eut|euvent)|pouv\w+|pourr\w+|"
+        r"d(?:ois|oit|oivent)|dev(?:ons|ez|oir|ais|ait|ions|iez|aient|r\w+)|os(?:e|es|ent|er|ez)|sa(?:is|it|vez|urais|voir))")
+_WANT = r"(?:v(?:eux|eut|eulent)|voul\w+|voudr\w+|fau(?:t|dra|drait)|fallait)"
+_BETWEEN = (r"(?:-(?:t-)?(?:je|tu|il|elle|on|nous|vous|ils|elles))?\s+"
+            r"(?:(?:pas|plus|jamais|rien|donc|bien|aussi|encore|toujours|vite|juste|tout|peut-être|[^\W\d_]+ment)\s+)*")
+# The words that are a noun in [ɛʁ] or [œʁ] and a verb in [e]. The last three are people.
+_NOUN_OR_VERB = r"(?P<stem>scann|corn|box|support|report|manag|driv|deal)er\b"
+# After "le", these show the noun: "je veux le scanner du bureau". In "le scanner de suite" it is the verb.
+_OF_THE_NOUN = r"\s+(?:d(?:e(?!\s+(?:suite|nouveau|près|force)\b)|u|es)\b|d['’]|est\b|qui\b)"
 # The words of the thread sense of "fils": "les fils électriques", "des fils de fer".
 _THREADS = (r"(?=\s+(?:électri\w*|conducteurs?|barbelés?|téléphoniques?|dentaires?|métalliques?|dénudés?|"
             r"d['’](?:acier|or|argent|araignée|alimentation)|"
@@ -92,6 +106,14 @@ _AFTER_VERB = "".join(rf"(?<!\b{w} )" for w in (
 _BEFORE_NOUN = r"\b((?:un|le|ce|cet|mon|ton|son|notre|votre|leur|quel|du|au|aucun|plus|très|si)\s+)"
 _NOT_AFTER_ADJECTIVE = (r"(?!(?:ici|aujourd|avec|alors|aussi|après\b(?!-)|avant|il|ils|elles?|on|arriv\w+|entre|afin|"
                         r"ailleurs|encore|enfin|hier|en)\b)")
+
+
+# "Il est bon élève": a noun with no article after the verb "être", and "bon" and "ancien" link to it.
+_IS = (r"(?<!\bc['’])\b(?:est|était|sera|serait|fut|être|semble|semblait|reste|restait|devient)\s+"
+       r"(?:(?:pas|plus|jamais|toujours|encore|vraiment|très|assez|trop|si|aussi|plutôt)\s+){0,2}")
+# The adverbs after "il est bon", which are no noun. "Élément" is one.
+_ADVERB = (r"(?!(?:ainsi|autant|autour|ensemble|ensuite|envers|hormis|outre|excepté|où|autrefois|[^\W\d_]+(?:ez|ons)|"
+           r"(?!(?:élé|instru|ali|argu|entraîne|investisse)ment\b)[^\W\d_]+ment)\b)")
 
 
 def _keep_case(pattern: str) -> "re.Pattern[str]":
@@ -133,9 +155,45 @@ def _nord_and_verb(match: "re.Match[str]") -> str:
     return match.group(1) + match.group(2) + ("" if match.group(2).lower() == "nor" else "de")
 
 
+def _mute_ent(match: "re.Match[str]", verb: str) -> str:
+    """*verb*, which ends the *match*, with a mute e for its -ent. Before "-ils" the t stays: "affluent-ils"."""
+    return verb[:-3] + ("e-t" if _INVERTED.match(match.string, match.end()) else "e")
+
+
 def _drop_ent(match: "re.Match[str]") -> str:
     """The text before the verb, and the verb with a mute e for its -ent."""
-    return match.group(1) + match.group(2)[:-3] + "e"
+    return match.group(1) + _mute_ent(match, match.group(2))
+
+
+def _drop_ent_after_noun(match: "re.Match[str]") -> str:
+    """The same after a plural noun, which makes no liaison with its verb: "les clients affluent"."""
+    article, noun, clitics, verb = match.groups()
+    if not clitics and _STARTS_WITH_VOWEL.match(verb):
+        noun = _unlinked_subject(noun.rstrip()) + noun[len(noun.rstrip()):]
+    return article + noun + (clitics or "") + _mute_ent(match, verb)
+
+
+def _infinitive(match: "re.Match[str]") -> str:
+    """The verb of :data:`_NOUN_OR_VERB` with the ending é, or the noun as it is."""
+    before = match.group()[:match.start("stem") - match.start()]
+    stem = match.group("stem")
+    if re.search(r"\ble\s+$", before, re.IGNORECASE) and stem.lower() not in ("support", "report"):
+        if _NOUN_GOES_ON.match(match.string, match.end()):
+            return match.group()
+        if stem.lower() in ("manag", "driv", "deal") and match.groupdict().get("want"):
+            return match.group()  # "Je veux le manager" asks for the person
+    return before + ("dil" if stem.lower() == "deal" else stem) + "é"
+
+
+def _second_infinitive(match: "re.Match[str]") -> str:
+    """The same after "et", when the word before it is one of these infinitives."""
+    return _infinitive(match) if _INFINITIVE_BEFORE.search(match.string[max(match.start() - 40, 0):match.start()]) else match.group()
+
+
+_INFINITIVE_BEFORE = _keep_case(r"\ble\s+(?:scann|corn|box|support|report)é$")
+_INVERTED = _keep_case(r"-(?:ils?|elles?)\b")
+_STARTS_WITH_VOWEL = _keep_case(_VOWEL)
+_NOUN_GOES_ON = _keep_case(_OF_THE_NOUN)
 
 
 # Where to open the sources of the rules. A rule names a source and its place in it: an article of the OQLF, a printed page
@@ -150,8 +208,6 @@ _SOURCES = {
 
 # Each rule is a pattern, its replacement and its sources. They run in this order, before the word table.
 _CONTEXT_RULES: Tuple[Tuple["re.Pattern[str]", Union[str, Callable], str], ...] = (
-    # "grand(e)s" is read as the word without its parentheses.
-    (_keep_case(r"(?<=[^\W\d_]{2})\((?:e|ne|le|se|x|s|es)\)(s?)(?![^\W_])"), r"\1", "Wikt sens"),
     # "vingt et une heures" is one number, and a voice can pause at a space. The hyphens of the 1990 spelling give
     # the phonemes of the three words with no space between them.
     (_keep_case(r"\b(vingt|trente|quarante|cinquante|soixante|septante|huitante|octante|nonante)[\s-]+(et)[\s-]+"
@@ -253,6 +309,9 @@ _CONTEXT_RULES: Tuple[Tuple["re.Pattern[str]", Union[str, Callable], str], ...] 
     (_keep_case(r"\btous(?=\s+(?:les\s+)?(?:deux|trois|quatre)\b)"), "tou", "Wikt tous deux; Wikt tous les deux"),
     # "bon" and the adjectives in a nasal vowel lose it when they link: "bon ami" sounds as "bonne amie".
     # After a verb "bon" links to nothing.
+    # "Il est bon élève" has a noun after it, and so has the set phrase "c'est bon enfant".
+    (_keep_case("(" + _IS + r")(bon|ancien)\s+" + _LINK_WORD + _NOT_AFTER_ADJECTIVE + _ADVERB), r"\1\2ne ", "OQLF 23545; Delattre 28"),
+    (_keep_case(r"\b(c['’](?:est|était)\s+bon)\s+(?=enfant\b)"), r"\1ne ", "Wikt bon enfant"),
     (_keep_case(_AFTER_VERB + r"\b(bon)\s+" + _LINK_WORD + _NOT_AFTER_ADJECTIVE), r"\1ne ", "OQLF 23545; Delattre 28"),
     (_keep_case(r"\bbon(?=\s+" + _VOWEL + ")"), "bond", "Martinon 387"),
     (_keep_case(r"\b((?:(?:un|le|mon|ton|son|ce|en|de|du|au|notre|votre|leur|quel|premier|bon)\s+|[ld]['’]))"
@@ -268,7 +327,7 @@ _CONTEXT_RULES: Tuple[Tuple["re.Pattern[str]", Union[str, Callable], str], ...] 
     (_keep_case(r"\bplein" + _VERB_OR_LINK_WORD), "plin", "Delattre 27; Martinon 387"),
     (_keep_case(r"\b(moyen)([\s-]+)(âge|orient)\b"), r"\1ne\2\3", "Wikt moyen âge; OQLF 23545"),
     # "en fait" and "au fait" sound their t, and the verb "il en fait" does not.
-    (_keep_case(r"(?<!\bil )(?<!elle )(?<!\bon )(?<!\bqui )(?<!\bça )(?<!cela )(?<!\btu )(?<!\bne )(?<!tout )\b(en)\s+fait"
+    (_keep_case(r"(?<!\bil )(?<!elle )(?<!\bon )(?<!\bqui )(?<!\bça )(?<!cela )(?<!\btu )(?<!\bne )(?<!tout )(?<![nmts]['’])\b(en)\s+fait"
                 r"(?=\s*(?:$|[,;:.!?…])|\s+(?:je|tu|il|elle|on|nous|vous|ils|elles|ce|c['’]|j['’]|ça)(?:\b|(?<=['’])))"), r"\1 fète", "OQLF 22506"),
     (_keep_case(r"((?:^|[.!?…])\s*au)\s+fait\b(?=\s*[,;:.!?…]|\s+(?:tu|vous|je|il|elle|on|j['’]|c['’]|où|que|qu['’]))"), r"\1 fète", "OQLF 22506"),
     # "chut" is the call for silence and sounds its t. In "il chut" it is the past of "choir", and the t is silent.
@@ -279,7 +338,7 @@ _CONTEXT_RULES: Tuple[Tuple["re.Pattern[str]", Union[str, Callable], str], ...] 
     # "Ben oui" is "eh bien, oui" said fast, and Ben is a first name.
     (re.compile(r"\bben\b|(?<![^\s\"«(—–])Ben(?=\s+(?:oui|non|ouais|si|voyons|quoi|dis|ça|alors|tiens|voilà)\b)"), "bain", "Wikt ben"),
     # pressent: "il pressent" is pressentir, "ils pressent" is presser.
-    (_keep_case(r"\b((?:il|elle|on|qui)\s+(?:(?:ne|le|la|les|nous|vous|se)\s+|l['’])?)pressent\b"), r"\1préssan", "Wikt pressent"),
+    (_keep_case(r"\b((?:il|elle|on|qui(?!\s+se\b))\s+(?:" + _CLITICS + r")?)pressent\b"), r"\1préssan", "Wikt pressent"),
     # "vingt" links to its noun ("vingt ans") and in "vingt et un", and to no other word after it.
     (_keep_case(r"\bvingt(?=\s+(?:à|au|aux|en|est|était|ou|avec|après|avant|environ|et(?!\s+(?:un|onz)))\b)"), "vint", "OQLF 23141"),
     (_keep_case(r"\bun(?=\s+et\s+demie?\b)"), "hun", "OQLF 23131"),
@@ -296,7 +355,9 @@ _CONTEXT_RULES: Tuple[Tuple["re.Pattern[str]", Union[str, Callable], str], ...] 
     (_keep_case(r"\bsens(?=\s+dessus\s+dessous\b)"), "sans", "Wikt sens dessus dessous"),
     (_keep_case(r"(?<=[^\W\d_])é(?=-je\b)"), "è", "OQLF 23655"),
     # The flower sounds its s, and "je lis" does not. "Je le lis" and "tu les lis" are the verb.
-    (_keep_case(r"(?<!\bje )(?<!\btu )(?<!\bne )(?<!\bme )(?<!\bte )\b((?:un|le|les|des|du|ces|trois|sept|fleurs?\s+de)\s+(?:beaux?\s+|grands?\s+)?)lis\b"), r"\1lisse", "Wikt lis; Wikt fleur de lis"),
+    (_keep_case(_SUBJECT_AND_CLITICS + r"lis\b|(?<!\bme )(?<!\bte )"
+                r"\b(?P<article>(?:un|le|les|des|du|ces|trois|sept|fleurs?\s+de)\s+(?:beaux?\s+|grands?\s+)?)lis\b"),
+     lambda m: m.group("article") + "lisse" if m.group("article") else m.group(), "Wikt lis; Wikt fleur de lis"),
     # Before its noun the e opens, as in the feminine: "premier étage", "dernier homme".
     (_keep_case(r"\b(premi|derni)er\s+" + _LINK_WORD + _NOT_AFTER_ADJECTIVE), r"\1èr ", "TLFi dernier; Martinon 359"),
     (_keep_case(r"\b((?:un|ce|quel|son)\s+singuli)er\s+" + _LINK_WORD + _NOT_AFTER_ADJECTIVE), r"\1èr ", "Martinon 359"),
@@ -315,8 +376,10 @@ _CONTEXT_RULES: Tuple[Tuple["re.Pattern[str]", Union[str, Callable], str], ...] 
     # "elles nous content", "les clients affluent". espeak-ng sees the verb only next to ils and elles.
     (_keep_case(r"\b((?:ils|elles)\s+(?:" + _CLITICS + ")?)" + _VERB_OR_ADJECTIVE + r"\b"), _drop_ent, "Wikt président; Wikt content"),
     (_keep_case(r"\b((?:ils|elles)\s+(?:" + _CLITICS + r")?)convient\b"), r"\1convie", "Wikt convient"),
-    (_keep_case(r"\b((?:les|des|ces|mes|tes|ses|nos|vos|leurs)\s+[^\W\d_]+[sx]\s+(?:(?:se|ne|y|en)\s+)?)"
-                + _VERB_OR_ADJECTIVE + r"\b"), _drop_ent, "Wikt président; Wikt content"),
+    (_keep_case(r"\b((?:les|des|ces|mes|tes|ses|nos|vos|leurs)\s+)([^\W\d_]+[sx]\s+)(" + _FEW_CLITICS + ")?"
+                + _VERB_OR_ADJECTIVE + r"\b"), _drop_ent_after_noun, "Wikt président; Wikt content; OQLF 23550; Delattre 31"),
+    # Before "-ils" and "-elles" it is the verb, and its t sounds: "pourquoi affluent-ils".
+    (_keep_case("()" + _VERB_OR_ADJECTIVE + r"(?=-(?:ils?|elles?)\b)"), _drop_ent, "OQLF 22513; Delattre 32"),
     # The adjectives of that list which espeak-ng reads as a verb everywhere.
     (_keep_case(r"(?<!ils )(?<!elles )\b(néglig|émerg)ent\b"), r"\1eant", "Wikt négligent; Wikt émergent"),
     (_keep_case(r"(?<!ils )(?<!elles )\b(coïncid)ent\b"), r"\1ant", "Wikt coïncident"),
@@ -328,6 +391,9 @@ _CONTEXT_RULES: Tuple[Tuple["re.Pattern[str]", Union[str, Callable], str], ...] 
     (_keep_case(r"^(\s*l['’])est\b(?!-|\s+(?:pas|plus|aussi|encore|déjà|toujours|vraiment)\b)"), r"\1este", "Wikt est"),
     # "nord-est" also with spaces around the hyphen or a no-break space. "Le nord est froid" has the verb.
     (_keep_case(r"\b(le\s+)(nor|su)d(?=\s+est\b" + _VERB_AFTER_EAST + ")"), _nord_and_verb, "Wikt nord-est; OQLF 23556"),
+    # "Le nord" that starts a clause is the subject of "est à": "le nord est à droite". "Vent du nord est" has none.
+    (_keep_case(r"((?:^|[.!?;:,(«\"]|\b(?:que|et|où|mais|car|si|quand|donc|comme)\b)\s*le\s+)(nor|su)d(?=\s+est\s+à\b)"),
+     _nord_and_verb, "Wikt est; OQLF 23556"),
     (_keep_case(r"\b(nord|sud)(?:\s*[-\u2010\u2011\u2013]\s*|\s+)est\b(?!-ce)"), r"\1-este", "Wikt nord-est; OQLF 23556"),
     (_keep_case(r"\best(?=[-\u2010\u2011\u2013](?:nord|sud)\b)"), "este", "Wikt nord-est; OQLF 23556"),
     (re.compile(r"(?<=\w)-Est\b"), "-este", "Wikt est"),
@@ -361,12 +427,20 @@ _CONTEXT_RULES: Tuple[Tuple["re.Pattern[str]", Union[str, Callable], str], ...] 
                 r"prends|prend|donne|mets|met|mange|demande)\s+)plus(?=\s*(?:$|[.,;:!?…)»\"]))"), r"\1plusse", "OQLF 23066"),
     (_keep_case(r"(?<!plus )\b((?:en|au|le)\s+)plus(?=\s+d(?:e\b|es\b|u\b|['’]))"), r"\1plusse", "OQLF 23066"),
     # vis: a screw, or a form of vivre and voir.
-    (_keep_case(r"(?<!je )(?<!tu )\b((?:une|des|les|ces|cette|de)\s+)vis\b(?!-)"), r"\1visse", "Wikt vis"),
+    (_keep_case(_SUBJECT_AND_CLITICS + r"vis\b|\b(?P<article>(?:une|des|les|ces|cette|de)\s+)vis\b(?!-)"),
+     lambda m: m.group("article") + "visse" if m.group("article") else m.group(), "Wikt vis"),
     # fier: the verb, or the adjective.
     (_keep_case(r"\b((?:se|me|te|y|s['’]y|m['’]y|t['’]y|nous|vous)\s+)fier\b"), r"\1fié", "Wikt se fier"),
     # jet: a spray or a throw is [ʒɛ], as espeak-ng reads it, and the plane is [dʒɛt].
     (_keep_case(r"\bjets?\b(?!\s+d(?:e\b|['’]|es\b|u\b))(?=\s+(?:privés?|suprasoniques?|commercia\w+|militaires?|lags?)\b)"),
      "djète", "Wikt jet"),
+    # The infinitive, with or without its pronoun: "je vais le scanner", "il faut le boxer", "de le reporter", "les scanner".
+    (_keep_case(r"(?:\b(?:" + _CAN + "|(?P<want>" + _WANT + "))" + _BETWEEN + "(?:" + _FEW_CLITICS + r")?|\b(?:de|à|me|te|se)\s+le\s+)"
+                + _NOUN_OR_VERB), _infinitive,
+     "Wikt scanner; Wikt boxer; Wikt corner; Wikt supporter; Wikt reporter; Wikt manager; Wikt driver; Wikt dealer"),
+    # And the second infinitive of two: "il faut le scanner et le reporter".
+    (_keep_case(r"(?<=é)\s+(?:et|ou)\s+le\s+" + _NOUN_OR_VERB), _second_infinitive, "Wikt supporter; Wikt reporter"),
+    (_keep_case(r"\b((?:les?\s+|la\s+|l['’]y\s+)(?<!le )scann)er\b"), r"\1é", "Wikt scanner"),
     (_keep_case(r"\b((?:un|le|du|au|ce|mon|ton|son)\s+(?:scann|corn|box))er\b"), r"\1èr", "Wikt scanner; Wikt corner; Wikt boxer"),
     # A supporter, a reporter: nouns in [ɛʁ]. "le supporter" is most often the verb with its pronoun.
     (_keep_case(r"\b((?:un|du|au|ce|mon|ton|son|chaque|jeune|grand|ancien|fidèle)\s+(?:support|report))er\b"), r"\1èr", "Wikt supporter; Wikt reporter"),
@@ -471,8 +545,9 @@ _BEFORE_INFINITIVE = (r"(?:(?:pouv|voul|dev|all|sav|os|sembl)aient|(?:pour|voud|
                       r"(?=" + _VOWEL + r")(?!(?:hier|encore|entre|autre|outre|arrière)\b)(?:[^\W\d_]{2,}(?:er|ir|re|oir))\b")
 _LINKED_VERB = _keep_case(r"()(?<![-'’\w])(?!" + _BEFORE_INFINITIVE + ")(" + _WORD + r"ent)(?=\s+" + _VOWEL + ")")
 # A plural noun and the plural verb after it: "les portes ouvrent". The adjectives in -ent do link: "des amis excellents".
+# So do "les trains arrivent-ils" and "les enfants étudie-t-ils", as a rule above spells it.
 _LINKED_SUBJECT = _keep_case(r"()(?<![-'’\w])(" + _TOKEN_TEXT + r")(?=\s+(?!" + _VERB_OR_ADJECTIVE + r"\b)(?=" + _VOWEL
-                             + ")(?P<verb>" + _WORD + r"(?:ent|ront))\b(?!-))")
+                             + ")(?P<verb>" + _WORD + r"(?:(?:ent|ront)\b(?!-(?!(?:ils?|elles?)\b))|e(?=-t-(?:ils?|elles?)\b))))")
 
 # A name that is also a common word, after a title or a first name: "Monsieur Petit est là", "Zoé Leblanc".
 _NAME_BEFORE = (r"(?<![-'’\w])(?:[Mm]onsieur|[Mm]adame|[Mm]ademoiselle|[Dd]octeur|[Mm]aître|[Pp]rofesseur|MM?\.|Mmes?|Mlles?|Dre?|Pr|"
@@ -514,6 +589,16 @@ def _without_mute_s(plural: str) -> str:
     return spelling[:-1] if spelling.endswith("es") else plural
 
 
+def _unlinked_subject(noun: str) -> str:
+    """A plural *noun* before its verb, in a spelling with no liaison. A name of the word table stays as it is."""
+    if _has_name_entry(noun):
+        return noun
+    kind, spelling = _silent().get(noun.lower(), ("", ""))
+    if kind:
+        return spelling if kind in "NPJ" else noun
+    return _without_mute_s(noun) if _PLURAL_IN_ES.fullmatch(noun) and noun.islower() else noun
+
+
 def _unlink(text: str) -> str:
     """*text* with the nouns and the verbs that make no liaison spelled without their silent final.
 
@@ -529,10 +614,12 @@ def _unlink(text: str) -> str:
                 return match.group()  # a plural, and a family name has none: "De Petits enfants"
             if pattern is _LINKED_SUBJECT:
                 verb = match.group("verb").lower()
-                if silent.get(verb, ("",))[0] != "V" and not verb.endswith("ront"):
+                # Before "-t-ils" it can be nothing but a verb: "les clients afflue-t-ils".
+                if silent.get(verb, ("",))[0] != "V" and not verb.endswith(("ront", "e")):
                     return match.group()
+                return _unlinked_subject(match.group(2))
             # A word with a capital can be a name, whose final is its own: "Los Angeles".
-            if pattern in (_LINKED_SUBJECT, _LINKED_PLURAL) and not kind and match.group(2).islower() \
+            if pattern is _LINKED_PLURAL and not kind and match.group(2).islower() \
                     and _PLURAL_IN_ES.fullmatch(match.group(2)):
                 return _without_mute_s(match.group(2))
             return match.group(1) + spelling if kind and kind in kinds else match.group()

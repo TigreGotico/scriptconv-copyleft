@@ -7,6 +7,7 @@ import random
 import re
 import shutil
 import timeit
+import unicodedata
 from pathlib import Path
 
 import pytest
@@ -408,3 +409,11 @@ def test_every_noise_names_the_entry_that_gives_its_reading():
     for noise, spelled in {**en_noises._NOISES, **en_noises._LONG_NOISES}.items():
         named = any(line.startswith(f'    "{noise}":') and re.search(r"# (?:wikt|cmudict) ", line) for line in lines)
         assert named or f"\n{spelled}\t" in table, noise
+
+
+@pytest.mark.parametrize("text", ["a cafe\u0301", "an expose\u0301 on lead", "my fiance\u0301e"])
+def test_an_accent_apart_from_its_letter_reads_as_one_with_it(text):
+    """The letter and its accent are one character in the rules. With nothing to correct, the text stays as it is."""
+    composed = unicodedata.normalize("NFC", text)
+    assert respell(text, "en-us") == (text if respell(composed, "en-us") == composed else respell(composed, "en-us"))
+    assert correct("the saute\u0301 pan of my husband", "ðə sɔːtˈeɪ pˈæn ʌv maɪ hˈʌsbənd", "en-us").endswith("hˈʌzbənd")
