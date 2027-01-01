@@ -7,6 +7,7 @@ import random
 import re
 import shutil
 import timeit
+import unicodedata
 from pathlib import Path
 
 import pytest
@@ -337,3 +338,11 @@ def test_err_is_a_word():
 ])
 def test_a_corrected_word_has_the_reading_of_its_source(text, lang, expected):
     assert phonemes(text, lang) == expected
+
+
+@pytest.mark.parametrize("text", ["a cafe\u0301", "an expose\u0301 on lead", "my fiance\u0301e"])
+def test_an_accent_apart_from_its_letter_reads_as_one_with_it(text):
+    """The letter and its accent are one character in the rules. With nothing to correct, the text stays as it is."""
+    composed = unicodedata.normalize("NFC", text)
+    assert respell(text, "en-us") == (text if respell(composed, "en-us") == composed else respell(composed, "en-us"))
+    assert correct("the saute\u0301 pan of my husband", "ðə sɔːtˈeɪ pˈæn ʌv maɪ hˈʌsbənd", "en-us").endswith("hˈʌzbənd")

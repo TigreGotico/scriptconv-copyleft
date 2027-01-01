@@ -14,10 +14,18 @@ Both functions take the name of an espeak-ng voice, such as ``fr`` or
 ``en-us``, and leave the text and the phonemes of any other language as they
 are. They keep to the phonemes that espeak-ng writes for that voice.
 """
+
+import unicodedata
+
 from scriptconv_copyleft.espeak_corrections.en import correct_english, respell_english
 from scriptconv_copyleft.espeak_corrections.fr import respell_french
 
 __all__ = ["respell", "correct"]
+
+
+def _composed(text: str) -> str:
+    """*text* with each accent in one character with its letter, as the rules and the tables have it."""
+    return unicodedata.normalize("NFC", text)
 
 
 def respell(text: str, voice: str) -> str:
@@ -26,12 +34,12 @@ def respell(text: str, voice: str) -> str:
     >>> respell("Il est vingt et une heures trente.", "fr")
     'Il est vingt-et-une heures trente.'
     """
-    language = voice.split("-")[0].lower()
-    if language == "fr":
-        return respell_french(text)
-    if language == "en":
-        return respell_english(text)
-    return text
+    rules = {"fr": respell_french, "en": respell_english}.get(voice.split("-")[0].lower())
+    if rules is None:
+        return text
+    composed = _composed(text)
+    spelled = rules(composed)
+    return text if spelled == composed else spelled
 
 
 def correct(text: str, phonemes: str, voice: str) -> str:
@@ -43,5 +51,5 @@ def correct(text: str, phonemes: str, voice: str) -> str:
     'maɪ hˈʌzbənd, tˈɑːm'
     """
     if voice.split("-")[0].lower() == "en":
-        return correct_english(text, phonemes, voice)
+        return correct_english(_composed(text), phonemes, voice)
     return phonemes
