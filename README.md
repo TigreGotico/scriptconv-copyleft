@@ -39,7 +39,7 @@ and `kog2p` backends, and the Japanese kanji-to-kana readings.
 
 ## Licence
 
-The package is `Apache-2.0 AND GPL-3.0-only AND GPL-3.0-or-later AND CC-BY-4.0 AND MIT`.
+The package is `Apache-2.0 AND GPL-3.0-only AND GPL-3.0-or-later AND CC-BY-4.0 AND CC-BY-SA-4.0 AND MIT AND BSD-2-Clause`.
 Its own glue code is Apache-2.0. The vendored KoG2P code and the code and data
 from Reginutė are GPL-3.0-only, and the modules ported from Piper are
 GPL-3.0-or-later. The other backends are here because of a dependency, for

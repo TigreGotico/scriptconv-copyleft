@@ -1,0 +1,3954 @@
+# The readings of a second source for the words of Lexique 3.83 that espeak-ng reads in another way than Lexique.
+# The build checks Lexique against them: see misread() in scripts/build_espeak_fr.py.
+# word<TAB>readings in the Lexique phoneme code, with a space between them<TAB>source
+# source: where to open the entry
+#   wikipron:   the row ENTRY of data/scrape/tsv/fra_latn_broad.tsv in https://github.com/CUNY-CL/wikipron, which takes
+#               it from the French section of https://en.wiktionary.org/wiki/ENTRY, CC BY-SA
+#   wikt:       https://fr.wiktionary.org/wiki/ENTRY, the French Wiktionnaire, CC BY-SA 4.0
+# A word that is not here has a reading in neither.
+a fortiori	afORsjORi	wikt:a fortiori
+a giorno	adZjORno	wikt:a giorno
+a posteriori	apOsteRjORi	wikt:a posteriori
+ab absurdo	ababsyRdO	wikt:ab absurdo
+abbaye	abei abEi	wikipron:abbaye
+abbayes	abei abEi	wikipron:abbayes
+abraxas	abRaksas	wikipron:abraxas
+abritions	abRitj§	wikipron:abritions
+absinthant	abs5t@	wikt:absinthant
+absinthe	aps5t	wikipron:absinthe
+abstinent	apstin@	wikipron:abstinent
+acanthe	ak@t	wikipron:acanthe
+acanthes	ak@t	wikipron:acanthes
+accelerando	akseleR@do	wikipron:accelerando
+accessit	aksesit aksEsit	wikipron:accessit
+accolent	akOl	wikipron:accolent
+accumulent	akymyl	wikipron:accumulent
+acetabulum	asetabulum	wikt:acetabulum
+achillée	akile	wikipron:achillée
+achondroplasie	ak§dROplazi	wikipron:achondroplasie
+achondroplasies	ak§dROplazi	wikt:achondroplasies
+achélème	aSElEm	wikt:achélème
+achélèmes	aSElEm	wikt:achélèmes
+aconit	akOni	wikipron:aconit
+acqua-toffana	akwatOfana	wikt:acqua-toffana
+acquiers	akje	wikipron:acquiers
+acquiescent	akjEs	wikipron:acquiescent
+acrobatie	akRObasi	wikipron:acrobatie
+acrobaties	akRObasi	wikipron:acrobaties
+acupuncteur	akyp§kt9R	wikipron:acupuncteur
+acupuncture	akyp§ktyR	wikipron:acupuncture
+acétylcholine	asetilkOlin	wikipron:acétylcholine
+ad nutum	adnytOm	wikt:ad nutum
+ad patres	adpatREs	wikt:ad patres
+adagio	adadZjo adaZjo	wikipron:adagio
+addenda	ad5da ad5dOm	wikt:addenda
+addendum	ad5dOm	wikt:addendum
+adent	ad@	wikipron:adent
+adonc	ad§k	wikipron:adonc
+adonis	adOnis	wikt:adonis
+adulent	adyl	wikipron:adulent
+affolent	afOl	wikipron:affolent
+affrontions	afR§tj§	wikt:affrontions
+afrikaans	afRikans afRik@s	wikipron:afrikaans
+afrikaners	afRikan9R	wikt:afrikaners
+after-shave	aft9RSEv aft°RSEv	wikt:after-shave
+agapanthe	agap@t	wikipron:agapanthe
+agapanthes	agap@t	wikt:agapanthes
+agathe	agat	wikt:agathe
+aggiornamento	adZORnam@to	wikipron:aggiornamento
+agit-prop	aZitpROp	wikt:agit-prop
+agitions	aZitj§	wikt:agitions
+agnathes	agnat	wikt:agnathes
+agnus dei	agnysdei	wikt:agnus dei
+agnus-dei	agnysdei aGusdei	wikt:agnus-dei
+agoyate	agOjat	wikt:agoyate
+agoyates	agOjat	wikt:agoyates
+aguardiente	agwaRdjEnte agwaRdj5t	wikt:aguardiente
+ains	5	wikt:ains
+airedale	ERdal	wikipron:airedale
+ajoutions	aZutj§	wikipron:ajoutions
+akvavit	akvavit	wikipron:akvavit
+al dente	aldEnte	wikt:al dente
+alcootest	alkOtEst	wikipron:alcootest
+alea jacta est	aleaZaktaEst aleajaktaEst	wikt:alea jacta est
+alertions	alERtj§	wikt:alertions
+algorithme	algORitm	wikipron:algorithme
+algorithmes	algORitm	wikipron:algorithmes
+algorithmique	algORitmik	wikipron:algorithmique
+alias	aljas	wikipron:alias
+all right	olRajt	wikt:all right
+allegretto	alegReto alegREto	wikipron:allegretto
+allegro	alegRo	wikipron:allegro
+alléluia	aleluja	wikipron:alléluia
+alléluias	aleluja	wikt:alléluias
+aloès	alOEs	wikipron:aloès
+alter	altER	wikt:alter
+alter ego	altERego altERe	wikt:alter ego
+althaea	altea	wikt:althaea
+altuglas	altyglas	wikt:altuglas
+aléoutien	aleusj5	wikipron:aléoutien
+amarrent	amaR	wikt:amarrent
+amaryllis	amaRilis	wikipron:amaryllis
+amer	amER	wikipron:amer
+amers	amER	wikt:amers
+amish	amiS	wikt:amish
+amitieuse	amitj2z	wikt:amitieuse
+amniocentèse	amnjOs@tEz	wikipron:amniocentèse
+amnios	amnjos	wikt:amnios
+ampélopsis	@pelOpsis	wikipron:ampélopsis
+amygdale	amidal amigdal	wikipron:amygdale
+amygdalectomie	amigdalEktOmi	wikipron:amygdalectomie
+amygdalectomies	amigdalEktOmi	wikipron:amygdalectomies
+amygdales	amidal	wikt:amygdales
+amygdalien	amidalj5 amidalj	wikt:amygdalien
+amygdalite	amidalit	wikt:amygdalite
+améthyste	ametist	wikt:améthyste
+améthystes	ametist	wikt:améthystes
+anachorète	anakOREt	wikipron:anachorète
+anachorètes	anakOREt	wikt:anachorètes
+anacoluthe	anakOlyt	wikt:anacoluthe
+anamnèse	anamnEz	wikipron:anamnèse
+anarcho-syndicalisme	anaRkOs5dikalism anaRSOs5dikalism	wikt:anarcho-syndicalisme
+anarcho-syndicaliste	anaRkos5dikalist anaRSOs5dikalist	wikt:anarcho-syndicaliste
+anarcho-syndicalistes	anaRkOs5dikalist anaRSOs5dikalist	wikt:anarcho-syndicalistes
+anchilops	@kilOps	wikt:anchilops
+anchoïade	@SOjad	wikipron:anchoïade
+ancillaire	@silER	wikipron:ancillaire
+ancillaires	@silER	wikt:ancillaires
+aneth	anE anEt	wikipron:aneth
+angiocholite	@ZjOkOlit	wikipron:angiocholite
+anglo-égyptienne	@glOeZipsjEn	wikt:anglo-égyptienne
+angström	@gstR9m aGstR9m	wikt:angström
+angélus	@Zelys	wikipron:angélus
+ankh	@k	wikt:ankh
+annulent	anyl	wikipron:annulent
+années-homme	aneOm	wikt:années-homme
+anorexie	anOREksi	wikipron:anorexie
+anorexies	anOREksi	wikt:anorexies
+anorexique	anOREksik	wikt:anorexique
+anorexiques	anOREksik	wikt:anorexiques
+antarctique	@taRktik @taRtik	wikipron:antarctique
+antarctiques	@taRtik @taRktik	wikt:antarctiques
+anthracine	@tRasin	wikt:anthracine
+anthracite	@tRasit	wikt:anthracite
+anthracites	@tRasit	wikt:anthracites
+anthracose	@tRakoz	wikt:anthracose
+anthracène	@tRasEn	wikt:anthracène
+anthraquinone	@tRakinOn	wikipron:anthraquinone
+anthrax	@tRaks	wikipron:anthrax
+anthropiques	@tROpik	wikt:anthropiques
+anthropologie	@tROpOlOZi	wikipron:anthropologie
+anthropologique	@tROpOlOZik	wikipron:anthropologique
+anthropologiquement	@tROpOlOZikm@	wikt:anthropologiquement
+anthropologiques	@tROpOlOZik	wikipron:anthropologiques
+anthropologiste	@tROpOlOZist	wikipron:anthropologiste
+anthropologue	@tROpOlOg	wikipron:anthropologue
+anthropologues	@tROpOlOg @tRopolOg	wikt:anthropologues
+anthropomorphe	@tROpOmORf	wikipron:anthropomorphe
+anthropomorphique	@tROpOmORfik	wikipron:anthropomorphique
+anthropomorphiser	@tROpOmORfize	wikipron:anthropomorphiser
+anthropomorphisme	@tROpOmORfism @tROpOmORfizm	wikipron:anthropomorphisme
+anthropométrie	@tROpOmetRi	wikipron:anthropométrie
+anthropométrique	@tROpOmetRik	wikt:anthropométrique
+anthropométriques	@tROpOmetRik	wikt:anthropométriques
+anthropophage	@tROpOfaZ	wikipron:anthropophage
+anthropophages	@tROpOfaZ	wikipron:anthropophages
+anthropophagie	@tROpOfaZi	wikipron:anthropophagie
+anthropophagiques	@tROpOfaZik	wikt:anthropophagiques
+anthropopithèque	@tROpOpitEk	wikt:anthropopithèque
+anthropopithèques	@tROpOpitEk	wikt:anthropopithèques
+anthropoïde	@tROpOid	wikipron:anthropoïde
+anthropoïdes	@tRopoid	wikt:anthropoïdes
+anthume	@tym	wikt:anthume
+anti-establishment	@tiEstabliSm9nt	wikt:anti-establishment
+anti-fasciste	@tifaSist	wikt:anti-fasciste
+anti-stress	@tistREs	wikt:anti-stress
+anti-trusts	@titR9st	wikt:anti-trusts
+anticholinergique	@tikOlinERZik	wikipron:anticholinergique
+antifascisme	@tifasism @tifasizm @tifaSism @tifaSizm	wikipron:antifascisme
+antifasciste	@tifaSist	wikt:antifasciste
+antifascistes	@tifaSist	wikt:antifascistes
+antillaise	@tijEz	wikipron:antillaise
+antillaises	@tijEz	wikipron:antillaises
+antiquark	@tikwaRk	wikipron:antiquark
+antirusse	@tiRys	wikt:antirusse
+antistress	@tistREs	wikt:antistress
+antiterrorisme	@titERORism @titeRORism	wikt:antiterrorisme
+antitrust	@titR9st @titR°st	wikt:antitrust
+antiémeute	@tiem2t	wikt:antiémeute
+antépénultième	@tepenyltjEm	wikipron:antépénultième
+antépénultièmes	@tepenyltjEm	wikt:antépénultièmes
+aoûtat	auta	wikipron:aoûtat
+apartheid	apaRtEd	wikipron:apartheid
+apothicaire	apOtikER	wikipron:apothicaire
+apothicairerie	apOtikERRi	wikipron:apothicairerie
+apothicaires	apOtikER	wikt:apothicaires
+appart	apaRt	wikipron:appart
+apparts	apaRt	wikt:apparts
+appoggiature	apOdZjatyR apOZjatyR	wikipron:appoggiature
+appoggiatures	apOdZjatyR apOZjatyR	wikt:appoggiatures
+après-shampooing	apRES@pw5	wikt:après-shampooing
+aquagym	akwaZim	wikt:aquagym
+aquavit	akwavit	wikt:aquavit
+arboretum	aRbORetOm	wikipron:arboretum
+arcs-en-ciel	aRk@sjEl	wikt:arcs-en-ciel
+arctique	aRktik aRtik	wikipron:arctique
+arctiques	aRktik aRtik	wikt:arctiques
+ardennais	aRd°nE aRdEnE	wikt:ardennais
+ardennaise	aRdenEz aRd°nEz aRdEnEz	wikipron:ardennaise
+ardûment	aRdym@	wikipron:ardûment
+area	aRea	wikt:area
+argutie	aRgysi	wikipron:argutie
+arguties	aRgysi	wikt:arguties
+argué	aRg8e	wikipron:argué
+arithmomètre	aRitmOmEtR	wikt:arithmomètre
+arithmétique	aRitmetik	wikipron:arithmétique
+arithmétiquement	aRitmetikm@	wikipron:arithmétiquement
+arithmétiques	aRitmetik	wikt:arithmétiques
+armadille	aRmadij	wikt:armadille
+arpentions	aRp@tj§	wikt:arpentions
+arrière-grand-oncle	aRjERgR@t§kl	wikt:arrière-grand-oncle
+arrière-petits-fils	aRjERp°tifis	wikt:arrière-petits-fils
+arthrite	aRtRit	wikipron:arthrite
+arthrites	aRtRit	wikt:arthrites
+arthritique	aRtRitik	wikt:arthritique
+arthritiques	aRtRitik	wikt:arthritiques
+arthrodèse	aRtRodEz	wikt:arthrodèse
+arthropathie	aRtRopati	wikt:arthropathie
+arthroplastie	aRtROplasti	wikt:arthroplastie
+arthropodes	aRtROpOd	wikt:arthropodes
+arthroscopie	aRtROskOpi	wikt:arthroscopie
+arthrose	aRtRoz aRtROz	wikipron:arthrose
+arthroses	aRtROz	wikt:arthroses
+articulent	aRtikyl	wikt:articulent
+aryen	aRj5	wikipron:aryen
+aryens	aRj5 aRj	wikt:aryens
+arythmie	aRitmi	wikipron:arythmie
+arythmique	aRitmik	wikipron:arythmique
+ascaris	askaRis	wikt:ascaris
+ascot	asko	wikt:ascot
+asepsie	asEpsi	wikipron:asepsie
+aseptique	asEptik	wikipron:aseptique
+aseptiques	asEptik	wikt:aseptiques
+aseptisant	asEptiz@	wikt:aseptisant
+aseptisation	asEptizasj§	wikipron:aseptisation
+aseptisé	asEptize	wikipron:aseptisé
+aseptisée	asEptize	wikt:aseptisée
+aseptisées	asEptize	wikt:aseptisées
+aseptisés	asEptize	wikt:aseptisés
+asexualité	asEks8alite	wikipron:asexualité
+asexuelle	asEks8El asEks8	wikt:asexuelle
+asexué	asEks8e	wikipron:asexué
+asexuée	asEks8e	wikt:asexuée
+asexuées	asEks8e	wikt:asexuées
+asexués	asEks8e	wikt:asexués
+asociabilité	asOsjabilite	wikipron:asociabilité
+asocial	asOsjal	wikipron:asocial
+asociale	asOsjal	wikipron:asociale
+asociales	asOsjal	wikipron:asociales
+asociaux	asOsjo	wikipron:asociaux
+aspect	aspE	wikipron:aspect
+aspects	aspE	wikt:aspects
+aspergillose	aspERZiloz aspERZijoz	wikt:aspergillose
+assa-foetida	asafetida	wikt:assa-fœtida
+assena	asena	wikt:assena
+assenai	asene	wikt:assenai
+assenaient	asenE	wikt:assenaient
+assenais	asenE	wikt:assenais
+assenait	asenE	wikt:assenait
+assenant	asen@	wikt:assenant
+assener	asene asne	wikipron:assener
+assené	asene oui	wikt:assené
+assenée	asene	wikt:assenée
+assenées	asene	wikt:assenées
+assenés	asene	wikt:assenés
+assidûment	asidym@	wikipron:assidûment
+assied	asje	wikipron:assied
+assieds	asje	wikipron:assieds
+assomment	asOm	wikt:assomment
+aster	astER	wikipron:aster
+asters	astER	wikt:asters
+asymptomatique	as5ptOmatik	wikipron:asymptomatique
+asymptomatiques	as5ptOmatik	wikt:asymptomatiques
+asymétrie	asimetRi	wikipron:asymétrie
+asymétrique	asimetRik	wikipron:asymétrique
+asymétriquement	asimetRikm@	wikipron:asymétriquement
+asymétriques	asimetRik	wikipron:asymétriques
+asynchrone	as5kRon as5kROn	wikipron:asynchrone
+asystolie	asistOli	wikipron:asystolie
+atabeg	atabEg	wikt:atabeg
+atabegs	atab°g	wikt:atabegs
+ataman	atam@	wikipron:ataman
+atamans	atam@	wikipron:atamans
+athanor	atanOR	wikipron:athanor
+atlas	atlas	wikipron:atlas
+atoll	atOl	wikipron:atoll
+atolls	atOl	wikt:atolls
+attife	atif	wikt:attife
+auburn	ob9Rn	wikt:auburn
+audimat	odimat	wikt:audimat
+audimats	odimat	wikt:audimats
+audit	odi odit	wikipron:audit
+audits	odit	wikt:audits
+augmentions	ogm@tj§	wikt:augmentions
+aulnaie	olnE onE Olne one	wikt:aulnaie
+aulne	oln on	wikipron:aulne
+aulnes	oln on	wikipron:aulnes
+aulx	o	wikipron:aulx
+aureus	oReys OReys	wikt:aureus
+aurochs	oROk OROk	wikipron:aurochs
+authenticité	ot@tisite Ot@tisite	wikipron:authenticité
+authentifiait	ot@tifjE	wikt:authentifiait
+authentification	ot@tifikasj§ Ot@tifikasj§	wikipron:authentification
+authentifie	ot@tifi	wikt:authentifie
+authentifient	ot@tifi	wikt:authentifient
+authentifier	ot@tifje Ot@tifje	wikipron:authentifier
+authentifierait	ot@tifiRE	wikt:authentifierait
+authentifiez	ot@tifje	wikt:authentifiez
+authentifié	ot@tifje oui	wikt:authentifié
+authentifiée	ot@tifje	wikt:authentifiée
+authentifiées	ot@tifje	wikt:authentifiées
+authentifiés	ot@tifje	wikt:authentifiés
+authentiquant	Ot@tik@	wikt:authentiquant
+authentique	ot@tik Ot@tik	wikipron:authentique
+authentiquement	ot@tikm@ Ot@tikm@	wikipron:authentiquement
+authentiques	Ot@tik ot@tik	wikt:authentiques
+auxdits	odi	wikipron:auxdits
+auxerrois	oseRwa osERwa	wikipron:auxerrois
+avant-hier	av@tjER	wikt:avant-hier
+avent	av@	wikt:avent
+avunculaire	av§kylER	wikipron:avunculaire
+avunculat	av§kyla av1kyla	wikt:avunculat
+axillaire	aksilER aksiljER aksilljER	wikt:axillaire
+axis	aksi	wikipron:axis
+axolotl	aksOlOtl	wikipron:axolotl
+axolotls	aksOlOtl	wikt:axolotls
+aya	aja	wikt:aya
+ayatollah	ajatOla	wikipron:ayatollah
+ayatollahs	ajatOla	wikt:ayatollahs
+aye-aye	ajaj	wikt:aye-aye
+azulejo	azuleZo	wikipron:azulejo
+azulejos	azuleZo azuleZos	wikt:azulejos
+azygos	azigos azigOs	wikt:azygos
+aérolithe	aeROlit	wikipron:aérolithe
+aérolithes	aeROlit	wikt:aérolithes
+baby	bebi bEbi	wikipron:baby
+baby-boom	babibum bebibum	wikt:baby-boom
+baby-foot	babifut bebifut	wikt:baby-foot
+baby-sitter	bEbisit9R bEbisite	wikt:baby-sitter
+baby-sitters	bEbisit9R	wikt:baby-sitters
+baby-sitting	babisitiG	wikt:baby-sitting
+babys	babi bebi bEbi	wikt:babys
+bacillaires	basilER	wikt:bacillaires
+bacille	basil	wikt:bacille
+bacilles	basil	wikt:bacilles
+backgammon	bakgamOn	wikipron:backgammon
+background	bakgRund bakgRawnd	wikt:background
+bacon	bek9n bekOn	wikipron:bacon
+badminton	badmintOn	wikipron:badminton
+bagarrent	bagaR	wikt:bagarrent
+balbutièrent	balbysjER	wikt:balbutièrent
+ball-trap	boltRap baltRap	wikt:ball-trap
+balsa	balza	wikt:balsa
+balsamier	balzamje	wikt:balsamier
+balsamiers	balzamje	wikt:balsamiers
+balsamine	balzamin	wikipron:balsamine
+balsamines	balzamin	wikt:balsamines
+balsamique	balzamik	wikipron:balsamique
+balsamiques	balzamik	wikt:balsamiques
+balthazar	baltazaR	wikt:balthazar
+balthazars	baltazaR	wikt:balthazars
+bandes-annonces	b@dan§s	wikt:bandes-annonces
+banjo	b@dZo b@Zo	wikipron:banjo
+banjos	b@Zo b@dZo b@ndZo	wikt:banjos
+bank-note	b@knOt	wikt:bank-note
+bank-notes	b@knOt	wikt:bank-notes
+bantu	b@tu	wikt:bantu
+banyan	baN@	wikt:banyan
+bar-mitsva	baRmitsva	wikt:bar-mitsva
+barman	baRman	wikipron:barman
+barmans	baRman	wikt:barmans
+baroud	baRud	wikipron:baroud
+barrent	baR	wikt:barrent
+barye	baRi	wikt:barye
+base-ball	bEzbol	wikt:base-ball
+baseball	bEzbOl	wikipron:baseball
+basket-ball	baskEtbol baskEtbOl l2baskEtbol	wikt:basket-ball
+bastos	bastos	wikt:bastos
+bath	bat	wikipron:bath
+bathyale	batjal	wikipron:bathyale
+bathyscaphe	batiskaf	wikt:bathyscaphe
+bathysphère	batisfER	wikt:bathysphère
+batifolent	batifOl	wikt:batifolent
+battle-dress	bat9ldREs	wikt:battle-dress
+baud	bo bod	wikipron:baud
+bayadère	bajadER	wikipron:bayadère
+bayadères	bajadER	wikt:bayadères
+bayaient	bajE	wikt:bayaient
+bayant	bej@ bEj@	wikipron:bayant
+bayard	bajaR	wikt:bayard
+baye	baj bEj	wikipron:baye
+bayer	baje beje bEje	wikipron:bayer
+bayons	baj§	wikt:bayons
+bayou	baju	wikipron:bayou
+bayous	baju	wikt:bayous
+bayé	baje beje bEje	wikipron:bayé
+bazooka	bazuka	wikipron:bazooka
+bazookas	bazuka	wikt:bazookas
+be-bop	bibOp	wikt:be-bop
+beagle	bigl	wikipron:beagle
+beagles	bagl	wikt:beagles
+beat	bit	wikt:beat
+beatnik	bitnik	wikipron:beatnik
+beatniks	bitnik	wikt:beatniks
+beaux-fils	bofis	wikt:beaux-fils
+because	bikoz	wikipron:because
+beefsteak	bifstEk	wikipron:beefsteak
+beefsteaks	biftEk bifstEk	wikt:beefsteaks
+beeper	bip9R bipe	wikt:beeper
+beethovénien	betOvenj5 betOvenj	wikt:beethovénien
+bellevillois	bElvilwa	wikt:bellevillois
+bellevilloise	bElvilwaz	wikt:bellevilloise
+beluga	beluga	wikt:beluga
+ben	bEn b5	wikipron:ben
+bengalais	b5galE	wikt:bengalais
+bengali	b5gali	wikipron:bengali
+bengalis	b5gali	wikt:bengalis
+benthique	b5tik	wikipron:benthique
+benzidine	b5zidin	wikipron:benzidine
+benzine	b5zin	wikipron:benzine
+benzoate	b5zOat	wikipron:benzoate
+benzodiazépine	b5zOdjazepin	wikipron:benzodiazépine
+benzonaphtol	b5zOnaftOl	wikt:benzonaphtol
+benzylique	b5zilik	wikipron:benzylique
+benzène	b5zEn	wikipron:benzène
+benzédrine	b5zedRin	wikt:benzédrine
+berk	bERk	wikipron:berk
+besicles	bezikl	wikipron:besicles
+best of	bEstOf	wikt:best of
+best-seller	bEstsEl9R	wikt:best-seller
+best-sellers	bEstsEl9R	wikt:best-sellers
+betting	bEtiG	wikt:betting
+beuark	b9aRk	wikt:beuark
+beurk	b9Rk	wikipron:beurk
+bezef	bezEf	wikt:bezef
+bibendum	bib5dOm	wikt:bibendum
+biceps	bisEps	wikipron:biceps
+bidonvilles	bid§vil	wikt:bidonvilles
+bienheureuse	bj5n9R2z	wikt:bienheureuse
+bienheureusement	bj5n9R2zm@	wikt:bienheureusement
+bienheureuses	bj5n9R2z	wikt:bienheureuses
+bienheureux	bj5n2R2 bj5n9R2	wikipron:bienheureux
+billevesée	bijv°ze bilv°ze	wikipron:billevesée
+billevesées	bilv°ze bijv°ze	wikt:billevesées
+billion	bilj§	wikipron:billion
+billions	bilj§ bij§	wikt:billions
+bills	bil	wikt:bills
+bin's	bins	wikt:bin’s
+bing	biG	wikt:bing
+bintje	bintSe bintj°	wikt:bintje
+binz	bins	wikt:binz
+biorythme	bjORitm	wikipron:biorythme
+biorythmes	bjORitm	wikipron:biorythmes
+biosynthétiques	bjOs5tetik	wikt:biosynthétiques
+bipède	bipEd	wikt:bipède
+bipèdes	bipEd	wikt:bipèdes
+bisexualité	bisEks8alite	wikipron:bisexualité
+bisexuelle	bisEks8El bisEks8	wikt:bisexuelle
+bisexuelles	bisEks8El bisEks8	wikt:bisexuelles
+bisexué	bisEks8e	wikipron:bisexué
+bisexués	bisEksye bisEks8e	wikt:bisexués
+bishop	biSOp	wikt:bishop
+bismuth	bismyt	wikipron:bismuth
+bisulfite	bisylfit	wikt:bisulfite
+bithynien	bitinj5 bitinj	wikt:bithynien
+bithyniens	bitinj5	wikt:bithyniens
+bitos	bitos bitOs	wikt:bitos
+bitters	bitER bit9R	wikt:bitters
+bizness	biznEs	wikt:bizness
+bizuth	bizy	wikipron:bizuth
+blagua	blaga	wikt:blagua
+blaguant	blag@	wikt:blaguant
+blanc-seing	bl@s5	wikt:blanc-seing
+blanchiment	bl@Sim@	wikipron:blanchiment
+blanchiments	bl@Sim@	wikt:blanchiments
+blazer	blaz9R	wikipron:blazer
+blazers	blazER	wikt:blazers
+bled	blEd	wikipron:bled
+bleds	blEd ble	wikt:bleds
+blitzkrieg	blitskRig	wikt:blitzkrieg
+bloody mary	blOdimaRi blOdimeRi	wikt:bloody mary
+bloom	blum	wikt:bloom
+bloomer	blum9R	wikipron:bloomer
+blue-jean	bludZin	wikt:blue-jean
+blue-jeans	bludZin	wikt:blue-jeans
+blues	bluz	wikipron:blues
+blush	bl9S	wikipron:blush
+bobby	bobi	wikt:bobby
+bobsleigh	bObslE bObslEj bObslEg	wikipron:bobsleigh
+bochiman	bOSim@ bOSim	wikt:bochiman
+body	bodi bOdi	wikt:body
+bodybuilding	bOdibildiG	wikipron:bodybuilding
+boghei	bOgE	wikt:boghei
+bonneter	bOnte	wikt:bonneter
+bonneterie	bOnEtRi	wikt:bonneterie
+bonneteries	bOnEtRi	wikt:bonneteries
+bonsaï	bOnsaj bOnzaj b§zaj	wikipron:bonsaï
+bonsaïs	bOnsaj bOnzaj b§zaj	wikipron:bonsaïs
+bookmaker	bukmek9R bukmEk9R	wikipron:bookmaker
+bookmakers	bukmEk9R	wikt:bookmakers
+books	buk	wikt:books
+boom	bum	wikt:boom
+boomer	bum9R	wikipron:boomer
+boomerang	bumR@g	wikipron:boomerang
+booms	bum	wikt:booms
+bootlegger	butleg9R	wikt:bootlegger
+bootleggers	butleg9R	wikt:bootleggers
+boots	but	wikt:boots
+borchtch	bORStS	wikt:borchtch
+boskoop	bOskOp	wikt:boskoop
+bougainvillier	bug5vilje	wikipron:bougainvillier
+bougainvilliers	bug5vilje	wikt:bougainvilliers
+bougainvillée	bug5vile	wikipron:bougainvillée
+bougainvillées	bug5vile	wikt:bougainvillées
+boulent	bul	wikt:boulent
+bouleversons	bulvERs§	wikt:bouleversons
+bow-window	bowindo	wikt:bow-window
+bow-windows	bOwindOz	wikt:bow-windows
+bowling	boliG buliG	wikipron:bowling
+box	bOks	wikipron:box
+box-calf	bOkskalf	wikt:box-calf
+box-office	bOksOfis	wikt:box-office
+box-offices	bOksOfis	wikt:box-offices
+boxer-short	bOksERSORt	wikt:boxer-short
+boxers	bOks9R	wikt:boxers
+boy	bOj	wikipron:boy
+boys	bOj	wikt:boys
+brachial	bRakjal	wikipron:brachial
+brachiale	bRakjal	wikt:brachiale
+brachiocéphalique	bRakjOsefalik	wikipron:brachiocéphalique
+brachiosaure	bRakjozOR	wikipron:brachiosaure
+brachycéphale	bRakisefal	wikipron:brachycéphale
+brachycéphales	bRakisefal	wikt:brachycéphales
+brain-trust	bREntR9st	wikt:brain-trust
+brandy	bR@di bRande	wikt:brandy
+break	bREk	wikipron:break
+breakdance	bRekdEns bREkdEns	wikipron:breakdance
+breakfast	bREkf9st	wikt:breakfast
+breakfasts	bREkf9st	wikt:breakfasts
+breaks	bREk	wikt:breaks
+brechtienne	bREktjEn bREktj	wikt:brechtienne
+breitschwanz	bREtSv@ts	wikt:breitschwanz
+bricolent	bRikOl	wikt:bricolent
+briefing	bRifiG	wikipron:briefing
+briefings	bRifiG	wikt:briefings
+briqueterie	bRiktRi bRik°tRi bRikEtRi	wikt:briqueterie
+briqueteries	bRiktRi	wikt:briqueteries
+brise-jet	bRizZE	wikt:brise-jet
+brize	bRiz	wikipron:brize
+broker	bRok9R	wikt:broker
+broncho-pneumonie	bR§kOpn2mOni	wikt:broncho-pneumonie
+bronchoscope	bR§kOskOp	wikt:bronchoscope
+bronchoscopie	bR§SOskOpi	wikipron:bronchoscopie
+bronzer	bR§ze	wikipron:bronzer
+brooks	bRuk	wikt:brooks
+browning	bROniG	wikt:browning
+brownings	bROniG	wikt:brownings
+brument	bRym	wikt:brument
+brunch	bR9nS bROnS	wikipron:brunch
+brunches	bR9nS	wikt:brunches
+brunchs	bR9nS	wikt:brunchs
+bruns	bR1	wikipron:bruns
+brushing	bR9SiG	wikipron:brushing
+bruxelloise	bRyselwa bRysElwa	wikipron:bruxelloise
+bubble gum	bybl°gOm	wikt:bubble gum
+buccin	byks5	wikipron:buccin
+buccinateur	byksinat9R	wikt:buccinateur
+buffleterie	byfl°tRi	wikt:buffleterie
+buffleteries	byfl°tRi	wikt:buffleteries
+buggy	bagi	wikipron:buggy
+building	bildiG	wikipron:building
+buildings	bildiG	wikt:buildings
+bulge	bylZ b9ldZ bOldZ	wikt:bulge
+bull	bul byl	wikipron:bull
+bull-dogs	byldOg	wikt:bull-dogs
+bull-finch	bulfintS	wikt:bull-finch
+bull-terrier	byltERje bultERje	wikt:bull-terrier
+bulldog	buldOg	wikipron:bulldog
+bulldogs	buldOg	wikt:bulldogs
+bulldozer	buldozER byl z9R	wikipron:bulldozer
+bulldozers	byldOzER	wikt:bulldozers
+bulls	byl	wikt:bulls
+bumper	b9mp°R b9mpe	wikt:bumper
+bungalow	b1galo bOGgalo b5galo	wikipron:bungalow
+bungalows	b1galo	wikt:bungalows
+bunkers	bunkER	wikt:bunkers
+burnous	byRnu byRnus	wikipron:burnous
+burundais	buRundE	wikipron:burundais
+bushi	buSi	wikt:bushi
+bushido	buSido	wikt:bushido
+bushman	buSman	wikt:bushman
+business	biznEs	wikipron:business
+businessman	biznEsman	wikipron:businessman
+businessmen	biznEsmEn	wikipron:businessmen
+bye	baj	wikipron:bye
+bye-bye	bajbaj	wikt:bye-bye
+bébés-éprouvette	bebeepRuvEt	wikt:bébés-éprouvette
+bécabunga	bekab§ga	wikt:bécabunga
+bézoard	bezOaR	wikipron:bézoard
+cabus	kaby	wikt:cabus
+cacatoès	kakatOEs	wikipron:cacatoès
+cachemiris	kaSmiRi	wikt:cachemiris
+cachexie	kakEksi kaSEksi	wikipron:cachexie
+caddy	kadi	wikipron:caddy
+caesium	sezjOm	wikt:caesium
+cafeteria	kafeteRja	wikt:cafeteria
+cafeterias	kafeteRja	wikt:cafeterias
+cafter	kafte	wikipron:cafter
+cajolent	kaZOl	wikt:cajolent
+cake	kEk	wikipron:cake
+cake-walk	kEkwOk kEkwok	wikt:cake-walk
+cakes	kEk	wikt:cakes
+calife	kalif	wikipron:calife
+call girl	kOlg9Rl	wikt:call girl
+call girls	kOlg9Rl	wikt:call girls
+call-girl	kOlg9Rl	wikt:call-girl
+call-girls	kOlg9Rl	wikt:call-girls
+calmos	kalmOs	wikipron:calmos
+calvilles	kalvil	wikt:calvilles
+calvitie	kalvisi	wikipron:calvitie
+calvities	kalvisi	wikt:calvities
+cambriolent	k@bRijOl	wikt:cambriolent
+cameraman	kameRaman	wikt:cameraman
+cameramen	kameRamEn kameRaman	wikt:cameramen
+camping	kampiG k@piG	wikipron:camping
+campings	k@piG k@piGg kampiG kampiGg	wikt:campings
+cancoillotte	k@kOjOt k@kwajOt	wikt:cancoillotte
+canetille	kantij	wikt:canetille
+cannabis	kanabis	wikipron:cannabis
+cannes-épées	kanepe	wikt:cannes-épées
+cantaloup	k@talu	wikipron:cantaloup
+cantaloups	k@talu k@talup	wikt:cantaloups
+canter	k@te k@tER	wikt:canter
+canyons	kanj§	wikt:canyons
+canzonettes	k@dzOnEt	wikt:canzonettes
+capillaire	kapilER	wikipron:capillaire
+capillaires	kapilER	wikt:capillaires
+capillarité	kapilaRite	wikt:capillarité
+capilliculteur	kapilikylt9R	wikt:capilliculteur
+capitulent	kapityl	wikt:capitulent
+capoc	kapOk	wikt:capoc
+captions	kaptj§	wikipron:captions
+capucino	kaputSino	wikt:capucino
+capétien	kapesj5	wikipron:capétien
+capétienne	kapesjEn kapesj	wikt:capétienne
+capétiennes	kapesjEn kapesj	wikt:capétiennes
+caquelon	kakl§	wikipron:caquelon
+caracolent	kaRakOl	wikt:caracolent
+carambolent	kaR@bOl	wikipron:carambolent
+caravaning	kaRavaniG	wikipron:caravaning
+caravanings	kaRavaniG	wikt:caravanings
+carolus	kaROlys	wikt:carolus
+carpaccio	kaRpatSo kaRpatSjo	wikt:carpaccio
+carrent	kaR	wikipron:carrent
+carrousel	kaRusEl kaRuzEl	wikipron:carrousel
+carrousels	kaRuzEl kaRusEl	wikt:carrousels
+carthaginois	kaRtaZinwa	wikipron:carthaginois
+carthaginoise	kaRtaZinwaz kaRtaZinwa	wikt:carthaginoise
+carthame	kaRtam	wikt:carthame
+cartoon	kaRtun	wikt:cartoon
+cartoons	kaRtun	wikt:cartoons
+cary	kaRi	wikt:cary
+cascher	kaSER	wikt:cascher
+cash	kaS	wikipron:cash
+cashmere	kaSmiR	wikipron:cashmere
+casoar	kazOaR	wikipron:casoar
+casoars	kazOaR	wikt:casoars
+castelet	kast°lE	wikt:castelet
+casting	kastiG	wikipron:casting
+castings	kastiG	wikt:castings
+catcher	katSe	wikipron:catcher
+caterpillar	katERpilaR	wikt:caterpillar
+catgut	katg9t	wikt:catgut
+catguts	katg9t	wikt:catguts
+catharsis	kataRsis	wikipron:catharsis
+cathartique	kataRtik	wikipron:cathartique
+catho	kato	wikipron:catho
+cathos	kato	wikipron:cathos
+cathéter	katetER	wikipron:cathéter
+cation	katj§	wikipron:cation
+cattleyas	katlEja katleja	wikt:cattleyas
+catécholamine	katekOlamin	wikipron:catécholamine
+catéchumène	katekymEn	wikipron:catéchumène
+catéchumènes	katekymEn	wikt:catéchumènes
+cayenne	kajEn	wikipron:cayenne
+cañon	kaNOn	wikipron:cañon
+celait	s°lE	wikt:celait
+centième	s@tjEm	wikipron:centième
+centièmes	s@tjEm	wikt:centièmes
+ch'timi	Stimi	wikt:ch’timi
+cha-cha-cha	tSatSatSa	wikt:cha-cha-cha
+chachlik	SaSlik	wikt:chachlik
+chaldaïques	kaldaik	wikt:chaldaïques
+chaldéen	kalde5	wikipron:chaldéen
+chaldéens	kalde5 kalde	wikt:chaldéens
+challengers	tSalEndZ9R	wikt:challengers
+challengeur	tSalEndZ9R	wikt:challengeur
+chamboulent	S@bul	wikt:chamboulent
+chantoung	S@tuG	wikt:chantoung
+chaouch	SauS	wikipron:chaouch
+chaouchs	SauS	wikt:chaouchs
+charleston	SaRlEstOn	wikt:charleston
+charter	SaRtER	wikipron:charter
+charters	SaRtER	wikt:charters
+chat-huant	Say@ Sa8@	wikt:chat-huant
+chatter	tSate Sate	wikipron:chatter
+chatterton	SatERtOn	wikipron:chatterton
+cheap	tSip	wikt:cheap
+check-up	tSEk9p SEk9p tSEkOp	wikt:check-up
+cheese-cake	tSizkEk	wikt:cheese-cake
+cheese-cakes	tSizkEk	wikt:cheese-cakes
+cheeseburger	Sizb9Rg9R tSizb9Rg9R	wikt:cheeseburger
+cheeseburgers	tSizb9Rg9R Sizb9Rg9R	wikt:cheeseburgers
+chefs-d'oeuvre	SEd9vR	wikt:chefs-d’œuvre
+chelem	SlEm	wikipron:chelem
+cherokee	tSeROki SeROki	wikipron:cherokee
+cherokees	SeROki	wikt:cherokees
+chester	SEstER	wikt:chester
+chevesne	S°vEn	wikipron:chevesne
+chevesnes	S°vEn SvEn	wikt:chevesnes
+cheville	Sfij S°vij	wikipron:cheville
+chewing gum	SwiGgOm	wikt:chewing gum
+chianti	kj@ti	wikipron:chianti
+chiasma	kjasma	wikipron:chiasma
+chiasme	kjasm kjazm	wikipron:chiasme
+chiche-kebab	SiSkebab	wikt:chiche-kebab
+chienchien	Sj5Sj5	wikipron:chienchien
+chienchiens	Sj5Sj5	wikt:chienchiens
+chiendent	Sj5d@	wikipron:chiendent
+chinchilla	S5Sila	wikipron:chinchilla
+chinchillas	S5Sila	wikt:chinchillas
+chinook	Sinuk	wikt:chinook
+chintz	Sints	wikt:chintz
+chippendale	Sip5dal Sip°ndEl tSip°ndEl tSip°ndel Sip5del	wikt:chippendale
+chippendales	Sip5dal Sip°ndEl tSip°ndEl tSip°ndel	wikt:chippendales
+chips	tSip Sips	wikipron:chips
+chiricahua	tSiRikawa	wikt:chiricahua
+chiricahuas	tSiRikawa	wikt:chiricahuas
+chiromancie	kiROm@si	wikipron:chiromancie
+chiromancien	kiROm@sj5	wikipron:chiromancien
+chiromancienne	kiROm@sjEn kiROm@sj	wikt:chiromancienne
+chiromanciens	kiROm@sj5	wikt:chiromanciens
+chlass	Slas	wikt:chlass
+chleuh	Sl2	wikipron:chleuh
+chleuhs	Sl2	wikt:chleuhs
+chlingue	Sl5g	wikt:chlingue
+chlinguer	Sl5ge	wikipron:chlinguer
+chlingues	Sl5g	wikt:chlingues
+chnoque	SnOk	wikt:chnoque
+chnoques	SnOk	wikt:chnoques
+chnouf	Snuf	wikt:chnouf
+choanes	kOan	wikt:choanes
+choke	tSok	wikipron:choke
+cholera	SOl°Ra	wikt:cholera
+cholestérol	kOlEsteROl	wikipron:cholestérol
+choline	kOlin	wikipron:choline
+cholines	kOlin	wikt:cholines
+cholinestérase	kOlinst°Raz	wikt:cholinestérase
+cholique	kOlik	wikipron:cholique
+cholécystectomie	kOlesisEktOmi	wikt:cholécystectomie
+cholécystite	kOlesistit	wikipron:cholécystite
+cholédoque	kOledOk	wikipron:cholédoque
+choléra	kOleRa	wikipron:choléra
+choléras	kOleRa	wikt:choléras
+cholériques	kOleRik	wikt:cholériques
+chop suey	SOpswej tSOpsui	wikt:chop suey
+chorizo	SORizo	wikipron:chorizo
+chorizos	tSORizo	wikt:chorizos
+chortens	SORt°n	wikt:chortens
+chrysolithe	kRizOlit	wikipron:chrysolithe
+chthoniennes	ktOnjEn ktOnj	wikt:chthoniennes
+chtouille	Stuj	wikt:chtouille
+chuchotions	SySOtj§	wikt:chuchotions
+chum	tSOm	wikipron:chum
+chutney	tS9tni S9tni	wikipron:chutney
+chélate	kelat	wikipron:chélate
+chélidoine	kelidwan	wikt:chélidoine
+chélidoines	kelidwan	wikt:chélidoines
+chéloïde	kelOid	wikipron:chéloïde
+ciao	tSao tSaw	wikipron:ciao
+cinghalais	s5galE	wikipron:cinghalais
+cinghalaises	s5galEz s5galE	wikt:cinghalaises
+cinquantième	s5k@tjEm	wikipron:cinquantième
+cinquantièmes	s5k@tjEm	wikipron:cinquantièmes
+cipaye	sipaj	wikipron:cipaye
+cipayes	sipaj	wikt:cipayes
+circonspect	siRk§spE siRk§spEkt	wikipron:circonspect
+circonspects	siRk§spE	wikt:circonspects
+circumnavigation	siRkOmnavigasj§	wikipron:circumnavigation
+citions	sitj§	wikt:citions
+claim	klEm	wikt:claim
+clairs-obscurs	klEROpskyR	wikt:clairs-obscurs
+clamps	kl@p	wikt:clamps
+claquedents	klakd@	wikt:claquedents
+clash	klaS	wikt:clash
+clathres	klatR	wikt:clathres
+clausewitziens	klOziwitsj5	wikt:clausewitziens
+clayettes	klEjEt	wikt:clayettes
+claymore	klemOR klEmOR	wikipron:claymore
+clearing	kliRiG	wikt:clearing
+clebs	klEbs klEps	wikipron:clebs
+clilles	klij	wikt:clilles
+clinker	klink9R kl5kER	wikt:clinker
+clipper	klipe klip9R	wikipron:clipper
+clippers	klip9R	wikt:clippers
+close-up	kloz9p	wikt:close-up
+club-house	kl9baws	wikt:club-house
+coach	kovtS	wikipron:coach
+coache	kotS	wikt:coache
+coacher	kotSe	wikipron:coacher
+coaches	kOtS kotS	wikt:coaches
+coachs	kOtS	wikt:coachs
+coaché	kotSe oui	wikt:coaché
+coagulent	kOagyl	wikt:coagulent
+coaltar	koltaR kOaltaR	wikipron:coaltar
+cobaye	kObaj	wikipron:cobaye
+cobayes	kObaj	wikt:cobayes
+coccyx	kOksis	wikipron:coccyx
+cochylis	kOkilis	wikt:cochylis
+cockpit	kOkpit	wikipron:cockpit
+cocktail	kOktEl	wikipron:cocktail
+cocktails	kOktEl	wikt:cocktails
+cocoon	kOkun	wikt:cocoon
+codicille	kOdisil	wikipron:codicille
+codicilles	kOdisil	wikt:codicilles
+coelacanthe	selak@t	wikipron:cœlacanthe
+coeliaque	seljak	wikipron:cœliaque
+coffee shop	kOfiSOp	wikt:coffee shop
+cognitif	kOnitif kOgnitif	wikipron:cognitif
+cognitifs	kONitif kOgnitif kOnitif kOgniti kOniti	wikt:cognitifs
+cognition	kONisj§ kOgnisj§ kOnisj§	wikt:cognition
+cognitive	kOgnitiv kONitiv	wikipron:cognitive
+cognitives	kONitiv kOgnitiv kOnitiv kOgniti kOniti	wikt:cognitives
+coke	kOk	wikipron:coke
+cokes	kOk kok	wikt:cokes
+colback	kOlbak	wikipron:colback
+colbacks	kOlbak	wikt:colbacks
+colibacilles	kOlibasil	wikt:colibacilles
+colorient	kOlORi	wikt:colorient
+columbarium	kOl§baRjOm	wikt:columbarium
+combientième	k§bj5tjEm	wikipron:combientième
+comic books	kOmikbuk	wikt:comic books
+command	kOm@	wikt:command
+commedia dell'arte	kOmedjadElaRte	wikt:commedia dell’arte
+commentions	kOm@tj§	wikt:commentions
+compendium	k§p@djOm k§p5djOm	wikipron:compendium
+compendiums	k§p5djOm	wikt:compendiums
+compound	k§pund	wikt:compound
+comptions	k§tj§	wikipron:comptions
+compulsons	k§pyls§	wikt:compulsons
+comput	k§pyt	wikt:comput
+computer	k§pyte	wikipron:computer
+computers	k§pjut9R	wikt:computers
+conchoïdaux	k§kOido	wikt:conchoïdaux
+condottiere	k§dOtjER k§dOtjeRe	wikt:condottiere
+condottieres	k§dOtjeR	wikt:condottieres
+confident	k§fid@	wikipron:confident
+confidents	k§fid@	wikt:confidents
+confiteor	k§fiteOR	wikt:confiteor
+confiturière	k§fityRjER	wikt:confiturière
+congayes	k§gaj	wikt:congayes
+congaïs	k§gaj	wikt:congaïs
+congratulent	k§gRatyl	wikt:congratulent
+congrûment	k§gRym@	wikt:congrûment
+conjungos	k§Z§go	wikt:conjungos
+connections	konEktj§	wikt:connections
+conquiers	k§kjER	wikt:conquiers
+consens	k§s@	wikipron:consens
+consensus	k§s@sys k§s5sys	wikipron:consensus
+consolent	k§sOl	wikt:consolent
+consomment	k§sOm	wikt:consomment
+consultions	k§syltj§	wikt:consultions
+contactions	k§taktj§	wikt:contactions
+continûment	k§tinym@	wikipron:continûment
+contions	k§tj§	wikt:contions
+contrapunctique	k§tRap§ktik	wikt:contrapunctique
+contrapuntique	k§tRap§tik	wikipron:contrapuntique
+contrecoup	k§tR°ku	wikipron:contrecoup
+contrecoups	k§tR°ku	wikt:contrecoups
+contreseing	k§tR°s5	wikt:contreseing
+contresens	k§tR°s@s	wikipron:contresens
+contresignait	k§tR°siNE	wikt:contresignait
+contresigne	k§tR°siN	wikt:contresigne
+contresigner	k§tR°siNe	wikipron:contresigner
+contresigné	k§tR°siNe oui	wikt:contresigné
+contresignée	k§tR°siNe	wikt:contresignée
+contresignées	k§tR°siNe	wikt:contresignées
+contresignés	k§tR°siNe	wikt:contresignés
+contrevent	k§tR°v@	wikt:contrevent
+contrevents	k§tR°v@	wikt:contrevents
+convainc	k§v5	wikipron:convainc
+convaincs	k§v5	wikipron:convaincs
+conversons	k§vERs§	wikt:conversons
+convolent	k§vOl	wikt:convolent
+cookie	kuki	wikipron:cookie
+cookies	kuki kukiz	wikt:cookies
+cool	kul	wikipron:cool
+coolie	kuli	wikt:coolie
+coolies	kuli	wikt:coolies
+coolos	kulos	wikipron:coolos
+coprésident	kopRezid@ kopRezid	wikt:coprésident
+copulent	kOpyl	wikipron:copulent
+copyright	kOpiRajt	wikipron:copyright
+corn-flakes	kORnfleks	wikt:corn-flakes
+cornecul	kORn°kyl	wikipron:cornecul
+coroner	kOROnER	wikt:coroner
+coroners	kOROnER	wikt:coroners
+corpsard	kORpaR	wikt:corpsard
+corpus delicti	kORpysdelikti	wikt:corpus delicti
+cortisol	kORtizOl	wikt:cortisol
+cortès	kORtEs	wikt:cortès
+cosigner	kOsiNe	wikipron:cosigner
+cosigné	kosiNe oui	wikt:cosigné
+cosinus	kosinys	wikipron:cosinus
+cosmos	kOsmos	wikipron:cosmos
+cosy	kozi	wikipron:cosy
+cosy-corner	kOzikORnER	wikt:cosy-corner
+cosy-corners	kOzikORnER	wikt:cosy-corners
+cosys	kOzi	wikt:cosys
+cot cot codec	kOtkOtkOdEk	wikt:cot cot codec
+cothurne	kOtyRn	wikipron:cothurne
+cothurnes	kOtyRn	wikt:cothurnes
+cotonéasters	kOtOneastER	wikt:cotonéasters
+coud	ku	wikipron:coud
+couds	ku	wikipron:couds
+couenne	kwan kwEn	wikipron:couenne
+couennes	kwan kwEn	wikt:couennes
+coulent	kul	wikt:coulent
+coulombs	kul§	wikt:coulombs
+courtelinesque	kuRt°linEsk	wikt:courtelinesque
+coutelier	kut°lje	wikipron:coutelier
+couventine	kuv@tin kuv@t	wikt:couventine
+couventines	kuv@tin kuv@t	wikt:couventines
+covalent	kOval@	wikt:covalent
+cover-girl	kOv°Rg9Rl	wikt:cover-girl
+cover-girls	kOv°Rg9Rl	wikt:cover-girls
+coït	kOi kOit	wikipron:coït
+coïts	kOit	wikipron:coïts
+coûtions	kutj§	wikt:coûtions
+cracking	kRakiG	wikt:cracking
+craignos	kReNos kRENos	wikipron:craignos
+crash	kRaS	wikipron:crash
+crash-test	kRaStEst	wikt:crash-test
+crawl	kRol	wikipron:crawl
+crawlait	kRolE	wikt:crawlait
+crawlant	kRol@	wikt:crawlant
+crawlé	kRole oui	wikt:crawlé
+credo	kRedo	wikt:credo
+creek	kRik	wikt:creek
+creeks	kRik	wikt:creeks
+crescendo	kReSEndo kRESEndo	wikipron:crescendo
+crevettier	kR°vetje kR°vEtje	wikipron:crevettier
+crevettiers	kR°vEtje	wikt:crevettiers
+croc-en-jambe	kROk@Z@b	wikt:croc-en-jambe
+crocs-en-jambe	kROk@Z@b	wikt:crocs-en-jambe
+crooner	kRune	wikipron:crooner
+crooners	kRun9R	wikt:crooners
+crosne	kRon	wikipron:crosne
+crosnes	kRon	wikt:crosnes
+cross-country	kROskuntRi kROsk9ntRi kROskOntRi	wikt:cross-country
+crossman	kROsman	wikipron:crossman
+croulent	kRul	wikt:croulent
+crown	kRon	wikt:crown
+crucifix	kRysifi	wikipron:crucifix
+cruiser	kRuze kRuz9R	wikipron:cruiser
+cruzeiro	kRuzeRo	wikt:cruzeiro
+cruzeiros	kRyzERo	wikt:cruzeiros
+crécy	kResi	wikt:crécy
+crésol	kRezOl	wikipron:crésol
+crésus	kRezys	wikt:crésus
+crûment	kRym@	wikipron:crûment
+csardas	kzaRdas	wikt:csardas
+cuadrilla	kwadRija	wikt:cuadrilla
+cuadrillas	kwadRija	wikt:cuadrillas
+cubitainer	kybitenER	wikt:cubitainer
+cucaracha	kukaRatSa	wikt:cucaracha
+cucul	kyky	wikipron:cucul
+cuesta	kwEsta	wikt:cuesta
+cueva	kweva	wikt:cueva
+cuevas	ky°va	wikt:cuevas
+cul-de-porc	kydpOR	wikt:cul-de-porc
+cumulo-nimbus	kymylOn5bys	wikt:cumulo-nimbus
+curant	kyR@	wikt:curant
+curling	k9RliG	wikipron:curling
+curry	kyRi	wikipron:curry
+custom	k9stOm	wikt:custom
+cutter	kOt9R k9t9R kytER kyt9R	wikt:cutter
+cutters	kytER	wikt:cutters
+cycas	sikas	wikt:cycas
+cynips	sinips	wikt:cynips
+cyrillique	siRilik	wikt:cyrillique
+cyrilliques	siRilik	wikt:cyrilliques
+céleri	selRi sElRi	wikipron:céleri
+cévadille	sevadij	wikt:cévadille
+daiquiri	dajkiRi	wikipron:daiquiri
+daiquiris	dajkiRi	wikt:daiquiris
+daltons	daltOn	wikt:daltons
+dancing	d@siG	wikipron:dancing
+dancings	d@siG	wikipron:dancings
+dandy	d@di	wikipron:dandy
+dandys	d@di	wikt:dandys
+de facto	defakto d°fakto	wikt:de facto
+de plano	deplano	wikt:de plano
+de profundis	depROf§dis	wikt:de profundis
+deal	dil	wikipron:deal
+dealaient	dilE	wikipron:dealaient
+dealais	dilE	wikipron:dealais
+dealait	dilE	wikipron:dealait
+dealant	dil@	wikipron:dealant
+deale	dil	wikipron:deale
+dealent	dil	wikipron:dealent
+dealer	dile dil9R	wikipron:dealer
+dealera	dilRa	wikipron:dealera
+dealeront	dilR§	wikipron:dealeront
+dealers	dil9R	wikt:dealers
+deales	dil	wikipron:deales
+dealez	dile	wikipron:dealez
+deals	dil	wikt:deals
+dealé	dile	wikipron:dealé
+decrescendo	dEkReSEndo	wikt:decrescendo
+delirium	deliRjOm	wikt:delirium
+delirium tremens	deliRjOmtRem5s	wikt:delirium tremens
+demi-rêve	d°miREv	wikt:demi-rêve
+dengue	d5g	wikipron:dengue
+dentellière	d@t°ljER d@t°lje dentelli	wikt:dentellière
+derby	dERbi	wikipron:derby
+derbys	dERbi	wikt:derbys
+desdites	dedit	wikipron:desdites
+desdits	dedi	wikipron:desdits
+desiderata	dezideRata	wikipron:desiderata
+design	dizajn	wikipron:design
+designs	dizajn	wikt:designs
+desk	dEsk	wikt:desk
+desperado	dEspeRado	wikipron:desperado
+desperados	dEspRado despeRado	wikt:desperados
+desquamante	dEskwam@t dEskwam@	wikt:desquamante
+desquamation	dEskwamasj§	wikipron:desquamation
+desquame	deskwam	wikt:desquame
+dessaoulais	desulE	wikt:dessaoulais
+dessaoulent	desul	wikt:dessaoulent
+dessaoulé	desule oui	wikt:dessaoulé
+dessaoulée	desule	wikt:dessaoulée
+dessaoulés	desule	wikt:dessaoulés
+dessaper	desape	wikt:dessaper
+dessers	desER	wikipron:dessers
+destroy	distROj	wikt:destroy
+deus ex machina	deusEksmakina	wikt:deus ex machina
+devon	d°v§	wikipron:devon
+dexaméthasone	deksametazOn	wikt:dexaméthasone
+diaconesse	djakOnEs	wikipron:diaconesse
+diaconesses	djakOnEs	wikt:diaconesses
+dichotomie	dikOtOmi	wikipron:dichotomie
+diesel	djezEl dizEl djez	wikt:diesel
+diesels	djezEl	wikt:diesels
+digit	diZit	wikipron:digit
+dilemme	dilEm	wikipron:dilemme
+dilemmes	dilEm	wikt:dilemmes
+diminuendo	dimin8Endo	wikipron:diminuendo
+dinamiteros	dinamitRo dinamiteRO	wikt:dinamiteros
+ding	diG	wikt:ding
+discount	diskunt	wikt:discount
+discutions	diskytj§	wikt:discutions
+disharmonie	dizaRmOni	wikt:disharmonie
+disjonctait	disZ§ktE	wikt:disjonctait
+disjoncte	disZ§kt	wikt:disjoncte
+disjonctent	disZ§kt	wikt:disjonctent
+disjoncterais	disZ§kt°RE	wikt:disjoncterais
+disjonctes	disZ§kt	wikt:disjonctes
+disjonctez	disZ§kte	wikt:disjonctez
+disjonctés	diZ§kte	wikt:disjonctés
+dispatcher	dispatSe	wikt:dispatcher
+dispatching	dispatSiG	wikt:dispatching
+disputions	dispytj§	wikt:disputions
+dissident	disid@	wikipron:dissident
+dissidents	disid@	wikt:dissidents
+dissimulent	disimyl	wikt:dissimulent
+dissuasive	disyaziv	wikipron:dissuasive
+divaguant	divag@	wikt:divaguant
+dix-huitième	diz8itjEm	wikt:dix-huitième
+dix-neuvième	dizn9vjEm	wikt:dix-neuvième
+dixieland	diksil@d	wikt:dixieland
+dixit	diksit	wikipron:dixit
+djebel	dZebEl	wikt:djebel
+djebels	dZebEl	wikt:djebels
+dog-cart	dOgkaRt	wikt:dog-cart
+doigta	dwata	wikt:doigta
+doigtait	dwatE	wikt:doigtait
+doigter	dwate	wikipron:doigter
+doigtier	dwatje	wikipron:doigtier
+doigté	dwate dwEte	wikipron:doigté
+dolce	dOltSe	wikt:dolce
+dolichocéphale	dOlikOsefal	wikt:dolichocéphale
+dolichocéphales	dOlikOsefal	wikt:dolichocéphales
+dolichocéphalie	dOlikOsefali	wikipron:dolichocéphalie
+dominion	dOminj§	wikipron:dominion
+dommages-intérêts	dOmaZ5teRE	wikt:dommages-intérêts
+doping	dOpiG	wikipron:doping
+dos	do	wikipron:dos
+douces-amères	dusamER	wikt:douces-amères
+doutions	dutj§	wikt:doutions
+doux-amer	duzamER	wikt:doux-amer
+down	dOn	wikt:down
+drachme	dRaSm	wikipron:drachme
+drachmes	dRakm	wikt:drachmes
+dragua	dRaga	wikt:dragua
+draguant	dRag@	wikt:draguant
+dreadlocks	dREdlOk dREdlOks	wikt:dreadlocks
+dream team	dRimtim	wikt:dream team
+dressing	dResiG dREsiG	wikipron:dressing
+dribble	dRibl	wikipron:dribble
+dribbler	dRible	wikipron:dribbler
+dribbles	dRibl	wikt:dribbles
+dribblez	dRible	wikt:dribblez
+drifter	dRifte dRift9R	wikt:drifter
+drifters	dRift9R	wikt:drifters
+drill	dRil	wikipron:drill
+dring	dRiG	wikipron:dring
+drink	dRiGk	wikipron:drink
+drinks	dRiGk	wikt:drinks
+drivait	dRajvE	wikt:drivait
+drivant	dRajv@	wikt:drivant
+drive-in	dRajvin	wikt:drive-in
+drivé	dRajve oui	wikt:drivé
+drivée	dRajve	wikt:drivée
+droicos	dRwako	wikt:droicos
+drugstore	dR9gstOR	wikt:drugstore
+drugstores	dR9gstOR	wikt:drugstores
+drumlin	dR9mlin	wikt:drumlin
+drummer	dR9m9R	wikipron:drummer
+drums	dR9ms	wikt:drums
+dual	d8al du	wikt:dual
+duce	dutSe dys	wikt:duce
+duces	dutSe	wikt:duces
+ducs-d'albe	dykdalb	wikt:ducs-d’albe
+dudit	dydi	wikipron:dudit
+duffel-coat	d9f°lkot	wikt:duffel-coat
+duffle-coat	d9f°lkot	wikt:duffle-coat
+duffle-coats	d9f°lkot	wikt:duffle-coats
+dugong	dyg§ dyg§g	wikipron:dugong
+dugongs	dyg§	wikt:dugongs
+dum-dum	dumdum	wikt:dum-dum
+dumper	d9mp9R d9mpe	wikt:dumper
+dumping	d9mpiG	wikipron:dumping
+dundee	d1de d5de	wikipron:dundee
+durit	dyRit	wikt:durit
+dyke	dajk dik	wikt:dyke
+dykes	dajk	wikt:dykes
+dysenterie	dis@tRi	wikipron:dysenterie
+dysenteries	dis@tRi	wikt:dysenteries
+dysentérique	dis@teRik	wikipron:dysentérique
+dysentériques	dis@teRik	wikt:dysentériques
+déambulent	de@byl	wikt:déambulent
+débaroulent	debaRul	wikt:débaroulent
+déboulent	debul	wikt:déboulent
+débriefing	debRifiG	wikt:débriefing
+débronzer	debR§ze	wikt:débronzer
+décadent	dekad@	wikt:décadent
+décadents	dekad@	wikt:décadents
+décarrent	dekaR	wikt:décarrent
+décatie	dekati	wikt:décatie
+décident	desid	wikt:décident
+découlent	dekul	wikt:découlent
+décriminaliser	dekRiminalize	wikt:décriminaliser
+défibrillateur	defibRilat9R	wikipron:défibrillateur
+défibrillateurs	defibRilat9R defibRijat9R	wikt:défibrillateurs
+défibrillation	defibRilasj§	wikipron:défibrillation
+déficiente	defisj@t defisj@	wikt:déficiente
+déficientes	defisj@t defisj@	wikt:déficientes
+déficit	defisit defisi	wikt:déficit
+déficits	defisit	wikt:déficits
+défoulent	deful	wikt:défoulent
+dégomment	degOm	wikt:dégomment
+dégringolent	degR5gOl	wikt:dégringolent
+délabyrinthez	delabiR5te	wikt:délabyrinthez
+délections	delEktj§	wikt:délections
+délimitions	delimitj§	wikt:délimitions
+délinéaments	delineam@	wikt:délinéaments
+démantibulent	dem@tibyl	wikt:démantibulent
+démarrent	demaR	wikt:démarrent
+démythifie	demitifi	wikt:démythifie
+démythifié	demitifje oui	wikt:démythifié
+dénervation	denERvasj§	wikt:dénervation
+dénomment	denOm	wikt:dénomment
+dénudent	denyd	wikt:dénudent
+dépayse	depeiz	wikt:dépayse
+dépaysement	depeizm@ depEizm@	wikipron:dépaysement
+dépaysements	depEizm@	wikt:dépaysements
+dépaysera	depeiz°Ra	wikt:dépaysera
+dépriment	depRim	wikt:dépriment
+déqualifier	dekalifje	wikt:déqualifier
+déroulent	deRul	wikt:déroulent
+désacralisation	desakRalizasj§	wikt:désacralisation
+désacraliser	desakRalize	wikipron:désacraliser
+désacralisé	desakRalize oui	wikt:désacralisé
+désacralisée	desakRalize	wikt:désacralisée
+désangler	des@gle	wikt:désangler
+désape	desap	wikt:désape
+désapent	desap	wikt:désapent
+désaper	dezape	wikipron:désaper
+désapez	desape	wikt:désapez
+désarticulent	dezaRtikyl	wikt:désarticulent
+désensibilisation	des@sibilizasj§	wikt:désensibilisation
+désensibilisent	des@sibiliz	wikt:désensibilisent
+désensibilisée	des@sibilize	wikt:désensibilisée
+désillusion	dezilyzj§	wikipron:désillusion
+désillusionnement	dezilyzjOnm@	wikt:désillusionnement
+désillusionner	dezijyzjOne	wikipron:désillusionner
+désillusionné	dezilyzjOne oui	wikt:désillusionné
+désillusions	dezilyzj§	wikt:désillusions
+désolent	dezOl	wikt:désolent
+désolidarisa	desolidaRiza	wikt:désolidarisa
+désolidarisaient	desolidaRizE	wikt:désolidarisaient
+désolidarisait	desolidaRizE	wikt:désolidarisait
+désolidariser	desOlidaRize	wikipron:désolidariser
+désolidariserai	desolidaRiz°Re	wikt:désolidariserai
+désolidarisé	desolidaRize oui	wikt:désolidarisé
+désolidarisés	desolidaRize	wikt:désolidarisés
+désubjectiviser	desybZEktivize	wikt:désubjectiviser
+désuétude	des8etyd dez8etyd	wikipron:désuétude
+désynchronisation	des5kROnizasj§	wikipron:désynchronisation
+désynchronisé	des5kROnize oui	wikt:désynchronisé
+déségrégation	desegRegasj§	wikipron:déségrégation
+détergent	detERZ@	wikipron:détergent
+détergents	detERZ@	wikt:détergents
+détritus	detRity detRitys	wikipron:détritus
+dévident	devid	wikt:dévident
+dûment	dym@	wikipron:dûment
+e-commerce	ikOmERs 9kOmERs ikomERs	wikt:e-commerce
+ecce homo	Ekseomo	wikt:ecce homo
+ecsta	Eksta	wikt:ecsta
+ecstasy	Ekstazi	wikt:ecstasy
+ectasie	Ektazi	wikipron:ectasie
+eczéma	Ekzema Egzema	wikipron:eczéma
+eczémas	Egzema	wikt:eczémas
+eczémateuses	Egzemat2z	wikt:eczémateuses
+eczémateux	Egzemat2	wikipron:eczémateux
+edelweiss	edElvajs	wikipron:edelweiss
+edwardienne	edwaRdjEn	wikt:edwardienne
+effendi	ef5di	wikt:effendi
+efficiente	efisj@t	wikipron:efficiente
+efficientes	efisj@t	wikipron:efficientes
+eider	edER EdER	wikipron:eider
+eiders	EdER	wikt:eiders
+einsteinienne	ajnStajnjEn ajnStajnj	wikt:einsteinienne
+embrument	@bRym	wikt:embrument
+embruns	@bR1	wikt:embruns
+embus	@by	wikt:embus
+emmental	em@tal	wikipron:emmental
+emmenthal	em5tal em@tal emEntal emental em°ntal	wikt:emmenthal
+empennage	@penaZ @pEnaZ	wikipron:empennage
+empruntions	@pR1tj§	wikt:empruntions
+emprunts	@pR1	wikt:emprunts
+enchtiber	@Stibe	wikt:enchtiber
+encoignure	@kwaNyR @kONyR	wikipron:encoignure
+encoignures	@kONyR @kwaNyR	wikt:encoignures
+endothermique	@dOtERmik	wikipron:endothermique
+enferment	@fERm	wikt:enferment
+enflamment	@flam	wikt:enflamment
+englander	@gl@de	wikt:englander
+engoulevent	@gulv@	wikipron:engoulevent
+enhardie	@aRdi	wikt:enhardie
+enhardies	@aRdi	wikt:enhardies
+enhardirent	@aRdiR	wikt:enhardirent
+enhardis	@aRdi	wikt:enhardis
+enhardissaient	@aRdisE	wikt:enhardissaient
+enhardissait	@aRdisE	wikt:enhardissait
+enhardissant	@aRdis@	wikt:enhardissant
+enhardissement	@aRdism@	wikt:enhardissement
+enhardissent	@aRdis	wikt:enhardissent
+enneige	@nEZ	wikt:enneige
+enneigeait	@nEZE	wikt:enneigeait
+enneigement	@nEZm@	wikipron:enneigement
+enneiger	@neZe @nEZe	wikipron:enneiger
+ennoblie	@nObli	wikt:ennoblie
+ennoblis	@nObli	wikt:ennoblis
+ennoblissement	@nOblism@	wikipron:ennoblissement
+ennoblit	@nObli	wikt:ennoblit
+enquiers	@kjER	wikt:enquiers
+enroulent	@Rul	wikt:enroulent
+enthousiasma	@tuzjasma	wikt:enthousiasma
+enthousiasmai	@tuzjasme	wikt:enthousiasmai
+enthousiasmaient	@tuzjasmE	wikt:enthousiasmaient
+enthousiasmais	@tuzjasmE	wikt:enthousiasmais
+enthousiasmait	@tuzjasmE	wikt:enthousiasmait
+enthousiasmant	@tuzjasm@	wikipron:enthousiasmant
+enthousiasmante	@tuzjasm@t	wikt:enthousiasmante
+enthousiasme	@tuzjasm @tuzjazm	wikipron:enthousiasme
+enthousiasmer	@tuzjasme	wikipron:enthousiasmer
+enthousiasmes	@tuzjasm	wikt:enthousiasmes
+enthousiasmez	@tuzjasme	wikt:enthousiasmez
+enthousiasmèrent	@tuzjasmER	wikt:enthousiasmèrent
+enthousiasmé	@tuzjasme oui	wikt:enthousiasmé
+enthousiasmée	@tuzjasme	wikt:enthousiasmée
+enthousiasmés	@tuzjasme	wikt:enthousiasmés
+enthousiaste	@tuzjast	wikipron:enthousiaste
+enthousiastes	@tuzjast	wikt:enthousiastes
+entregent	@tR°Z@	wikipron:entregent
+entrelacs	@tR°la	wikipron:entrelacs
+envient	@vi	wikt:envient
+envolent	@vOl	wikt:envolent
+ersatz	ERzats	wikipron:ersatz
+eschatologie	EskatOlOZi	wikipron:eschatologie
+escomptions	Esk§tj§	wikt:escomptions
+essaiment	EsEm	wikipron:essaiment
+essarts	EsaR	wikt:essarts
+esseulement	Es9lm@	wikt:esseulement
+est-allemand	Estalm@	wikt:est-allemand
+est-allemande	Estalm@d Estalm@	wikt:est-allemande
+est-allemands	Estalm@	wikt:est-allemands
+establishment	EstabliSm@	wikipron:establishment
+et caetera	EtseteRa	wikt:et caetera
+et cetera	EtseteRa EtsEtERa EkseteRa EtSEteRO	wikt:et cetera
+ethmoïdal	Etmoidal	wikt:ethmoïdal
+ethmoïdaux	Etmoido Etmoid	wikt:ethmoïdaux
+ethnicité	Etnisite	wikipron:ethnicité
+ethnie	etni Etni	wikipron:ethnie
+ethnies	Etni	wikt:ethnies
+ethnique	Etnik	wikipron:ethnique
+ethniquement	etnikm@ Etnikm@	wikipron:ethniquement
+ethniques	Etnik	wikipron:ethniques
+ethnobotaniste	etnobOtanist EtnobOtanist	wikipron:ethnobotaniste
+ethnographe	etnOgRaf EtnOgRaf	wikipron:ethnographe
+ethnographie	etnOgRafi EtnOgRafi	wikipron:ethnographie
+ethnographique	etnOgRafik EtnOgRafik	wikipron:ethnographique
+ethnologie	etnOlOZi EtnOlOZi	wikipron:ethnologie
+ethnologique	etnOlOZik EtnOlOZik	wikipron:ethnologique
+ethnologiques	EtnOlOZik	wikt:ethnologiques
+ethnologue	etnOlOg EtnOlOg	wikipron:ethnologue
+ethnologues	EtnOlOg	wikt:ethnologues
+eurythmiques	2Ritmik	wikt:eurythmiques
+euskera	euSkeRa	wikt:euskera
+euthanasie	2tanazi	wikipron:euthanasie
+euthanasies	2tanazi	wikipron:euthanasies
+ex nihilo	eksniilo	wikt:ex nihilo
+ex-strip-teaseuse	EksstRiptiz2z	wikt:ex-strip-teaseuse
+excitions	Eksitj§	wikt:excitions
+exeat	Egzeat dezEgzeat lezEgzeat	wikt:exeat
+exequatur	EgzekwatyR	wikt:exequatur
+exhortions	EgzORtj§	wikt:exhortions
+exo	Egzo	wikipron:exo
+exocet	EgzOsE	wikipron:exocet
+exos	Ekso Egzo	wikt:exos
+exothermique	EgzOtERmik	wikipron:exothermique
+express	EkspREs	wikipron:express
+expulsons	Ekspyls§	wikt:expulsons
+expédientes	Ekspedj@t ekspedj@	wikt:expédientes
+extra-dry	ekstRadRaj	wikt:extra-dry
+extrapolent	EkstRapOl	wikt:extrapolent
+extrasensoriel	EkstRas@sORjEl EkstRas@sORj	wikt:extrasensoriel
+extrasensorielle	EkstRas@sORjEl	wikt:extrasensorielle
+extrasensoriels	EkstRas@sORjEl	wikt:extrasensoriels
+extrayaient	EkstREjE	wikt:extrayaient
+extrayait	EkstREjE	wikt:extrayait
+extrayant	EkstREj@	wikt:extrayant
+extrêmes-onctions	EkstREm§ksj§	wikt:extrêmes-onctions
+faces-à-main	fasam5	wikt:faces-à-main
+faciès	fasjEs	wikipron:faciès
+facétie	fasesi	wikipron:facétie
+facéties	fasesi	wikt:facéties
+fading	fadiG	wikt:fading
+faena	faena	wikipron:faena
+farniente	faRnj@t faRnjEnte	wikipron:farniente
+fascisme	fasism fasizm faSism faSizm	wikipron:fascisme
+fasciste	faSist	wikipron:fasciste
+fascistes	faSist fasist	wikt:fascistes
+fascisée	faSize	wikt:fascisée
+fashion	faS9n	wikt:fashion
+fashionable	faSOnabl	wikipron:fashionable
+fast food	fastfud	wikt:fast food
+fast-food	fastfud	wikt:fast-food
+fast-foods	fastfud	wikt:fast-foods
+fat	fa fat	wikipron:fat
+fats	fat	wikt:fats
+faufil	fofil	wikt:faufil
+favela	favela	wikt:favela
+favelas	favla	wikt:favelas
+fayard	fajaR	wikipron:fayard
+fayards	fajaR	wikt:fayards
+fayot	fajo	wikipron:fayot
+fayotage	fajOtaZ	wikt:fayotage
+fayotaient	fajOtE	wikt:fayotaient
+fayotais	fajOtE	wikt:fayotais
+fayotait	fajOtE	wikt:fayotait
+fayote	fajOt	wikt:fayote
+fayoter	fajOte	wikipron:fayoter
+fayots	fajo	wikt:fayots
+fayotte	fajOt	wikt:fayotte
+fayotée	fajOte	wikt:fayotée
+fazenda	fazEnda	wikipron:fazenda
+fedayin	fedajin	wikt:fedayin
+feed-back	fidbak	wikt:feed-back
+feeder	fid9R	wikt:feeder
+feeling	filiG	wikipron:feeling
+feelings	filiG	wikt:feelings
+feld-maréchal	fEldmaReSal	wikt:feld-maréchal
+feldwebel	fEldvebEl	wikt:feldwebel
+feldwebels	fEldvebEl	wikt:feldwebels
+fellinien	fElinj5 fElinj	wikt:fellinien
+feria	feRja	wikt:feria
+ferias	feRja	wikt:ferias
+fermes-hôtels	fERmOtEl	wikt:fermes-hôtels
+ferry	feRi fERi	wikipron:ferry
+ferry-boat	feRibot	wikt:ferry-boat
+fervent	fERv@	wikipron:fervent
+fervents	fERv@	wikipron:fervents
+feta	fEta feta	wikt:feta
+feuilletions	f9j°tj§	wikt:feuilletions
+fez	fEz	wikipron:fez
+fiat	fjat	wikt:fiat
+fibrillation	fibRilasj§ fibRijasj§	wikt:fibrillation
+fibrociment	fibROsim@	wikt:fibrociment
+fiente	fj@t	wikipron:fiente
+fientes	fj@t	wikt:fientes
+fienteuse	fj@t2z fient	wikt:fienteuse
+fienteux	fj@t2 fient	wikt:fienteux
+fienté	fj@te oui	wikt:fienté
+fiers-à-bras	fjERabRa	wikt:fiers-à-bras
+fignolent	fiNOl	wikt:fignolent
+films-annonces	filman§s	wikt:films-annonces
+finish	finiS	wikt:finish
+fiord	fjOR fjORd	wikt:fiord
+fitness	fitnEs	wikipron:fitness
+five o'clock	fajvoklOk	wikt:five o’clock
+fivete	fivEt	wikt:fivete
+fixette	fiksEt	wikipron:fixette
+fixing	fiksiG	wikt:fixing
+fjord	fjOR fjORd fjO	wikipron:fjord
+fjords	fjORd	wikt:fjords
+flageolent	flaZOl	wikt:flageolent
+flamenco	flamEnko	wikt:flamenco
+flamencos	flamEnko	wikt:flamencos
+flash	flES	wikipron:flash
+flash-back	flaSbak	wikt:flash-back
+flashs	flaS	wikt:flashs
+flask	flask	wikt:flask
+flemmard	flemaR flEmaR	wikipron:flemmard
+flemmardais	flemaRdE flEmaRdE	wikipron:flemmardais
+flemmardant	flemaRd@ flEmaRd@	wikipron:flemmardant
+flemmarde	flemaRd flEmaRd	wikipron:flemmarde
+flemmarder	flemaRde flEmaRde	wikipron:flemmarder
+flemmardes	flemaRd flEmaRd	wikipron:flemmardes
+flemmardise	flemaRdiz flEmaRdiz	wikipron:flemmardise
+flemmards	flEmaR	wikt:flemmards
+flint	flint	wikt:flint
+flippers	flip9R	wikt:flippers
+floculent	flOkyl flOkyl@	wikt:floculent
+flood	flud	wikt:flood
+flush	fl9S	wikipron:flush
+foehn	f2n	wikipron:fœhn
+foetal	fetal	wikipron:fœtal
+foetale	fetal	wikt:fœtale
+foetales	fetal f9t	wikt:fœtales
+foetaux	feto	wikt:fœtaux
+foetus	fetys f2tys	wikipron:fœtus
+foil	fOjl	wikt:foil
+folk	fOlk	wikt:folk
+folks	fOlk	wikt:folks
+fongus	f§gys	wikipron:fongus
+foot	fut	wikipron:foot
+football	futbal futbol	wikipron:football
+footballeur	futbOl9R	wikipron:footballeur
+footballeurs	futbol9R futbal9R	wikt:footballeurs
+footballeuse	futbOl2z	wikipron:footballeuse
+footballistique	futbOlistik	wikipron:footballistique
+footballistiques	futbalistik futbolistik	wikt:footballistiques
+footeuse	fut2z	wikipron:footeuse
+footeux	fut2	wikipron:footeux
+footing	futiG	wikipron:footing
+forceps	fORsEps	wikipron:forceps
+forcing	fORsiG	wikipron:forcing
+forints	fORint	wikt:forints
+formulent	fORmyl	wikt:formulent
+forsythias	fORsisja	wikt:forsythias
+foulent	ful	wikt:foulent
+fournil	fuRnil	wikipron:fournil
+fourniment	fuRnim@	wikt:fourniment
+fourniments	fuRnim@	wikt:fourniments
+foutions	futj§	wikt:foutions
+foutument	futym@	wikipron:foutument
+foëne	fwEn	wikipron:foëne
+frater	fRatER	wikt:frater
+freak	fRik	wikt:freak
+freaks	fRik	wikt:freaks
+free jazz	fRidZaz	wikt:free jazz
+free-lance	fRilEns	wikt:free-lance
+freelance	fRil@s	wikipron:freelance
+freesia	fREzja	wikt:freesia
+freesias	fRizja	wikt:freesias
+freezer	fRiz9R	wikipron:freezer
+fret	fRE fREt	wikipron:fret
+frets	fRE	wikt:frets
+fringillidé	fR5Zilide	wikt:fringillidé
+fritillaires	fRitilER	wikt:fritillaires
+froment	fROm@	wikipron:froment
+fréquentions	fRek@tj§	wikt:fréquentions
+fuchsia	fyksja fySja	wikipron:fuchsia
+fuchsias	fyksja fySja	wikipron:fuchsias
+full	ful	wikipron:full
+full-contact	fulk§takt	wikt:full-contact
+fulls	ful	wikipron:fulls
+funk	f9Gk f1k fOGk	wikt:funk
+funky	f9Gki fOGki	wikt:funky
+félicitions	felisitj§	wikt:félicitions
+férus	feRy	wikt:férus
+fêtions	fetj§	wikt:fêtions
+führer	fyR9R	wikipron:führer
+führers	fyR9R	wikt:führers
+galalithe	galalit	wikt:galalithe
+galimatias	galimatja	wikipron:galimatias
+galoup	galup	wikt:galoup
+gambas	g@bas g@ba	wikt:gambas
+ganymèdes	ganimEd	wikt:ganymèdes
+garden-party	gaRdEnpaRti	wikt:garden-party
+gas-oil	gazwal	wikt:gas-oil
+gaspacho	gaspatSo	wikipron:gaspacho
+gatte	gat	wikt:gatte
+gaulthérie	gOlteRi	wikt:gaulthérie
+gayac	gajak	wikt:gayac
+gazpacho	gaspatSo	wikt:gazpacho
+geignaient	ZENE	wikt:geignaient
+geignais	ZENE	wikt:geignais
+geignait	ZENE	wikt:geignait
+geignant	ZeN@ ZEN@	wikipron:geignant
+geignante	ZEN@t ZeN@	wikt:geignante
+geignantes	ZEN@t ZeN@	wikt:geignantes
+geignard	ZeNaR ZENaR	wikipron:geignard
+geignarde	ZENaRd ZENaR	wikt:geignarde
+geignardes	ZENaRd ZENaR	wikt:geignardes
+geignardises	ZEnjaRdiz ZENaRdiz	wikt:geignardises
+geignards	ZENaR	wikt:geignards
+geignement	ZENm@	wikipron:geignement
+geignements	ZEN°m@ ZENm@	wikt:geignements
+geignent	ZEN	wikt:geignent
+geignez	ZENe	wikt:geignez
+geignit	ZENi	wikt:geignit
+geisha	geSa gEjSa gESa	wikipron:geisha
+geishas	gEjSa	wikipron:geishas
+gelinotte	ZelinOt	wikt:gelinotte
+gemmologie	ZEmOlOZi	wikt:gemmologie
+gentilshommes	Z@tizOm	wikipron:gentilshommes
+gentleman	dZEntl°man	wikipron:gentleman
+gentleman-farmer	ZEnt9lmanfaRm9R dZEnt9lmanfaRm9R dZEnt9lmEnfaRm9R	wikt:gentleman-farmer
+gentlemen	dZEntl°mEn dZEntl°man	wikt:gentlemen
+gentlemen-farmers	ZEnt9lmEnfaRm9R dZEnt9lmEnfaRm9R dZEnt9lmanfaRm9R ZEnt9lmanfaRm9R	wikt:gentlemen-farmers
+gentry	dZEntRi	wikt:gentry
+germent	ZERm	wikt:germent
+gestapiste	gEstapist	wikt:gestapiste
+gestapo	gestapo	wikt:gestapo
+gesticulent	ZEstikyl	wikt:gesticulent
+gifts	Zif	wikt:gifts
+gimmick	gimik	wikipron:gimmick
+gimmicks	Z5mik	wikt:gimmicks
+gin-fizz	dZinfiz	wikt:gin-fizz
+ginkgo	giGko ZiGko	wikipron:ginkgo
+ginseng	Zins@g ZinsEG Z5s@	wikipron:ginseng
+girl	g9Rl	wikipron:girl
+girls	g9Rl	wikt:girls
+globe-trotter	glObtROt9R	wikt:globe-trotter
+globe-trotters	glObtROt9R	wikt:globe-trotters
+glockenspiel	glOk9nSpil	wikt:glockenspiel
+gnose	gnoz	wikipron:gnose
+gnosticisme	gnOstisism gnOstisizm	wikipron:gnosticisme
+goal	gol	wikipron:goal
+goals	gol	wikt:goals
+golgotha	gOlgOta	wikt:golgotha
+goliath	gOljat	wikt:goliath
+gomment	gOm	wikipron:gomment
+gondolent	g§dOl@	wikipron:gondolent
+gonelle	gOnEl	wikt:gonelle
+gopher	gof9R	wikt:gopher
+goth	gO	wikt:goth
+gotha	gOta	wikipron:gotha
+gothas	gOta	wikt:gothas
+goths	gOt	wikt:goths
+goulûment	gulym@	wikipron:goulûment
+goupil	gupi gupil	wikipron:goupil
+goy	gOj	wikt:goy
+goyave	gwajav gOjav	wikipron:goyave
+goyesque	gOjEsk	wikt:goyesque
+goyesques	gOjEsk	wikt:goyesques
+goétie	gOesi	wikt:goétie
+goûtions	gutj§	wikt:goûtions
+graben	gRabEn gRab°n	wikt:graben
+graciera	gRasiRa	wikt:graciera
+gradient	gRadj@	wikt:gradient
+gradients	gRadj@	wikt:gradients
+gradus	gRadys	wikt:gradus
+grandiloquent	gR@dilOk@	wikipron:grandiloquent
+grandiloquents	gR@dilOk@	wikt:grandiloquents
+grands-oncles	gR@z§kl gR@t§kl	wikt:grands-oncles
+gratis	gRatis	wikipron:gratis
+gratos	gRatos	wikipron:gratos
+gratte-dos	gRatdo	wikt:gratte-dos
+gravos	gRavOs gRavO	wikt:gravos
+greens	gRin	wikt:greens
+gretchen	gREtSEn	wikt:gretchen
+gretchens	gR°tSEn	wikt:gretchens
+grignotions	gRiNOtj§	wikt:grignotions
+grill	gRil	wikt:grill
+gringos	gRingo gRingos	wikt:gringos
+groenlandais	gR9nl@dE gROEnl@dE	wikipron:groenlandais
+groggy	gROgi	wikipron:groggy
+groom	gRum	wikipron:groom
+grooms	gRum	wikt:grooms
+groschen	gROS9n	wikt:groschen
+groumer	gRume	wikt:groumer
+grunge	gR9nZ	wikipron:grunge
+gruppetto	gRupEtO	wikt:gruppetto
+guacamole	gwakamOl	wikipron:guacamole
+guaracha	gwaRatSa	wikt:guaracha
+guet-apens	gEtap@	wikt:guet-apens
+guets-apens	gEtap@	wikt:guets-apens
+gun	g9n gOn	wikt:gun
+guns	g9n	wikt:guns
+guppy	gypi	wikipron:guppy
+guru	guRu	wikipron:guru
+gutta-percha	gytapERka	wikt:gutta-percha
+gymnosophiste	ZimnozOfist	wikipron:gymnosophiste
+gymnosophistes	ZimnOsOfist	wikt:gymnosophistes
+géosynchrone	ZeOs5kROn	wikt:géosynchrone
+géothermale	ZeotERmal ZeotERm	wikt:géothermale
+géothermie	ZeOtERmi	wikipron:géothermie
+géothermique	ZeOtERmik	wikipron:géothermique
+habanera	abaneRa	wikipron:habanera
+habitions	abitj§	wikipron:habitions
+hacienda	asjEnda	wikipron:hacienda
+haciendas	asjEnda	wikt:haciendas
+hadith	adit	wikt:hadith
+haggis	agis	wikipron:haggis
+half-track	alftRak	wikt:half-track
+half-tracks	alftRak	wikt:half-tracks
+hall	ol	wikipron:hall
+halls	ol	wikipron:halls
+hamadryas	amadRjas	wikt:hamadryas
+hamamélis	amameli	wikipron:hamamélis
+hamburger	amb9Rg9R @buRg9R @buRgER @b9Rg9R	wikipron:hamburger
+hamburgers	amb9Rg9R @buRg9R @buRgER @b9Rg9R	wikipron:hamburgers
+hammerless	am°RlEs	wikt:hammerless
+handball	@dbal	wikipron:handball
+happening	apniG	wikipron:happening
+happenings	apniG	wikt:happenings
+happy end	apiEnd	wikt:happy end
+happy ends	apiEnd	wikt:happy ends
+happy few	apifju	wikt:happy few
+harfang	aRf@	wikipron:harfang
+harts	aR aRt	wikipron:harts
+haseki	aski	wikt:haseki
+hasekis	aski	wikt:hasekis
+hautbois	obwa	wikipron:hautbois
+havresac	avR°sak	wikipron:havresac
+havresacs	avR°sak	wikipron:havresacs
+hawaiienne	awajEn	wikt:hawaiienne
+hawaiiennes	awajEn awaj	wikt:hawaiiennes
+haïku	ajku	wikipron:haïku
+haïkus	ajku	wikipron:haïkus
+haïs	ai	wikipron:haïs
+haïtien	aisj5	wikipron:haïtien
+haïtienne	aisjEn	wikipron:haïtienne
+haïtiens	aisj5	wikipron:haïtiens
+helminthe	Elm5t	wikipron:helminthe
+henry	@Ri	wikipron:henry
+hermès	ERmEs	wikt:hermès
+hertziens	ERtsj5	wikt:hertziens
+hibiscus	ibiskys	wikipron:hibiscus
+hic et nunc	ikEtn§k ikEtn1k iketnunk	wikt:hic et nunc
+hickory	ikORi	wikt:hickory
+high tech	ajtEk	wikt:high tech
+high-life	ajlajf	wikt:high-life
+high-tech	ajtEk	wikt:high-tech
+highlander	ajl@d9R	wikt:highlander
+himalayenne	imalajEn	wikipron:himalayenne
+himalayens	imalaj5 imalaj	wikt:himalayens
+hippy	ipi	wikt:hippy
+hister	istER	wikt:hister
+hit	it	wikt:hit
+hit-parade	itpaRad	wikt:hit-parade
+hit-parades	itpaRad	wikt:hit-parades
+hits	it	wikt:hits
+hobby	Obi	wikipron:hobby
+hold-up	Old9p	wikt:hold-up
+holding	OldiG	wikipron:holding
+holdings	OldiG	wikt:holdings
+hollywoodiennes	OliwudjEn Oliwudj	wikt:hollywoodiennes
+holster	Olst9R	wikt:holster
+home-trainer	omtREn9R	wikt:home-trainer
+homuncule	Om§kyl	wikipron:homuncule
+homéopathe	OmeOpat	wikipron:homéopathe
+honoris causa	onoRiskosa	wikt:honoris causa
+hooligan	ulig@	wikipron:hooligan
+hooligans	ulig@	wikt:hooligans
+hornblende	ORnbl@d	wikipron:hornblende
+horse-guard	ORsgaRd	wikt:horse-guard
+horse-guards	ORsgaRd	wikt:horse-guards
+hostellerie	OstElRi	wikipron:hostellerie
+hostelleries	OstElRi	wikt:hostelleries
+hot	Ot	wikt:hot
+hot-dog	OtdOg	wikt:hot-dog
+hot-dogs	OtdOg	wikt:hot-dogs
+hotus	Oty	wikt:hotus
+houligan	ulig@	wikt:houligan
+houp	up	wikt:houp
+house music	awsmjuzik	wikt:house music
+house-boats	ausbOt	wikt:house-boats
+hovercraft	OvERkRaft	wikipron:hovercraft
+huit-reflets	8iR°flE	wikt:huit-reflets
+huitième	witjEm 8itjEm	wikipron:huitième
+huitièmes	8itjEm	wikipron:huitièmes
+hululent	ylyl	wikt:hululent
+humbug	°mb°g	wikt:humbug
+hunter	9ntER	wikt:hunter
+hurricane	yRikan	wikipron:hurricane
+hurricanes	yRikan 9RikEn	wikt:hurricanes
+hutter	yte	wikipron:hutter
+hyacinthe	jas5t	wikipron:hyacinthe
+hydrofoil	idRofOjl	wikipron:hydrofoil
+hypercholestérolémie	ipERkOlEsteROlemi	wikipron:hypercholestérolémie
+hyperespace	ipEREspas	wikipron:hyperespace
+hyperlipidémie	ipERlipidemi	wikipron:hyperlipidémie
+hypertrichose	ipERtRikoz	wikipron:hypertrichose
+hypochondriaque	ipOk§dRijak	wikipron:hypochondriaque
+hypocras	ipOkRas	wikipron:hypocras
+hypospadias	ipospadjas	wikipron:hypospadias
+hypothermie	ipOtERmi	wikipron:hypothermie
+hypothermique	ipOtERmik	wikipron:hypothermique
+hâtions	atj§	wikipron:hâtions
+hélianthes	elj@t	wikt:hélianthes
+hésitions	ezitj§	wikt:hésitions
+ibis	ibis	wikipron:ibis
+ice cream	ajskRim	wikt:ice cream
+ice-cream	ajskRim	wikt:ice-cream
+ice-creams	ajskRim	wikt:ice-creams
+icelle	isEl	wikipron:icelle
+icelles	isEl	wikipron:icelles
+icelui	isl8i is°l8i	wikipron:icelui
+ichtyologie	iktjOlOZi	wikipron:ichtyologie
+ichtyologiste	iktjOlOZist	wikipron:ichtyologiste
+idiosyncrasie	idjos5kRazi	wikipron:idiosyncrasie
+idiosyncrasies	idjos5kRasi idjos5kRazi	wikt:idiosyncrasies
+idiosyncrasique	idjos5kRazik	wikt:idiosyncrasique
+idiotie	idjOsi	wikipron:idiotie
+idioties	idjOsi	wikt:idioties
+igloo	iglu	wikipron:igloo
+igloos	iglu	wikt:igloos
+ignée	igne iNe	wikt:ignée
+iguane	igwan	wikipron:iguane
+iguanes	igwan	wikt:iguanes
+iguanodon	igwanod§	wikt:iguanodon
+iguanodons	igwanOd§	wikt:iguanodons
+ikebana	ikebana	wikt:ikebana
+iléus	ileys	wikt:iléus
+imitions	imitj§	wikt:imitions
+immangeable	im@Zabl 5m@Zabl	wikipron:immangeable
+immangeables	5m@Zabl	wikipron:immangeables
+immanquable	im@kabl 5m@kabl	wikipron:immanquable
+immanquablement	im@kabl°m@ 5m@kabl°m@	wikipron:immanquablement
+immanquables	5m@kabl	wikt:immanquables
+immarcescible	imaRsesibl imaRsEsibl	wikipron:immarcescible
+immettable	5metabl 5mEtabl	wikipron:immettable
+immiscent	imis	wikipron:immiscent
+immolent	imOl	wikt:immolent
+impeachment	impitSmEnt	wikipron:impeachment
+impedimenta	5pedim5ta 5pedim5tOm	wikt:impedimenta
+imper	5pER	wikipron:imper
+imperator	5peRatOR	wikt:imperator
+impers	5pER	wikt:impers
+imposent	5poz	wikt:imposent
+impresarii	5pResaRi	wikt:impresarii
+impresario	5pResaRjo 5pRezaRjo	wikt:impresario
+impresarios	5pResaRjo 5pRezaRjo	wikt:impresarios
+imprésario	5pRezaRjo	wikipron:imprésario
+imprésarios	5pResaRjo 5pRezaRjo	wikt:imprésarios
+impéritie	5peRisi	wikipron:impéritie
+in absentia	inapsEntsja	wikt:in absentia
+in abstracto	inabstRakto	wikt:in abstracto
+in anima vili	inanimavili	wikt:in anima vili
+in cauda venenum	inkodavenenOm inkaudawenenum	wikt:in cauda venenum
+in extenso	inEkstEnso	wikt:in extenso
+in extremis	inEkstRemis	wikt:in extremis
+in memoriam	inmemORjam	wikt:in memoriam
+in pace	inpase	wikt:in pace
+in petto	inpEto	wikt:in petto
+in utero	inyteRo	wikt:in utero
+in vino veritas	invinoveRitas	wikt:in vino veritas
+in vitro	invitRo	wikt:in vitro
+in vivo	invivo	wikt:in vivo
+in-folio	infOljo 5fOljo	wikt:in-folio
+in-octavo	inOktavo	wikt:in-octavo
+in-quarto	inkwaRto	wikt:in-quarto
+in-seize	insEz	wikt:in-seize
+inauthenticité	inot@tisite	wikipron:inauthenticité
+indomptable	5d§tabl	wikipron:indomptable
+indomptables	5d§tabl 5d§ptabl	wikt:indomptables
+indompté	5d§te 5d§pte	wikt:indompté
+indomptée	5d§te	wikt:indomptée
+indomptés	5d§te	wikt:indomptés
+indoor	indOR	wikt:indoor
+indulgent	5dylZ@	wikipron:indulgent
+indulgents	5dylZ@	wikt:indulgents
+indûment	5dym@	wikipron:indûment
+ineptie	inEpsi	wikipron:ineptie
+inepties	inEpsi	wikipron:inepties
+infectiologie	5fEksjOlOZi	wikipron:infectiologie
+inguinal	5g8inal	wikipron:inguinal
+ingénument	5Zenym@	wikipron:ingénument
+ingénus	5Zeny	wikt:ingénus
+initièrent	inisjER	wikt:initièrent
+inoculent	inOkyl	wikt:inoculent
+input	input	wikt:input
+inquiétions	5kjetj§	wikt:inquiétions
+insipide	5sipid	wikipron:insipide
+insipides	5sipid	wikipron:insipides
+insipidité	5sipidite	wikipron:insipidité
+instilla	5stija	wikt:instilla
+instille	5stij	wikt:instille
+instiller	5stile	wikipron:instiller
+instillera	5stij°Ra	wikt:instillera
+instillé	5stije oui	wikt:instillé
+instillées	5stije	wikt:instillées
+instit	5stit	wikipron:instit
+instits	5stit	wikt:instits
+insultions	5syltj§	wikipron:insultions
+intelligentsia	inteliZEntsja	wikipron:intelligentsia
+interclubs	5tERkl9b	wikt:interclubs
+interethnique	5teREtnik 5tEREtnik	wikipron:interethnique
+intermezzo	5tERmEdzo	wikt:intermezzo
+interviewe	5tERvjuv	wikt:interviewe
+interviewers	5tERvjuv9R	wikt:interviewers
+intra-muros	5tRamyROs	wikt:intra-muros
+introït	5tROit	wikipron:introït
+inuit	inwit in8it	wikipron:inuit
+inventorient	5v@tORi	wikt:inventorient
+inversons	5vERs§	wikt:inversons
+invitions	5vitj§	wikipron:invitions
+iodle	jOdl	wikt:iodle
+iodler	jOdle	wikipron:iodler
+irish coffee	ajRiSkOfi	wikt:irish coffee
+irrespect	iREspE	wikipron:irrespect
+isatis	izatis	wikt:isatis
+ischion	iskj§	wikipron:ischion
+ischémie	iskemi	wikipron:ischémie
+ischémique	iskemik	wikipron:ischémique
+isolent	izOl	wikt:isolent
+isotherme	izOtERm	wikipron:isotherme
+isothermique	izOtERmik	wikipron:isothermique
+italo-égyptien	italOeZipsj5 italOeZipsj	wikt:italo-égyptien
+ite missa est	itemisaEst	wikt:ite missa est
+ithos	itOs	wikt:ithos
+ithyphallique	itifalik	wikipron:ithyphallique
+jacinthe	Zas5t	wikipron:jacinthe
+jacinthes	Zas5t	wikt:jacinthes
+jack	dZak	wikt:jack
+jacks	dZak	wikt:jacks
+jactions	Zaktj§	wikt:jactions
+jacuzzi	dZakuzi dZ°kuzi Zakuzi	wikipron:jacuzzi
+jacuzzis	Zakyzi	wikt:jacuzzis
+jadis	Zadi Zadis	wikipron:jadis
+jaguarondi	ZagwaR§di	wikipron:jaguarondi
+jam	dZam	wikt:jam
+jam-session	dZamsEsj§	wikt:jam-session
+jam-sessions	dZamseS9n	wikt:jam-sessions
+jamboree	ZambORi Z@bORi	wikipron:jamboree
+jaquelin	Zakl5	wikt:jaquelin
+jazzy	dZazi	wikt:jazzy
+jeep	dZip Zip	wikipron:jeep
+jeeps	dZip	wikt:jeeps
+jellaba	dZElaba	wikt:jellaba
+jenny	ZEni	wikt:jenny
+jerez	kseREs ZeREs	wikipron:jerez
+jerk	dZERk	wikipron:jerk
+jerrican	ZeRikan ZERikan	wikipron:jerrican
+jerricans	ZeRikan	wikt:jerricans
+jerrycan	ZeRikan	wikt:jerrycan
+jerrycans	ZeRikan	wikt:jerrycans
+jersey	ZERzE	wikipron:jersey
+jerseys	ZERsE	wikt:jerseys
+jet-set	dZEtsEt	wikt:jet-set
+jet-stream	dZEtstRim	wikt:jet-stream
+jetions	Z°tj§	wikt:jetions
+jigger	dZige dZig°R	wikt:jigger
+jihad	dZiad	wikipron:jihad
+jingle	dZiGgl	wikipron:jingle
+jingles	dZiGg9l Z5gl	wikt:jingles
+jodler	jOdle ZOdle	wikipron:jodler
+jogger	dZOge dZOg9R	wikt:jogger
+joggers	dZOg9R	wikt:joggers
+joggeur	dZOg9R ZOg9R	wikipron:joggeur
+joggeurs	dZOg9R	wikt:joggeurs
+joggeuse	dZOg2z ZOg2z	wikipron:joggeuse
+jogging	dZOgiG ZOgiG	wikipron:jogging
+joggings	dZOgiG ZOgiG	wikipron:joggings
+johannisberg	ZOanisbER	wikt:johannisberg
+joint-venture	Zw5v@tyR dZOintvEntSyR	wikt:joint-venture
+joker	dZok9R ZOkER	wikipron:joker
+jokers	ZOkER dZOkER	wikt:jokers
+jonkheer	jOGkER Z§kER	wikt:jonkheer
+joug	Zu Zug	wikipron:joug
+jougs	Zu	wikt:jougs
+joyciennes	dZOjsjEn dZOjsj	wikt:joyciennes
+juan	Rwan	wikt:Juan
+juke-box	dZukbOks ZykbOks dZykbOks	wikt:juke-box
+juke-boxes	ZykbOks dZukbOks	wikt:juke-boxes
+jumbo	dZ9mbo	wikt:jumbo
+jumper	dZ9mp9R dZ9mpe	wikt:jumper
+jumping	dZ1piG	wikipron:jumping
+jungien	juGgj5 juGgj	wikt:jungien
+jungiens	juGgj5 juGgj	wikt:jungiens
+junker	ZuGkER	wikt:junker
+junkers	ZuGkER	wikt:junkers
+junkie	dZ9nki	wikt:junkie
+junkies	dZ9nki	wikt:junkies
+junky	dZ1ki dZ9Gki dZOGki	wikt:junky
+jury	ZyRi	wikipron:jury
+jurys	ZyRi	wikt:jurys
+jéroboam	ZeRoboam	wikt:jéroboam
+jéroboams	ZeRoboam	wikt:jéroboams
+k-way	kawe	wikt:k-way
+kabuki	kabuki kabyki	wikipron:kabuki
+kaddish	kadiS	wikt:kaddish
+kaiser	kajz9R kEzER	wikt:kaiser
+kandjar	k@dZaR	wikipron:kandjar
+karting	kaRtiG	wikt:karting
+kascher	kaSER	wikipron:kascher
+kasher	kaSER	wikt:kasher
+kayac	kajak	wikt:kayac
+kebab	kebab	wikipron:kebab
+kebabs	kebab	wikipron:kebabs
+keepsake	kipsEjk kipsEk	wikipron:keepsake
+keiretsu	kEjREtsu	wikt:keiretsu
+kelvins	kElv5	wikt:kelvins
+kendo	kEndo	wikt:kendo
+ketchup	kEtS9p kEtSOp	wikipron:ketchup
+khalife	kalif	wikt:khalife
+khamsin	kamsin	wikt:khamsin
+khat	kat	wikipron:khat
+khmer	kmER	wikipron:khmer
+kidnapping	kidnapiG	wikipron:kidnapping
+kidnappings	kidnapiG	wikt:kidnappings
+kierkegaardienne	kiRk°gaaRdjEn kiRk°gaRdj	wikt:kierkegaardienne
+kilbus	kilbys	wikt:kilbus
+killer	kil9R kile	wikt:killer
+kilomètres-heure	kilOmEtR9R	wikt:kilomètres-heure
+king-charles	kiGSaRl	wikt:king-charles
+kiosks	kjOsk	wikt:kiosks
+kipper	kip9R	wikt:kipper
+kippers	kip9R	wikt:kippers
+kirghize	kiRgiz	wikt:kirghize
+kirghizes	kiRgiz	wikt:kirghizes
+klaxon	klaksOn klaks§	wikipron:klaxon
+klaxons	klaks§	wikipron:klaxons
+kleenex	klinEks	wikt:kleenex
+knickerbockers	knik9RbOk9R nik9RbOk9R	wikipron:knickerbockers
+knickers	knik9R nik9R	wikipron:knickers
+knock-out	nOkawt knOkaut	wikt:knock-out
+knout	knut	wikipron:knout
+kobold	kObOld	wikipron:kobold
+kobolds	kObOld	wikt:kobolds
+kohl	kol	wikt:kohl
+kommandantur	kOm@d@tyR	wikt:kommandantur
+kosovar	kOsOvaR	wikt:kosovar
+kot	kOt	wikipron:kot
+kouros	kuRos	wikt:kouros
+kraken	kRakEn	wikipron:kraken
+kremlin	kREml5	wikt:kremlin
+kreutzer	kR2tsER	wikt:kreutzer
+krill	kRil	wikipron:krill
+kung-fu	kuGfu kOGfu kyGfy k§Gfu kONfu l°kunfu k§Gfu5fimd°k§Gfu	wikt:kung-fu
+kurus	kyRy	wikt:kurus
+kvas	kvas	wikipron:kvas
+kyrie	kiRije	wikipron:kyrie
+kyrie eleison	kiRijeelejsOn	wikt:kyrie eleison
+labyrinthe	labiR5t	wikipron:labyrinthe
+labyrinthes	labiR5t	wikt:labyrinthes
+lady	ledi lEdi	wikipron:lady
+ladys	ledi lEjdi lEjdiz	wikt:ladys
+laid	lE	wikipron:laid
+laids	lE	wikt:laids
+lamentions	lam@tj§	wikt:lamentions
+landwehr	l@dveR	wikt:landwehr
+lanthane	l@tan	wikipron:lanthane
+lapis	lapis	wikt:lapis
+lapis-lazuli	lapislazyli lapilazyli	wikt:lapis-lazuli
+laps	laps	wikipron:laps
+lardeuss	laRd2s	wikt:lardeuss
+lasure	lazyR	wikt:lasure
+latifundistes	latif1dist	wikt:latifundistes
+lats	lats	wikt:lats
+layer	leje lEje	wikipron:layer
+lazzi	ladzi lazi	wikipron:lazzi
+lazzis	ladzi lazi	wikt:lazzis
+leaders	lid9R	wikt:leaders
+leadership	lid9RSip	wikipron:leadership
+leasing	liziG	wikipron:leasing
+legato	l°gato	wikipron:legato
+leggins	lEgins	wikt:leggins
+leghorns	legORn	wikt:leghorns
+lego	lego	wikt:lego
+legos	lEgo lego	wikt:legos
+leitmotiv	lEtmOtiv	wikipron:leitmotiv
+leitmotive	lEtmOtiv	wikt:leitmotive
+lemming	lemiG lEmiG	wikipron:lemming
+lemmings	lemiG	wikt:lemmings
+lesdites	ledit	wikipron:lesdites
+lesdits	ledi	wikipron:lesdits
+levers	l°ve	wikt:levers
+liber	libER	wikipron:liber
+libero	libeRo	wikipron:libero
+libyen	libj5	wikipron:libyen
+libyens	libj5 libj	wikt:libyens
+lichen	likEn	wikipron:lichen
+lichens	likEn	wikt:lichens
+lied	lid	wikt:lied
+lieder	lid9R lid	wikt:lieder
+lifter	lifte	wikipron:lifter
+lifting	liftiG	wikipron:lifting
+liftings	liftiG	wikt:liftings
+lilliputien	lilipysj5 lilipysj	wikt:lilliputien
+lilliputienne	lilipysjEn lilipysj	wikt:lilliputienne
+lilliputiens	lilipysj5 lilipysj	wikt:lilliputiens
+limbo	limbo	wikt:limbo
+limitions	limitj§	wikt:limitions
+linga	linga	wikt:linga
+lingala	lingala	wikt:lingala
+lingam	l5gam	wikt:lingam
+linguale	l5g8al l5gwal lingu l5gw	wikt:linguale
+linguaux	l5g8o l5gwo lingu l5gw	wikt:linguaux
+linéaments	lineam@	wikt:linéaments
+lipide	lipid	wikipron:lipide
+lipides	lipid	wikt:lipides
+liposuccion	liposyksj§ liposysj§	wikipron:liposuccion
+liposuccions	lipOsyksj§	wikt:liposuccions
+liposucer	liposyse	wikt:liposucer
+listing	listiG	wikt:listing
+listings	listiG	wikt:listings
+lite	lit	wikipron:lite
+lithiase	litjaz	wikt:lithiase
+lithinés	litine	wikt:lithinés
+lithium	litjOm	wikipron:lithium
+litho	lito	wikt:litho
+lithographe	litOgRaf	wikt:lithographe
+lithographie	litOgRafi	wikipron:lithographie
+lithographies	litOgRafi litogRafi	wikt:lithographies
+lithographié	litOgRafje oui	wikt:lithographié
+lithophages	litOfaZ	wikt:lithophages
+lithos	lito	wikt:lithos
+lithosphère	litOsfER	wikipron:lithosphère
+lithotripsie	litOtRipsi	wikt:lithotripsie
+lithotriteur	litOtRit9R	wikt:lithotriteur
+lithuanien	lit8anj5	wikipron:lithuanien
+lithuanienne	lit8anjEn	wikt:lithuanienne
+lithuaniennes	lit8anjEn lit8anj	wikt:lithuaniennes
+living	liviG	wikipron:living
+livings	liviG	wikt:livings
+llanos	ljanOs	wikt:llanos
+loader	lode lod9R	wikipron:loader
+lobby	lObi	wikipron:lobby
+loch	lOk	wikipron:loch
+lock-outés	lOkawte	wikt:lock-outés
+logarithme	lOgaRitm	wikipron:logarithme
+logarithmes	lOgaRitm	wikipron:logarithmes
+logarithmique	lOgaRitmik	wikipron:logarithmique
+loggia	lOdZja lOZja	wikipron:loggia
+loggias	lOgZja	wikt:loggias
+londrès	l§dREs	wikt:londrès
+look	luk	wikipron:look
+looks	luk	wikt:looks
+looping	lupiG	wikt:looping
+loopings	lupiG	wikt:loopings
+looser	luz9R luse	wikt:looser
+loosers	luz9R	wikt:loosers
+loris	lORis lORi	wikt:loris
+luffa	lufa	wikt:luffa
+lulus	lyly	wikt:lulus
+lumbago	l1bago	wikipron:lumbago
+lumbagos	l§bago	wikt:lumbagos
+lump	l1p	wikipron:lump
+lunch	l1S	wikipron:lunch
+luncher	l9ntSe	wikt:luncher
+lunches	l1S l9nS l9ntS l1nS l1ntS	wikt:lunches
+lupus	lypys	wikt:lupus
+luth	lyt	wikipron:luth
+luths	lyt	wikt:luths
+lycanthrope	lik@tROp	wikipron:lycanthrope
+lycanthropes	lik@tROp	wikt:lycanthropes
+lycanthropie	lik@tROpi	wikipron:lycanthropie
+lychee	litSi	wikt:lychee
+lychees	liSi	wikt:lychees
+lychnis	liknis	wikt:lychnis
+lymphosarcome	l5fosaRkOm	wikt:lymphosarcome
+lécithine	lesitin	wikipron:lécithine
+légitiment	leZitim	wikt:légitiment
+léthargie	letaRZi	wikt:léthargie
+léthargies	letaRZi	wikt:léthargies
+léthargique	letaRZik	wikipron:léthargique
+léthargiques	letaRZik	wikt:léthargiques
+léviathan	levjat@	wikipron:léviathan
+ma-jong	maZ§g	wikt:ma-jong
+maccarthysme	makaRtism makaRtizm	wikipron:maccarthysme
+machaon	maka§	wikipron:machaon
+machiavélique	makjavelik	wikipron:machiavélique
+machiavéliques	makjavelik	wikipron:machiavéliques
+machiavélisme	makjavelism makjavelizm	wikipron:machiavélisme
+machiavélismes	makjavelism	wikt:machiavélismes
+machines-outils	maSinuti	wikt:machines-outils
+machino	maSino	wikt:machino
+machinos	maSino	wikt:machinos
+machisme	matSism makism	wikt:machisme
+machiste	matSist maSist	wikipron:machiste
+machistes	matSist	wikt:machistes
+machmètre	makmEtR	wikt:machmètre
+macho	matSo	wikipron:macho
+machos	matSo	wikt:machos
+macintosh	makintOS	wikt:macintosh
+mackintosh	mak5tOS	wikt:mackintosh
+maculent	makyl	wikt:maculent
+macumba	makumba	wikipron:macumba
+made in	medin	wikt:made in
+madras	madRas	wikipron:madras
+maelstrom	malstR2m malstROm	wikt:maelstrom
+maelström	malstR2m malstROm maElStR2m	wikt:maelström
+maghrébin	magReb5	wikipron:maghrébin
+maghrébine	magRebin	wikipron:maghrébine
+maghrébines	magRebin	wikipron:maghrébines
+maghrébins	magReb5	wikipron:maghrébins
+magister	maZistER	wikt:magister
+magisters	maZistER	wikt:magisters
+magnums	magnOm	wikt:magnums
+magyar	magjaR maZjaR	wikipron:magyar
+magyare	magjaR	wikt:magyare
+magyares	magjaR	wikt:magyares
+magyars	magjaR	wikt:magyars
+mah-jong	maZ§g	wikt:mah-jong
+maharaja	maaRadZa	wikt:maharaja
+maharajah	maaRadZa	wikt:maharajah
+maharajahs	maaRadZa	wikt:maharajahs
+maharajas	maaRadZa	wikt:maharajas
+mailing	meliG mEliG	wikipron:mailing
+maillechort	majSOR	wikipron:maillechort
+mailé	mele mEle	wikipron:mailé
+malachite	malakit	wikipron:malachite
+maladrerie	maladR°Ri	wikt:maladrerie
+malcontent	malk§t@	wikipron:malcontent
+malcontents	malk§t@	wikipron:malcontents
+mam'selle	mamzEl	wikt:mam’selle
+mam'zelle	mamzEl	wikipron:mam'zelle
+mameluk	mamluk	wikt:mameluk
+mameluks	mamluk	wikt:mameluks
+mammouth	mamut	wikipron:mammouth
+mammouths	mamut mammut	wikt:mammouths
+mammy	mami	wikt:mammy
+mamy	mami	wikt:mamy
+mamys	mami	wikt:mamys
+mandrill	m@dRil	wikt:mandrill
+manhattan	manatan	wikt:manhattan
+manifold	manifOld	wikt:manifold
+manifolds	manifOld	wikt:manifolds
+manipulent	manipyl	wikt:manipulent
+mantelure	m@tElyR	wikt:mantelure
+maous	maus	wikipron:maous
+maquereautins	makEROt5	wikt:maquereautins
+maracas	maRakas	wikt:maracas
+maravédis	maRavedis maRavedi	wikt:maravédis
+marcs	maR maRk	wikt:marcs
+marihuana	maRiwana maRi8ana	wikt:marihuana
+marijuana	maRiRwana maRiZ8ana	wikipron:marijuana
+marimba	maRimba	wikipron:marimba
+mark	maRk	wikipron:mark
+marketing	maRketiG	wikipron:marketing
+marketings	maRketiG	wikipron:marketings
+marks	maRk	wikt:marks
+marqueterie	maRk°t°Ri maRk°tRi	wikipron:marqueterie
+marqueteries	maRk°tRi	wikt:marqueteries
+marrent	maR	wikt:marrent
+maryland	maRil@d	wikipron:maryland
+masaï	masaj	wikt:masaï
+maser	mazER	wikt:maser
+mater dolorosa	matERdOlOROza	wikt:mater dolorosa
+math	mat	wikt:math
+matheuse	mat2z	wikt:matheuse
+matheux	mat2	wikipron:matheux
+maths	mat	wikipron:maths
+mathusalems	matyzalEm	wikt:mathusalems
+matos	matos	wikipron:matos
+maxillaire	maksilER	wikipron:maxillaire
+maxillaires	maksilER	wikt:maxillaires
+maya	maja	wikipron:maya
+mayas	maja	wikt:mayas
+mayo	majo	wikt:mayo
+mayonnaise	majOnEz	wikipron:mayonnaise
+mayonnaises	majOnEz majOnE	wikt:mayonnaises
+maïzena	maizena maizEna	wikipron:maïzena
+mea culpa	meakylpa meakulpa	wikt:mea culpa
+mea-culpa	meakylpa	wikt:mea-culpa
+medium	medjOm	wikt:medium
+meeting	mitiG	wikipron:meeting
+meetings	mitiG	wikt:meetings
+melting pot	mEltiGpOt	wikt:melting pot
+mencheviks	mEnSevik	wikt:mencheviks
+menhaden	mEnadEn	wikt:menhaden
+menhir	meniR mEniR	wikipron:menhir
+menhirs	meniR	wikt:menhirs
+menora	menORa	wikt:menora
+menthe	m@t	wikipron:menthe
+menthes	m@t	wikt:menthes
+menthol	m@tOl	wikipron:menthol
+menthols	m@tOl	wikt:menthols
+mentor	m@tOR m5tOR	wikipron:mentor
+mentors	m5tOR m@tOR	wikt:mentors
+merchandising	m9RtS@dajziG m9RttS@dajziG	wikt:merchandising
+mesa	meza	wikt:mesa
+mesnils	mEsnil	wikt:mesnils
+mess	mEs	wikt:mess
+messer	mesER	wikt:messer
+mezza voce	mEdzavOtSe	wikt:mezza voce
+mezzanine	medzanin mezanin mEdzanin mEzanin	wikipron:mezzanine
+mezzanines	mEdzanin	wikt:mezzanines
+mezzo	mEdzo medzo	wikt:mezzo
+mezzo-soprano	mEtzOsOpRanO	wikt:mezzo-soprano
+mezzos	mEdzo	wikt:mezzos
+miaulent	mjol	wikt:miaulent
+microlithes	mikROlit	wikt:microlithes
+microsillon	mikRosij§	wikipron:microsillon
+microsillons	mikROsij§	wikt:microsillons
+microsociologie	mikRosOsjOlOZi	wikt:microsociologie
+midrash	midRaS	wikt:midrash
+midship	midSip	wikt:midship
+miellat	mjEla	wikt:miellat
+mieux-être	mj2zEtR	wikt:mieux-être
+mijotions	miZOtj§	wikt:mijotions
+milady	miledi milEdi	wikipron:milady
+mile	majl mil	wikipron:mile
+miles	majls majl	wikt:miles
+milk shake	milkSEk milkSek	wikt:milk shake
+milk-bar	milkbaR	wikt:milk-bar
+milk-bars	milkbaR	wikt:milk-bars
+milk-shake	milkSEk milkSek	wikt:milk-shake
+milk-shakes	milkSEk	wikt:milk-shakes
+milonga	mil§ga	wikt:milonga
+milord	milOR	wikipron:milord
+milords	milOR	wikt:milords
+minbar	minbaR	wikt:minbar
+minus habens	minysab5s	wikt:minus habens
+minutions	minysj§ minytj§	wikt:minutions
+misanthrope	miz@tROp	wikipron:misanthrope
+misanthropes	miz@tROp	wikt:misanthropes
+misanthropie	miz@tROpi	wikipron:misanthropie
+misanthropiques	miz@tROpik	wikt:misanthropiques
+miserere	mizERERE mizeReRe	wikt:miserere
+mister	mist9R	wikt:mister
+mithriaque	mitRijak	wikt:mithriaque
+mithridatisation	mitRidatizasj§	wikipron:mithridatisation
+mithridatisé	mitRidatize oui	wikt:mithridatisé
+mithridatisés	mitRidatize	wikt:mithridatisés
+mixers	miks9R	wikt:mixers
+moderato	mOdeRato	wikipron:moderato
+modulent	mOdyl	wikt:modulent
+modus operandi	mOdusOpeR@di	wikt:modus operandi
+moloch	mOlOk	wikt:moloch
+moly	mOli	wikt:moly
+monitoring	mOnitORiG	wikt:monitoring
+monolithe	mOnOlit	wikipron:monolithe
+monolithes	mOnOlit	wikt:monolithes
+monolithisme	mOnOlitism	wikt:monolithisme
+monosyllabe	mOnOsilab	wikipron:monosyllabe
+monosyllabes	mOnOsilab	wikt:monosyllabes
+monosyllabique	mOnOsilabik	wikipron:monosyllabique
+monosyllabiques	mOnOsilabik	wikt:monosyllabiques
+montgolfière	m§gOlfjER	wikipron:montgolfière
+montgolfières	m§gOlfjER	wikipron:montgolfières
+montions	m§tj§	wikt:montions
+montjoie	m§Zwa	wikt:montjoie
+montpelliéraine	m§p°ljeREn	wikipron:montpelliéraine
+moos	mos	wikt:moos
+morphing	mORfiG	wikt:morphing
+moud	mu mud	wikt:moud
+mouds	mu mud	wikt:mouds
+moufter	mufte	wikipron:moufter
+moulent	mul	wikt:moulent
+mound	mund	wikt:mound
+mousqueterie	muskEtRi musk°tRi	wikt:mousqueterie
+moussakas	musaka	wikt:moussakas
+moyen-oriental	mwajEnORj@tal moyenoRient	wikt:moyen-oriental
+moyen-orientaux	mwajEnORj@to moyenoRient	wikt:moyen-orientaux
+moyen-âge	mwajEnaZ	wikt:moyen-âge
+moyenâgeuse	mwajEnaZ2z	wikt:moyenâgeuse
+moyenâgeuses	mwajEnaZ2z	wikt:moyenâgeuses
+moyenâgeux	mwajenaZ2 mwajEnaZ2	wikipron:moyenâgeux
+mozartiennes	mOzaRsjEn mOzaRsj	wikt:mozartiennes
+mozzarella	mOdzaREla	wikt:mozzarella
+mozzarelle	mOdzaREl	wikt:mozzarelle
+muchas	mySa	wikt:muchas
+muezzin	m8Edzin	wikipron:muezzin
+muezzins	m8Edzin	wikt:muezzins
+mufti	mufti	wikipron:mufti
+muftis	mufti	wikt:muftis
+muids	m8i	wikt:muids
+multimilliardaire	myltimiljaRdER	wikt:multimilliardaire
+multimillionnaire	myltimiljOnER	wikt:multimillionnaire
+multimillionnaires	myltimiljOnER	wikt:multimillionnaires
+multiséculaires	myltisekylER	wikt:multiséculaires
+mungo	mungo	wikt:mungo
+munichois	mynikwa	wikt:munichois
+munichoise	mynikwaz	wikt:munichoise
+munificents	mynifis@	wikipron:munificents
+muphti	mufti	wikt:muphti
+music hall	myzikol	wikt:music hall
+music-hall	myzikol	wikt:music-hall
+music-halls	myzikOl	wikt:music-halls
+mutatis mutandis	mytatismyt@dis	wikt:mutatis mutandis
+mylord	milOR	wikt:mylord
+myopathes	mjopat	wikt:myopathes
+myosis	mjozis	wikt:myosis
+myosotis	mjOzOtis	wikipron:myosotis
+mythe	mit	wikipron:mythe
+mythes	mit	wikipron:mythes
+mythifiait	mitifjE	wikt:mythifiait
+mythifier	mitifje	wikt:mythifier
+mytho	mito	wikipron:mytho
+myxoedémateuse	miksedemat2z	wikt:myxœdémateuse
+mâchefer	maSfER	wikipron:mâchefer
+médecine-ball	mEdsinbol	wikt:médecine-ball
+médiumnique	medjOmnik	wikt:médiumnique
+médiumniques	medjOmnik	wikt:médiumniques
+médiumnité	medjOmnite	wikt:médiumnité
+mégalithe	megalit	wikt:mégalithe
+mérinos	meRinos meRinOs	wikipron:mérinos
+méritions	meRitj§	wikt:méritions
+métapsychologie	metapsikOlOZi	wikipron:métapsychologie
+métapsychologique	metapsikOlOZik	wikipron:métapsychologique
+métempsychose	met@psikoz	wikipron:métempsychose
+méthacrylate	metakRilat	wikt:méthacrylate
+méthadone	metadOn	wikt:méthadone
+méthanal	metanal	wikipron:méthanal
+méthane	metan	wikipron:méthane
+méthanol	metanOl	wikipron:méthanol
+méthyle	metil	wikt:méthyle
+méthylique	metilik	wikt:méthylique
+méthylène	metilEn	wikipron:méthylène
+métis	metis	wikipron:métis
+nan	n@	wikipron:nan
+narthex	naRtEks	wikt:narthex
+naturopathe	natyROpat	wikt:naturopathe
+navajo	navaRo	wikipron:navajo
+navajos	navaRo	wikt:navajos
+navires-écoles	naviRekOl	wikt:navires-écoles
+ne varietur	nevaRjetyR	wikt:ne varietur
+negro spiritual	negROspiRit8Ol	wikt:negro spiritual
+negro spirituals	negROspiRit8Ol	wikt:negro spirituals
+nemrod	nEmROd	wikt:nemrod
+nerpruns	nERpR1	wikt:nerpruns
+nerver	nERve	wikipron:nerver
+new wave	njuwEv nuwEv	wikt:new wave
+new-yorkais	nujORkE	wikt:new-yorkais
+new-yorkaise	nujORkEz nujORkE	wikt:new-yorkaise
+new-yorkaises	nujORkEz nujORkE	wikt:new-yorkaises
+news	njuz	wikipron:news
+nicaraguayen	nikaRagwaj5	wikipron:nicaraguayen
+nicaraguayenne	nikaRagwajEn nikaRagwaj	wikt:nicaraguayenne
+nicaraguayens	nikaRagwaj5 nikaRagwaj	wikt:nicaraguayens
+niet	njEt	wikt:niet
+nietzschéen	nitSe5	wikipron:nietzschéen
+nietzschéenne	nitSeEn nitSe	wikt:nietzschéenne
+nietzschéennes	nitSeEn nitSe	wikt:nietzschéennes
+night club	najtkl9b	wikt:night club
+night-club	najtkl9b	wikt:night-club
+night-clubs	najtkl9b	wikt:night-clubs
+nimbus	n5bys	wikt:nimbus
+niquait	nikE	wikt:niquait
+no man's land	nomanzl@d nomansl@d	wikt:no man’s land
+nomment	nOm	wikt:nomment
+non-agression	nOnagResj§	wikt:non-agression
+non-alignement	nOnaliN°m@	wikt:non-alignement
+non-alignés	n§aliNe	wikt:non-alignés
+non-amour	nOnamuR	wikt:non-amour
+non-assistance	nOnasist@s	wikt:non-assistance
+non-existence	nOnEgzist@s	wikt:non-existence
+non-initié	nOninisje	wikt:non-initié
+non-initiés	nOninisje	wikt:non-initiés
+non-intervention	n§5tERv@sj§	wikt:non-intervention
+non-respect	n§REspE	wikt:non-respect
+non-stop	nOnstOp	wikt:non-stop
+non-événement	n§nevEnm@	wikt:non-événement
+nota bene	nOtabene	wikt:nota bene
+nounours	nunuRs	wikipron:nounours
+nucléus	nykleys	wikt:nucléus
+nunchakus	nynSaky	wikt:nunchakus
+nuncupatifs	n1kypatif	wikipron:nuncupatifs
+nursery	n9Rs°Ri	wikt:nursery
+nursing	n9RsiG	wikt:nursing
+négligents	negliZ@	wikipron:négligents
+néo-fascisme	neofaSism	wikt:néo-fascisme
+néo-fascistes	neofaSist	wikt:néo-fascistes
+néo-malthusianisme	neomaltyzjanism	wikt:néo-malthusianisme
+néofascisme	neofaSism neofaSizm	wikipron:néofascisme
+népenthès	nep5tEs	wikipron:népenthès
+névropathe	nevROpat	wikt:névropathe
+oaristys	OaRistis	wikt:oaristys
+obliquité	Oblik8ite	wikipron:obliquité
+oblong	Obl§	wikipron:oblong
+oblongs	Obl§	wikipron:oblongs
+occiput	Oksipyt	wikipron:occiput
+octosyllabe	Oktosilab	wikipron:octosyllabe
+octosyllabes	OktOsilab	wikt:octosyllabes
+oeils-de-perdrix	9jd°pERdRi	wikt:œils-de-perdrix
+off-shore	OfSOR	wikt:off-shore
+oille	Oj	wikt:oille
+oing	w5	wikipron:oing
+oliver	Olive	wikt:oliver
+omnipotent	OmnipOt@	wikipron:omnipotent
+ondulent	§dyl	wikt:ondulent
+one-step	wanstEp	wikt:one-step
+onguent	§g@	wikipron:onguent
+onguents	§g@	wikt:onguents
+open	Op9n OpEn	wikipron:open
+orangs-outangs	OR@ut@	wikt:orangs-outangs
+orangs-outans	OR@ut@	wikt:orangs-outans
+orchis	ORkis	wikipron:orchis
+ornithoptère	ORnitOptER	wikipron:ornithoptère
+orpiment	ORpim@	wikipron:orpiment
+orthodontie	ORtOd§si	wikipron:orthodontie
+orémus	ORemys	wikt:orémus
+oscillai	Osile	wikt:oscillai
+oscillais	OsilE	wikt:oscillais
+oscillante	Osil@t	wikt:oscillante
+oscillateur	Osilat9R	wikipron:oscillateur
+oscillatoire	OsilatwaR	wikipron:oscillatoire
+oscillatoires	OsilatwaR	wikt:oscillatoires
+oscille	Osil Osij	wikt:oscille
+oscillent	Osil	wikt:oscillent
+oscillez	Osile	wikt:oscillez
+oscillographe	OsilOgRaf	wikipron:oscillographe
+oscillomètre	OsijOmEtR OsilOmEtR	wikipron:oscillomètre
+oscilloscope	OsilOskOp	wikt:oscilloscope
+oscillé	Osile oui	wikt:oscillé
+osso buco	Osobuko	wikt:osso buco
+ostrogoth	OstROgo	wikipron:ostrogoth
+ostrogoths	OstRogo OstRog	wikt:ostrogoths
+ostéoarthrite	OsteoaRtRit	wikt:ostéoarthrite
+ostéopathe	OsteOpat	wikipron:ostéopathe
+ostéopathes	OsteOpat	wikt:ostéopathes
+ostéosarcome	OsteosaRkom	wikipron:ostéosarcome
+ottomans	OtOm@ OtOm	wikt:ottomans
+oued	wEd	wikipron:oued
+oueds	wEd	wikt:oueds
+ouroboros	uRobORos	wikt:ouroboros
+outlaws	awtlO	wikt:outlaws
+outremer	utR°mER	wikipron:outremer
+overdose	Ov°Rdoz OvERdoz	wikipron:overdose
+overdoses	OvERdOz	wikt:overdoses
+ovibos	OvibOs	wikt:ovibos
+oxfords	OksfOR	wikt:oxfords
+oyat	Oja	wikipron:oyat
+oyats	Oja	wikt:oyats
+oye	wa	wikt:oye
+pacemaker	pEsmek9R	wikt:pacemaker
+pacemakers	pEsmEk9R pEsmek9R	wikt:pacemakers
+pachinko	patSinko patS5ko	wikt:pachinko
+packaging	pakaZiG pakadZiG pakEdZiG	wikt:packaging
+packson	paks§	wikt:packson
+pacs	paks	wikt:pacs
+pacsif	paksif	wikt:pacsif
+pacsifs	paksif	wikt:pacsifs
+pacsés	pakse	wikt:pacsés
+pad	pad	wikt:pad
+paddocker	padOke	wikt:paddocker
+paddy	padi	wikipron:paddy
+pagaye	pagaj	wikipron:pagaye
+palmipède	palmipEd	wikipron:palmipède
+palmipèdes	palmipEd	wikt:palmipèdes
+pampero	p@peRo	wikt:pampero
+pancake	pankEk	wikipron:pancake
+pancakes	pankEk	wikt:pancakes
+pancréas	p@kRea p@kReas	wikipron:pancréas
+panty	p@ti	wikipron:panty
+panzer	p@dz9R p@ts9R p@zER	wikipron:panzer
+panzers	p@dz9R p@ts9R p@zER	wikipron:panzers
+paonne	pan	wikipron:paonne
+paparazzi	papaRadzi	wikipron:paparazzi
+paparazzis	papaRadzi	wikt:paparazzis
+paparazzo	papaRadzo	wikt:paparazzo
+papaye	papaj	wikipron:papaye
+papayer	papaje	wikipron:papayer
+papayers	papaje	wikt:papayers
+papayes	papaj	wikt:papayes
+papeterie	papetRi pap°t°Ri pap°tRi papEtRi	wikipron:papeterie
+papeteries	papetRi	wikt:papeteries
+papillaire	papilER	wikipron:papillaire
+papillomes	papilOm	wikt:papillomes
+papy	papi	wikipron:papy
+papys	papi	wikt:papys
+paraguayen	paRagwaj5 paRag8e5 paRagwaj paRag8e	wikt:paraguayen
+paraguayenne	paRagwajEn paRag8eEn paRagwaj paRag8e	wikt:paraguayenne
+paraguayennes	paRagwajEn paRag8eEn paRagwaj paRag8e	wikt:paraguayennes
+paraguayens	paRagwaj5 paRag8e5 paRagwaj paRag8e	wikt:paraguayens
+parallélépipède	paRalelepipEd	wikipron:parallélépipède
+parallélépipèdes	paRalelepipEd	wikt:parallélépipèdes
+parallélépipédique	paRalelepipedik	wikt:parallélépipédique
+paramnésie	paRamnezi	wikt:paramnésie
+parapher	paRafe	wikipron:parapher
+paravent	paRav@	wikipron:paravent
+paravents	paRav@	wikt:paravents
+parking	paRking paRkiG paRkiN	wikipron:parking
+parkings	paRkiG paRkiGg paRkiN	wikt:parkings
+parkinsonien	paRkinsOnj5 paRkinsOnj	wikt:parkinsonien
+parkinsonienne	paRk5sOnjEn	wikipron:parkinsonienne
+parkinsoniens	paRkinsOnj5 paRkinsOnj	wikt:parkinsoniens
+parpaing	paRp5	wikipron:parpaing
+parpaings	paRp5	wikt:parpaings
+parthe	paRt	wikt:parthe
+parthes	paRt	wikt:parthes
+parthénogenèse	paRtenOZenEz	wikipron:parthénogenèse
+parturiente	paRtyRj@t	wikt:parturiente
+parturientes	paRtyRj@t	wikt:parturientes
+paseo	paseo	wikt:paseo
+paso-doble	pasodObl	wikt:paso-doble
+passing	pasiG	wikipron:passing
+patchwork	patSw9Rk patSwORk	wikipron:patchwork
+pater	patER pate	wikt:pater
+pater noster	patERnOstER	wikt:pater noster
+patientions	pasj@tj§	wikt:patientions
+pattern	patERn	wikt:pattern
+paulownias	pOlOnja	wikt:paulownias
+pax americana	paksameRikana	wikt:pax americana
+payse	pEiz	wikt:payse
+peanuts	pin9ts pinOt pinOts	wikt:peanuts
+pedigree	pedigRe	wikipron:pedigree
+pedigrees	pedigRe	wikt:pedigrees
+peeling	piliG	wikt:peeling
+pelleterie	pElt°Ri	wikipron:pelleterie
+pelvis	pElvis	wikipron:pelvis
+pemmican	pemik@	wikt:pemmican
+penalty	penalti	wikipron:penalty
+pence	pEns pEni	wikt:pence
+pendjabi	pEndZabi	wikipron:pendjabi
+penny	peni pEni	wikipron:penny
+pentacle	p5takl	wikipron:pentacle
+pentacles	p5takl	wikt:pentacles
+pentagonal	p5tagOnal	wikipron:pentagonal
+pentagone	p@tagOn p5tagon p5tagOn	wikipron:pentagone
+pentagones	p5tagOn p5tagon	wikt:pentagones
+pentagramme	p5tagRam	wikipron:pentagramme
+pentagrammes	p5tagRam	wikt:pentagrammes
+pentamètre	p5tamEtR	wikipron:pentamètre
+pentamètres	p5tamEtR	wikt:pentamètres
+pentasyllabe	p5tasilab	wikt:pentasyllabe
+pentateuque	p5tat2k	wikt:pentateuque
+pentathlon	p5tatl§	wikipron:pentathlon
+penthiobarbital	p5tjObaRbital	wikipron:penthiobarbital
+penthotal	p5tOtal	wikt:penthotal
+penthouse	pEntawz pEntaws	wikt:penthouse
+pentélique	p5telik	wikipron:pentélique
+people	pip9l pipOl	wikipron:people
+peps	pEps	wikipron:peps
+perdrix	pERdRi	wikipron:perdrix
+perestroïka	peREstROika peREstROjka	wikipron:perestroïka
+performer	pERfORm9R pERfORme	wikt:performer
+permalloy	pERmalOj	wikt:permalloy
+pernod	pERno	wikt:pernod
+pernods	pERnO	wikt:pernods
+peroxydase	peROksidaz	wikt:peroxydase
+peroxyde	peROksid pEROksid	wikipron:peroxyde
+peroxydé	pEROkside oui	wikt:peroxydé
+persil	pERsi pERsil	wikipron:persil
+peseta	peseta pezeta	wikipron:peseta
+pesetas	pezeta	wikt:pesetas
+peso	pezo peso pEzo pEso	wikt:peso
+pesos	p°zOs	wikt:pesos
+petits-fils	p°tifis	wikt:petits-fils
+petros	pEtRO	wikt:petros
+petzouille	pEtzuj	wikipron:petzouille
+peuhl	p2l	wikt:peuhl
+peyotl	pEjOt	wikt:peyotl
+philanthrope	fil@tROp	wikipron:philanthrope
+philanthropes	fil@tROp	wikt:philanthropes
+philanthropie	fil@tROpi	wikipron:philanthropie
+philanthropique	fil@tROpik	wikt:philanthropique
+philanthropiques	fil@tROpik	wikt:philanthropiques
+philodendron	filOd5dR§	wikt:philodendron
+philodendrons	filOd5dR§	wikt:philodendrons
+phimosis	fimozis	wikipron:phimosis
+phospholipide	fOsfOlipid	wikipron:phospholipide
+phot	fOt	wikt:phot
+photo-finish	fOtofiniS fotofiniS	wikt:photo-finish
+phtiriasis	ftiRjazis	wikt:phtiriasis
+phylloxera	filOkseRa	wikt:phylloxera
+phénothiazine	fenOtjazin	wikt:phénothiazine
+piaulent	pjol	wikt:piaulent
+piaye	pjaj	wikt:piaye
+piazzetta	pjazEta pjadzEta	wikt:piazzetta
+pic-vert	pivER	wikt:pic-vert
+pick-up	pik9p pikOp pik9	wikt:pick-up
+pickles	pik9ls	wikipron:pickles
+picolent	pikOl	wikt:picolent
+pics-verts	pikvER	wikt:pics-verts
+pidgin	pidZin	wikt:pidgin
+piedmont	pjem§	wikt:piedmont
+piercing	pERsiG	wikipron:piercing
+piercings	piRsiG	wikt:piercings
+pietà	pjeta	wikt:pietà
+pin's	pins	wikipron:pin's
+pin-up	pin9p	wikt:pin-up
+pipe-line	piplin pajplajn	wikt:pipe-line
+pipe-lines	piplin pajplajn	wikt:pipe-lines
+pipi-room	pipiRum	wikt:pipi-room
+pirojki	piROZki	wikipron:pirojki
+pirojkis	piROSki	wikt:pirojkis
+pis-aller	pizale	wikt:pis-aller
+pit bull	pitbul pitbyl	wikt:pit bull
+pit-bull	pitbyl pitbul pitb9l	wikt:pit-bull
+pit-bulls	pitbyl pitbul pitb9l	wikt:pit-bulls
+pitbull	pitbul	wikipron:pitbull
+pitbulls	pitbyl	wikt:pitbulls
+pitcher	pitSe	wikt:pitcher
+pitchpin	pitSp5	wikipron:pitchpin
+pithiviers	pitivje 5pitivje dEpitivje	wikt:pithiviers
+pithécanthrope	pitek@tROp	wikt:pithécanthrope
+pithécanthropes	pitek@tROp	wikt:pithécanthropes
+pityriasis	pitiRjazis	wikt:pityriasis
+piu	piu	wikt:piu
+pizza	pidza	wikipron:pizza
+pizzaiolo	pidzajOlo pidzajOli	wikt:pizzaiolo
+pizzas	pidza	wikipron:pizzas
+pizzeria	pidzeRja	wikipron:pizzeria
+pizzerias	pidzeRja	wikt:pizzerias
+pizzicato	pidzikatO	wikt:pizzicato
+placebo	plasebo	wikipron:placebo
+placebos	plasebO plasebo	wikt:placebos
+placenta	plas5ta	wikt:placenta
+placentaire	plas@tER	wikipron:placentaire
+placentas	plas5ta	wikt:placentas
+plaisantions	plEz@tj§	wikt:plaisantions
+planning	planiG	wikipron:planning
+plannings	planiG	wikt:plannings
+plantions	pl@tj§	wikt:plantions
+plaquettaire	plakEtER	wikt:plaquettaire
+play-boy	plEbOj plebOj	wikt:play-boy
+play-boys	plEbOj	wikt:play-boys
+playmate	plEmEt plEjmEjt	wikt:playmate
+playmates	plEmEt plEjmEjt	wikt:playmates
+plexiglas	plEksiglas	wikipron:plexiglas
+plexus	plEksys	wikt:plexus
+plinthe	pl5t	wikipron:plinthe
+plinthes	pl5t	wikt:plinthes
+plum-pudding	pl9mpudiG	wikt:plum-pudding
+plus-que-parfait	plysk°paRfE	wikt:plus-que-parfait
+plus-que-parfaits	plysk°paRfE	wikt:plus-que-parfaits
+pochetron	pOStR§	wikipron:pochetron
+pochetrons	pOSEtR§	wikt:pochetrons
+poecile	pesil	wikt:pœcile
+pointers	pOjnt9R pw5t9R	wikt:pointers
+poireautions	pwaROtj§	wikt:poireautions
+poker	pOkER	wikipron:poker
+pokers	pOkER	wikt:pokers
+polaroid	pOlaROid	wikt:polaroid
+polenta	pOlEnta	wikipron:polenta
+poly-sexuelle	pOlisEks8El	wikt:poly-sexuelle
+polyarthrite	pOliaRtRit	wikt:polyarthrite
+polygame	pOligam	wikipron:polygame
+polysaccharides	pOlisakaRid	wikt:polysaccharides
+polyuréthane	pOljyRetan	wikipron:polyuréthane
+polyvalent	pOlival@	wikipron:polyvalent
+polyvalents	pOlival@	wikt:polyvalents
+pom-pom girl	pOmpOmg9Rl	wikt:pom-pom girl
+pom-pom girls	pOmpOmg9Rl	wikt:pom-pom girls
+pomelo	pOmelo	wikipron:pomelo
+poncho	p§So	wikipron:poncho
+ponchos	p§SO	wikt:ponchos
+pontife	p§tif	wikipron:pontife
+pontil	p§til	wikt:pontil
+pool	pul pol	wikt:pool
+porc	pOR	wikipron:porc
+porcs	pOR	wikt:porcs
+post-punk	pOstp9Gk	wikt:post-punk
+posters	pOstER	wikt:posters
+postillonna	pOstijOna	wikipron:postillonna
+postillonnait	pOstijOnE	wikipron:postillonnait
+postillonner	pOstijOne	wikt:postillonner
+postillonnes	pOstijOn	wikipron:postillonnes
+postillonneur	pOstijOn9R	wikt:postillonneur
+postillonneurs	pOstijOn9R	wikt:postillonneurs
+postillonnez	pOstijOne	wikipron:postillonnez
+postillonné	pOstijOne	wikipron:postillonné
+postulent	pOstyl	wikipron:postulent
+pouding	pudiG	wikipron:pouding
+pouilly	puji	wikt:pouilly
+pounds	pund	wikt:pounds
+pouzzolane	pudzOlan	wikipron:pouzzolane
+praesidium	pRezidjOm	wikt:praesidium
+presbytie	pREzbisi	wikipron:presbytie
+press-book	pREsbuk	wikt:press-book
+pressens	pREs@	wikt:pressens
+pressing	pResiG pREsiG	wikipron:pressing
+pressings	pResiG	wikt:pressings
+prime time	pRajmtajm	wikt:prime time
+primesautier	pRimsotje	wikipron:primesautier
+primesautiers	pRimsotje pRimesauti	wikt:primesautiers
+primesautière	pRimsotjER pRimesauti	wikt:primesautière
+princeps	pR5sEps	wikt:princeps
+prisons-écoles	pRiz§ekOl	wikt:prisons-écoles
+process	pROsEs	wikt:process
+procuraties	pROkyRasi	wikt:procuraties
+profitions	pROfitj§	wikt:profitions
+prognathisme	pROgnatism	wikt:prognathisme
+programment	pROgRam	wikt:programment
+projetions	pROZ°tj§	wikt:projetions
+prompte	pR§pt pR§t	wikipron:prompte
+promptement	pR§pt°m@ pR§tm@	wikipron:promptement
+promptes	pR§pt pR§t	wikipron:promptes
+promptitude	pR§ptityd pR§tityd	wikipron:promptitude
+pronunciamiento	pROnunsjamjEnto	wikipron:pronunciamiento
+prophétie	pROfesi	wikipron:prophétie
+prophéties	pROfesi	wikt:prophéties
+propitiatoire	pROpisjatwaR	wikipron:propitiatoire
+propitiatoires	pROpisjatwaR	wikt:propitiatoires
+propolis	pROpOlis	wikipron:propolis
+proscenium	pROsenjOm	wikt:proscenium
+prosit	pRozit	wikt:prosit
+prospect	pROspE	wikt:prospect
+prothrombine	pROtR§bin	wikt:prothrombine
+prout	pRut	wikipron:prout
+prouts	pRut	wikt:prouts
+prud'homme	pRydOm	wikipron:prud'homme
+prud'hommes	pRydOm	wikt:prud’hommes
+prunellier	pRynelje pRyn°lje pRynElje	wikipron:prunellier
+prunelliers	pRyn°lje pRynElje	wikt:prunelliers
+prurit	pRyRit	wikipron:prurit
+précipitions	pResipitj§	wikipron:précipitions
+précognition	pRekOgnisj§ pRekONisj§	wikt:précognition
+prégnante	pReN@t pREgn@t	wikipron:prégnante
+prélegs	pRelE	wikt:prélegs
+préludent	pRelyd	wikt:préludent
+prénomment	pRenOm	wikt:prénomment
+préroman	pReROm@ pReROm	wikt:préroman
+présocratique	pResOkRatik	wikt:présocratique
+présocratiques	pResOkRatik	wikt:présocratiques
+présupposant	pResypoz@	wikipron:présupposant
+présuppose	pResypoz	wikipron:présuppose
+présupposent	pResypoz	wikipron:présupposent
+présupposée	pResypOze	wikt:présupposée
+préséance	pRese@s	wikipron:préséance
+préséances	pRese@s	wikt:préséances
+présélection	pReselEksj§	wikt:présélection
+présélectionné	pReselEksjOne oui	wikt:présélectionné
+présélectionnée	pReselEksjOne	wikt:présélectionnée
+présélections	pReselEksj§	wikt:présélections
+pschent	pskEnt	wikt:pschent
+pschitt	pSit	wikipron:pschitt
+pseudomonas	ps2domOna	wikt:pseudomonas
+psoriasis	psORjazis	wikt:psoriasis
+psychopathe	psikOpat	wikipron:psychopathe
+psychopathes	psikOpat	wikt:psychopathes
+psychosexuel	psikosEks8El psikosEks8	wikt:psychosexuel
+psychosociologie	psikosOsjOlOZi	wikt:psychosociologie
+psychosociologue	psikOsOsjOlOg	wikipron:psychosociologue
+psychosomatique	psikOsOmatik	wikipron:psychosomatique
+psychosomatiques	psikOsOmatik	wikt:psychosomatiques
+psyché	psiSe	wikipron:psyché
+psychés	psiSe	wikt:psychés
+psys	psi	wikt:psys
+ptosis	ptozis	wikt:ptosis
+pubis	pybis	wikipron:pubis
+pudding	pudiG	wikipron:pudding
+puddings	pudiG	wikipron:puddings
+puddle	p9dl	wikt:puddle
+puff	p9f	wikt:puff
+pull	pul pyl	wikipron:pull
+pull-over	pylovER pylov9R	wikt:pull-over
+pull-overs	pylOvER	wikt:pull-overs
+pullman	pulman	wikt:pullman
+pullmans	pulman	wikt:pullmans
+pulls	pul pyl	wikipron:pulls
+pullulent	pylyl	wikt:pullulent
+punch	p1tS p§S	wikipron:punch
+puncheur	p9nS9R	wikt:puncheur
+punching ball	p9nSiGbol p9ntSiGbol	wikt:punching ball
+punching-ball	p9nSiGbol p9ntSiGbol	wikt:punching-ball
+punchs	p9ntS p§S	wikt:punchs
+punctiforme	p§ktifORm	wikt:punctiforme
+punk	p9Gk	wikipron:punk
+punkette	p9GkEt p§kEt p1kEt	wikt:punkette
+punks	p9nk	wikt:punks
+punt	p9nt	wikt:punt
+pupazzo	pupadzo	wikt:pupazzo
+pupillaire	pypilER	wikt:pupillaire
+pupillaires	pypilER	wikt:pupillaires
+pusillanime	pyzilanim	wikipron:pusillanime
+pusillanimes	pyzilanim	wikt:pusillanimes
+pusillanimité	pyzilanimite	wikt:pusillanimité
+putt	pOt pyt	wikt:putt
+putti	puti puto	wikt:putti
+putting	putiG	wikt:putting
+puzzle	pyzl p9zl p9z9l	wikipron:puzzle
+puzzles	p9z°l p9z9l	wikt:puzzles
+pyrexie	piREksi	wikt:pyrexie
+pyrèthre	piREtR	wikt:pyrèthre
+pyréthrine	piRetRin	wikt:pyréthrine
+pythagoricien	pitagORisj5	wikipron:pythagoricien
+pythagoriques	pitagORik	wikt:pythagoriques
+pâlement	palm@	wikipron:pâlement
+pébroc	pebROk	wikipron:pébroc
+pédopsychiatre	pedopsikjatR pedOpsikjatR	wikipron:pédopsychiatre
+pénis	penis	wikipron:pénis
+pénultième	penyltjEm	wikipron:pénultième
+périurbaines	peRiyRbEn peRiyRb	wikt:périurbaines
+péréquation	peRekwasj§	wikipron:péréquation
+péréquations	peRekwasj§ peRekwatj§	wikt:péréquations
+pétiole	pesjOl	wikipron:pétiole
+quadri	kadRi	wikipron:quadri
+quadriceps	kadRisEps kwadRisEps	wikipron:quadriceps
+quadrige	kadRiZ kwadRiZ	wikipron:quadrige
+quaker	kwakER kwakR kwek9R kwEk9R	wikipron:quaker
+quakeresse	kwekREs kwEkREs	wikipron:quakeresse
+quakers	kwEk9R kwek9R kwakER	wikt:quakers
+quanta	k@ta kw@tOm k@tOm	wikt:quanta
+quantique	kw@tik k@tik	wikipron:quantique
+quantiques	k@tik	wikipron:quantiques
+quantième	k@tjEm	wikipron:quantième
+quantièmes	k@tjEm	wikt:quantièmes
+quantum	kw@tOm k@tOm	wikipron:quantum
+quarante-huitième	kaR@t8itjEm	wikt:quarante-huitième
+quarantième	kaR@tjEm	wikipron:quarantième
+quarantièmes	kaR@tjEm	wikipron:quarantièmes
+quark	kwaRk	wikipron:quark
+quarks	kwaRk	wikt:quarks
+quartet	kwaRtE	wikipron:quartet
+quartette	kwaRtEt	wikipron:quartette
+quartettes	kwaRtEt	wikt:quartettes
+quartidi	kwaRtidi	wikipron:quartidi
+quarto	kwaRto	wikt:quarto
+quartz	kwaRts	wikipron:quartz
+quater	kwatER	wikt:quater
+quatrillion	katRilj§ kwatRilj§	wikipron:quatrillion
+quattrocento	kwatROtSEntO	wikt:quattrocento
+quechua	ketSuwa ketSwa keS8a kEtSuwa kEtSwa	wikipron:quechua
+questeur	kEst9R k8Est9R	wikipron:questeur
+questeurs	kEst9R k8Est9R	wikt:questeurs
+quetsche	kwEtS	wikipron:quetsche
+quetsches	kwEtS	wikt:quetsches
+quetzal	kEtzal	wikipron:quetzal
+quibus	k8ibys	wikt:quibus
+quidam	kidam	wikipron:quidam
+quidams	k8idam kidam kid@	wikt:quidams
+quinquennat	k5kena k85k8ena	wikipron:quinquennat
+quintolet	k5tOlE	wikt:quintolet
+quinton	k5t§	wikt:quinton
+quintuplé	k85typle k5typle oui	wikt:quintuplé
+rachis	RaSis RaSi	wikt:rachis
+racolent	RakOl	wikt:racolent
+racontions	Rak§tj§	wikt:racontions
+radoub	Radu	wikipron:radoub
+raffolent	RafOl	wikt:raffolent
+rafting	RaftiG	wikipron:rafting
+rahat-lokoums	RaalOkum Raatlukum	wikt:rahat-lokoums
+raider	REd9R	wikt:raider
+raiders	REd9R	wikt:raiders
+railway	RelwE RElwE	wikipron:railway
+rallye	Rali	wikipron:rallye
+rambla	R@bla	wikt:rambla
+raminagrobis	RaminagRobis	wikt:raminagrobis
+rancher	R@Se R@tS9R	wikt:rancher
+rancho	R@nSo R@So	wikt:rancho
+ranchs	R@tS	wikt:ranchs
+raout	Raut Rut	wikipron:raout
+raouts	Raut Rut	wikt:raouts
+rash	RaS	wikt:rash
+rassied	Rasje	wikt:rassied
+rassieds	Rasje	wikt:rassieds
+ratiocinait	RasjOsinE	wikt:ratiocinait
+ratiocinant	RasjOsin@	wikt:ratiocinant
+ratiocineur	RasjOsin9R	wikt:ratiocineur
+raz-de-marée	RadmaRe Rad°maRe	wikt:raz-de-marée
+razzia	Razja	wikipron:razzia
+razziais	RazjE	wikt:razziais
+razzias	Razja	wikt:razzias
+razzier	Razje	wikipron:razzier
+raïs	Rais	wikt:raïs
+ready-made	REdimEjd	wikt:ready-made
+rebooter	R°bute	wikt:rebooter
+rebus	R°by	wikt:rebus
+recorder	RekORd9R R°kORde	wikipron:recorder
+recroqueville	R°kROkvij	wikt:recroqueville
+recrutions	R°kRytj§	wikt:recrutions
+reculent	R°kyl	wikipron:reculent
+redents	R°d@	wikt:redents
+redoutions	R°dutj§	wikt:redoutions
+redémarrent	R°demaR	wikt:redémarrent
+referendum	RefeR@dOm RefeR5dOm	wikipron:referendum
+referment	R°fERm	wikt:referment
+reflex	ReflEks	wikt:reflex
+refoulent	R°ful	wikt:refoulent
+reichsmark	RajSsmaRk	wikt:reichsmark
+reichstag	RajSstag	wikt:reichstag
+rejetions	R°Z°tj§	wikt:rejetions
+relaps	R°laps	wikipron:relaps
+relent	R°l@	wikipron:relent
+relents	R°l@	wikt:relents
+relooker	R°luke	wikipron:relooker
+relookerai	R°luk°Re	wikt:relookerai
+relooké	R°luke oui	wikt:relooké
+relookée	R°luke	wikt:relookée
+remaillage	R°majaZ	wikt:remaillage
+remailler	R°maje	wikipron:remailler
+remailleuse	R°maj2z	wikt:remailleuse
+remake	RimEk	wikipron:remake
+remontions	R°m§tj§	wikt:remontions
+renferment	R@fERm	wikt:renferment
+renversons	R@vERs§	wikt:renversons
+repartions	R°paRtj§	wikt:repartions
+repent	R°p@	wikt:repent
+reperds	R°pER	wikt:reperds
+reporters	R°pORtER	wikt:reporters
+reprogramment	R°pROgRam	wikt:reprogramment
+reprogrammer	R°pROgRame	wikt:reprogrammer
+requiers	R°kjER	wikt:requiers
+resalir	R°saliR	wikt:resalir
+resape	R°sap	wikt:resape
+resapent	R°sap	wikt:resapent
+resapée	R°sape	wikt:resapée
+resapés	R°sape	wikt:resapés
+rescapes	REskap	wikt:rescapes
+reservir	R°sERviR	wikt:reservir
+respect	REspE	wikipron:respect
+respections	REspEktj§	wikt:respections
+respects	REspE	wikt:respects
+ressayer	Reseje ResEje	wikipron:ressayer
+ressens	R°s@	wikipron:ressens
+ressers	R°sER	wikipron:ressers
+ressui	Res8i	wikt:ressui
+ressuiement	Res8im@	wikt:ressuiement
+ressurgi	R°syRZi oui	wikt:ressurgi
+ressurgie	R°syRZi	wikt:ressurgie
+ressurgir	R°syRZiR	wikipron:ressurgir
+ressurgirait	R°syRZiRE	wikt:ressurgirait
+ressurgirent	R°syRZiR	wikt:ressurgirent
+ressurgiront	R°syRZiR§	wikt:ressurgiront
+ressurgissait	R°syRZisE	wikt:ressurgissait
+ressurgissant	R°syRZis@	wikt:ressurgissant
+ressurgissent	R°syRZis	wikt:ressurgissent
+ressurgit	R°syRZi	wikt:ressurgit
+ressuyé	Res8ije oui	wikt:ressuyé
+ressuyée	Res8ije	wikt:ressuyée
+ressué	R°s8e oui	wikt:ressué
+resucée	R°syse	wikt:resucée
+resurgi	R°syRZi oui	wikt:resurgi
+resurgies	R°syRZi	wikt:resurgies
+resurgir	R°syRZiR	wikipron:resurgir
+resurgira	R°syRZiRa	wikt:resurgira
+resurgirait	R°syRZiRE	wikt:resurgirait
+resurgirent	R°syRZiR	wikt:resurgirent
+resurgiront	R°syRZiR§	wikt:resurgiront
+resurgis	R°syRZi	wikt:resurgis
+resurgissaient	R°syRZisE	wikt:resurgissaient
+resurgissait	R°syRZisE	wikt:resurgissait
+resurgissant	R°syRZis@	wikt:resurgissant
+resurgisse	R°syRZis	wikt:resurgisse
+resurgissent	R°syRZis	wikt:resurgissent
+resurgit	R°syRZi	wikt:resurgit
+resurgît	R°syRZi	wikt:resurgît
+retriever	RetRiv9R R°tRiv9R	wikipron:retriever
+retsina	Retsina REtsina	wikipron:retsina
+revival	R°vival	wikt:revival
+revolent	R°vOl	wikipron:revolent
+revolvers	RevOlvER	wikt:revolvers
+revoter	R°vOte	wikt:revoter
+revécut	R°veky	wikt:revécut
+rewrité	R°Rajte oui	wikt:rewrité
+rexiste	REksist	wikipron:rexiste
+rexistes	REksist	wikt:rexistes
+rezzou	Rezu	wikt:rezzou
+rezzous	R°zu	wikt:rezzous
+rhumbs	R§b	wikt:rhumbs
+rhumerie	ROmRi	wikipron:rhumerie
+rhythm and blues	Riz9mEndbluz RitmEnbluz Rid9mEndbluz	wikt:rhythm and blues
+rhésus	Rezys	wikipron:rhésus
+ribes	RibEs Rib	wikt:ribes
+riesling	RisliG	wikipron:riesling
+rigolent	RigOl	wikt:rigolent
+rimaye	Rimaj RimE	wikipron:rimaye
+rinforzando	RinfORdzandO RinfORtsandO	wikt:rinforzando
+ring	RiGg	wikipron:ring
+rings	RiG	wikt:rings
+rinker	Rinke	wikt:rinker
+rioja	RijORa	wikt:rioja
+ripper	Rip9R Ripe	wikt:ripper
+riser	Rize Riz9R Rajz9R	wikt:riser
+rissolent	RisOl	wikt:rissolent
+riviera	RivjeRa	wikt:riviera
+rivieras	RivjERa RivjeRa	wikt:rivieras
+roast-beef	ROzbif	wikt:roast-beef
+rock'n'roll	ROkEnROl	wikipron:rock'n'roll
+rock-'n-roll	ROkEnROl	wikt:rock’n’roll
+rocking chair	ROkiGtSER	wikt:rocking chair
+rocking-chairs	ROkiGtSER	wikt:rocking-chairs
+roll	ROl	wikt:roll
+rollmops	ROlmOps	wikt:rollmops
+romancero	ROm@seRo	wikipron:romancero
+ronéotions	ROneOtj§	wikt:ronéotions
+roof	Ruf	wikt:roof
+roucoulent	Rukul	wikt:roucoulent
+rouennaise	RwanEz RwanE	wikt:rouennaise
+rough	R9f RuS ROf	wikt:rough
+roulent	Rul	wikt:roulent
+rounds	Rund	wikt:rounds
+rousselée	Rus°le	wikt:rousselée
+rumba	Rumba	wikipron:rumba
+rumbas	Rumba	wikt:rumbas
+rumsteck	ROmstEk	wikipron:rumsteck
+running	ROniG	wikipron:running
+rush	R9S	wikipron:rush
+rushes	R9S	wikt:rushes
+rythmaient	RitmE	wikt:rythmaient
+rythmait	RitmE	wikt:rythmait
+rythmant	Ritm@	wikt:rythmant
+rythme	Ritm	wikipron:rythme
+rythment	Ritm	wikt:rythment
+rythmer	Ritme	wikipron:rythmer
+rythmera	Ritm°Ra	wikt:rythmera
+rythmes	Ritm	wikt:rythmes
+rythmique	Ritmik	wikipron:rythmique
+rythmiquement	Ritmikm@	wikt:rythmiquement
+rythmiques	Ritmik	wikt:rythmiques
+rythmé	Ritme	wikipron:rythmé
+rythmée	Ritme	wikt:rythmée
+rythmées	Ritme	wikt:rythmées
+rythmés	Ritme	wikt:rythmés
+réattaquait	ReatakE	wikt:réattaquait
+rébus	Reby Rebys	wikipron:rébus
+récapitulent	Rekapityl	wikt:récapitulent
+récitions	Resitj§	wikt:récitions
+récoltions	RekOltj§	wikt:récoltions
+réconcilierai	Rek§siliRe	wikt:réconcilierai
+réconcilieraient	Rek§siliRE	wikt:réconcilieraient
+réconcilierait	Rek§siliRE	wikt:réconcilierait
+récup	Rekyp	wikipron:récup
+référendum	RefeR@dOm RefeR5dOm	wikipron:référendum
+référendums	RefeR5dOm RefeR@dOm	wikt:référendums
+régulent	Regyl	wikt:régulent
+répétions	Repetj§	wikt:répétions
+résection	R°sEksj§ ResEksj§	wikt:résection
+résipiscence	Resipis@s	wikipron:résipiscence
+réséquer	Reseke	wikt:réséquer
+réutilisation	Reytilizasj§	wikt:réutilisation
+révoltions	RevOltj§	wikt:révoltions
+sabayon	sabaj§	wikipron:sabayon
+sabayons	sabaj§	wikt:sabayons
+saboulent	sabul	wikt:saboulent
+saccharomyces	sakaROmis	wikt:saccharomyces
+saint-honoré	s5tOnORe	wikt:saint-honoré
+saint-émilion	s5temilj§	wikt:saint-émilion
+saloon	salun	wikt:saloon
+saloons	salun	wikt:saloons
+salop	salo	wikipron:salop
+salops	salo	wikt:salops
+samoan	samO@ samo	wikt:samoan
+samoans	samO@ samo	wikt:samoans
+samouraïs	samuRaj	wikt:samouraïs
+samovar	samOvaR	wikipron:samovar
+samovars	samOvaR	wikt:samovars
+samoyède	samOjEd	wikt:samoyède
+sampang	s@p@ s@p@g	wikt:sampang
+sampangs	s@p@G	wikt:sampangs
+samurai	samuRaj	wikt:samurai
+sanderling	s@dERliG	wikt:sanderling
+sandjak	s@dZak	wikipron:sandjak
+sandow	s@do s@dOv	wikt:sandow
+sandows	s@dO s@do	wikt:sandows
+sangsue	s@sy	wikipron:sangsue
+sangsues	s@sy	wikt:sangsues
+saoula	sula	wikt:saoula
+saoulaient	sulE	wikt:saoulaient
+saoulais	sulE	wikt:saoulais
+saoulait	sulE	wikt:saoulait
+saoulant	saul@	wikipron:saoulant
+saoulard	sulaR	wikt:saoulard
+saoulent	sul	wikt:saoulent
+saoulions	sulj§	wikt:saoulions
+saoulé	sule oui	wikt:saoulé
+saoulée	sule	wikt:saoulée
+saoulées	sule	wikt:saoulées
+saoulés	sule	wikt:saoulés
+satellites-espions	satelitEspj§	wikt:satellites-espions
+satisfecit	satisfesit	wikipron:satisfecit
+satiété	sasjete	wikipron:satiété
+saulnier	sonje	wikt:saulnier
+sautions	sotj§	wikt:sautions
+scanners	skanER	wikt:scanners
+scat	skat	wikt:scat
+scenic railway	senikRElwE	wikt:scenic railway
+schbeb	SbEb	wikt:schbeb
+schilling	SiliG	wikt:schilling
+schillings	SiliG	wikt:schillings
+schnaps	Snaps	wikipron:schnaps
+schnauzer	Snawz9R	wikt:schnauzer
+schnitzel	SnitzEl	wikt:schnitzel
+schooner	skun9R SunER	wikt:schooner
+schooners	Sun9R	wikt:schooners
+schproum	SpRum	wikt:schproum
+schupo	Supo	wikt:schupo
+schupos	SypO	wikt:schupos
+scoop	skup	wikipron:scoop
+scoops	skup	wikt:scoops
+scooter	skut9R	wikipron:scooter
+scooters	skut9R	wikt:scooters
+scotch-terrier	skOtStERje	wikt:scotch-terrier
+scotchais	skOtSE	wikt:scotchais
+scotcher	skOtSe	wikipron:scotcher
+scotches	skOtS	wikt:scotches
+scotchons	skOtS§	wikt:scotchons
+scotchs	skOtS	wikt:scotchs
+scotché	skOtSe oui	wikt:scotché
+scotchée	skOtSe	wikt:scotchée
+scotchées	skOtSe	wikt:scotchées
+scotchés	skOtSe	wikt:scotchés
+scotomisant	skotomiz@	wikt:scotomisant
+scotomiser	skOtOmize	wikt:scotomiser
+scottish	skOtiS	wikipron:scottish
+scrabble	skRabl skRab9l	wikt:scrabble
+scratcher	skRatSe	wikipron:scratcher
+scrutions	skRytj§	wikipron:scrutions
+scythe	sit	wikipron:scythe
+scythes	sit	wikt:scythes
+seaborgium	sibORgjOm	wikipron:seaborgium
+secundo	s°g§do	wikipron:secundo
+sedums	s°dOm sedOm	wikt:sedums
+seing	s5	wikipron:seing
+select	selEkt	wikt:select
+self-contrôle	sElfk§tRol	wikt:self-contrôle
+self-défense	sElfdef@s	wikt:self-défense
+self-made-man	sElfmEdman sElfmEdmEn	wikt:self-made-man
+self-made-men	sElfmEdmEn sElfmEdman	wikt:self-made-men
+self-service	sElfsERvis	wikt:self-service
+self-services	sElfsERvis	wikt:self-services
+selfs	sElf	wikt:selfs
+semen-contra	s°mEnk§tRa	wikt:semen-contra
+semtex	sEmtEks	wikt:semtex
+senestre	senEstR s°nEstR	wikipron:senestre
+senior	senjOR	wikipron:senior
+seniors	senjOR	wikt:seniors
+sensas	s@sas	wikt:sensas
+seppuku	sepuku	wikt:seppuku
+seps	sEps sEp	wikt:seps
+serviettes-éponges	sERvjEtep§Z	wikt:serviettes-éponges
+setters	setER	wikt:setters
+sex appeal	sEksapil	wikt:sex appeal
+sex shop	sEksSOp	wikt:sex shop
+sex shops	sEksSOp	wikt:sex shops
+sex-appeal	sEksapil	wikt:sex-appeal
+sex-shops	sEksSOp	wikt:sex-shops
+sexy	sEksi	wikipron:sexy
+señor	seNOR senjOR	wikt:señor
+shaker	SEk9R Sek9R SEke Seke	wikt:shaker
+shakespearien	SEkspiRj5	wikipron:shakespearien
+shakespearienne	SEkspiRjEn SEkspiRj	wikt:shakespearienne
+shakespeariens	SEkspiRj5 SEkspiRj	wikt:shakespeariens
+shamisen	SamisEn	wikt:shamisen
+shampooiner	S@pwine	wikipron:shampooiner
+shampooing	S@pw5 S@pw5g	wikipron:shampooing
+shampooings	S@pw5	wikt:shampooings
+shanghaien	S@gaj5 S@gaj	wikt:shanghaien
+shanghaiens	S@gaj5 S@gaj	wikt:shanghaiens
+shantung	S@tuG	wikt:shantung
+shed	SEd	wikt:shed
+shekels	SekEl	wikt:shekels
+sherry	SERi	wikt:sherry
+shetland	SEtl@d	wikipron:shetland
+shetlands	SEtl@d	wikt:shetlands
+shiatsu	Sjatsu	wikt:shiatsu
+shilling	SiliG	wikipron:shilling
+shillings	SiliG	wikt:shillings
+shimmy	Simi	wikt:shimmy
+shintô	Sinto S5to	wikipron:shintô
+shipchandler	SipS@dl9R	wikt:shipchandler
+shirting	S°RtiG	wikt:shirting
+shit	Sit	wikipron:shit
+shocking	SOkiG	wikt:shocking
+shogun	SOgun	wikipron:shogun
+shogunat	SOguna	wikt:shogunat
+shoot	Sut	wikt:shoot
+shoota	Suta	wikt:shoota
+shootai	Sute	wikt:shootai
+shootais	SutE	wikt:shootais
+shootait	SutE	wikt:shootait
+shootant	Sut@	wikt:shootant
+shoote	Sut	wikt:shoote
+shootent	Sut	wikt:shootent
+shooter	Sute	wikipron:shooter
+shootera	Sut°Ra	wikt:shootera
+shooterai	Sut°Re	wikt:shooterai
+shooteraient	Sut°RE	wikt:shooteraient
+shooteras	Sut°Ra	wikt:shooteras
+shootes	Sut	wikt:shootes
+shooteuse	Sut2z	wikt:shooteuse
+shootiez	Sutje	wikt:shootiez
+shootions	Sutj§	wikt:shootions
+shootons	Sut§	wikt:shootons
+shoots	Sut	wikt:shoots
+shooté	Sute oui	wikt:shooté
+shootée	Sute	wikt:shootée
+shootés	Sute	wikt:shootés
+shopping	SOpiG	wikipron:shopping
+shoppings	SOpiG	wikt:shoppings
+show	So	wikipron:show
+show-business	SobiznEs SObiznEs	wikt:show-business
+showbiz	Sobiz	wikt:showbiz
+shows	So	wikipron:shows
+shrapnells	SRapnEl	wikt:shrapnells
+shunt	S9nt	wikt:shunt
+side-car	sajdkaR sidkaR	wikt:side-car
+side-cars	sajdkaR sidkaR	wikt:side-cars
+sied	sje	wikipron:sied
+sigillaire	siZilER	wikt:sigillaire
+sigillé	siZile	wikt:sigillé
+sigillée	siZile	wikt:sigillée
+siliconer	silikone	wikt:siliconer
+simulent	simyl	wikt:simulent
+sinciput	s5sipyt	wikipron:sinciput
+sine die	sinedje	wikt:sine die
+sine qua non	sinekwanOn	wikt:sine qua non
+single	siGg9l s5gl	wikt:single
+singles	siGg9l s5gl	wikt:singles
+sir	s9R	wikt:sir
+sirotions	siROtj§	wikt:sirotions
+sirventès	siRv@tEs	wikipron:sirventès
+sit-in	sitin	wikt:sit-in
+sixties	sikstiz	wikt:sixties
+skate	sket	wikipron:skate
+skateboard	skEtbORd	wikipron:skateboard
+skateboards	skEtbORd	wikt:skateboards
+skates	skEt	wikt:skates
+skating	skEtiG sketiG	wikt:skating
+skeet	skit	wikt:skeet
+skeets	skit	wikt:skeets
+skipper	skipe skip9R	wikipron:skipper
+skunks	sk§s	wikipron:skunks
+skydome	skajdom skidom	wikt:skydome
+slash	slaS	wikt:slash
+sleeping	slipiG	wikt:sleeping
+sleepings	slipiG	wikt:sleepings
+sloop	slup	wikt:sloop
+slow	slo	wikipron:slow
+slows	slO	wikt:slows
+slush	slOS	wikipron:slush
+smash	smaS	wikipron:smash
+smiley	smajlE	wikipron:smiley
+smoking	smOkiG	wikipron:smoking
+smokings	smOkiG	wikt:smokings
+smurf	sm9Rf	wikipron:smurf
+soap opéra	sopopeRa	wikt:soap opéra
+soap-opéra	sopopeRa	wikt:soap-opéra
+soccer	sOk9R	wikipron:soccer
+sociopathe	sOsjOpat	wikipron:sociopathe
+sociopathes	sOsjOpat	wikt:sociopathes
+softball	sOftbol	wikt:softball
+soixantième	swas@tjEm	wikipron:soixantième
+solder	sOlde	wikipron:solder
+solennel	sOlanEl	wikipron:solennel
+solennelle	sOlanEl sOlan	wikt:solennelle
+solennellement	sOlanElm@	wikipron:solennellement
+solennelles	sOlanEl sOlan	wikt:solennelles
+solennels	sOlanEl sOlan	wikt:solennels
+solenniser	sOlanize	wikipron:solenniser
+solennisèrent	sOlanizER	wikt:solennisèrent
+solennité	sOlanite	wikipron:solennité
+solennités	sOlanite	wikt:solennités
+somment	sOm	wikt:somment
+sostenuto	sOstenutO	wikt:sostenuto
+soubresaut	subR°so	wikipron:soubresaut
+soubresautaient	subR°sotE	wikt:soubresautaient
+soubresautait	subR°sotE	wikt:soubresautait
+soubresauts	subR°sO	wikt:soubresauts
+sourcil	suRsi suRsil	wikipron:sourcil
+sourcils	suRsi suRsil	wikt:sourcils
+sous-off	suzOf	wikt:sous-off
+sous-offs	suzOf	wikt:sous-offs
+sous-pulls	supyl	wikt:sous-pulls
+soûl	su	wikipron:soûl
+soûls	su	wikt:soûls
+spamming	spamiG	wikt:spamming
+sparring-partner	spaRiGpaRtn9R	wikt:sparring-partner
+spath	spat	wikipron:spath
+speakeasy	spikizi	wikt:speakeasy
+speaker	spik9R	wikipron:speaker
+speakerine	spik°Rin	wikipron:speakerine
+speakerines	spikRin	wikt:speakerines
+speakers	spik9R	wikt:speakers
+speech	spitS	wikipron:speech
+speed	spid	wikipron:speed
+speede	spid	wikt:speede
+speeder	spide	wikt:speeder
+speedes	spid	wikt:speedes
+speedé	spide oui	wikt:speedé
+speedée	spide	wikt:speedée
+speedés	spide	wikt:speedés
+spencer	spEnsER	wikipron:spencer
+spencers	sp5sER	wikt:spencers
+spermaceti	spERmasEti	wikt:spermaceti
+spider	spidER	wikt:spider
+spin	spin	wikipron:spin
+spinnaker	spinakER spinek9R	wikipron:spinnaker
+spinnakers	spinak°R	wikt:spinnakers
+splash	splaS	wikt:splash
+spleen	splin	wikipron:spleen
+spleens	splin	wikt:spleens
+spoiler	spOjle spOjl9R	wikipron:spoiler
+sponsoring	sp§sORiG	wikipron:sponsoring
+sportsman	spORtsman	wikt:sportsman
+sprat	spRat	wikt:sprat
+sprats	spRat	wikt:sprats
+spray	spRE	wikt:spray
+sprays	spRE	wikt:sprays
+sprinkler	spRinklER	wikt:sprinkler
+sprinklers	spRinklER	wikt:sprinklers
+sprinta	spRinta	wikt:sprinta
+sprintait	spRintE	wikt:sprintait
+sprintant	spRint@	wikt:sprintant
+sprinte	spRint	wikt:sprinte
+sprinters	spRint9R	wikt:sprinters
+sprinteur	spRint9R	wikipron:sprinteur
+sprinteurs	spRint9R	wikt:sprinteurs
+spéculent	spekyl	wikt:spéculent
+spéculoos	spekylos	wikipron:spéculoos
+squash	skwaS	wikipron:squash
+squat	skwat	wikipron:squat
+squats	skwat	wikt:squats
+squatters	skwat9R	wikt:squatters
+squaw	skwo	wikipron:squaw
+squaws	skwo	wikt:squaws
+squeeze	skwiz	wikt:squeeze
+squeezent	skwiz	wikt:squeezent
+squeezer	skwize skwiz9R skwiz2R	wikt:squeezer
+squire	skwajR	wikt:squire
+squires	skwajR	wikt:squires
+stabat mater	stabatmatER	wikt:stabat mater
+stand-by	st@dbaj	wikt:stand-by
+standing	st@diG	wikipron:standing
+starter	staRte staRt9R	wikipron:starter
+stat	stat	wikt:stat
+statu quo	statykwo statyko	wikt:statu quo
+stayer	stej9R	wikt:stayer
+steak	stejk stEk	wikipron:steak
+steaks	stEk	wikt:steaks
+steamer	stim9R	wikt:steamer
+steamers	stim9R	wikt:steamers
+steeple	stipl	wikipron:steeple
+steeple-chase	stip°lSez stip°ltSez stip°lSEz stip°ltSEz	wikt:steeple-chase
+steeples	stipl	wikt:steeples
+stencil	stEnsil	wikt:stencil
+stendhalien	st5dalj5 st5dalj	wikt:stendhalien
+steppers	stEp9R	wikt:steppers
+sterling	stERliG	wikt:sterling
+sticker	stik9R	wikt:sticker
+stimulent	stimyl	wikt:stimulent
+stipulent	stipyl	wikt:stipulent
+stochastique	stOkastik	wikipron:stochastique
+stock-options	stOkOpsj§	wikt:stock-options
+stoker	stOk9R	wikt:stoker
+stokes	stoks	wikt:stokes
+stone	ston	wikipron:stone
+story board	stORibORd	wikt:story board
+story-board	stORibORd	wikt:story-board
+story-boards	stORibORd	wikt:story-boards
+straight	stREjt stRejt	wikt:straight
+stress	stREs	wikipron:stress
+stretching	stREtSiG	wikt:stretching
+stricto sensu	stRiktos5sy	wikt:stricto sensu
+string	stRiG	wikipron:string
+strings	stRiG	wikt:strings
+strip-poker	stRippOkER	wikt:strip-poker
+strip-tease	stRiptiz	wikt:strip-tease
+strip-teases	stRiptiz	wikt:strip-teases
+strip-teaseur	stRiptiz9R	wikt:strip-teaseur
+strip-teaseurs	stRiptiz9R	wikt:strip-teaseurs
+strip-teaseuse	stRiptiz2z	wikt:strip-teaseuse
+strip-teaseuses	stRiptiz2z	wikt:strip-teaseuses
+stripper	stRip9R	wikipron:stripper
+striptease	stRiptiz	wikipron:striptease
+stripteaseuse	stRiptiz2z	wikipron:stripteaseuse
+stripteaseuses	stRiptiz2z	wikt:stripteaseuses
+strontiane	stR§sjan	wikt:strontiane
+strychnos	stRiknOs	wikt:strychnos
+stup	styp	wikipron:stup
+stups	styp	wikt:stups
+stéthoscope	stetOskOp	wikipron:stéthoscope
+stéthoscopes	stetOskOp	wikt:stéthoscopes
+sub-atomiques	sybatOmik	wikt:sub-atomiques
+sub-nucléaires	sybnykleER	wikt:sub-nucléaires
+subaquatique	sybakwatik	wikt:subaquatique
+subcarpatique	sybkaRpatik	wikt:subcarpatique
+subconscient	sypk§sj@	wikipron:subconscient
+subconsciente	sypk§sj@t	wikt:subconsciente
+subconscientes	sypk§sj@t sybk§sj@	wikt:subconscientes
+subconscients	sypk§sj@ sybk§sj@	wikt:subconscients
+suber	sybER s9be	wikt:suber
+subliment	syblim	wikt:subliment
+sublingual	sybl5gwal sybl5g8al sublingu	wikt:sublingual
+sublinguaux	sybl5gwo sublingu	wikt:sublinguaux
+subsaharienne	sybsaaRjEn	wikt:subsaharienne
+subsidiaire	sypsidjER	wikipron:subsidiaire
+subsidiairement	sypsidjERm@	wikipron:subsidiairement
+subsidiaires	sybzidjER	wikt:subsidiaires
+succinct	syks5	wikipron:succinct
+succincte	syks5kt syks5t	wikipron:succincte
+succinctement	syks5kt°m@ syks5tm@	wikipron:succinctement
+succinctes	syks5t syks5	wikt:succinctes
+succion	sysj§	wikipron:succion
+succions	syksj§ sysj§	wikt:succions
+succulent	sykyl@	wikipron:succulent
+succulents	sykyl@	wikipron:succulents
+sui generis	s8iZeneRis	wikt:sui generis
+summum	sOmOm	wikipron:summum
+sunlight	s9nlajt	wikt:sunlight
+sunlights	s9nlajt	wikt:sunlights
+supertanker	sypERt@kER sypERt@k9R	wikt:supertanker
+surarmement	syRaRm°m@	wikt:surarmement
+surbooké	syRbuke oui	wikt:surbooké
+surbookée	syRbuke	wikt:surbookée
+surbookées	syRbuke	wikt:surbookées
+surconsomme	syRk§sOm	wikt:surconsomme
+surf	s9Rf	wikt:surf
+surfais	s9RfE syRfE	wikt:surfais
+surferas	s9Rf°Ra syRf°Ra	wikt:surferas
+surfeur	s9Rf9R	wikipron:surfeur
+surfeurs	s9Rf9R	wikt:surfeurs
+surfeuse	s9Rf2z	wikt:surfeuse
+surfeuses	s9Rf2z	wikt:surfeuses
+surfé	s9Rfe oui	wikt:surfé
+surmontions	syRm§tj§	wikt:surmontions
+surnomment	syRnOm	wikipron:surnomment
+survolent	syRvOl	wikt:survolent
+survécus	syRveky	wikipron:survécus
+survécut	syRveky	wikt:survécut
+suspect	syspE	wikipron:suspect
+suspects	syspE	wikt:suspects
+suspens	sysp@	wikipron:suspens
+suspenses	sysp@s	wikt:suspenses
+susu	sysy	wikipron:susu
+susucre	sysykR	wikt:susucre
+susurra	sysyRa	wikt:susurra
+susurrai	sysyRe	wikt:susurrai
+susurraient	sysyRE	wikt:susurraient
+susurrait	sysyRE	wikt:susurrait
+susurrant	sysyR@	wikt:susurrant
+susurre	sysyR	wikt:susurre
+susurrement	sysyRm@	wikt:susurrement
+susurrements	sysyRm@	wikt:susurrements
+susurrent	sysyR	wikt:susurrent
+susurrer	sysyRe	wikipron:susurrer
+susurrerai	sysyR°Re	wikt:susurrerai
+susurré	sysyRe oui	wikt:susurré
+susurrée	sysyRe	wikt:susurrée
+susurrées	sysyRe	wikt:susurrées
+susurrés	sysyRe	wikt:susurrés
+sutra	sutRa	wikt:sutra
+sweater	swit9R	wikt:sweater
+sweaters	swit9R	wikt:sweaters
+sweepstake	swipstEjk	wikt:sweepstake
+swing	swiG	wikipron:swing
+swings	swiG	wikt:swings
+swinguaient	swiGgE	wikt:swinguaient
+sylvaner	silvanER	wikt:sylvaner
+sympathectomie	s5patEktomi	wikt:sympathectomie
+sympathisai	s5patize	wikipron:sympathisai
+sympathisaient	s5patizE	wikipron:sympathisaient
+sympathisait	s5patizE	wikipron:sympathisait
+sympathisant	s5patiz@	wikipron:sympathisant
+sympathisante	s5patiz@t s5patiz@	wikt:sympathisante
+sympathisantes	s5patiz@t	wikt:sympathisantes
+sympathisants	s5patiz@	wikt:sympathisants
+sympathise	s5patiz	wikipron:sympathise
+sympathiser	s5patize	wikipron:sympathiser
+sympathisera	s5patizRa	wikipron:sympathisera
+sympathiserez	s5patizRe	wikipron:sympathiserez
+sympathisez	s5patize	wikipron:sympathisez
+sympathisions	s5patizj§	wikipron:sympathisions
+sympathisons	s5patiz§	wikipron:sympathisons
+sympathisé	s5patize	wikipron:sympathisé
+synopsis	sinOpsis	wikipron:synopsis
+syphilis	sifilis	wikipron:syphilis
+séquoia	sekOja	wikipron:séquoia
+séquoias	sekOja	wikt:séquoias
+sévillan	sevij@	wikipron:sévillan
+sévillane	sevijan sevij	wikt:sévillane
+t-shirt	tiS9Rt	wikt:t-shirt
+t-shirts	tiS9Rt	wikt:t-shirts
+tabès	tabEs	wikt:tabès
+tachyarythmie	takjaRitmi	wikt:tachyarythmie
+tachycarde	takikaRd	wikt:tachycarde
+tachycardie	takikaRdi	wikipron:tachycardie
+tachycardies	takikaRdi	wikt:tachycardies
+tachymètre	takimEtR	wikipron:tachymètre
+tachyon	takj§	wikipron:tachyon
+tachyons	takj§	wikt:tachyons
+tachéomètre	takeOmEtR	wikt:tachéomètre
+taenia	tenja	wikt:taenia
+taifas	tEifa	wikt:taifas
+taleth	talEt	wikt:taleth
+taleths	talEt	wikt:taleths
+talisman	talism@	wikipron:talisman
+talismans	talism@	wikt:talismans
+talkie	toki	wikt:talkie
+talkies	tOlki	wikt:talkies
+tamaris	tamaRis	wikt:tamaris
+tamtam	tamtam	wikt:tamtam
+tangerine	t@Z°Rin	wikt:tangerine
+tank	taGk t@k	wikipron:tank
+tanker	t@kER t@ke	wikt:tanker
+tankers	t@kER	wikt:tankers
+tanks	t@k	wikt:tanks
+tantièmes	t@tjEm	wikt:tantièmes
+tapecul	tapky	wikipron:tapecul
+taxi-girl	taksig9Rl	wikt:taxi-girl
+taxi-girls	taksig9Rl	wikt:taxi-girls
+tchatcher	tSatSe	wikipron:tchatcher
+tchernoziom	tSERnOzjOm	wikt:tchernoziom
+tchin tchin	tSintSin	wikt:tchin tchin
+tchin-tchin	tSintSin	wikt:tchin-tchin
+team	tim	wikt:team
+teams	tim	wikt:teams
+teaser	tiz9R tize	wikt:teaser
+tee	ti	wikt:tee
+tee-shirt	tiS9Rt	wikt:tee-shirt
+tee-shirts	tiS9Rt	wikt:tee-shirts
+teen-agers	tinedZ9R	wikt:teen-agers
+teenagers	tinedZ9R	wikt:teenagers
+tees	ti	wikt:tees
+telson	tEls§	wikt:telson
+tempera	t@peRa	wikt:tempera
+tempo	t@po tEmpo t5po	wikt:tempo
+tempos	tEmpo t@po	wikt:tempos
+tempérament	t@peRam@	wikipron:tempérament
+tempéraments	t@peRam@	wikipron:tempéraments
+tenders	t@dER	wikt:tenders
+tepidarium	tepidaRjOm	wikt:tepidarium
+tequila	tekila	wikipron:tequila
+tequilas	tekila	wikt:tequilas
+tergiversons	tERZivERs§	wikt:tergiversons
+terra incognita	tERa5kONita tERainkOgnita	wikt:terra incognita
+terril	teRi teRil tERi tERil	wikipron:terril
+terrils	tERi tERil	wikt:terrils
+tesla	tesla	wikipron:tesla
+testament	tEstam@	wikipron:testament
+testaments	tEstam@	wikt:testaments
+thaler	talER	wikt:thaler
+thalers	talER	wikt:thalers
+thalweg	talvEg	wikipron:thalweg
+thanatologie	tanatOlOZi	wikipron:thanatologie
+thanatologique	tanatOlOZik	wikt:thanatologique
+thanatopraxie	tanatOpRaksi	wikt:thanatopraxie
+thanatos	tanatos	wikt:thanatos
+thatchériennes	tatSeRjEn tatSeRj	wikt:thatchériennes
+thaumaturge	tomatyRZ	wikipron:thaumaturge
+thaumaturges	tomatyRZ	wikt:thaumaturges
+thaumaturgie	tomatyRZi	wikt:thaumaturgie
+thaïs	taj	wikipron:thaïs
+thermos	tERmos tERmOs	wikipron:thermos
+thesaurus	tezoRys	wikt:thesaurus
+thessalien	tEsalj5 tEsalj	wikt:thessalien
+thessaliens	tEsalj5 tEsalj	wikt:thessaliens
+thiamine	tjamin	wikipron:thiamine
+thrace	tRas	wikt:thrace
+thraces	tRas	wikt:thraces
+thrill	tRil	wikt:thrill
+thriller	sRil9R tRil9R	wikipron:thriller
+thrillers	sRil9R tRil9R	wikipron:thrillers
+thrombolyse	tR§bOliz	wikt:thrombolyse
+thrombolytique	tR§bOlitik	wikt:thrombolytique
+thrombose	tR§boz	wikipron:thrombose
+thrombosé	tR§boze oui	wikt:thrombosé
+thrombotique	tR§bOtik	wikipron:thrombotique
+thrène	tREn	wikipron:thrène
+thug	t9g tOg	wikipron:thug
+thugs	t9g	wikt:thugs
+thune	tyn	wikipron:thune
+thunes	tyn	wikipron:thunes
+thuya	tyja t8ija	wikipron:thuya
+thuyas	tyja t8ija	wikt:thuyas
+thyrses	tiRs	wikt:thyrses
+thésaurus	tezORys	wikipron:thésaurus
+thêta	teta tEta	wikipron:thêta
+tie-break	tajbREk	wikt:tie-break
+tiers-ordre	tjERORdR	wikt:tiers-ordre
+tiers-état	tjERzeta	wikt:tiers-état
+tilbury	tilbyRi	wikipron:tilbury
+tilburys	tilbyRi	wikt:tilburys
+till	til	wikt:till
+time-sharing	tajmSERiG	wikt:time-sharing
+timing	tajmiG	wikt:timing
+timings	tajmiG	wikt:timings
+tintamarrent	t5tamaR	wikt:tintamarrent
+tintinnabulent	t5tinabyl	wikt:tintinnabulent
+tipper	tipe	wikt:tipper
+toast	tOst	wikipron:toast
+toasteur	tost9R	wikipron:toasteur
+toasts	tost	wikt:toasts
+toasté	toste	wikipron:toasté
+toffee	tofi	wikt:toffee
+tomahawk	tOmaok	wikt:tomahawk
+tomahawks	tOmaok	wikt:tomahawks
+toman	tOm@	wikt:toman
+tommy	tOmi	wikt:tommy
+toner	tOnER	wikipron:toner
+tophus	tOfys	wikt:tophus
+topless	tOplEs	wikt:topless
+torchis	tORSi	wikipron:torchis
+torera	toReRa	wikt:torera
+tos	to tos	wikipron:tos
+toundras	tundRa	wikt:toundras
+toungouse	tunguz	wikt:toungouse
+tournevis	tuRn°vis	wikipron:tournevis
+trachome	tRakom	wikipron:trachome
+trachéal	tRakeal	wikt:trachéal
+trachéale	tRaSeal	wikipron:trachéale
+trachéite	tRakeit	wikipron:trachéite
+trachéotomie	tRakeOtOmi	wikipron:trachéotomie
+trader	tRede tRed9R	wikipron:trader
+training	tREniG	wikt:training
+tramways	tRamwE	wikipron:tramways
+tranchées-abris	tR@SeabRi	wikt:tranchées-abris
+tranquillos	tR@kilos	wikt:tranquillos
+trans	tR@s	wikipron:trans
+transept	tR@sEpt	wikt:transept
+transepts	tR@sEpt	wikt:transepts
+transhistorique	tR@sistORik	wikt:transhistorique
+transhumait	tR@zymE	wikt:transhumait
+transhumance	tR@zym@s	wikipron:transhumance
+transhumances	tR@zym@s	wikt:transhumances
+transhumant	tR@zym@	wikt:transhumant
+transhumantes	tR@zym@t tR@zym@	wikt:transhumantes
+transhumants	tR@zym@	wikt:transhumants
+transhumés	tR@zyme	wikt:transhumés
+transsubstantiation	tR@ssypst@sjasj§	wikt:transsubstantiation
+transylvain	tR@zilv5	wikipron:transylvain
+transylvanienne	tR@silvanjEn tR@silvanj	wikt:transylvanienne
+traveller's chèques	tRavElERzSEk	wikt:traveller’s chèques
+travellers	tRavElER	wikt:travellers
+travelling	tRavliG	wikipron:travelling
+travellings	tRavliG	wikt:travellings
+trekking	tRekiG tREkiG	wikipron:trekking
+tremolos	tRemOlO	wikt:tremolos
+trench	tREntS	wikipron:trench
+trench-coats	tREnSkOt	wikt:trench-coats
+trentième	tR@tjEm	wikipron:trentième
+trias	tRijas tRija	wikt:trias
+triceps	tRisEps	wikt:triceps
+trichinose	tRikinoz	wikipron:trichinose
+trichloréthylène	tRiklORetilEn	wikipron:trichloréthylène
+trichophyties	tRikOfiti	wikt:trichophyties
+trigger	tRig9R	wikt:trigger
+trillion	tRilj§	wikipron:trillion
+trillions	tRilj§	wikt:trillions
+trimmer	tRim9R	wikt:trimmer
+tripangs	tRip@G	wikt:tripangs
+tripode	tRipOd	wikt:tripode
+tritium	tRisjOm tRitjOm	wikt:tritium
+triumvir	tRijOmviR	wikt:triumvir
+triumvirat	tRijOmviRa	wikipron:triumvirat
+trochanter	tROk@tER	wikt:trochanter
+trochaïque	tROkaik	wikt:trochaïque
+trois-huit	tRwa8it	wikt:trois-huit
+troll	tROl	wikipron:troll
+trolls	tROl	wikt:trolls
+trust	tR9st	wikipron:trust
+trustais	tR9stE	wikt:trustais
+trustait	tR9stE	wikt:trustait
+truste	tRyst tR9st	wikt:truste
+trustee	tR9sti	wikt:trustee
+trustees	tRysti	wikt:trustees
+trusteeship	tRystiSip	wikt:trusteeship
+trusteeships	tRystiSip	wikt:trusteeships
+truster	tR9ste	wikipron:truster
+trusterait	tR9st°RE	wikt:trusterait
+trusts	tR9st	wikt:trusts
+trépident	tRepid	wikt:trépident
+tuner	tjune tjun9R	wikipron:tuner
+tunes	tyn	wikt:tunes
+tungstène	t1kstEn	wikipron:tungstène
+turf	tyRf	wikt:turf
+turfs	tyRf	wikt:turfs
+turnover	t9Rnov9R	wikt:turnover
+tutti quanti	tutikwanti tutikw@ti	wikt:tutti quanti
+tutus	tyty	wikt:tutus
+tweed	twid	wikipron:tweed
+tweeds	twid	wikt:tweeds
+twill	twil	wikt:twill
+twin-set	twinsEt	wikt:twin-set
+télémark	telemaRk	wikipron:télémark
+télémarketing	telemaRketiG	wikt:télémarketing
+télépathe	telepat	wikipron:télépathe
+télépathes	telepat	wikt:télépathes
+ténus	teny	wikt:ténus
+térébenthine	teReb@tin	wikipron:térébenthine
+térébinthe	teReb5t	wikt:térébinthe
+térébinthes	teReb5t	wikt:térébinthes
+tétanos	tetanos tetanOs	wikipron:tétanos
+tétradrachme	tetRadRakm	wikt:tétradrachme
+tétras	tetRa	wikt:tétras
+ubiquiste	ybik8ist	wikipron:ubiquiste
+ubiquitaire	ybik8itER	wikipron:ubiquitaire
+ubiquité	ybik8ite	wikipron:ubiquité
+ultras	yltRa	wikt:ultras
+underground	1dERgRawnd	wikipron:underground
+unguéal	§g8eal 5gweal	wikt:unguéal
+uniment	ynim@	wikipron:uniment
+unisexe	ynisEks	wikipron:unisexe
+unisexes	ynisEks	wikipron:unisexes
+upanishad	ypaniSad	wikt:upanishad
+upas	ypas	wikt:upas
+updater	9pdate 9pdete	wikipron:updater
+upgradée	9pgRade	wikt:upgradée
+uppercut	ypERkyt 9pERk9t	wikipron:uppercut
+uppercuts	ypERkyt	wikt:uppercuts
+urbi et orbi	yRbiEtORbi yRbieORbi	wikt:urbi et orbi
+urf	yRf	wikt:urf
+urubus	yRyby	wikt:urubus
+vae victis	vaeviktis	wikt:vae victis
+vagua	vaga	wikt:vagua
+vaguant	vag@	wikt:vaguant
+valses-hésitations	valsezitasj§	wikt:valses-hésitations
+valsons	vals§	wikt:valsons
+vamps	v@p	wikt:vamps
+vanity-case	vanitikEz	wikt:vanity-case
+vantions	v@tj§	wikt:vantions
+vaselinez	vazline	wikt:vaselinez
+vasistas	vazistas	wikipron:vasistas
+vaudevilles	vOdvil	wikt:vaudevilles
+vaudevillesque	vodvilEsk	wikt:vaudevillesque
+vaudevillesques	vodvilEsk	wikt:vaudevillesques
+vauxhall	vOksol	wikt:vauxhall
+veld	vElt	wikt:veld
+veldt	vElt	wikt:veldt
+velum	velOm	wikipron:velum
+velux	velyks	wikt:velux
+velvet	vElvE	wikt:velvet
+venimeusement	v°nim2zm@	wikt:venimeusement
+ventripotent	v@tRipOt@ v@tRipOt	wikt:ventripotent
+vermouth	vERmut	wikipron:vermouth
+vermouths	vERmut	wikt:vermouths
+versus	vERsys	wikipron:versus
+verticille	vERtisij	wikt:verticille
+veto	veto	wikipron:veto
+vidéosurveillance	videosyRvEj@s	wikipron:vidéosurveillance
+viking	vikiG	wikipron:viking
+vikings	vikiG	wikt:vikings
+vilenie	vileni vilni vil°ni	wikipron:vilenie
+vilenies	vileni vilni	wikt:vilenies
+vingt-huitième	v5t8itjEm	wikt:vingt-huitième
+vivisecteur	vivisEkt9R	wikt:vivisecteur
+vivisection	vivisEksj§	wikipron:vivisection
+vivisections	vivisEksj§ vivisEktj§	wikt:vivisections
+voix-off	vwaOf	wikt:voix-off
+volley-ball	vOlEbol	wikt:volley-ball
+volubilis	vOlybilis	wikt:volubilis
+vousoyait	vuswajE	wikt:vousoyait
+vousoyez	vuswaje	wikt:vousoyez
+voyages-éclair	vwajaZeklER	wikt:voyages-éclair
+vroom	vRum	wikt:vroom
+vulgum pecus	vylgOmpekys	wikt:vulgum pecus
+vécus	veky	wikipron:vécus
+vécut	veky	wikt:vécut
+véhiculent	veikyl	wikt:véhiculent
+vélocipède	velOsipEd	wikipron:vélocipède
+vélocipèdes	velOsipEd	wikt:vélocipèdes
+vélocipédiques	velOsipedik	wikt:vélocipédiques
+vélocipédistes	velOsipedist	wikt:vélocipédistes
+vétyver	vetivER	wikt:vétyver
+wagnérienne	vagneRjEn	wikipron:wagnérienne
+wagnériennes	vagneRjEn	wikipron:wagnériennes
+wait and see	wEjtEndsi	wikt:wait and see
+wali	wali	wikt:wali
+walkie-talkie	wokitoki wOlkitOlki	wikt:walkie-talkie
+walkman	wOkman wOlkman	wikt:walkman
+walkmans	wOkman wOlkman	wikt:walkmans
+walkyrie	valkiRi	wikipron:walkyrie
+wallaby	walabi	wikipron:wallaby
+wallon	val§ wal§	wikipron:wallon
+wallonne	valOn walOn	wikipron:wallonne
+wapiti	wapiti	wikipron:wapiti
+wapitis	wapiti	wikt:wapitis
+warning	waRniG	wikipron:warning
+warnings	waRniG	wikt:warnings
+warrants	vaR@	wikt:warrants
+wassingue	was5g	wikipron:wassingue
+wassingues	was5g	wikt:wassingues
+water	watER	wikipron:water
+water-closet	watERklOzEt	wikt:water-closet
+water-polo	watERpolo	wikt:water-polo
+waterproof	watERpRuf	wikt:waterproof
+waters	watER	wikipron:waters
+wax	waks	wikt:wax
+web	wEb	wikipron:web
+webcam	wEbkam	wikipron:webcam
+week end	wikEnd	wikt:week end
+week-end	wikEnd wik5d vek@d wikEn wekEnd wEkEnd	wikt:week-end
+week-ends	wikEnd	wikt:week-ends
+weimarienne	wEmaRjEn	wikt:weimarienne
+weltanschauung	vEltanSawuG	wikt:weltanschauung
+welters	vEltER wEltER	wikt:welters
+western	wEstERn	wikipron:western
+westerns	wEstERn	wikt:westerns
+westphalien	vEstfalj5 wEstfalj5 vEsfalj5 vEstfalj vEsfalj	wikt:westphalien
+westphaliennes	vEstfaljEn wEstfaljEn vEsfaljEn vEstfalj vEsfalj	wikt:westphaliennes
+wharf	waRf	wikt:wharf
+whig	wig	wikipron:whig
+whigs	wig	wikt:whigs
+whipcord	wipkORd	wikt:whipcord
+whiskey	wiski	wikipron:whiskey
+whiskies	wiski	wikt:whiskies
+whisky	wiski	wikipron:whisky
+whisky-soda	wiskisOda	wikt:whisky-soda
+whiskys	wiski	wikt:whiskys
+whist	wist	wikipron:whist
+white-spirit	wajtspiRit	wikt:white-spirit
+wigwam	wigwam	wikipron:wigwam
+wigwams	wigwam	wikt:wigwams
+willayas	wilEja	wikt:willayas
+winchester	wintSEstER	wikipron:winchester
+winchesters	winSEstER	wikt:winchesters
+wintergreen	wint°RgRin wintERgRin	wikipron:wintergreen
+wishbone	wiSbOn	wikt:wishbone
+wisigothe	vizigOt	wikipron:wisigothe
+wisigothique	vizigOtik	wikt:wisigothique
+wisigothiques	vizigOtik	wikt:wisigothiques
+wisigoths	vizigo	wikipron:wisigoths
+witz	vits	wikt:witz
+wombat	v§bat w§bat	wikipron:wombat
+woofer	wuf9R	wikipron:woofer
+woofers	wOOfe	wikipron:woofers
+wurtembergeois	vyRt@bERZwa	wikt:wurtembergeois
+wurtembergeoise	vyRt@bERZwaz vyRt@bERZwa	wikt:wurtembergeoise
+xiphoïde	gzifOid ksifOid	wikt:xiphoïde
+xième	iksjEm	wikt:xième
+xylographie	gzilOgRafi	wikipron:xylographie
+xylène	gzilEn	wikt:xylène
+xérographie	gzeROgRafi	wikipron:xérographie
+xérès	keREs kseREs gzeREs	wikipron:xérès
+yacht	jat jot jOt	wikipron:yacht
+yacht-club	jOtkl9b	wikt:yacht-club
+yachting	jOtiG	wikipron:yachting
+yachtman	jOtman	wikipron:yachtman
+yachtmen	jOtmEn	wikt:yachtmen
+yachts	jat jot jOt	wikipron:yachts
+yachtwoman	jOtwoman	wikipron:yachtwoman
+yakusa	jakuza	wikipron:yakusa
+yakuza	jakuza jakyza	wikipron:yakuza
+yakuzas	jakuza jakyza	wikipron:yakuzas
+yankee	janki j@ki	wikt:yankee
+yeah	jE	wikt:yeah
+yearling	jiRliG j9RliG	wikipron:yearling
+yiddish	jidiS	wikipron:yiddish
+yin	jin	wikipron:yin
+ylang-ylang	il@il@ il@gil@g	wikt:ylang-ylang
+yodler	jOdle	wikipron:yodler
+yogi	jOgi	wikipron:yogi
+yogis	jOgi	wikt:yogis
+yuan	j8an 8an	wikipron:yuan
+yuans	j8an 8an	wikt:yuans
+yucca	juka jyka	wikt:yucca
+yuccas	jyka	wikt:yuccas
+yuppie	jupi	wikt:yuppie
+yuppies	jupi	wikt:yuppies
+zaibatsu	zajbatsu	wikt:zaibatsu
+zapping	zapiG	wikipron:zapping
+ziggourat	ziguRat	wikipron:ziggourat
+ziggourats	ziguRat	wikt:ziggourats
+zigzagua	zigzaga	wikt:zigzagua
+zigzaguant	zigzag@	wikt:zigzaguant
+zingaro	z5gaRo	wikipron:zingaro
+zloty	zlOti	wikipron:zloty
+zlotys	zlOti zwOti zwOtis	wikt:zlotys
+zoning	zoniG	wikt:zoning
+zurichois	zyRikwa	wikipron:zurichois
+zurichoise	zyRikwaz zyRikwa	wikt:zurichoise
+zébus	zeby	wikt:zébus
+zénith	zenit	wikipron:zénith
+à fortiori	afORsjORi	wikt:à fortiori
+à giorno	adZjORno	wikt:à giorno
+éboulent	ebul	wikt:éboulent
+écartions	ekaRtj§	wikt:écartions
+échinodermes	ekinOdERm	wikt:échinodermes
+échocardiogramme	ekokaRdjogRam	wikipron:échocardiogramme
+échocardiographie	ekokaRdjogRafi	wikipron:échocardiographie
+échographie	ekogRafi	wikipron:échographie
+échographier	ekogRafje	wikt:échographier
+échographiste	ekogRafist	wikipron:échographiste
+écholocalisation	ekOlOkalizasj§	wikipron:écholocalisation
+écholocation	ekOlOkasj§	wikipron:écholocation
+échotier	ekOtje	wikt:échotier
+échotiers	ekotje	wikt:échotiers
+échotière	ekotjER ekOtjER	wikt:échotière
+écosystème	ekosistEm	wikipron:écosystème
+écosystèmes	ekOsistEm	wikt:écosystèmes
+écoulent	ekul	wikt:écoulent
+écoutions	ekutj§	wikipron:écoutions
+écroulent	ekRul	wikt:écroulent
+écus	eky	wikipron:écus
+édens	edEn	wikt:édens
+éduen	edy5 edy	wikt:éduen
+éduens	edy5 edy	wikt:éduens
+égaillent	egaj	wikt:égaillent
+égailler	egaje	wikipron:égailler
+égaillèrent	egajER	wikt:égaillèrent
+égaillée	egaje	wikt:égaillée
+égaillées	egaje	wikt:égaillées
+égaillés	egaje	wikt:égaillés
+égyptien	eZipsj5	wikipron:égyptien
+égyptienne	eZipsjEn	wikipron:égyptienne
+égyptiennes	eZipsjEn eZipsj	wikt:égyptiennes
+égyptiens	eZipsj5	wikt:égyptiens
+éjaculent	eZakyl	wikt:éjaculent
+élisabéthain	elizabet5	wikipron:élisabéthain
+élisabéthaine	elizabetEn	wikt:élisabéthaine
+éludent	elyd	wikt:éludent
+éléphantiasis	elef@tjazis	wikt:éléphantiasis
+émanent	eman	wikt:émanent
+émeri	emRi EmRi	wikipron:émeri
+émollient	emOlj@ emOli	wikt:émollient
+émolliente	emOlj@t emOlj@	wikt:émolliente
+épaulent	epol	wikipron:épaulent
+épicanthus	epik@tys	wikt:épicanthus
+épidémiologique	epidemjOlOZik	wikipron:épidémiologique
+épierais	epiRE	wikt:épierais
+épierait	epiRE	wikt:épierait
+épiploon	epiplO§	wikt:épiploon
+épiploons	epiplO§	wikt:épiploons
+époxy	epOksi	wikipron:époxy
+équarri	ekaRi	wikipron:équarri
+équarrie	ekaRi	wikt:équarrie
+équarries	ekaRi	wikt:équarries
+équarrir	ekaRiR	wikipron:équarrir
+équarris	ekaRi	wikt:équarris
+équarrissage	ekaRisaZ	wikipron:équarrissage
+équarrissait	ekaRisE	wikt:équarrissait
+équarrisseur	ekaRis9R	wikipron:équarrisseur
+équarrisseurs	ekaRis9R	wikt:équarrisseurs
+équin	ek5	wikipron:équin
+éros	eROs	wikipron:éros
+érythromycine	eRitROmisin	wikt:érythromycine
+érythrophobie	eRitROfObi	wikipron:érythrophobie
+éthane	etan	wikipron:éthane
+éthanol	etanOl	wikipron:éthanol
+éther	etER	wikipron:éther
+éthers	etER	wikt:éthers
+éthiopien	etjOpj5	wikipron:éthiopien
+éthiopienne	etjOpjEn	wikipron:éthiopienne
+éthiopiennes	etjopjEn etjOpj	wikt:éthiopiennes
+éthiopiens	etjopj5 etjOpj	wikt:éthiopiens
+éthyle	etil	wikipron:éthyle
+éthylique	etilik	wikipron:éthylique
+éthyliques	etilik	wikt:éthyliques
+éthylisme	etilism etilizm	wikipron:éthylisme
+éthylotest	etilOtEst	wikipron:éthylotest
+éthylène	etilEn	wikipron:éthylène
+étiolent	etjOl	wikt:étiolent
+évènementielle	evEn°m@sjEl	wikt:évènementielle
+éwé	ewe	wikipron:éwé
+éwés	ewe eve	wikt:éwés
