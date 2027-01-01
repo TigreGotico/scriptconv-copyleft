@@ -7,9 +7,11 @@ CC BY-SA 4.0, http://www.lexique.org) word by word. For each word that differs
 it searches a French spelling that espeak-ng reads as Lexique does, and it
 writes the pair only when espeak-ng itself confirms the reading.
 
+    curl -LO https://www.lexique.org/databases/Lexique383/Lexique383.tsv
     python scripts/build_espeak_fr.py Lexique383.tsv
 
-It needs the espeak-ng program. Not written:
+The script checks that the file is the one of :data:`LEXIQUE_SHA256`. It needs the espeak-ng program, and the tables are
+of the version :data:`ESPEAK_NG`: another one can read a word in another way, so the script stops. Not written:
 
 - words that differ in a way that a French speaker makes without a choice, and
   that espeak-ng makes in every such word: the voicing of b in "absolu" or of
@@ -22,11 +24,16 @@ It needs the espeak-ng program. Not written:
 Lexique has a wrong reading for some plurals: "étrilles" [etʁil], "cookies" [kukiz]. The plural -s is mute, so a plural
 takes the reading of its singular (:func:`plurals_as_singulars`).
 
-``sources/espeak_fr_extra.tsv`` adds words that Lexique lacks, in its phoneme code.
+Lexique also has wrong readings of its own: "miellat" [mjelat]. So each reading is checked against a second source, the
+French Wiktionnaire or WikiPron, in ``sources/espeak_fr_second.tsv`` (:func:`misread`).
+
+``sources/espeak_fr_extra.tsv`` adds words that Lexique lacks, in its phoneme code, each with its source.
 """
 import argparse
 import collections
 import csv
+import difflib
+import hashlib
 import itertools
 import re
 import subprocess
@@ -36,6 +43,10 @@ from typing import Dict, Iterable, List, Tuple
 ROOT = Path(__file__).resolve().parent.parent
 DATA = ROOT / "scriptconv_copyleft" / "espeak_corrections"
 SOURCES = ROOT / "sources"
+LEXIQUE_SHA256 = "637ba37a767a66679c48371d673ece50cbf541b49a4e40e598963d4f3fbce52b"
+"""The sha256 of ``Lexique383.tsv`` from https://www.lexique.org/databases/Lexique383/Lexique383.tsv."""
+ESPEAK_NG = "1.52.0"
+"""The eSpeak NG version that the tables are built with."""
 MIN_FREQUENCY = 0.0
 """Occurrences per million words, films plus books."""
 
@@ -102,6 +113,16 @@ def assimilated(ipa: str) -> str:
     return re.sub(r"z(?=[bdɡvmʒl])", "s", ipa)
 
 
+def one_nasal(ipa: str) -> str:
+    """*ipa* with [n] for [ŋ] before [k] or [ɡ]. Before them the two symbols write one sound."""
+    return re.sub("ŋ(?=[kɡ])", "n", ipa)
+
+
+def same(one: str, other: str) -> bool:
+    """Whether two readings in plain IPA differ only in what makes no error."""
+    return assimilated(one_nasal(one)) == assimilated(one_nasal(other))
+
+
 def _spellings(code: str, i: int) -> List[str]:
     """The French spellings of the sound at *i* of *code*, the most regular first."""
     c, before, after = code[i], code[i - 1:i], code[i + 1:i + 2]
@@ -116,7 +137,8 @@ def _spellings(code: str, i: int) -> List[str]:
     table = {
         "a": ["a", "â"],
         "i": ["ï", "i"] if after_vowel else ["i", "y", "ie", "ï"] if last else ["i", "y", "ï"],
-        "y": ["u", "û"], "u": ["ou"], "O": ["o"], "8": ["u"], "S": ["ch" + e], "N": ["gn" + e], "G": ["nng", "ng"],
+        "y": ["u", "û"], "u": ["ou"], "O": ["o"], "8": ["u"], "S": ["ch" + e], "N": ["gn" + e],
+        "G": ["nn", "n", "nng", "ng"] if after in ("k", "g") else ["nng", "ng"],
         "o": ["o", "au", "eau", "ot"] if last else ["o", "au", "ô", "eau"],
         "e": ["é", "er"] if last else ["é"],
         "E": ["aie", "ê", "et", "ai"] if last else ["è", "ê", "ai"],
@@ -156,10 +178,10 @@ def candidates(code: str, limit: int = 400) -> List[str]:
 def respellings(readings: Dict[str, str], given: Dict[str, str], rounds: int = 80) -> Dict[str, str]:
     """A spelling for each word of *readings* that espeak-ng reads as its Lexique code, where one exists.
 
-    *given* holds the spellings to try alone.
+    *given* holds the spellings to try first.
     """
-    options = {word: [given[word]] if word in given else candidates(code) for word, code in readings.items()}
-    exact = {word: target(code) for word, code in readings.items()}
+    options = {word: ([given[word]] if word in given else []) + candidates(code) for word, code in readings.items()}
+    exact = {word: one_nasal(target(code)) for word, code in readings.items()}
     best: Dict[str, Tuple[int, str]] = {}
     for n in range(rounds):
         todo = [w for w in readings if best.get(w, (9, ""))[0] and n < len(options[w])]
@@ -167,7 +189,7 @@ def respellings(readings: Dict[str, str], given: Dict[str, str], rounds: int = 8
             # plain() writes a double sound once, and "iy" before a vowel is [jj].
             if "(en)" in ipa or re.search("j[ˈˌ]?j", ipa):
                 continue
-            read = plain(ipa)
+            read = one_nasal(plain(ipa))
             miss = 0 if read == exact[word] else 1 if broad(read) == broad(exact[word]) else 9
             if miss < best.get(word, (9, ""))[0]:
                 best[word] = (miss, options[word][n])
@@ -187,7 +209,7 @@ def lexique(path: Path) -> Dict[str, dict]:
             entry["classes"].add(row["cgram"])
             entry["rows"].append((row["cgram"], row["nombre"]))
             entry["lemmas"].add(row["lemme"])
-            entry["persons"].update(tense[-2:] for tense in row["infover"].split(";") if tense)
+            entry["persons"].update(tense for tense in row["infover"].split(";") if tense)
     for word, entry in words.items():
         # Lexique has [sj] in some words of its [tj] families: "châtié" beside "châtier", and "ratières".
         family = [code for lemma in entry["lemmas"] if lemma in words for code in words[lemma]["codes"]]
@@ -252,11 +274,24 @@ def no_link(word: str, spelling: str) -> str:
     return "h" + spelling if aspirated and spelling[0] not in "h" and spelling[0] in "aâeéèêiïoôuûyœ" else spelling
 
 
+EXTRA_SOURCE = re.compile(r"(?:wikt|wp|wikipron|oqlf):\S.*")
+"""The source of a row of ``sources/espeak_fr_extra.tsv``. Its header tells where to open each."""
+
+
 def read_extra() -> Tuple[Dict[str, str], Dict[str, str]]:
-    """The readings of ``sources/espeak_fr_extra.tsv``, and the spellings that it gives itself."""
+    """The readings of ``sources/espeak_fr_extra.tsv``, and the spellings that it gives itself. A row names its source."""
     lines = (SOURCES / "espeak_fr_extra.tsv").read_text(encoding="utf-8").splitlines()
     rows = [line.split("\t") for line in lines if line and not line.startswith("#")]
-    return {row[0]: row[1] for row in rows}, {row[0]: row[2] for row in rows if len(row) > 2}
+    for row in rows:
+        if len(row) < 3 or not EXTRA_SOURCE.fullmatch(row[2]):
+            raise ValueError(f"sources/espeak_fr_extra.tsv: {row[0]!r} has no source")
+    return {row[0]: row[1] for row in rows}, {row[0]: row[3] for row in rows if len(row) > 3}
+
+
+def read_second() -> Dict[str, Tuple[List[str], str]]:
+    """The readings of ``sources/espeak_fr_second.tsv``, in the Lexique phoneme code, and the source of each row."""
+    lines = (SOURCES / "espeak_fr_second.tsv").read_text(encoding="utf-8").splitlines()
+    return {row[0]: (row[1].split(), row[2]) for row in (line.split("\t") for line in lines if not line.startswith("#"))}
 
 
 def read_reject() -> set:
@@ -265,8 +300,16 @@ def read_reject() -> set:
     return {word for line in lines if not line.startswith("#") for word in line.split()}
 
 
-def misread(words: Dict[str, dict]) -> Dict[str, str]:
-    """The words that espeak-ng reads unlike every Lexique reading, with the most frequent reading."""
+def misread(words: Dict[str, dict], second: Dict[str, Tuple[List[str], str]], changed: Dict[str, str]) -> Dict[str, str]:
+    """The words that espeak-ng reads unlike every Lexique reading, with the most frequent reading.
+
+    *second* holds the readings of a second source. A reading of Lexique that it has too is taken. Where it agrees with
+    espeak-ng and not with Lexique, the word is not misread: "fournil". Where it agrees with neither, a reading of the
+    French Wiktionnaire replaces the one of Lexique, the nearest first: "thesaurus". WikiPron does not replace it alone: it
+    takes the English Wiktionary, where a template can write the reading from the letters: "crooner" [kʁune]. The
+    verbs in -ent are not checked, because the second source can have the adjective: "gondolent". The plurals of *changed*
+    have the reading of their singular, and are checked against the second source of that singular: "pesos", "peso".
+    """
     forms = [w for w in words if len(w) > 1 and not w.endswith("'") and not re.search(r" (?:d|l|qu)$", w)]
     found = {}
     for word, ipa in zip(forms, espeak(forms)):
@@ -275,18 +318,27 @@ def misread(words: Dict[str, dict]) -> Dict[str, str]:
         if not english and assimilated(plain(ipa)) in {assimilated(target(c)) for c in entry["codes"]}:
             continue
         silent_verb = word.endswith("ent") and entry["classes"] <= {"VER", "AUX"}
-        if english or silent_verb or entry["freq"] >= MIN_FREQUENCY:
-            found[word] = entry["codes"].most_common(1)[0][0]
+        if not (english or silent_verb or entry["freq"] >= MIN_FREQUENCY):
+            continue
+        code = entry["codes"].most_common(1)[0][0]
+        others, source = ([], "") if silent_verb else second.get(changed.get(word, word), ([], ""))
+        if not any(same(target(code), target(other)) for other in others):
+            if not english and any(same(plain(ipa), target(other)) for other in others):
+                continue
+            if source.startswith("wikt:"):
+                code = max(others, key=lambda other: difflib.SequenceMatcher(None, code, other).ratio())
+        found[word] = code
     return found
 
 
 def silent_finals(words: Dict[str, dict], spelled: Dict[str, str]) -> Dict[str, Tuple[str, str]]:
     """Nouns and adjectives whose silent final espeak-ng links, spelled without the final.
 
-    French links no singular noun to the word after it (Delattre 1947, liaison
-    interdite), and no adjective to "et", "ou" or a verb. A plural noun links to an adjective in careful
-    speech, and not to "et" or "ou". The kinds are N, a singular noun; P, a plural; J, an adjective, which links
-    only before its noun; A, any other word.
+    French links no singular noun to the word after it (OQLF, « Contextes de liaisons interdites »,
+    https://vitrinelinguistique.oqlf.gouv.qc.ca/index.php?id=23552; Delattre, Principes de phonétique française, 1951,
+    page 33), and no adjective to "et", "ou" or a verb. A plural noun links to an adjective in careful
+    speech, and not to "et" or "ou". The kinds are N, a singular noun; P, a plural; J, an adjective, which
+    links only before its noun; A, any other word.
     *spelled* holds the
     respellings of the words that espeak-ng misreads.
     """
@@ -316,7 +368,7 @@ def silent_finals(words: Dict[str, dict], spelled: Dict[str, str]) -> Dict[str, 
         stem = spelled.get(word, word)[:-1]
         tries = [SILENT_BY_HAND[word]] if word in SILENT_BY_HAND else [
             stem, stem[:-1], stem + "e", stem.replace("ay", "èh"), stem.replace("oi", "oua"), stem[:-1] + "e",
-            re.sub("er$", "é", stem), stem[:-1] + "t", stem + "h", stem + "d",
+            re.sub("er$", "é", stem), re.sub("ez$", "é", word), stem[:-1] + "t", stem + "h", stem + "d",
             re.sub("gent$", "geant", word), re.sub("ent$", "ant", word)]
         trials += [(word, reading, t) for t in dict.fromkeys(tries) if len(t) > 1 and t not in spelled]
     best: Dict[str, Tuple[bool, str]] = {}
@@ -340,7 +392,8 @@ def read_names() -> List[str]:
 def unlinked_names(names: List[str], spelled: Dict[str, str]) -> Dict[str, str]:
     """Each name that espeak-ng links to the word after it, spelled so that it keeps its reading and does not link.
 
-    A name makes no liaison: "François | arrive", "Dupont | est là". *spelled* holds the respellings of the words
+    A name makes no liaison (Delattre, Principes de phonétique française, 1951, page 31): "François | arrive",
+    "Dupont | est là". *spelled* holds the respellings of the words
     that espeak-ng misreads.
     """
     after = ("énorme", "arrive", "est là")
@@ -402,13 +455,20 @@ def linked_by_h(words: Dict[str, dict], spelled: Dict[str, str]) -> Tuple[Dict[s
     return out, sorted(w for w, h in forms.items() if h and "-" not in w)
 
 
-def second_persons(words: Dict[str, dict], spelled: Dict[str, str]) -> Dict[str, Tuple[str, str]]:
-    """Verbs in -s or -x after "tu", spelled without it: "tu aimes aller" has no liaison.
+def last_vowel(ipa: str) -> str:
+    """The last vowel of plain *ipa*, with its tilde."""
+    return re.findall("[" + _IPA_VOWEL + "]\u0303?", ipa)[-1]
 
-    The Banque de dépannage linguistique gives this liaison as interdite. The kind is T.
+
+def second_persons(words: Dict[str, dict], spelled: Dict[str, str]) -> Dict[str, str]:
+    """Verbs in -s after "tu" in the present, spelled without it: "tu aimes aller" has no liaison.
+
+    The Banque de dépannage linguistique gives this liaison as interdite for the present of the indicative and of the
+    subjunctive (https://vitrinelinguistique.oqlf.gouv.qc.ca/index.php?id=23552). A spelling must keep the vowel of
+    Lexique at the end of the verb: [ɛ] and [e] are two vowels there.
     """
-    pool = [w for w, e in words.items() if w[-1] in "sx" and e["freq"] >= 0.05 and " " not in w and len(w) > 2
-            and e["persons"] & {"1s", "2s"}]
+    pool = [w for w, e in words.items() if w[-1] == "s" and e["freq"] >= 0.05 and " " not in w and len(w) > 2
+            and e["persons"] & {"ind:pre:2s", "sub:pre:2s"}]
     best: Dict[str, Tuple[int, str]] = {}
 
     def attempt(options: Dict[str, List[str]]) -> None:
@@ -421,22 +481,24 @@ def second_persons(words: Dict[str, dict], spelled: Dict[str, str]) -> Dict[str,
             if "(en)" in group + other or broad(plain(group)) != broad("ty" + reading + "ale") or \
                     broad(plain(other)) != broad("ty" + reading + "œ̃"):
                 continue
-            miss = int(plain(group) != plain("ty" + reading + "ale"))
+            exact = plain("ty" + reading + "ale")
+            if last_vowel(plain(group)[:-3]) != last_vowel(exact[:-3]):
+                continue
+            miss = int(plain(group) != exact)
             if word not in best or miss < best[word][0]:
                 best[word] = (miss, spelling)
 
     bases = {word: spelled.get(word, word) for word in pool}
-    attempt({word: [base[:-1], base[:-2] + "è" if base.endswith("ais") else base[:-1] + "e", base[:-2]]
-             for word, base in bases.items()})
+    attempt({word: [base[:-1], base[:-1] + "e", base[:-2]] for word, base in bases.items()})
     attempt({word: candidates(words[word]["codes"].most_common(1)[0][0], 24) for word in pool if word not in best})
-    return {word: ("T", spelling) for word, (_, spelling) in best.items()}
+    return {word: spelling for word, (_, spelling) in best.items()}
 
 
 def silent_verbs(words: Dict[str, dict], spelled: Dict[str, str]) -> Dict[str, Tuple[str, str]]:
     """Plural verbs in -ent whose t espeak-ng links, spelled without it: "ouvrent à" is [uvʁ a].
 
-    This liaison is facultative (Delattre 1947). espeak-ng writes [uvʁt a], a group that careful speech has
-    neither, as it says a schwa there, and it loses the vowel of "jouent à". The auxiliaries keep their liaison.
+    This liaison is facultative (Delattre, Principes de phonétique française, 1951, page 32). espeak-ng writes [uvʁt a], a
+    group that careful speech has neither, as it says a schwa there, and it loses the vowel of "jouent à". The auxiliaries keep their liaison.
     The kind is V. A plural verb that espeak-ng reads right keeps its own spelling, because the rule for the noun before it
     needs to know the verb: "les herbes dansent". One that no spelling reads right keeps the one of ``fr_words.tsv``.
     """
@@ -479,10 +541,16 @@ def main() -> None:
     """Build both tables."""
     parser = argparse.ArgumentParser(description=__doc__.split("\n")[0])
     parser.add_argument("lexique", type=Path, help="Lexique383.tsv")
-    words = lexique(parser.parse_args().lexique)
+    path = parser.parse_args().lexique
+    if hashlib.sha256(path.read_bytes()).hexdigest() != LEXIQUE_SHA256:
+        parser.error(f"{path} is not the Lexique383.tsv that the tables come from")
+    version = subprocess.run(["espeak-ng", "--version"], capture_output=True, text=True, check=True).stdout
+    if f" {ESPEAK_NG} " not in version:
+        parser.error(f"the tables are of eSpeak NG {ESPEAK_NG}, and this is {version.strip()}")
+    words = lexique(path)
     (extra, given), reject = read_extra(), read_reject()
     changed = plurals_as_singulars(words, extra, reject)
-    codes = {w: c for w, c in misread(words).items() if w not in reject and w not in extra}
+    codes = {w: c for w, c in misread(words, read_second(), changed).items() if w not in reject and w not in extra}
     codes.update(extra)
     plain_spelled = respellings(codes, given)
     unspelled = {word: single for word, single in singulars(words).items() if word not in plain_spelled}
@@ -495,8 +563,9 @@ def main() -> None:
     missing = sorted(set(codes) - set(spelled))
     credit = ("Built by scripts/build_espeak_fr.py. Do not edit.",
               "Readings from Lexique 3.83 (New, Pallier, Ferrand, Matos), CC BY-SA 4.0, http://www.lexique.org;",
-              "changed: respelled for espeak-ng, with the rows of sources/espeak_fr_extra.tsv added.",
-              "Readings of people and brands from the French Wiktionnaire, CC BY-SA 4.0, https://fr.wiktionary.org.")
+              "changed: respelled for espeak-ng, with the rows of sources/espeak_fr_extra.tsv added, and checked against",
+              "sources/espeak_fr_second.tsv: the French Wiktionnaire and WikiPron, CC BY-SA 4.0, https://fr.wiktionary.org.",
+              f"Lexique383.tsv sha256 {LEXIQUE_SHA256}, eSpeak NG {ESPEAK_NG}.")
     names = read_names()
     unlinked = unlinked_names(names, spelled)
     by_h, aspirated = linked_by_h(words, spelled)
@@ -505,7 +574,7 @@ def main() -> None:
     write(DATA / "fr_aspirated.tsv", credit, ((word,) for word in aspirated))
     silent = {**silent_verbs(words, spelled), **silent_finals(words, spelled)}
     persons = second_persons(words, spelled)
-    write(DATA / "fr_verbs.tsv", credit, sorted((w, s) for w, (_, s) in persons.items()))
+    write(DATA / "fr_verbs.tsv", credit, sorted(persons.items()))
     write(DATA / "fr_silent.tsv", credit, sorted((w, k, s) for w, (k, s) in silent.items()))
     print(f"{len(spelled)} respellings, {len(silent)} silent finals, {len(missing)} without a spelling")
     print(f"{len(changed)} plurals with the reading of their singular")
