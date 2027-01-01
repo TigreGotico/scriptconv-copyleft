@@ -7,6 +7,8 @@ homographs the sources that each rule of ``fr.py`` names.
 import re
 import shutil
 import time
+import timeit
+import unicodedata
 from pathlib import Path
 
 import pytest
@@ -156,7 +158,7 @@ def test_the_time_and_counted_units(text, expected):
     ("un supporter de Lyon", "œ̃ sypɔʁtɛʁ də ljɔ̃"), ("je ne peux pas le supporter", "ʒə nə pø pa lə sypɔʁte"),
     ("en fait, il pleut", "ɑ̃ fɛt il plø"), ("il en fait trop", "il ɑ̃ fɛ tʁo"),
     ("il pressent un danger", "il pʁesɑ̃ œ̃ dɑ̃ʒe"), ("ils pressent le pas", "il pʁɛs lə pa"),
-    ("les clients affluent", "le kliɑ̃z afly"), ("un élève négligent", "œ̃n elɛv neɡliʒɑ̃"),
+    ("les clients affluent", "le kliɑ̃ afly"), ("un élève négligent", "œ̃n elɛv neɡliʒɑ̃"),
     ("un jean", "œ̃ dʒin"), ("Jean est là", "ʒɑ̃ ɛ la"),
 ])
 def test_a_homograph_follows_the_words_around(text, expected):
@@ -323,6 +325,14 @@ def test_repeated_clitics_take_linear_time(unit):
     start = time.perf_counter()
     respell_french("ils " + unit * 2000 + "xxx")
     assert time.perf_counter() - start < 5
+
+
+@pytest.mark.parametrize("unit", ["ne me ", "les les ", "je ne les ", "peut vraiment ", "est pas ", "le supporter et "])
+def test_a_long_row_of_the_words_of_a_rule_takes_linear_time(unit):
+    def seconds(count: int) -> float:
+        return min(timeit.repeat(lambda: respell_french(unit * count), number=1, repeat=3))
+    # four times the text takes sixteen times as long when the time grows with the square
+    assert seconds(6_000) < 9 * seconds(1_500)
 
 
 @pytest.mark.parametrize("space", [" ", "\n", "\t", "\u00a0"])
@@ -705,3 +715,101 @@ def test_the_optional_liaisons_of_the_docs_are_removed(text, expected):
 ])
 def test_another_optional_liaison_is_left_as_espeak_reads_it(text, expected):
     assert phonemes(text) == expected
+
+
+@pytest.mark.parametrize("text", ["de\u0301sir", "un de\u0301sir", "le the\u0301a\u0302tre", "la fore\u0302t"])
+def test_an_accent_apart_from_its_letter_changes_no_word(text):
+    """"de\u0301sir" is "désir", and "sir" alone is another word of the table. With nothing to correct, the text stays."""
+    assert respell(text, "fr") == text
+
+
+@pytest.mark.parametrize("text", ["huitie\u0300me", "le nord est a\u0300 droite", "une e\u0301cole a\u0300 Annecy"])
+def test_a_text_with_its_accents_apart_gets_the_same_corrections(text):
+    assert respell(text, "fr") == respell(unicodedata.normalize("NFC", text), "fr") != unicodedata.normalize("NFC", text)
+
+
+@needs_espeak
+@pytest.mark.parametrize("text, expected", [
+    ("Le nord est à droite", "lə nɔʁ ɛt a dʁwat"), ("le sud est à gauche", "lə syd ɛt a ɡoʃ"),
+    ("Tu vois que le nord est à droite", "ty vwa kə lə nɔʁ ɛt a dʁwat"),
+    ("vent du nord est", "vɑ̃ dy nɔʁɛst"), ("un vent du nord est à 10 noeuds", "œ̃ vɑ̃ dy nɔʁɛst a di nø"),
+    ("dans le nord est à pied", "dɑ̃ lə nɔʁɛst a pje"),
+])
+def test_the_north_is_the_subject_of_a_place(text, expected):
+    """Wiktionnaire, est: [ɛst] is the point of the compass, and [ɛ] is the verb."""
+    assert phonemes(text) == expected
+
+
+@needs_espeak
+@pytest.mark.parametrize("text, expected", [
+    ("Il est bon élève", "il ɛ bɔn elɛv"), ("Il est assez bon élève", "il ɛt ase bɔn elɛv"), ("Il n'est pas bon orateur", "il nɛ pa bɔn oʁatœʁ"),
+    ("Il est ancien élève", "il ɛt ɑ̃sjɛn elɛv"), ("c'est bon enfant", "sɛ bɔn ɑ̃fɑ̃"), ("Il est bon élément", "il ɛ bɔn elemɑ̃"),
+    # No noun comes after these.
+    ("C'est bon à savoir", "sɛ bɔ̃ a savwaʁ"), ("Il fait bon ici", "il fɛ bɔ̃ isi"), ("Il est bon évidemment", "il ɛ bɔ̃ evidamɑ̃"),
+    ("Il est bon avec eux", "il ɛ bɔ̃ avɛk ø"), ("C'est bon allez-y", "sɛ bɔ̃ alezi"), ("Il fait bon étudier", "il fɛ bɔ̃ etydje"),
+])
+def test_an_adjective_links_to_its_noun_after_the_verb(text, expected):
+    """OQLF 23545 and Delattre 28: the liaison of an adjective and its noun is obligatoire, and the nasal vowel opens."""
+    assert phonemes(text) == expected
+
+
+@needs_espeak
+@pytest.mark.parametrize("text, expected", [
+    ("Les clients affluent", "le kliɑ̃ afly"), ("Les clients affluent au magasin", "le kliɑ̃ afly o maɡazɛ̃"),
+    ("Les trains arrivent-ils ?", "le tʁɛ̃ aʁivtil"), ("Les ministres ne se parent pas", "le ministʁ nə sə paʁ pa"),
+    # The t of the inversion.
+    ("Les clients affluent-ils ?", "le kliɑ̃ aflytil"), ("Les parents divergent-ils ?", "le paʁɑ̃ divɛʁʒtil"),
+    ("Les routes convergent-elles ici ?", "le ʁut kɔ̃vɛʁʒtɛl isi"), ("Pourquoi affluent-ils ?", "puʁkwa aflytil"),
+    ("les présidents", "le pʁezidɑ̃"), ("les parents excellents", "le paʁɑ̃z ɛksɛlɑ̃"),
+])
+def test_a_verb_that_is_also_an_adjective_follows_the_rules_of_a_verb(text, expected):
+    """OQLF 23550: no liaison of a plural noun and its verb. OQLF 22513: the t of the inversion sounds."""
+    assert phonemes(text) == expected
+
+
+@needs_espeak
+@pytest.mark.parametrize("text, expected", [
+    ("Je ne les vis pas", "ʒə nə le vi pa"), ("Tu ne les vis pas", "ty nə le vi pa"), ("Je vous les vis faire", "ʒə vu le vi fɛʁ"),
+    ("Moi qui les vis partir", "mwa ki le vi paʁtiʁ"), ("les vis", "le vis"), ("Je vois les vis", "ʒə vwa le vis"),
+    ("Il ne le pressent pas", "il nə lə pʁesɑ̃ pa"), ("les gens qui se pressent", "le ʒɑ̃ ki sə pʁɛs"),
+    ("Personne n'en fait.", "pɛʁsɔn nɑ̃ fɛ"), ("Je crois qu'en fait, il dort", "ʒə kʁwa kɑ̃ fɛt il dɔʁ"),
+    ("Je vous les lis.", "ʒə vu le li"), ("Je vous le lis.", "ʒə vu lə li"), ("Je ne les lis pas.", "ʒə nə le li pa"), ("Des lis blancs.", "de lis blɑ̃"),
+])
+def test_a_verb_is_found_through_its_pronouns(text, expected):
+    """Wiktionnaire, vis: [vis] is the noun, and [vi] is the verb. The same for pressent and fait."""
+    assert phonemes(text) == expected
+
+
+@needs_espeak
+@pytest.mark.parametrize("text, expected", [
+    ("Je vais le scanner", "ʒə vɛ lə skane"), ("Je ne peux pas le scanner", "ʒə nə pø pa lə skane"), ("Peux-tu me le scanner ?", "pøty mə lə skane"),
+    ("Je viens de le scanner", "ʒə vjɛ̃ də lə skane"), ("Il faut les scanner", "il fo le skane"), ("Je dois le scanner de suite", "ʒə dwa lə skane də syit"),
+    ("Il faut le boxer", "il fo lə bokse"), ("Il faut le corner", "il fo lə kɔʁne"), ("Je vais le manager", "ʒə vɛ lə manaʒe"), ("Il va driver", "il va dʁajve"),
+    ("Il faut le reporter de deux jours", "il fo lə ʁəpɔʁte də dø ʒuʁ"), ("Il faut le supporter et le reporter", "il fo lə sypɔʁte e lə ʁəpɔʁte"),
+    # The nouns.
+    ("le scanner est disponible", "lə skanɛʁ ɛ disponibl"), ("Il passe le scanner", "il pas lə skanɛʁ"), ("Je veux le scanner du bureau", "ʒə vø lə skanɛʁ dy byʁo"),
+    ("Le boxer aboie", "lə boksɛʁ abwa"), ("Je veux le manager", "ʒə vø lə manadʒœʁ"), ("Où va le boxer ?", "u va lə boksɛʁ"), ("le reporter est là", "lə ʁəpɔʁtɛʁ ɛ la"),
+    ("Le boxer et le reporter", "lə boksɛʁ e lə ʁəpɔʁtɛʁ"),
+])
+def test_an_infinitive_is_no_noun_in_er(text, expected):
+    """The Wiktionnaire has both words in each entry: scanner, boxer, corner, manager, driver, supporter, reporter."""
+    assert phonemes(text) == expected
+
+
+def test_a_word_with_an_ending_in_parentheses_is_no_misreading():
+    """How to say "grand(e)s" is a choice of the caller, and no source gives one reading of it."""
+    assert respell_french("les grand(e)s") == "les grand(e)s"
+
+
+@needs_espeak
+@pytest.mark.parametrize("text, expected", [
+    ("Les aiment-ils ?", "lez ɛmtil"), ("Nous aiment-ils ?", "nuz ɛmtil"), ("Vous arrive-t-il de rire ?", "vuz aʁivtil də ʁiʁ"),
+    ("Les enfants étudient-ils ?", "lez ɑ̃fɑ̃ etyditil"),
+])
+def test_a_pronoun_links_to_the_verb_and_a_noun_does_not(text, expected):
+    """OQLF 23549: liaison of the pronoun and its verb. OQLF 23550: none of a noun and its verb."""
+    assert phonemes(text) == expected
+
+
+def test_the_phonemes_get_the_same_correction_with_an_accent_apart_from_its_letter():
+    assert correct("notre pe\u0300re", "notʁ pˈɛʁ", "fr") == correct("notre père", "notʁ pˈɛʁ", "fr") == "notʁə pˈɛʁ"
