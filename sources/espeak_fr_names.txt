@@ -1,0 +1,32 @@
+# Family names and first names with a silent final that espeak-ng links to the next word: "Dupont arrive" with a [t].
+# A name makes no liaison (Delattre, Principes de phonétique française, 1951, page 31,
+# https://archive.org/details/archives_pdelattre). The build finds a spelling with the same reading and no liaison for
+# each one. This list says only that a word is a name. No reading comes from it: the reading stays that of espeak-ng.
+# Most are frequent names of INSEE (Fichier des noms, Fichier des prénoms, Licence Ouverte 2.0). A name that is also a
+# common word, as "Petit", is not here.
+Agez Alaux Amet Amouroux Anciaux Andrieux Anquez Arnoux Audoux Aumont Aupetit Auroux Azais Baheux Bailleux Barbieux
+Bardoux Baroux Barrois Batteux Baudoux Beaumont Beauvais Beauvois Benois Bergougnoux Berlemont Berlémont Bertaux
+Berteaux Bertoux Bescond Besombes Bessières Betremieux Bisiaux Blais Blois Bondoux Bonnafoux Bonnefont Bordeaux Bories
+Boulais Boulinguez Boulnois Bourdais Bourez Bourgeais Bourgois Bremont Breux Bridoux Briffaut Briois Broux Buatois
+Bultez Bétrémieux Cabannes Cacheux Cadoux Cailleux Calmet Calmettes Castets Cattiaux Caumont Caux Cavailles Cazaux
+Cazeaux Chailloux Chalais Champeaux Chappuis Chapuis Chaumet Chaumont Chenais Chevreux Clabaut Clermont Constans
+Cormerais Courmont Couvreux Crombez Cros Damiens Dartois Dauchez Daumas Decaux Decoux Defaux Defossez Degremont Dehais
+Dejoux Delsaux Delvaux Demont Deneux Deprez Dervaux Desbiens Desbois Desbordes Desbrosses Desclaux Descombes Descours
+Desfontaines Desgranges Desjardins Deslandes Desmons Desplanches Desplanques Desreumaux Desrousseaux Desrues Desrumaux
+Dessaux Desseaux Destouches Desvaux Desvignes Detrez Devaux Deveaux Devilliers Dhainaut Dijoux Domont Dorchies Dreux
+Drieux Dubois Dubos Dubuis Duclaux Duclos Ducloux Ducreux Ducros Ducroux Duflos Dugas Dugros Duhaut Duhoux Dumarais
+Dumas Dumez Dumont Dupas Dupont Dupoux Duprez Dupriez Dupuis Durieux Duriez Duroux Dutrieux Eudes Fages Faraut Farges
+Fargues Fays Fichaux Filloux Flahaut Flinois Fouilloux Fouques Fourmont François Fremaux Fremont Fromont Frémaux
+Gagneux Galais Gallais Gantois Gernez Gervais Gildas Gingras Ginoux Giroux Gourgues Goux Graux Gremont Grosbois Groux
+Grémont Guilleux Guillois Guilloux Gélinas Hainaut Hanquez Havez Herbaut Hermet Hervieux Heurtaux Houriez Houssais
+Hugues Huleux Hurez Jacquemet Jamet Jammes Jammet Jamois Janssens Jean-François Jean-Hugues Lachaux Lacroux Laffont
+Lafont Laloux Lamoureux Lamouroux Langlais Langlois Lannes Lascaux Launois Lavaux Lebas Lebois Lebourgeois Ledoux
+Lefrançois Legoux Legras Legros Legroux Lehoux Lelandais Leleux Lemieux Leparoux Lepetit Lepreux Lequeux Leroux
+Letourneux Levallois Levieux Lheureux Liegeois Lobjois Macrez Magniez Mahaut Mahieux Marcoux Marescaux Marmet Maupas
+Maupetit Mazières Meriaux Mermet Metais Michaut Michaux Monchaux Morais Moreaux Mortreux Moureaux Mourgues Mériaux
+Mézières Nectoux Nogues Orieux Osmont Pagniez Pagnoux Pailloux Patoux Pecheux Pecqueux Pelloux Perroux Petitpas
+Petitprez Pidoux Pierre-François Pimont Pitois Pons Poudroux Prades Pradines Prioux Proux Pécheux Quinquis Rabelais
+Ramet Raoux Raux Ravaux Reboux Renaut Renaux Renoux Richeux Richez Rieux Rigaut Rigaux Rioux Rodrigues Rogez Roudaut
+Rougemont Sagnes Salgues Saudemont Saux Savreux Scelles Seux Sirois Sâles Telliez Ternois Thibaut Thiebaut Thépaut
+Tourneux Vallez Vallières Vallois Valognes Valois Vaugeois Veilleux Vignaux Vignolles Vigouroux Vigreux Vigroux
+Villiers Vimont Wadoux

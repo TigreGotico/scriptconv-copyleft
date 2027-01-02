@@ -1,0 +1,1159 @@
+# Words that Lexique 3.83 lacks, or gives in a form that this package does not use.
+# word<TAB>reading<TAB>source<TAB>spelling
+# word: a word with a capital is matched with the capital only. "oe" stands for both ways to write œ.
+# reading: in the Lexique phoneme code.
+# source: the dictionary and the entry that gives the reading. Open it at
+#   wikt:       https://fr.wiktionary.org/wiki/ENTRY, the French Wiktionnaire, CC BY-SA 4.0
+#   wp:         https://fr.wikipedia.org/wiki/ENTRY, the reading in the first lines, CC BY-SA 4.0
+#   wikipron:   the row ENTRY of data/scrape/tsv/fra_latn_broad.tsv in https://github.com/CUNY-CL/wikipron, which takes
+#               it from the French section of https://en.wiktionary.org/wiki/ENTRY, CC BY-SA
+#   oqlf:       https://vitrinelinguistique.oqlf.gouv.qc.ca/index.php?id=ENTRY, Banque de dépannage linguistique
+# A plural or a feminine can name the entry of its singular or masculine, and a name without accents the entry with them.
+# Where an entry gives more than one reading, the row has one of them.
+# spelling: a spelling to try first, where the search of the build finds none. The build checks it too.
+# A word with no source in this list does not go in.
+# œ that espeak-ng reads [ø]
+chef-d'oeuvre	SEd9vR	wikt:chef-d’œuvre	chèdeuvr
+chef d'oeuvre	SEd9vR	wikt:chef-d’œuvre	chèdeuvr
+chefs d'oeuvre	SEd9vR	wikt:chefs-d’œuvre	chèdeuvr
+chef-d'oeuvres	SEd9vR	wikt:chef-d’œuvre	chèdeuvr
+# Nouns that Lexique reads wrong. Their plural takes the reading of its singular in the build.
+afrikaner	afRikanER	wikipron:afrikaner
+bunker	bunk9R	wikt:bunker	bounekeur
+bunkers	bunk9R	wikt:bunker	bounekeur
+nunchaku	nunSaku	wikt:nunchaku	noune-chakou
+ottoman	OtOm@	wikt:ottoman
+ranch	R@tS	wikt:ranch
+round	Rund	wikt:round	rounede
+shrapnell	SRapnEl	wikt:shrapnell	schrapnelle
+teenager	tinedZ9R	wikt:teenager
+tender	t@dER	wikt:tender
+toundra	tundRa	wikt:toundra	tounedra
+welter	vEltER	wikt:welter
+# Words that Lexique reads wrong, and that WikiPron has right
+azulejos	azuleZo	wikt:azulejos
+baby	bebi	wikipron:baby
+babys	bebi	wikt:babys
+beefsteak	bifstEk	wikipron:beefsteak
+bloomer	blum9R	wikipron:bloomer
+bulldozer	buldozER	wikipron:bulldozer
+cashmere	kaSmiR	wikipron:cashmere
+choke	tSok	wikipron:choke
+chum	tSOm	wikipron:chum
+circumnavigation	siRkOmnavigasj§	wikipron:circumnavigation
+footballistique	futbOlistik	wikipron:footballistique
+geishas	gEjSa	wikipron:geishas
+intelligentsia	inteliZEntsja	wikipron:intelligentsia
+jacuzzi	Zakuzi	wikipron:jacuzzi
+jerez	ZeREs	wikipron:jerez
+lady	lEdi	wikipron:lady
+macumba	makumba	wikipron:macumba
+mailing	mEliG	wikipron:mailing
+pancake	pankEk	wikipron:pancake
+panzer	p@zER	wikipron:panzer
+panzers	p@zER	wikipron:panzers
+piercing	pERsiG	wikipron:piercing
+retriever	RetRiv9R	wikipron:retriever
+skateboard	skEtbORd	wikipron:skateboard
+soccer	sOk9R	wikipron:soccer
+spinnaker	spinakER	wikipron:spinnaker
+summum	sOmOm	wikipron:summum
+thug	t9g	wikipron:thug
+wombat	w§bat	wikipron:wombat
+yachtwoman	jOtwoman	wikipron:yachtwoman
+# Plurals that Lexique reads wrong, and whose singular it lacks or reads as a verb
+blue jeans	bludZin	wikt:blue jeans
+choppers	SOp9R	wikt:choppers
+contentions	k§t@sj§	wikt:contentions
+walkies-talkies	wOlkitOlki	wikt:walkies-talkies
+ladies	lEjdi	wikt:ladies
+logos	logo	wikt:logos
+ranches	R@tS	wikt:ranch
+rangers	R@dZ9R	wikt:rangers
+röntgens	R9ntgEn	wikt:röntgens
+seringueiros	s°R5gEjRO	wikt:seringueiros
+snow-boots	snObuts	wikt:snow-boots
+stupas	stupa	wikipron:stupa
+# Not the plural of "tapa"
+tapas	tapas	wikt:tapas
+# loans and brands
+smartphones	smaRtfOn	wikt:smartphones
+wifi	wifi	wikt:wifi
+bluetooth	blutus	wikt:Bluetooth
+email	imEl	wikt:email
+emails	imEl	wikt:emails
+e-mail	imEl	wikt:e-mail
+e-mails	imEl	wikt:e-mails
+mail	mEl	wikt:mail
+mails	mEl	wikt:mails
+streaming	stRimiG	wikt:streaming
+playlist	plElist	wikt:playlist
+deezer	diz9R	wp:Deezer
+google	gugl	wikt:google
+googler	gugle	wikt:googler
+apple	ap°l	wikt:Apple
+amazon	amazon	wikt:Amazon
+windows	windoz	wikt:Windows
+weekend	wikEnd	wikt:weekend
+weekends	wikEnd	wikt:weekends
+feedback	fidbak	wikt:feedback
+deadline	dEdlajn	wikt:deadline
+brainstorming	bREnstORmiG	wikt:brainstorming
+coworking	kOwORkiG	wikt:coworking
+coaching	kotSiG	wikt:coaching
+startup	staRt9p	wikt:startup
+startups	staRt9p	wikt:startups
+start-up	staRt9p	wikt:start-up
+burn-out	b9Rnawt	wikt:burn-out
+open-space	Op°nspEs	wikt:open-space
+reset	RizEt	wikt:reset
+boost	bust	wikt:boost
+booster	bust9R	wikt:booster
+boosters	bust9R	wikt:boosters
+login	lOgin	wikt:login
+backup	bak9p	wikt:backup
+update	9pdEt	wikt:update
+cloud	klawd	wikt:cloud
+cluster	kl9st9R	wikt:cluster
+clusters	kl9st9R	wikt:clusters
+gamer	gEm9R	wikt:gamer
+gamers	gEm9R	wikt:gamers
+gaming	gEmiG	wikt:gaming
+e-sport	ispOR	wikt:e-sport
+joystick	dZOjstik	wikt:joystick
+snowboard	snobORd	wikt:snowboard
+sneakers	snik9R	wikt:sneakers
+smoothie	smusi	wikt:smoothie
+smoothies	smusi	wikt:smoothies
+milkshake	milkSEk	wikt:milkshake
+milkshakes	milkSEk	wikt:milkshakes
+cheesecake	tSizkEk	wikt:cheesecake
+crumble	kR9mb9l	wikt:crumble
+brownie	bRawni	wikt:brownie
+brownies	bRawni	wikt:brownie
+burger	b9Rg9R	wikt:burger
+burgers	b9Rg9R	wikt:burgers
+burrito	buRito	wikt:burrito
+burritos	buRito	wikt:burritos
+gnocchi	NOki	wikt:gnocchi
+gnocchis	NOki	wikt:gnocchis
+quinoa	kinOa	wikt:quinoa
+tacos	takos	wikt:tacos
+kiwi	kiwi	wikt:kiwi
+kiwis	kiwi	wikt:kiwis
+sweat	swit	wikt:sweat
+sweats	swit	wikt:sweats
+sweat-shirt	switS9Rt	wikt:sweat-shirt
+legging	lEgiG	wikt:legging
+leggings	lEgiG	wikt:legging
+make-up	mek9p	wikt:make-up
+tracking	tRakiG	wikt:tracking
+low-cost	lokOst	wikt:low-cost
+duty-free	djutifRi	wikt:duty-free
+check-in	tSEkin	wikt:check-in
+hub	9b	wikt:hub
+bot	bOt	wikt:bot
+bots	bOt	wikt:bots
+chatbot	tSatbOt	wikt:chatbot
+chatbots	tSatbOt	wikt:chatbot
+challenge	tSalEndZ	wikt:challenge
+challenges	tSalEndZ	wikt:challenges
+manager	manadZ9R	wikt:manager
+managers	manadZ9R	wikt:managers
+designer	dizajn9R	wikt:designer
+designers	dizajn9R	wikt:designers
+sniper	snajp9R	wikt:sniper
+snipers	snajp9R	wikt:snipers
+loser	luz9R	wikt:loser
+losers	luz9R	wikt:losers
+corners	kORn9R	wikipron:corner
+driver	dRajv9R	wikt:driver
+drivers	dRajv9R	wikt:drivers
+supporters	sypORtER	wikipron:supporter
+ok	oke	wikt:OK
+okay	okE	wikt:okay
+leader	lid9R	wikt:leader
+jean	dZin	wikt:jean
+jeans	dZin	wikt:jeans
+barbecue	baRb°kju	wikt:barbecue
+barbecues	baRb°kju	wikt:barbecues
+muffin	m9fin	wikt:muffin
+muffins	m9fin	wikt:muffins
+patio	patjo	wikt:patio
+patios	patjo	wikt:patios
+geyser	ZezER	wikt:geyser
+geysers	ZezER	wikt:geyser
+led	lEd	wikt:led
+leds	lEd	wikt:leds
+LED	lEd	wikt:LED
+hashtag	aStag	wikt:hashtag
+hashtags	aStag	wikt:hashtags
+liker	lajke	wikt:liker
+like	lajk	wikt:like
+likes	lajk	wikt:likes
+post-it	pOstit	wikt:post-it
+magnum	magnOm	wikt:magnum	maguenome
+magnat	magna	wikt:magnat	maguena
+magnats	magna	wikt:magnats	maguena
+gnostique	gnOstik	wikt:gnostique	gue-nostique
+gnostiques	gnOstik	wikt:gnostiques	gue-nostique
+derechef	d°R°SEf	wikt:derechef	de-rechèf
+gringo	gRingo	wikt:gringo	grinngo
+bingo	bingo	wikt:bingo	binngo
+chihuahua	Siwawa	wikt:chihuahua
+chihuahuas	Siwawa	wikt:chihuahuas
+wagnérien	vagneRj5	wikt:wagnérien	vague-nérien
+orang-outan	OR@ut@	wikt:orang-outan	oran-houtan
+orang-outang	OR@ut@	wikt:orang-outang	oran-houtan
+boogie-woogie	bugiwugi	wikt:boogie-woogie
+enneigé	@neZe	wikt:enneigé	annhéjé
+enneigée	@nEZe	wikt:enneigée	annhéjé
+enneigés	@neZe	wikt:enneigé	annhéjé
+enneigées	@neZe	wikt:enneigées	annhéjé
+ennoblir	@nObliR	wikt:ennoblir	en-noblir
+ennobli	@nObli	wikt:ennobli	en-nobli
+enhardi	@aRdi	wikt:enhardi	an-hardi
+enhardir	@aRdiR	wikt:enhardir	an-hardir
+enhardit	@aRdi	wikt:enhardit	an-hardi
+playboy	plEbOj	wikt:playboy
+schtroumpf	StRumf	wikt:schtroumpf	chetroumfe
+schtroumpfs	StRumf	wikt:schtroumpfs	chetroumfe
+strudel	stRydEl	wikt:strudel
+steward	stiwaRd	wikt:steward
+stewards	stiwaRd	wikt:stewards
+scotch	skOtS	wikt:scotch
+spot	spOt	wikt:spot	sspote
+spots	spOt	wikt:spots	sspote
+frisbee	fRizbi	wikt:frisbee
+outsider	awtsajd9R	wikt:outsider
+outsiders	awtsajd9R	wikt:outsiders
+country	kuntRi	wikt:country	counetri
+prognathe	pROgnat	wikt:prognathe	prog-nate
+hollywoodien	Oliwudj5	wikt:hollywoodien
+hollywoodienne	OliwudjEn	wikt:hollywoodienne
+hollywoodiens	Oliwudj5	wikt:hollywoodiens
+eye-liner	ajlajn9R	wikt:eye-liner
+pipeline	piplin	wikt:pipeline
+pipelines	piplin	wikt:pipelines
+polyester	pOljEstER	wikt:polyester
+polyéthylène	pOljetilEn	wikt:polyéthylène
+sex-shop	sEksSOp	wikt:sex-shop	sèxe-chope
+ping-pong	piGpOG	wikt:ping-pong	pinng-ponng
+chewing-gum	SwingOm	wikt:chewing-gum	chouinngomme
+chewing-gums	SwingOm	wikt:chewing-gum	chouinngomme
+living-room	liviGRum	wikt:living-room	livinng-roume
+camping-car	k@piGkaR	wikt:camping-car	campinng-car
+camping-cars	k@piGkaR	wikt:camping-cars	campinng-car
+rocking-chair	ROkiGtSER	wikt:rocking-chair	roquinng-tchère
+cow-boy	kobOj	wikt:cow-boy
+cow-boys	kobOj	wikt:cow-boys
+boy-scout	bOjskut	wikt:boy-scout
+boy-scouts	bOjskut	wikt:boy-scouts
+talkie-walkie	tOlkiwOlki	wikt:talkie-walkie
+talkies-walkies	tOlkiwOlki	wikt:talkies-walkies
+svp	silvuplE	wikt:svp
+# The t of vingt is silent from 82 to 99 (OQLF 23141, « Prononciation de vingt »).
+quatre-vingt-deux	katR°v5d2	wikt:quatre-vingt-deux
+quatre-vingt-trois	katR°v5tRwa	wikt:quatre-vingt-trois
+quatre-vingt-quatre	katR°v5katR	wikt:quatre-vingt-quatre
+quatre-vingt-cinq	katR°v5s5k	wikt:quatre-vingt-cinq
+quatre-vingt-six	katR°v5sis	wikt:quatre-vingt-six
+quatre-vingt-sept	katR°v5sEt	wikt:quatre-vingt-sept
+quatre-vingt-huit	katR°v58it	wikt:quatre-vingt-huit	quatrevin-huite
+quatre-vingt-neuf	katR°v5n9f	wikt:quatre-vingt-neuf
+quatre-vingt-onze	katR°v5§z	wikt:quatre-vingt-onze	quatre-vin-honze
+# first names and places
+Nancy	n@si	wikt:Nancy
+Annecy	ansi	wikt:Annecy
+Tourcoing	tuRkw5	wikt:Tourcoing
+Mathis	matis	wikt:Mathis
+Reims	R5s	wikt:Reims
+Metz	mEs	wikt:Metz
+Auxerre	osER	wikt:Auxerre
+Bruxelles	bRysEl	wikt:Bruxelles
+bruxellois	bRyselwa	wikipron:bruxellois
+Rouen	Rw@	wikt:Rouen
+Quimper	k5pER	wikt:Quimper
+Rodez	RodEz	wikt:Rodez
+Agen	aZ5	wikt:Agen
+Lens	l@s	wikt:Lens
+Douai	dwE	wikt:Douai
+Bayonne	bajOn	wikt:Bayonne
+Marrakech	maRakES	wikt:Marrakech
+Zurich	zyRik	wikt:Zurich
+Vancouver	v@kuvER	wikt:Vancouver
+Washington	waSiGtOn	wikt:Washington	ouachinng-tone
+Sherbrooke	SERbRuk	wikt:Sherbrooke
+New York	nujORk	wikt:New York
+Los Angeles	los@Z°lEs	wikt:Los Angeles
+Achille	aSil	wikt:Achille
+Dylan	dilan	wikt:Dylan
+Steve	stiv	wikt:Steve
+Kevin	kevin	wikt:Kevin
+Uber	ybER	wikt:Uber
+James	dZEms	wikt:James
+Nicolas	nikOla	wikt:Nicolas
+Thomas	tOma	wikt:Thomas
+Lucas	lyka	wikt:Lucas
+Mathias	matjas	wikt:Mathias
+Matthias	matjas	wikt:Matthias
+live	lajv	wikt:live
+lives	lajv	wikt:lives
+fun	f9n	wikt:fun
+Champs-Élysées	S@zelize	wikt:Champs-Élysées	champ-zélisé
+champs-élysées	S@zelize	wikt:Champs-Élysées	champ-zélisé
+Hyacinthe	jas5t	wikt:Hyacinthe	yassinte
+porc-épic	pORkepik	wikt:porc-épic	porquépic
+porcs-épics	pORkepik	wikt:porcs-épics	porquépic
+à jeun	aZ1	wikt:à jeun	ajunt
+# People and brands
+Abdelkader	abdElkadER	wikt:Abdelkader
+Abdoulaye	abdulaj	wikt:Abdoulaye
+Abdullah	abdula	wikt:Abdullah
+Adele	adEl	wikipron:Adèle
+Adonis	adOnis	wikt:Adonis
+Ahmed	amEd	wikt:Ahmed
+Aicha	aiSa	wikt:Aicha
+Alexy	alEksi	wikt:Alexy
+Alfred	alfREd	wikt:Alfred
+Alison	alisOn	wikt:Alison
+Alisson	alisOn	wikt:Alisson
+Allison	alisOn	wikt:Allison
+Aloys	alOis	wikt:Aloys
+Aloïs	alOis	wikt:Aloïs
+Alyson	alisOn	wikt:Alyson
+Amaury	amORi	wikt:Amaury
+Amin	amin	wikt:Amin
+Amy	emi	wikt:Amy
+Anas	anas	wikt:Anas
+Andre	@dRe	wikipron:André
+Andrea	@dRea	wikt:Andrea
+Angela	@nZEla	wikt:Angela
+Angelique	@ZElik	wikt:Angelique
+Angelo	@nZelo	wikt:Angelo
+Anthony	@tOni	wikt:Anthony
+Anton	@tOn	wikt:Anton
+Antony	@tOni	wikt:Antony
+Archambault	aRS@bo	wikt:Archambault
+Arnold	aRnOld	wikt:Arnold
+Arthur	aRtyR	wikt:Arthur
+Atos	atos	wikt:Atos
+Auber	obER	wikt:Auber
+Aya	aja	wikt:Aya
+Aylan	ajlan	wikt:Aylan
+Ayman	ajman	wikt:Ayman
+Aymen	ajmEn	wikt:Aymen
+Ayoub	ajub	wikt:Ayoub
+Bader	badER	wikt:Bader
+Bailly	baji	wikt:Bailly
+Barry	baRi	wikt:Barry
+Barth	baRt	wikt:Barth
+Barthe	baRt	wikt:Barthe
+Barthes	baRt	wikt:Barthes
+Barthélemy	baRtelemi	wikt:Barthélemy
+Barthélémy	baRtelemi	wikt:Barthélémy
+Baud	bo	wikt:Baud
+Bauduin	bodw5	wikt:Bauduin
+Bauer	boER	wikt:Bauer
+Bayard	bajaR	wikt:Bayard
+Bayon	baj§	wikt:Bayon
+Beatles	bit9ls	wikt:Beatles
+Beethoven	betOv9n	wikt:Beethoven
+Belinda	b°linda	wikt:Belinda
+Benoist	b°nwa	wikt:Benoist
+Berry	beRi	wikt:Berry
+Berthe	bERt	wikt:Berthe
+Berthet	bERtE	wikt:Berthet
+Bertille	bERtil	wikt:Bertille
+Besnard	benaR	wikt:Besnard
+Betty	beti	wikt:Betty
+Bianchi	bjanki	wikt:Bianchi
+Biden	bajd°n	wikt:Biden
+Billie	bili	wikt:Billie
+Billy	bili	wikt:Billy
+Binta	binta	wikt:Binta
+Bintou	bintu	wikt:Bintou
+Bisounours	bizunuRs	wikt:Bisounours
+Bizet	bizE	wikt:Bizet
+Black Friday	blakfRajdE	wikt:Black Friday
+Bloch	blOk	wikt:Bloch
+Boeing	boiG	wikt:Boeing	bo-inng
+Bogaert	bogaRt	wikt:Bogaert
+Boisvert	bwavER	wikt:Boisvert
+Bonamy	bOnami	wikt:Bonamy
+Brandon	bRandOn	wikt:Brandon
+Brayan	bRajan	wikt:Brayan
+Breant	bRe@	wikipron:Bréant
+Bregeon	bReZ§	wikt:Bregeon
+Brendan	bREndan	wikt:Brendan
+Brian	bRajan	wikt:Brian
+Brieuc	bRj2	wikt:Brieuc
+Bryan	bRajan	wikt:Bryan
+Burak	buRak	wikt:Burak
+Bury	byRi	wikt:Bury
+Bélinda	belinda	wikt:Bélinda
+Cabrera	kabReRa	wikt:Cabrera
+Calas	kalas	wikt:Calas
+Cameron	kamROn	wikt:Cameron
+Carl	kaRl	wikt:Carl
+Carlos	kaRlOs	wikt:Carlos
+Cassidy	kasidi	wikt:Cassidy
+Caterpillar	katERpilaR	wikt:Caterpillar
+Cathy	kati	wikt:Cathy
+Cazals	kazals	wikt:Cazals
+Cedric	sedRik	wikt:Cedric
+Cedrick	sedRik	wikt:Cedrick
+Celia	selja	wikt:Celia
+Chaima	Saima	wikt:Chaima
+Champomy	S@pomi	wikt:Champomy
+Chanteloup	S@tlu	wikt:Chanteloup
+Charest	SaRE	wikt:Charest
+Charly	SaRli	wikt:Charly
+Cherif	SERif	wikt:Cherif
+Chesnais	SEnE	wikt:Chesnais
+Chiara	kjaRa	wikt:Chiara
+Chloe	klOe	wikipron:Chloé
+Chris	kRis	wikt:Chris
+Christopher	kRistOfER	wikipron:Christopher
+Cinthia	sintja	wikt:Cinthia
+Clemenceau	klem@so	wikt:Clemenceau
+Cloarec	klwaREk	wikt:Cloarec
+Clothilde	klOtild	wikt:Clothilde
+Clovis	klOvis	wikt:Clovis
+Colson	kOls§	wikt:Colson	colçon
+Coop	kop	wikt:Coop
+Couderc	kudER	wikt:Couderc
+Coulibaly	kulibali	wikt:Coulibaly
+Cultura	kyltuRa	wikt:Cultura
+Cuny	kyni	wikt:Cuny
+Cyrille	siRil	wikt:Cyrille
+Daisy	dezi	wikt:Daisy
+Daniela	danjEla	wikt:Daniela
+Dany	dani	wikt:Dany
+Daoud	daud	wikt:Daoud
+Davoust	davu	wikt:Davoust
+Davy	davi	wikt:Davy
+Deconinck	d°koniGk	wikt:Deconinck	deconinng-que
+Delahaye	d°laE	wikt:Delahaye
+Delhomme	d°lOm	wikt:Delhomme
+Delmas	dElmas	wikt:Delmas
+Delpuech	dElpyES	wikt:Delpuech
+Denys	d°ni	wikt:Denys
+Deroo	d2Ro	wikt:Deroo
+Descamps	dek@	wikt:Descamps
+Desforges	dEfORZ	wikt:Desforges
+Desmet	d°smEt	wikt:Desmet
+Desmoulins	dEmul5	wikt:Desmoulins
+Després	depRe	wikipron:Després
+Desrochers	deROSe	wikipron:Desrochers
+Desrosiers	deRozje	wikipron:Desrosiers
+Devillers	d°vilER	wikt:Devillers
+Devos	d°vos	wikt:Devos
+Diana	dajana	wikt:Diana
+Diego	djego	wikipron:Diego
+Domitille	dOmitil	wikt:Domitille
+Douglas	duglas	wikt:Douglas
+Dubarry	dybaRi	wikt:Dubarry
+Duchesne	dySEn	wikt:Duchesne
+Ducos	dykOs	wikt:Ducos
+Dufresne	dyfREn	wikt:Dufresne
+Duncan	d9nkan	wikt:Duncan
+Duquesne	dykEn	wikt:Duquesne
+Duquesnoy	dykEnwa	wikt:Duquesnoy
+Dury	dyRi	wikt:Dury
+Eddy	Edi	wikt:Eddy
+Eden	edEn	wikt:Eden
+Eleanor	eleanOR	wikt:Eleanor
+Eliot	eljOt	wikt:Eliot
+Elliot	eljOt	wikt:Elliot
+Elvis	Elvis	wikt:Elvis
+Elyes	eljEs	wikt:Elyes
+Emmeline	emlin	wikt:Emmeline
+Enedis	enedis	wikt:Enedis
+Enoha	enoa	wikt:Enoha
+Enola	enOla	wikt:Enola
+Enora	enORa	wikt:Enora
+Enrique	EnRike	wikt:Enrique
+Enzo	Enzo	wikt:Enzo
+Esnault	Eno	wikt:Esnault
+Esteban	Esteban	wikt:Esteban
+Esther	EstER	wikt:Esther
+Ethan	etan	wikt:Ethan
+Evan	evan	wikt:Evan
+Ewan	evan	wikt:Ewan
+Ewen	ewEn	wikt:Ewen
+Exbrayat	EksbReja	wikipron:Exbrayat	exbraya
+Fares	faREs	wikt:Fares
+Farmer	faRmER	wikt:Farmer
+Fayard	fajaR	wikt:Fayard
+Faycal	fajsal	wikipron:Fayçal
+Fayçal	fajsal	wikipron:Fayçal
+Febvre	fEvR	wikt:Febvre
+Fernandes	fERn@dEs	wikt:Fernandes
+Fernandez	fERn@dEz	wikt:Fernandez
+Fiat	fjat	wikt:Fiat
+Fischer	fiS9R	wikt:Fischer
+Flament	flam@	wikt:Flament
+Fleury	fl9Ri	wikt:Fleury
+Flunch	fl9nS	wikt:Flunch
+Ford	fORd	wikt:Ford
+Forest	fORE	wikt:Forest
+Foued	fuEd	wikt:Foued
+Frank	fR@k	wikt:Frank
+Froissart	fRwasaR	wikipron:Froissart
+Gaby	gabi	wikt:Gaby
+Gaia	gaja	wikt:Gaia
+Gary	gaRi	wikt:Gary
+Gaultier	gotje	wikt:Gaultier
+Gemini	Zemini	wikt:Gemini
+Genifer	ZEnifER	wikt:Genifer
+Gerard	ZeRaR	wikt:Gerard
+Ghislain	gil5	wikt:Ghislain
+Ghislaine	gilEn	wikt:Ghislaine
+Ghyslaine	gilEn	wikt:Ghyslaine
+Gimenez	ZimenEz	wikt:Gimenez
+Giménez	ZimenEz	wikt:Giménez
+Gladys	gladis	wikt:Gladys
+Gonzalez	gOnzalEz	wikt:Gonzalez
+Gonçalves	g§salvEs	wikt:Gonçalves
+Grandjean	gR@Z@	wikt:Grandjean
+Gregoire	gRegwaR	wikt:Gregoire
+Grégory	gRegORi	wikt:Grégory
+Guay	gE	wikipron:Guay
+Gueguen	geg5	wikt:Gueguen
+Guerin	gER5	wikt:Guerin
+Guislaine	gilEn	wikt:Guislaine
+Guénaelle	gwenaEl	wikt:Guénaelle
+Guéry	geRi	wikt:Guéry
+Gwenaelle	gwenaEl	wikt:Gwenaelle
+Gwenaël	gwEnaEl	wikt:Gwenaël
+Gwenaëlle	gwEnaEl	wikt:Gwenaëlle
+Gwendoline	gwEndOlin	wikt:Gwendoline
+Gwenola	gwEnola	wikt:Gwenola
+Gwladys	gladis	wikt:Gwladys
+Hacene	asEn	wikipron:Hacène
+Hans	ans	wikt:Hans
+Hardy	aRdi	wikt:Hardy
+Harmony	aRmOni	wikt:Harmony
+Harold	aROld	wikt:Harold
+Harry	aRi	wikt:Harry
+Hassan	asan	wikt:Hassan
+Heidi	ajdi	wikt:Heidi
+Helene	elEn	wikipron:Hélène
+Henaff	enaf	wikt:Henaff
+Henin	En5	wikt:Henin
+Hermès	ERmEs	wikt:Hermès
+Hernandez	ERn@dEz	wikt:Hernandez
+Hoareau	waRo	wikt:Hoareau
+Houdayer	udaje	wikt:Houdayer
+Hussein	ysejn	wikt:Hussein
+Idris	idRis	wikt:Idris
+Ilan	ilan	wikt:Ilan
+Ilian	iljan	wikt:Ilian
+Ilies	iljEs	wikt:Ilies
+Ilyan	iljan	wikt:Ilyan
+Ilyes	iljEs	wikt:Ilyes
+Ilyess	iljEs	wikt:Ilyes
+Iman	iman	wikt:Iman
+Imran	imRan	wikt:Imran
+Imrane	imRan	wikt:Imrane
+Inaya	inaja	wikt:Inaya
+Iness	inEs	wikipron:Inès
+Ingrid	ingRid	wikt:Ingrid
+Irenée	iRene	wikt:Irenée
+Isis	izis	wikt:Isis
+Ismail	ismail	wikt:Ismail
+Jackson	dZaksOn	wikt:Jackson
+Janis	Zanis	wikt:Janis
+Jarry	ZaRi	wikt:Jarry
+Jason	dZesOn	wikt:Jason
+Jeff	dZEf	wikt:Jeff
+Jefferson	ZEfERsOn	wikt:Jefferson
+Jenifer	ZEnifER	wikt:Jenifer
+Jessie	dZEsi	wikt:Jessie
+Jessy	dZEsi	wikt:Jessy
+Jimmy	dZimi	wikt:Jimmy
+Jiménez	ZimenEz	wikt:Jiménez
+Joachim	ZOaS5	wikt:Joachim
+Joan	ZOan	wikt:Joan
+Joanny	ZOani	wikt:Joanny
+Joelle	ZOEl	wikt:Joelle
+Johnny	dZOni	wikt:Johnny
+Joly	ZOli	wikt:Joly
+Jonas	ZOnas	wikt:Jonas
+Jonathan	ZOnat@	wikt:Jonathan
+Jordan	ZORdan	wikt:Jordan
+Jordy	ZORdi	wikt:Jordy
+Joris	ZORis	wikt:Joris
+Joy	dZOj	wikt:Joy
+Juan	Rwan	wikt:Juan
+Judith	Zydit	wikt:Judith
+Jérémy	ZeRemi	wikt:Jérémy
+Kader	kadER	wikt:Kader
+Kais	kais	wikt:Kais
+Karcher	kaRSER	wikt:Kärcher
+Karin	kaRin	wikt:Karin
+Karl	kaRl	wikt:Karl
+Katell	katEl	wikipron:Katell
+Kathleen	katlin	wikt:Kathleen
+Kathy	kati	wikt:Kathy
+Katia	katja	wikt:Katia
+Katy	keti	wikt:Katy
+Keller	kElER	wikt:Keller
+Kelly	kEli	wikt:Kelly
+Kelvin	kElvin	wikt:Kelvin
+Kelyan	kEljan	wikt:Kelyan
+Kenan	kenan	wikt:Kenan
+Kendra	kEndRa	wikt:Kendra
+Kenji	kEndZi	wikt:Kenji
+Kenny	kEni	wikt:Kenny
+Kenza	kEnza	wikt:Kenza
+Kenzo	kEnzo	wikt:Kenzo
+Khaled	kalEd	wikt:Khaled
+Kieran	kiRan	wikt:Kieran
+Killian	kiljan	wikt:Killian
+Kilyan	kiljan	wikt:Kilyan
+Kimberley	kimb9RlE	wikt:Kimberley
+Kléber	klebeR	wikt:Kléber
+Koch	kOk	wikt:Koch
+Kowalski	kOvalski	wikt:Kowalski
+Kyle	kajl	wikt:Kyle
+Kylian	kiljan	wikt:Kylian
+Kyllian	kiljan	wikt:Kyllian
+Kärcher	kaRSER	wikt:Kärcher
+Kévin	kevin	wikt:Kévin
+Laeticia	letisja	wikt:Laeticia
+Lahaye	laE	wikt:Lahaye
+Laila	lajla	wikt:Laila
+Laisne	lEn	wikt:Laisne
+Lamothe	lamOt	wikt:Lamothe
+Lamy	lami	wikt:Lamy
+Lardy	laRdi	wikt:Lardy
+Laureen	lORin	wikt:Laureen
+Laurena	lOREna	wikt:Laurena
+Laury	lORi	wikt:Laury
+Lauryn	lORin	wikt:Lauryn
+Layla	lajla	wikt:Layla
+Laétitia	letisja	wikt:Laétitia
+Laëtitia	letisja	wikt:Laëtitia
+Lea	lea	wikipron:Léa
+Leah	lia	wikt:Leah
+Leclercq	l°klER	wikt:Leclercq
+Lefebvre	l°fEvR	wikt:Lefebvre
+Lefevre	l°fEvR	wikt:Lefevre
+Lefèbvre	l°fEvR	wikt:Lefèbvre
+Lelia	lelja	wikt:Lelia
+Lena	lena	wikt:Lena
+Lesage	l°saZ	wikt:Lesage
+Lesieur	l°sj9R	wikt:Lesieur
+Leslie	lEsli	wikt:Leslie
+Lesly	lEsli	wikt:Lesly
+Lewis	lewis	wikt:Lewis
+Lidl	lidl	wikt:Lidl
+Lilly	lili	wikt:Lilly
+Lily	lili	wikt:Lily
+Lily-Rose	liliRoz	wikt:Lily-Rose
+Linda	linda	wikt:Linda
+Lindsay	lindsE	wikt:Lindsay
+Line	lin	wikt:Line
+Loan	loan	wikt:Loan
+Loetitia	letisja	wikt:Lœtitia
+Lohan	loan	wikt:Lohan
+Loisy	lwazi	wikt:Loisy
+Lopes	lopEs	wikt:Lopes
+Lopez	lOpEz	wikt:Lopez
+Lorelei	lOR°laj	wikt:Lorelei
+Lorena	lORena	wikt:Lorena
+Lorenza	lOREnza	wikt:Lorenza
+Lorenzo	lOREnzo	wikt:Lorenzo
+Lory	lORi	wikt:Lory
+Loétitia	letisja	wikt:Loétitia
+Loëtitia	letisja	wikt:Loëtitia
+Loïs	lOis	wikt:Loïs
+Lucille	lysil	wikt:Lucille
+Lucy	lysi	wikt:Lucy
+Luis	lwis	wikt:Luis
+Lynda	linda	wikt:Lynda
+Léopold	leOpOld	wikt:Léopold
+Lévesque	levEk	wikt:Lévesque
+Lévy	levi	wikt:Lévy
+López	lOpEz	wikt:López
+Lœtitia	letisja	wikt:Lœtitia
+Madison	madisOn	wikt:Madison
+Maellys	maelis	wikt:Maellys
+Maelys	maelis	wikt:Maelys
+Magaly	magali	wikt:Magaly
+Mahmoud	mamud	wikt:Mahmoud
+Maia	maja	wikt:Maia
+Mailys	mailis	wikt:Mailys
+Maissa	maisa	wikt:Maissa
+Maité	maite	wikt:Maité
+Maiwenn	majwEn	wikt:Maiwenn
+Malaury	malORi	wikipron:Malaury
+Mallaury	maloRi	wikt:Mallaury
+Mallory	maloRi	wikt:Mallory
+Maloe	malOE	wikt:Maloe
+Manuela	manyela	wikt:Manuela
+Marcellin	maRs°l5	wikt:Marcellin
+Marcus	maRkys	wikt:Marcus
+Mareva	maReva	wikt:Mareva
+Marie-Line	maRilin	wikt:Marie-Line
+Marie-Élisabeth	maRielizabEt	wikt:Marie-Élisabeth
+Marilyn	maRilin	wikt:Marilyn
+Marlon	maRlOn	wikt:Marlon
+Marshall	maRSal	wikt:Marshall
+Marthe	maRt	wikt:Marthe
+Marty	maRti	wikt:Marty
+Mary	maRi	wikt:Mary
+Marín	maRin	wikt:Marín
+Maserati	mazeRati	wikt:Maserati
+Massart	masaR	wikt:Massart
+Matheo	mateo	wikt:Matheo
+Mathilda	matilda	wikt:Mathilda
+Mathilde	matild	wikt:Mathilde
+Mathys	matis	wikt:Mathys
+Matis	matis	wikt:Matis
+Matteo	mateo	wikt:Matteo
+Matthew	matju	wikt:Matthew
+Matthis	matis	wikt:Matthis
+Mattis	matis	wikt:Mattis
+Matys	matis	wikt:Matys
+Maureen	moRin	wikt:Maureen
+Mayet	majE	wikt:Mayet
+Mayeul	maj9l	wikt:Mayeul
+Mayeux	maj2	wikt:Mayeux
+Maylis	melis	wikt:Maylis
+Mayron	majROn	wikt:Mayron
+Mayssa	maisa	wikt:Mayssa
+Maélys	maelis	wikt:Maélys
+Maëllys	maelis	wikt:Maëllys
+Maëlys	maelis	wikt:Maëlys
+Maïlys	mailis	wikt:Maïlys
+Maÿlis	mailis	wikt:Maÿlis
+Maÿssa	maisa	wikt:Maÿssa
+McDonald's	makdOnald	wikt:McDonald’s
+Megan	megan	wikt:Megan
+Mehmet	mEmEt	wikt:Mehmet
+Melchior	mElkjOR	wikt:Melchior
+Meline	mElin	wikt:Meline
+Melis	melis	wikt:Melis
+Melody	melOdi	wikt:Melody
+Melvin	mElvin	wikt:Melvin
+Melvyn	mElvin	wikt:Melvyn
+Melyssa	melisa	wikt:Melyssa
+Mendès	m5dEs	wikt:Mendès
+Mercédès	mERsedEs	wikt:Mercédès
+Meriem	meRjEm	wikt:Meriem
+Meryem	meRjEm	wikt:Meryem
+Michaël	mikaEl	wikt:Michaël
+Mike	majk	wikipron:Mike
+Mohamed	mOamEd	wikt:Mohamed
+Mohamed-Ali	mOamEdali	wikt:Mohamed-Ali
+Mohamed-Amine	mOamEdamin	wikt:Mohamed-Amine
+Mohammed	mOamEd	wikt:Mohammed
+Mons	m§s	wikt:Mons
+Montfort	m§fOR	wikt:Montfort
+Morency	mOR@si	wikt:Morency
+Morgan	mORgan	wikt:Morgan
+Muhammad	muamad	wikt:Muhammad
+Muller	myl9R	wikt:Müller
+Musk	m9sk	wikt:Musk
+Mustafa	mustafa	wikt:Mustafa
+Mustapha	mustafa	wikt:Mustapha
+Mylan	milan	wikt:Mylan
+Mélany	melani	wikt:Mélany
+Mélis	melis	wikt:Mélis
+Mélody	mElOdi	wikt:Mélody
+Méry	meRi	wikt:Méry
+Müller	myl9R	wikt:Müller
+Nacer	nasER	wikt:Nacer
+Naima	naima	wikt:Naima
+Najat	naZat	wikt:Najat
+Nasser	nasER	wikt:Nasser
+Nathan	nat@	wikt:Nathan
+Nathanael	natanaEl	wikt:Nathanael
+Nathanaël	natanaEl	wikt:Nathanaël
+Nathanaëlle	natanaEl	wikt:Nathanaëlle
+Nathaniel	natanjEl	wikt:Nathaniel
+Naud	no	wikt:Naud
+Nayla	nEjla	wikt:Nayla
+Neel	neEl	wp:Néel
+Neil	nil	wikt:Neil
+Nelly	nEli	wikt:Nelly
+Nelson	nElsOn	wikt:Nelson
+Nesrine	nEsRin	wikt:Nesrine
+Neyla	nEjla	wikt:Neyla
+Nguyen	ngijEn	wikipron:Nguyên	nguillène
+Niels	nils	wikt:Niels
+Nike	najk	wikt:Nike
+Noah	noa	wikt:Noah
+Noam	nOam	wikt:Noam
+Nolhan	nolan	wikt:Nolhan
+Noor	nuR	wikt:Noor
+Nowak	nOvak	wikt:Nowak
+Nuño	nuNo	wikt:Nuño
+Omer	OmER	wikt:Omer
+Oreo	OReo	wikt:Oreo
+Osman	Osman	wikt:Osman
+Othman	Otman	wikt:Othman
+Oury	uRi	wikt:Oury
+Paulus	pOlys	wikt:Paulus
+Pauly	poli	wikt:Pauly
+Pauwels	powEls	wikt:Pauwels
+Payan	paj@	wikt:Payan
+Payen	paj5	wikt:Payen
+Payet	pajEt	wikt:Payet
+Payette	pejEt	wikipron:Payette
+Pech	pES	wp:Pech
+Peggy	pegi	wikipron:Peggy
+Pepin	pep5	wikt:Pepin
+Perry	pERi	wikt:Perry
+Person	pERs§	wikt:Person
+Perón	peROn	wikt:Perón
+Peter	pit9R	wikt:Peter
+Petitjean	p°tiZ@	wikt:Petitjean
+Poilievre	pwaljEvR	wikt:Poilievre
+Prevost	pRevo	wikt:Prevost
+Prigent	pRiZ@	wikt:Prigent
+Priscille	pRisil	wikt:Priscille
+Prosper	pROspER	wikt:Prosper
+Proulx	pRu	wikt:Proulx
+Publicis	pyblisis	wikt:Publicis
+Pâris	paRis	wp:Pâris
+Quesnel	kenEl	wikt:Quesnel
+Rayan	Rajan	wikt:Rayan
+Rayane	Rajan	wikt:Rayane
+Rebecca	Rebeka	wikt:Rebecca
+Redouane	REdwan	wikt:Redouane
+Regina	ReZina	wikt:Regina
+Remy	Remi	wikt:Remy
+Rene	R°ne	wikipron:René
+Renoult	R°nu	wikt:Renoult
+Ribeiro	RibejRo	wikt:Ribeiro
+Ricci	RitSi	wikt:Ricci
+Ripoll	RipOl	wikipron:Ripoll
+Roch	ROk	wikt:Roch
+Rodriguez	ROdRigEs	wikt:Rodriguez
+Rohmer	ROmER	wikt:Rohmer
+Rolls	ROls	wikt:Rolls
+Romy	ROmi	wikt:Romy
+Ronan	ROnan	wikipron:Ronan
+Roth	Rot	wikt:Roth
+Rowenta	ROvEnta	wikt:Rowenta
+Roy	Rwa	wikipron:Roy
+Ruby	Rybi	wikt:Ruby
+Ruddy	Rydi	wikt:Ruddy
+Rudy	Rydi	wikt:Rudy
+Russo	Ruso	wikt:Russo
+Ruth	Ryt	wikt:Ruth
+Ryan	Rajan	wikt:Ryan
+Régis	ReZis	wikt:Régis
+Rémy	Remi	wikt:Rémy
+Sailly	saji	wikt:Sailly
+Samantha	sam@ta	wikt:Samantha
+Samson	s@s§	wikt:Samson
+Samuël	samyEl	wikipron:Samuel
+Samy	sami	wikt:Samy
+Sandy	s@ndi	wikt:Sandy
+Saulnier	soNe	wikt:Saulnier
+Schneider	SnEdER	wikt:Schneider	schnèdère
+Scholl	SOl	wikt:Scholl
+Schwartz	SvaRts	wikipron:Schwartz
+Scott	skOt	wikt:Scott
+Selen	selEn	wikt:Selen
+Selena	selena	wikt:Selena
+Shakespeare	SEkspiR	wikt:Shakespeare
+Sharon	SaROn	wikt:Sharon
+Sherine	SERin	wikt:Sherine
+Sibille	sibil	wikt:Sibille
+Siemens	simEns	wikt:Siemens
+Silas	silas	wikt:Silas
+Simons	simOns	wikt:Simons
+Sloan	slon	wikt:Sloan
+Sloane	slon	wikt:Sloane
+Smith	smit	wikipron:Smith
+Soan	sOan	wikt:Soan
+Sofian	sOfjan	wikt:Sofian
+Sohan	sOan	wikt:Sohan
+Sonny	sOni	wikt:Sonny
+Sony	soni	wikt:Sony
+Sophian	sOfjan	wikt:Sophian
+Soraya	sORaja	wikt:Soraya
+Soucy	susi	wikipron:Soucy
+Soumaya	sumaja	wikt:Soumaya
+Sow	so	wikt:Sow
+Stacy	stesi	wikt:Stacy
+Stanislas	stanislas	wikt:Stanislas
+Stefani	stefani	wikt:Stefani
+Steven	stiv9n	wikt:Steven
+Stromae	stRomaj	wp:Stromae
+Sully	syli	wikt:Sully
+Suzy	syzi	wikt:Suzy
+Sévan	sevan	wikt:Sévan
+Sören	s9R°n	wikt:Sören
+Taillefer	tajfER	wikt:Taillefer
+Tanguay	t@gE	wikipron:Tanguay
+Tanya	taNa	wikt:Tanya
+Taser	tazER	wikt:Taser
+Tatiana	tatjana	wikt:Tatiana
+Teddy	tEdi	wikt:Teddy
+Terence	teR@s	wikipron:Térence
+Terry	tERi	wikt:Terry
+Tesla	tEsla	wikt:Tesla
+Thalys	talis	wikt:Thalys
+Thaïs	tais	wikt:Thaïs
+Thea	tea	wikipron:Théa
+Theron	teR§	wikt:Theron
+Therrien	tERj5	wikt:Therrien
+Thiago	tjago	wikt:Thiago
+Thiry	tiRi	wikt:Thiry
+Tiffany	tifani	wikt:Tiffany
+Tillier	tilje	wikt:Tillier
+Tilly	tili	wikt:Tilly
+Tony	tOni	wikt:Tony
+Torres	tOREs	wikt:Torres
+Tracy	tResi	wikt:Tracy
+Tran	tRan	wikt:Tran
+Trump	tR9mp	wikt:Trump
+Twitter	twit9R	wikt:Twitter
+Valentina	valEntina	wikt:Valentina
+Valery	valeRi	wikt:Valery
+Valéry	valeRi	wikt:Valéry
+Vandenberghe	vand9nbERg	wikt:Vandenberghe
+Vandenbussche	v@dEnbyS	wikt:Vandenbussche
+Velux	velyks	wikt:Velux
+Vera	veRa	wikt:Vera
+Verbeke	v°Rbek	wikt:Verbeke
+Viry	viRi	wikt:Viry
+Vitry	vitRi	wikt:Vitry
+Walid	walid	wikt:Walid
+Walter	waltER	wikt:Walter
+Wanda	v@da	wikt:Wanda
+Warren	waREn	wikt:Warren
+Wassim	wasim	wikt:Wassim
+Weber	vebER	wikt:Weber
+Weil	vEj	wikt:Weil
+Wilfrid	wilfRid	wikt:Wilfrid
+Wilfried	wilfRid	wikt:Wilfried
+William	wiljam	wikt:William
+Williams	wiljams	wikt:Williams
+Wilson	wilsOn	wikt:Wilson
+Wolf	vOlf	wikt:Wolf
+Word	wORd	wikt:Word
+Wyatt	wajat	wikt:Wyatt
+Yan	jan	wikt:Yan
+Yanis	janis	wikt:Yanis
+Yannis	janis	wikt:Yannis
+Yasser	jasER	wikt:Yasser
+Yassin	jasin	wikt:Yassin
+Ylan	ilan	wikt:Ylan
+Yoan	joan	wikt:Yoan
+Yoann	joan	wikt:Yoann
+Yohan	joan	wikt:Yohan
+Youness	junEs	wikt:Youness
+Yunus	junus	wikt:Yunus
+Yusuf	jusuf	wikt:Yusuf
+Zacharie	zakaRi	wikt:Zacharie
+Zachary	zakaRi	wikt:Zachary
+Zayd	zaid	wikt:Zayd
+Zelensky	zelEnski	wikt:Zelensky
+Zeppelin	zEpl5	wikt:Zeppelin
+Ziegler	zigl9R	wikt:Ziegler
+Zinedine	zinedin	wikt:Zinedine
+Zoe	zOe	wikipron:Zoé
+adidas	adidas	wikt:Adidas
+airbnb	ERbiEnbi	wikt:Airbnb
+bitcoin	bitkOjn	wikt:bitcoin
+decathlon	dekatl§	wikipron:décathlon
+ethereum	etEReOm	wikt:Ethereum
+facebook	fEsbuk	wikipron:Facebook	fèssbouc
+firefox	faj9RfOks	wp:Mozilla Firefox
+fortnite	fORtnajt	wikt:Fortnite
+gmail	ZemEjl	wp:Gmail
+huawei	wawE	wikt:Huawei
+ikea	ikea	wikt:Ikea
+ipad	ajpad	wikt:iPad
+ipads	ajpad	wikt:iPad
+iphone	ajfOn	wikt:iPhone
+iphones	ajfOn	wikt:iPhone
+minecraft	majnkRaft	wikt:Minecraft
+nintendo	nintEndo	wikt:Nintendo
+playstation	plEsteS9n	wikt:PlayStation
+powerpoint	pOw9RpOjnt	wikt:PowerPoint	pohoueurpohinnte
+reddit	REdit	wikt:Reddit
+skype	skajp	wikt:skype
+snapchat	snapSat	wikt:snapchat
+toyota	tojota	wikt:Toyota
+tupperware	typERwaR	wikt:tupperware
+wikipedia	wikipedja	wp:Wikipédia
+wikipédia	wikipedja	wikt:wikipédia
+Édith	edit	wikt:Édith
+Éliot	eljOt	wikt:Éliot
+Élisabeth	elizabEt	wikt:Élisabeth
+Émery	emRi	wikt:Émery
+Émy	emi	wikt:Émy
+# Names whose final sounds, or that espeak-ng reads and links in a wrong way
+Francois	fR@swa	wikt:Francois
+Darras	daRas	wikt:Darras
+Maes	mas	wikt:Maes
+Vernhes	vERN	wikt:Vernhes
+Claeys	klajs	wikt:Claeys
+Dalmas	dalmas	wikt:Dalmas
+Thorez	tOREz	wikt:Thorez
+Callens	kalEns	wikt:Callens
+Jacobs	ZakObs	wikt:Jacobs
+Villers	vilER	wikt:Villers
+Vargas	vaRgas	wikt:Vargas
+Desportes	dEpORt	wikt:Desportes
+Lorent	lOR@	wikt:Lorent
+Charras	SaRas	wikt:Charras
+Coppens	kOpEns	wikt:Coppens
+Mertens	meRtEns	wikt:Mertens
+Thiers	tjER	wikt:Thiers
+Demers	d°mERs	wikt:Demers
+Desmarais	demaRE	wikt:Desmarais
+Deschênes	deSEn	wikt:Deschênes
+Martinez	maRtinEz	wikt:Martinez
+Martínez	maRtinEz	wikt:Martinez
+Hernández	ERn@dEz	wikt:Hernández
+Jimenez	ZimenEz	wikt:Jiménez
+Anais	anais	wikipron:Anaïs
+Agnes	aNEs	wikipron:Agnès
+# Abbreviations that people spell out, and that espeak-ng reads as a word. The French Wiktionnaire writes [ə] for the
+# letter E. Here it is [ø], because espeak-ng drops a schwa.
+CELI	seli	wikipron:CÉLI
+ECG	2seZe	wikt:ECG	eucégé
+EPA	2pea	wikt:EPA	eupéa
+ESPN	2EspeEn	wikt:ESPN	euèspéène
+FBI	Efbiaj	wikt:FBI
+GPU	Zepey	wikt:GPU
+HDMI	aSdeEmi	wikt:HDMI
+HEC	aS2se	wikt:HEC	acheucé
+INSEE	inse	wikt:INSEE
+IRM	iEREm	wikt:IRM
+ISS	iEsEs	wikt:ISS
+MAIF	maif	wikt:MAIF
+MGEN	EmZe2En	wikt:MGEN	èmjéheuène
+NBA	Enbie	wikt:NBA
+OLED	olEd	wikt:OLED
+ORL	oEREl	wikt:ORL
+OVH	oveaS	wikt:OVH
+PME	peEm2	wikipron:PME	péèmeu
+REER	ReeR	wikipron:REER
+RER	ER2ER	wikt:RER	èreuère
+RSE	EREs2	wikt:RSE	èresseu
+TER	te2ER	wikt:TER	téheuère
+TPE	tepe2	wikt:TPE	tépéeu
+UE	y2	wikt:UE	uheu
+UFC	yEfse	wikt:UFC
+UHD	yaSde	wikt:UHD
+UV	yve	wikt:UV
+VUS	veyEs	wikt:VUS
+# Places
+Aisne	En	wikt:Aisne
+Albertville	albERvil	wikt:Albertville
+Anvers	@vERs	wikt:Anvers
+Arras	aRas	wikt:Arras
+Aruba	aRuba	wikt:Aruba
+Auckland	okl@d	wikt:Auckland
+Austin	ostin	wikt:Austin
+Bangkok	b@kOk	wikt:Bangkok
+Barbès	baRbEs	wikt:Barbès
+Bercy	bERsi	wikt:Bercy
+Beyrouth	bERut	wikt:Beyrouth
+Biscaye	biskaj	wikt:Biscaye
+Boston	bOstOn	wikt:Boston
+Calgary	kalgaRi	wikt:Calgary
+Cancun	kankun	wp:Cancún
+Cancún	kankun	wp:Cancún
+Cayenne	kajEn	wikt:Cayenne
+Chambéry	S@beRi	wikt:Chambéry
+Cleveland	klivl@d	wikt:Cleveland
+Commonwealth	kOmOnwEls	wikt:Commonwealth
+Dallas	dalas	wikt:Dallas
+Damas	damas	wikt:Damas
+Doubs	du	wikt:Doubs
+Drummondville	dROmOnvil	wikt:Drummondville
+Edmonton	EdmOntOn	wikt:Edmonton
+Freetown	fRitawn	wikt:Freetown
+Georgetown	ZORZtOn	wikt:Georgetown
+Gers	ZERs	wikt:Gers
+Granby	gRanbi	wikt:Granby
+Hendaye	@daj	wikt:Hendaye
+Hokkaido	Okajdo	wikt:Hokkaido
+Houston	justOn	wikt:Houston
+Iowa	ajowa	wikt:Iowa
+Istanbul	ist@bul	wikt:Istanbul
+Kahnawake	kanawake	wikt:Kahnawake
+Kanesatake	kanEsatake	wikt:Kanesatake
+Kerguelen	kERgelEn	wikt:Kerguelen
+Kiev	kjEv	wikt:Kiev
+Kinshasa	kinSasa	wikt:Kinshasa
+Kirkland	k9Rkl°nd	wikt:Kirkland
+La Haye	laE	wikt:La Haye
+Le Mans	l°m@	wikt:Le Mans
+Liverpool	livERpul	wikt:Liverpool
+Lusaka	lysaka	wikt:Lusaka
+Manchester	m@nSEst9R	wp:Manchester
+Maputo	maputo	wikt:Maputo
+Maryland	maRil@d	wikt:Maryland
+Mayenne	majEn	wikt:Mayenne
+Moncton	mOGkt9n	wikt:Moncton
+Montevideo	mOntevideo	wikt:Montevideo
+Montpellier	m§p°lje	wikt:Montpellier
+Phnom Penh	pnOmpEn	wikt:Phnom Penh
+Pretoria	pRetORja	wikt:Pretoria
+Privas	pRiva	wikt:Privas
+Rawdon	RodOn	wikt:Rawdon
+Reuilly	R2ji	wikt:Reuilly
+Santa Cruz	s@takRuz	wikt:Santa Cruz
+Santa Fe	santafe	wikt:Santa Fe
+Sarthe	saRt	wikt:Sarthe
+Seattle	sjat9l	wikt:Seattle
+Shanghai	S@gaj	wikt:Shanghai
+Skopje	skOpje	wikt:Skopje
+Stratford	stRatfORd	wikt:Stratford
+Suva	suva	wikt:Suva
+Taiwan	tajwan	wikt:Taiwan
+Troyes	tRwa	wikt:Troyes
+Utrecht	ytREkt	wikt:Utrecht
+Vientiane	vj5tjan	wikt:Vientiane
+Wendake	wEndake	wp:Wendake
+Westmount	wEstmaunt	wikt:Westmount	ouèste-maou-nnte
+Winnipeg	winipEg	wikt:Winnipeg
+# A sound [ij] that the search of the build spells as a double [j]
+chantilly	S@tiji	wikt:chantilly	chantiilli
+cuiller	k8ijER	wikt:cuiller	cuillère
+cuillers	k8ijER	wikt:cuillers	cuillère
+lobbying	lObiiG	wikt:lobbying	lobiinng
+postillon	pOstij§	wikt:postillon	postiillon
+postillons	pOstij§	wikt:postillons	postiillon
+postillonnant	pOstijOn@	wikt:postillonnant	postiillonnan
+postillonne	pOstijOn	wikt:postillonne	postiillonne
+postillonnent	pOstijOn	wikt:postillonnent	postiillonne
+has been	azbin	wikt:has been	azebine
+# The p of dompter and exempter is mute. Lexique sounds it in the family of dompter.
+dompta	d§ta	wikt:dompta	donta
+domptage	d§taZ	wikt:domptage	dontage
+domptait	d§tE	wikt:domptait	dontait
+domptaient	d§tE	wikt:domptaient	dontait
+domptant	d§t@	wikt:domptant	dontant
+dompte	d§t	wikt:dompte	donte
+domptent	d§t	wikt:domptent	donte
+dompter	d§te	wikt:dompter	donté
+dompteur	d§t9R	wikt:dompteur	donteur
+dompteurs	d§t9R	wikt:dompteurs	donteur
+dompteuse	d§t2z	wikt:dompteuse	donteuse
+dompteuses	d§t2z	wikt:dompteuses	donteuse
+domptez	d§te	wikt:domptez	donté
+dompté	d§te	wikt:dompté	donté
+domptés	d§te	wikt:domptés	donté
+domptée	d§te	wikt:domptée	donté
+domptées	d§te	wikt:domptées	donté
+exempte	Egz@t	wikt:exempte	ègzante
+exemptes	Egz@t	wikt:exemptes	ègzante
+exempter	Egz@te	wikt:exempter	ègzanté
+exempté	Egz@te	wikt:exempté	ègzanté
+exemptés	Egz@te	wikt:exemptés	ègzanté
+exemptée	Egz@te	wikt:exemptée	ègzanté
+exemptées	Egz@te	wikt:exemptées	ègzanté
