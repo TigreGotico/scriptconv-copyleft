@@ -10,6 +10,10 @@ registry imports on first use.
 | Path | Holds |
 |---|---|
 | `scriptconv_copyleft/phonemizers/mul.py` | espeak, misaki and transphone |
+| `scriptconv_copyleft/espeak_corrections/` | The corrections of what espeak-ng misreads, a step that the text frontend puts around the espeak backend. The backend never applies them |
+| `scriptconv_copyleft/espeak_corrections/fr.py` | The respelling of French text. Its tables are built by `scripts/build_espeak_fr.py` from Lexique and `sources/`; do not edit them |
+| `scriptconv_copyleft/espeak_corrections/en.py` | The homographs of English text, and the correction of the words in `en_words.tsv`. That table is edited by hand |
+| `scriptconv_copyleft/espeak_corrections/fr_noises.py`, `en_noises.py` | The noises and exclamations ("brrr", "hihi", "hahaha"), each with the dictionary entry that gives its reading |
 | `scriptconv_copyleft/phonemizers/lt.py` | `espeak_lt_accent`, ported from Reginutė (GPL-3.0-only) |
 | `scriptconv_copyleft/phonemizers/he.py`, `ja_prosody.py`, `th.py` | `hebrew_ipa`, `openjtalk_prosody`, `tltk`, ported from Piper (GPL-3.0-or-later) |
 | `scriptconv_copyleft/phonemizers/gl.py`, `eu.py`, `fa.py`, `ja.py`, `ko.py` | Cotovía, AhoTTS, g2pfa, pykakasi, g2pk and KoG2P |
