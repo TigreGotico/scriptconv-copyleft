@@ -47,6 +47,140 @@ or `en-GB` find the nearest voice. The `misaki` and `ko` extras of this package
 install their engines on Python 3.12 and older only: misaki declares
 `Requires-Python <3.13`, and python-mecab-ko has no wheel for Python 3.13.
 
+## The corrections for espeak
+
+`EspeakPhonemizer` gives the phonemes of espeak-ng, because a voice learned
+them. espeak-ng misreads some text, and the package
+`scriptconv_copyleft.espeak_corrections` holds the corrections. The backend
+never applies them. A caller puts them around the backend: `respell` before
+it and `correct` after it. The text frontend of scriptconv does this when it is
+asked to, from version 0.0.4a260 on:
+
+```python
+from scriptconv.frontend import FrontendConfig, TextFrontend, espeak_corrections
+from scriptconv.phonemizers import Phonemizer
+
+frontend = TextFrontend(FrontendConfig("fr-FR", Phonemizer.ESPEAK, corrections=espeak_corrections()))
+```
+
+`respell` spells the text so that espeak-ng reads it right, and
+`correct` changes the phonemes after. Both take the name of the espeak-ng
+voice, and they keep to the phonemes that espeak-ng writes for it:
+
+```python
+>>> from scriptconv_copyleft.espeak_corrections import respell
+>>> respell("Allez-y, j'ai mal au dos.", "fr")
+"Allez-zy, j'ai mal au dau."
+>>> respell("Il est neuf heures vingt à Montréal.", "fr")
+'Il est nœuve heures vint à Montréal.'
+
+```
+
+### French
+
+espeak-ng reads some French words with its English voice ("dos", "rythme",
+"week-end"), some with a wrong rule ("huitième", "testament"), and it makes
+liaisons that French forbids ("Ont-ils‿un chien") and drops some that French
+demands ("cent‿ans"). It also makes some optional liaisons that everyday
+speech does not make.
+
+The target is everyday speech, and not a careful reading. So `respell` removes
+these optional liaisons ("liaisons facultatives"):
+
+| Optional liaison that is removed | Example | Source |
+| --- | --- | --- |
+| a plural noun and "et", "ou", a preposition or a form of "avoir" or "être" | "les garçons \| ont faim", "les langues \| en danger" | [OQLF 23550](https://vitrinelinguistique.oqlf.gouv.qc.ca/index.php?id=23550) |
+| a plural noun and its verb | "les trains \| arrivent" | OQLF 23550 |
+| a plural verb in -ent and the word after it, except "ont", "sont" and their like | "ils ouvrent \| à neuf heures" | Delattre, page 32 |
+| a counted unit and the word after it | "deux heures \| et demie", "dix ans \| ou plus" | Martinon, page 380 |
+| "toutes" and a preposition, "et" or "ou" | "toutes \| ensemble" | Delattre, page 32 |
+| "eux" and the word after it, except in "chez eux" | "pour eux \| et nous" | Martinon, page 376 |
+
+Delattre is [Principes de phonétique française](https://archive.org/details/archives_pdelattre)
+(1951), and Martinon is
+[Comment on prononce le français](https://archive.org/details/commentonprononc00martuoft)
+(1913). Any other optional liaison stays as espeak-ng reads it. Each rule of
+`fr.py` names its source.
+
+Names of people, brands and places are in the table too: espeak-ng reads
+"Anthony" and "Facebook" with its English voice, and "Lefebvre", "Damas" and
+"iPhone" with a French rule that does not fit. A row with a capital fits only
+the word with its capital, so "damas", the fabric, keeps its own reading.
+
+The rules follow the grammar of the sentence. A determiner, a pronoun or an
+adjective links to the next word ("les petits‿enfants", "ils‿ont"), and a noun
+or a name in the singular does not ("un enfant | intelligent"). An aspirated h
+stops the liaison ("les | héros"), and a mute h does not ("les‿héroïnes"). Six,
+huit and dix lose their last sound before a consonant, and a number that ends
+the group or names a date keeps it. A pronoun after an order does not link
+("prends-en | un", "prends-les | avec toi"), and a verb says its t before its
+pronoun ("vient‿il", "répond‿elle"). A verb in the present after "tu" does not
+link ("tu vas | à Montréal"), and "tu es" does ("tu es‿ici").
+
+`correct` gives back the mute e that French says between three consonants, or
+before an aspirated h: "notre père" is [nɔtʁə pɛʁ], and "notre héros" is
+[nɔtʁə eʁo] ([OQLF 24496](https://vitrinelinguistique.oqlf.gouv.qc.ca/index.php?id=24496)).
+espeak-ng drops it at the end of every word. `correct` also puts a last [t], [z]
+or [n] at the start of the next word when that one starts with a vowel, as in
+speech: "habite au" is [abi to] and "puis elle" is [pɥi zɛl] ([OQLF
+23541](https://vitrinelinguistique.oqlf.gouv.qc.ca/index.php?id=23541)). Voices
+trained on the phonemes of espeak-ng often swallow the sound where espeak-ng
+writes it. No consonant goes over an aspirated h: "une haie" is [ynə ɛ]:
+
+```python
+>>> from scriptconv_copyleft.espeak_corrections import correct
+>>> correct("notre père", "notʁ pˈɛʁ", "fr")
+'notʁə pˈɛʁ'
+>>> correct("Puis elle part", "pyˈiz ɛl pˈaʁ", "fr")
+'pyˈi zɛl pˈaʁ'
+
+```
+
+`fr_words.tsv` holds the words, and the rules of `fr.py` read the words around
+a homograph or a liaison. `fr_silent.tsv` has the words with a silent final,
+`fr_verbs.tsv` the verbs of the present after "tu", and `fr_aspirated.tsv` the
+words with an aspirated h. To correct a word, add a row to
+`sources/espeak_fr_extra.tsv`, or name a wrong row in
+`sources/espeak_fr_reject.txt`, and run `scripts/build_espeak_fr.py` with
+[`Lexique383.tsv`](https://www.lexique.org/databases/Lexique383/Lexique383.tsv)
+and espeak-ng 1.52.0. The script checks both. A row of `espeak_fr_extra.tsv`
+names the dictionary entry that gives its reading: a word without one does not
+go in. The reading of Lexique is checked against a second source, the French
+Wiktionnaire or WikiPron, in `sources/espeak_fr_second.tsv`. Where the two
+differ, the script takes the Wiktionnaire, and writes nothing when espeak-ng
+already reads the word as the second source does. The script writes a
+pair only when espeak-ng gives the reading asked for. A plural
+in -s takes the reading of its singular, because Lexique has some plurals wrong
+("cookies" with a [z]). To correct both, add a row for the singular.
+
+### English
+
+espeak-ng picks the reading of a homograph from the word before it, so it
+misreads "Close the door", "She read a book" and "Excuse me". `respell` gives
+these another spelling. espeak-ng also has a wrong sound in words such as
+"husband" and "coup", and a wrong stress in words such as "multiply" and
+"trustee". No spelling moves a stress, so `correct` changes the phonemes of
+the words in `en_words.tsv`. It knows `en-us` and `en-gb-x-rp`, the voice that
+`en-GB` finds. The voices `en` and `en-gb` of espeak-ng get no word correction,
+only the homographs: they write other phonemes (`[bˈaθ]` for "bath"), and the
+table has none of theirs. Use `en-gb-x-rp` for British English. The tests check the
+spellings of the homographs with `en-us`, `en-gb-x-rp` and `en-gb`.
+
+```python
+>>> from scriptconv_copyleft.espeak_corrections import correct, respell
+>>> respell("Close the door. The shop is close to here.", "en-us")
+'cloze the door. The shop is close to here.'
+>>> correct("my husband", "maɪ hˈʌsbənd", "en-us")
+'maɪ hˈʌzbənd'
+
+```
+
+To correct a word, add a row to `en_words.tsv`: the word, then the reading of
+espeak-ng and the right one for each accent, and the dictionary entry that gives
+each right one. The header of the file tells which dictionaries. An accent with no
+entry in them stays as espeak-ng reads it. The tests check that espeak-ng
+still gives the readings of the table.
+
 ## Downloads on first use
 
 Three backends download files the first time they run. The others use data
