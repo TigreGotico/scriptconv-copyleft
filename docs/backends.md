@@ -53,9 +53,17 @@ install their engines on Python 3.12 and older only: misaki declares
 them. espeak-ng misreads some text, and the package
 `scriptconv_copyleft.espeak_corrections` holds the corrections. The backend
 never applies them. A caller puts them around the backend: `respell` before
-it and `correct` after it. An option of the text frontend of scriptconv that
-does this is planned (TigreGotico/scriptconv#608), and no released version has
-it. The package has two functions. `respell` spells the text so that espeak-ng reads it right, and
+it and `correct` after it. The text frontend of scriptconv does this when it is
+asked to, from version 0.0.4a260 on:
+
+```python
+from scriptconv.frontend import FrontendConfig, TextFrontend, espeak_corrections
+from scriptconv.phonemizers import Phonemizer
+
+frontend = TextFrontend(FrontendConfig("fr-FR", Phonemizer.ESPEAK, corrections=espeak_corrections()))
+```
+
+`respell` spells the text so that espeak-ng reads it right, and
 `correct` changes the phonemes after. Both take the name of the espeak-ng
 voice, and they keep to the phonemes that espeak-ng writes for it:
 
@@ -155,7 +163,8 @@ these another spelling. espeak-ng also has a wrong sound in words such as
 the words in `en_words.tsv`. It knows `en-us` and `en-gb-x-rp`, the voice that
 `en-GB` finds. The voices `en` and `en-gb` of espeak-ng get no word correction,
 only the homographs: they write other phonemes (`[bˈaθ]` for "bath"), and the
-table has none of theirs. Use `en-gb-x-rp` for British English.
+table has none of theirs. Use `en-gb-x-rp` for British English. The tests check the
+spellings of the homographs with `en-us`, `en-gb-x-rp` and `en-gb`.
 
 ```python
 >>> from scriptconv_copyleft.espeak_corrections import correct, respell

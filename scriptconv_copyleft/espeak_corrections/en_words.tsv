@@ -35,7 +35,6 @@ automata	ˌɔːɾəmˈɑːɾə	ɔːtˈɑːməɾə	ˌɔːtəmˈɑːtɐ	ɔːtˈɒm
 autopilot	ˌɔːɾoʊpˈaɪlət	ˈɔːɾoʊpˌaɪlət	ˌɔːtəʊpˈaɪlət	ˈɔːtəʊpˌaɪlət	cmudict:AUTOPILOT	wikt:autopilot
 ava	ˈɑːvə	ˈeɪvə	ˈɑːvɐ	ˈeɪvɐ	cmudict:AVA	wikt:Ava
 aviv	ˈævaɪv	ɑːvˈiːv	ˈævaɪv	ɐvˈiːv	cmudict:AVIV	wikt:Tel Aviv
-bae	bˈiː	bˈeɪ	bˈiː	bˈeɪ	wikt:bae	wikt:bae
 banger	bˈæŋɡɚ	bˈæŋɚ	bˈæŋɡɐ	bˈæŋɐ	cmudict:BANGER	wikt:banger
 barista	bˈɑːɹɹɪstə	bᵻɹˈɪstə	bˈɑːɹɪstɐ	bɪɹˈɪstɐ	wikt:barista	wikt:barista
 barnett	bˈɑːɹnɪt	bɑːɹnˈɛt			cmudict:BARNETT	
@@ -179,7 +178,7 @@ gestapo	dʒɛstˈɑːpoʊ	ɡəstˈɑːpoʊ	dʒɛstˈɑːpəʊ	ɡɛstˈɑːpəʊ	
 gingrich	dʒˈɪŋɡɹɪtʃ	ɡˈɪŋɡɹɪtʃ	dʒˈɪŋɡɹɪtʃ	ɡˈɪŋɡɹɪtʃ	cmudict:GINGRICH	wikt:Gingrich
 giuliani	dʒɪjˈuːliəni	dʒˌuːliˈɑːni	dʒɪjˈuːliənɪ	dʒˌuːliˈɑːnɪ	cmudict:GIULIANI	wikt:Giuliani
 gopro	ɡˈɑːpɹoʊ	ɡˈoʊpɹoʊ			cmudict:GOPRO	
-gough	ɡˈoʊ	ɡˈɔf	ɡˈəʊ	ɡˈɔf	cmudict:GOUGH	wikt:Gough
+gough	ɡˈoʊ	ɡˈɔf	ɡˈəʊ	ɡˈɒf	cmudict:GOUGH	wikt:Gough
 graduated	ɡɹˈædjuːˌeɪɾᵻd	ɡɹˈædʒuːˌeɪɾᵻd			cmudict:GRADUATED	
 graduating	ɡɹˈædjuːˌeɪɾɪŋ	ɡɹˈædʒuːˌeɪɾɪŋ			cmudict:GRADUATING(1)	
 graphs	ɡɹˈæfz	ɡɹˈæfs	ɡɹˈɑːfz	ɡɹˈɑːfs	cmudict:GRAPHS	britfone:GRAPHS
@@ -228,8 +227,8 @@ isaacs	ˈaɪsəks	ˈaɪzəks	ˈaɪsəks	ˈaɪzəks	cmudict:ISAACS	wikt:Isaac
 isabella	ˌɪseɪbˈɛlə	ˌɪzɐbˈɛlə	ˌɪseɪbˈɛlɐ	ˌɪzɐbˈɛlɐ	cmudict:ISABELLA	wikt:Isabella
 isabelle	ˌɪseɪbˈɛl	ˈɪzəbˌɛl			cmudict:ISABELLE	
 islamic	ɪslˈɑːmɪk	ɪzlˈɑːmɪk	ɪslˈɑːmɪk	ɪzlˈɑːmɪk	cmudict:ISLAMIC	wikt:Islamic
-islamist	ɪslˈɑːmɪst	ˈɪsləmˌɪst	ɪslˈɑːmɪst	ˈɪsləmˌɪst	cmudict:ISLAMIST	wikt:Islamist
-islamists	ɪslˈɑːmɪsts	ˈɪsləmˌɪsts	ɪslˈɑːmɪsts	ˈɪsləmˌɪsts	cmudict:ISLAMISTS	wikt:Islamist
+islamist	ɪslˈɑːmɪst	ˈɪsləmˌɪst			cmudict:ISLAMIST	
+islamists	ɪslˈɑːmɪsts	ˈɪsləmˌɪsts			cmudict:ISLAMISTS	
 jamieson	dʒˈæmɪsən	dʒˈeɪmɪsən	dʒˈæmɪsən	dʒˈeɪmɪsən	cmudict:JAMIESON	wikt:Jamieson
 janis	dʒˈæniz	dʒˈænɪs	dʒˈænɪz	dʒˈænɪs	cmudict:JANIS	wikt:Janis
 janus	dʒˈænəs	dʒˈeɪnəs	dʒˈænəs	dʒˈeɪnəs	cmudict:JANUS	wikt:Janus
@@ -455,7 +454,7 @@ versailles	vˈɜːseɪlz	vɚsˈaɪ	vˈɜːseɪlz	vəsˈaɪ	wikt:Versailles	wikt:
 violinist	vˈaɪəlɪnˌɪst	vˌaɪəlˈɪnɪst			cmudict:VIOLINIST	
 vogel	vˈoʊdʒəl	vˈoʊɡəl			cmudict:VOGEL	
 volvo	vˈɑːlvoʊ	vˈoʊlvoʊ	vˈɒlvəʊ	vˈəʊlvəʊ	cmudict:VOLVO	wikt:Volvo
-vuitton	vjˈuːɪʔˌn̩	vᵻtˈɑːn	vjˈuːɪtən	vɪtˈɒn	cmudict:VUITTON	wikt:Louis Vuitton
+vuitton	vjˈuːɪʔˌn̩	vᵻtˈɑːn	vjˈuːɪtən	vɪtˈɒn	cmudict:VUITTON	wikt:Vuitton
 wallis	wˈɔliz	wˈɔlɪs	wˈɒlɪz	wˈɒlɪs	cmudict:WALLIS	wikt:Wallis
 wei	wˈaɪ	wˈeɪ	wˈaɪ	wˈeɪ	cmudict:WEI	wikt:Wei
 whomever	hˈuːmɛvɚ	huːmˈɛvɚ	hˈuːmɛvɐ	huːmˈɛvɐ	cmudict:WHOMEVER	wikt:whomever
