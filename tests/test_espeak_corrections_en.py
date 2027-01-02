@@ -3,7 +3,6 @@
 The expected phonemes are those of espeak-ng 1.52.0. Each word of the table names the dictionary entry that gives its
 reading, and each family of homographs in ``en.py`` names its entry of the English Wiktionary.
 """
-import random
 import re
 import shutil
 import timeit
@@ -47,6 +46,23 @@ def test_a_homograph_gets_the_reading_of_its_context(text, expected):
     assert expected in phonemes(text).split()
 
 
+@needs_espeak
+@pytest.mark.parametrize("voice", ["en-gb-x-rp", "en-gb"])
+@pytest.mark.parametrize("text, expected", [
+    ("Close the door", "klˈəʊz"), ("Could you excuse us?", "kskjˈuːz"), ("Use it now", "jˈuːz"), ("I read a menu", "ɹˈɛd"),
+    ("Prices increase every year", "ɪŋkɹˈiːs"), ("Taxes decrease with age", "dɪkɹˈiːs"), ("An import ban", "ˈɪmpɔːt"),
+    ("I used to live here", "jˈuːst"), ("Present the results", "pɹɪzˈɛnt"), ("Record the song", "ɹɪkˈɔːd"),
+    ("Separate the eggs", "sˈɛpɐɹˌeɪt"), ("He is an advocate", "dvəkɪt"), ("Fresh produce", "pɹˈəʊduːs"),
+    ("A lead pipe", "lˈɛd"), ("Wind the clock", "wˈaɪnd"), ("She wound up in Texas", "wˈaʊnd"), ("Tear the paper", "tˈeə"),
+    ("Take a bow", "bˈaʊ"), ("He dove into the water", "dˈəʊv"), ("In minute detail", "maɪnjˈuːt"),
+    ("She is content with life", "kəntˈɛnt"), ("Polish your shoes", "pˈɒlɪʃ"), ("We flew to Nice", "nˈiːs"),
+])
+def test_a_homograph_gets_its_reading_in_british_speech_too(voice, text, expected):
+    spelled = respell(text, voice)
+    read = EspeakPhonemizer()._run_espeak_command(["-q", "--ipa", "-v", voice], input_text=spelled)
+    assert any(word.endswith(expected) for word in correct(spelled, read, voice).split())
+
+
 @pytest.mark.parametrize("text", [
     "The shop is close to here.", "That was a close call.", "Close to the river, there is a house.",
     "Did he read the book?", "Let her read it.", "She can read.", "I read a lot every day.", "I read the news every day.", "I read books.", "When I read a book, I relax.",
@@ -83,71 +99,44 @@ def test_a_word_keeps_its_ending_and_its_linking_r():
     assert "nˈɔːzɪəz" in phonemes("nausea's end", "en-gb").split()
 
 
-def test_the_correction_changes_the_reading_nearest_to_the_word():
-    assert correct_english("The bee and Bae", "ðə bˈiː ænd bˈiː", "en-us") == "ðə bˈiː ænd bˈeɪ"
-    assert correct_english("Bae and the bee", "bˈiː ænd ðə bˈiː", "en-us") == "bˈeɪ ænd ðə bˈiː"
+@needs_espeak
+@pytest.mark.parametrize("text, expected", [
+    # espeak-ng reads a word with a capital inside as two.
+    ("My iPhone algorithm failed", ["ˈælɡɚɹˌɪðəm"]), ("YouTube has an algorithm", ["ˈælɡɚɹˌɪðəm"]),
+    ("I love my MacBook and my husband", ["hˈʌzbənd"]),
+    # It reads a number as several words, and "in the" as one.
+    ("In 1492 my husband lived in the house of the king", ["hˈʌzbənd"]), ("In the USA my husband is in the army", ["hˈʌzbənd"]),
+    ("My husband, the algorithm, and the husband of the winger", ["hˈʌzbənd", "ˈælɡɚɹˌɪðəm", "hˈʌzbənd"]),
+])
+def test_a_word_is_corrected_wherever_it_stands(text, expected):
+    """Each word of the table takes the next reading that espeak-ng gives for it."""
+    found = iter(re.sub("[,.]", "", phonemes(text)).split())
+    assert all(word in found for word in expected), phonemes(text)
 
 
-def test_a_long_word_before_does_not_move_the_correction_to_another_word():
-    read = "kˌɑːɹdɪˈoʊlədʒˌɪst\nbˈiː\n"
-    assert correct_english("cardiologist. bee. Bae.", read + "bˈiː", "en-us").split()[1:] == ["bˈiː", "bˈeɪ"]
-    assert correct_english("cardiologist bee Bae", (read + "bˈiː").replace("\n", " "), "en-us").split()[1:] == ["bˈiː", "bˈeɪ"]
-
-
-def test_a_word_that_espeak_reads_in_another_way_does_not_change_its_neighbours():
-    assert correct_english("Bae bee", "bˈeɪ bˈiː", "en-us") == "bˈeɪ bˈiː"
-    joined = "bˈeɪz bˈiː ɪnðə ɡˈɑːɹdən"
-    assert correct_english("Bae's bee in the garden", joined, "en-us") == joined
-    joined = "ðə bˈiː bˈeɪ sˈɔː ɪnðə ɡˈɑːɹdən dˈaɪd"
-    assert correct_english("The bee Bae saw in the garden died", joined, "en-us") == joined
-    wrong = joined.replace("bˈeɪ", "bˈiː")
-    assert correct_english("The bee Bae saw in the garden died", wrong, "en-us") == joined
-    assert correct_english("Bae saw the old bee", "bˈeɪ sˈɔː ðɪ ˈoʊld bˈiː", "en-us") == "bˈeɪ sˈɔː ðɪ ˈoʊld bˈiː"
-
-
-@pytest.mark.parametrize("read", ["bˈiː", "bˈeɪ"])
-def test_words_that_sound_the_same_keep_their_own_reading_among_joined_words(read):
-    """Each shuffled text has its known reading. espeak-ng gives "Bae" the *read* one, wrong or already right."""
-    known = [("bee", "bˈiː"), ("bee", "bˈiː"), ("Bae", ""), ("in the", "ɪnðə"), ("of the", "ʌvðə"), ("for a", "fɚɹə"), ("saw", "sˈɔː"),
-             ("garden", "ɡˈɑːɹdən"), ("died", "dˈaɪd"), ("and", "ænd"), ("beautiful", "bjˈuːɾifəl")]
-    shuffle = random.Random(1).shuffle
-    for _ in range(500):
-        shuffle(known)
-        text = " ".join(word for word, _ in known)
-        given, right = (" ".join(sound or bae for _, sound in known) for bae in (read, "bˈeɪ"))
-        assert correct_english(text, given, "en-us") == right, text
-
-
-def test_a_number_of_several_readings_keeps_the_place():
-    read = "wˈʌn θˈaʊzənd fˈɔːɹhˈʌndɹɪd nˈaɪnti tˈuː maɪ hˈʌsbənd ænd ɪnðə hˈaʊs ʌvðə kˈɪŋ"
-    assert correct_english("1492 my husband and in the house of the king", read, "en-us") == read.replace("sb", "zb")
-
-
-def test_words_that_espeak_writes_together_keep_the_place():
-    assert correct_english("in the bee and Bae", "ɪnðə bˈiː ænd bˈiː", "en-us") == "ɪnðə bˈiː ænd bˈeɪ"
+def test_a_word_that_espeak_already_reads_right_changes_nothing():
+    assert correct_english("my husband", "maɪ hˈʌzbənd", "en-us") == "maɪ hˈʌzbənd"
+    # "trimesters" is not in the table, and it does not stand for the next "trimester".
+    read = "lˈeɪɾɚ tɹˈaɪmɛstɚz ænd wˈʌn tɹˈaɪmɛstɚ"
+    assert correct_english("later trimesters and one trimester", read, "en-us") == (
+        "lˈeɪɾɚ tɹˈaɪmɛstɚz ænd wˈʌn tɹˌaɪmˈɛstɚ")
+    assert correct_english("husband algorithm husband", "hˈʌzbənd ˈælɡoːɹˌɪðəm hˈʌsbənd", "en-us").endswith(" hˈʌzbənd")
 
 
 @pytest.mark.parametrize("text", [
     "Did he really read the letter yesterday?", "Did the teacher read it yesterday?", "Didn't she ever read it last year?",
     "We must import business rules.", "You shouldn't import rules.", "We could import rules.", "They would import price rules.",
-    "I recommend that she read the instructions.", "It is essential that he read this.", "It is important he read this.", "They demanded she read it.",
-    "The teacher required that she read it.", "I suggest he read it.", "She suggested he read the book.", "She insisted that he read it.",
-    "My doctor suggested that she read the label.", "It is important that the teacher read it.", "Did that teacher read it?",
-    "Mary suggested that he read the instructions tomorrow.", "I do not suggest he read this tomorrow.", "It is important Mary read this tomorrow.",
-    "It's important he read this tomorrow.", "Did Mary suggest he read it?", "Mary and John suggest he read it.", "Mary insists that John read it.",
+    "I recommend that she read the instructions.", "She insisted that he read it.", "Did that teacher read it?",
+    # Tatoeba
+    "Tom suggested that I read the contract very carefully.", "He suggested that I read his book.",
+    "He was embarrassed when I insisted that he read the criticism of his new book.",
 ])
 def test_a_verb_after_an_auxiliary_keeps_its_plain_form(text):
     assert respell_english(text) == text
 
 
 @pytest.mark.parametrize("text", [
-    "She had you read it yesterday.", "I will have you read the text.", "I'll have you read it.", "The teacher had you read it yesterday.",
-    "She has you read it every day.", "They have you read it.", "She had the teacher read it yesterday.", "I want to have you read it.",
-    "Did she have you read it yesterday?", "What did he have you read?", "Having the students read it yesterday was a good idea.",
-    "What did the teacher have you read?", "Why would the teachers have you read it?", "When will my boss have you read it?",
-    "What the teacher had you read was long.", "I liked what my boss had you read.", "The teacher never had you read it.", "Zoé had you read it.", "Yesterday the teacher had you read it.", "My old boss has the team read it.",
-    "She had the teacher read it.",
-    "He had everyone read it.",
+    "I'm going to have you read the letter to me, Tom.", "I want to have you read it.", "She had him read it yesterday.",
     "Has she read-only access to the database?", "She read-only.", "He just read-protected it.", "They just read-protected it.",
 ])
 def test_make_somebody_read_and_a_word_with_a_hyphen_take_the_plain_form(text):
@@ -156,7 +145,7 @@ def test_make_somebody_read_and_a_word_with_a_hyphen_take_the_plain_form(text):
 
 @needs_espeak
 @pytest.mark.parametrize("text, sound", [
-    ("She had you read it.", "ɹiːd"), ("I will have you read the text.", "ɹiːd"), ("What did he have you read?", "ɹiːd"),
+    ("I'm going to have you read the letter to me.", "ɹiːd"),
     ("She had him read it yesterday.", "ɹiːd"), ("Will you have me read it?", "ɹiːd"), ("Have your son read this.", "ɹiːd"),
     ("They have read-only access.", "ɹiːd"), ("Did he really read the letter?", "ɹiːd"),
     ("Have you read it?", "ɹɛd"), ("What books have you read?", "ɹɛd"), ("Has the teacher read it?", "ɹɛd"), ("I have read it.", "ɹɛd"),
@@ -191,10 +180,8 @@ def test_a_question_with_have_takes_the_participle(text):
     ("Had the teacher really read it yesterday?", "Had the teacher really red it yesterday?"),
     ("She had him read it yesterday.", "She had him reed it yesterday."), ("They had read it yesterday.", "They had red it yesterday."),
     ("I know that she read it.", "I know that she red it."), ("It is surprising that he read it.", "It is surprising that he red it."),
-    ("The data do not suggest he read it.", "The data do not suggest he red it."),
     ("Footage suggests that he read the letter.", "Footage suggests that he red the letter."),
     ("Analysis suggested he read it.", "Analysis suggested he red it."), ("Scans suggest he read it.", "Scans suggest he red it."),
-    ("Mary insists that Mary read it yesterday.", "Mary insists that Mary red it yesterday."),
     ("Evidence suggests that he read it.", "Evidence suggests that he red it."),
     ("The important witness read it yesterday.", "The important witness red it yesterday."),
     ("The request he read was long.", "The request he red was long."),

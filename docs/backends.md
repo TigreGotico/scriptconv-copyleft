@@ -156,7 +156,8 @@ these another spelling. espeak-ng also has a wrong sound in words such as
 the words in `en_words.tsv`. It knows `en-us` and `en-gb-x-rp`, the voice that
 `en-GB` finds. The voices `en` and `en-gb` of espeak-ng get no word correction,
 only the homographs: they write other phonemes (`[bˈaθ]` for "bath"), and the
-table has none of theirs. Use `en-gb-x-rp` for British English.
+table has none of theirs. Use `en-gb-x-rp` for British English. The tests check the
+spellings of the homographs with `en-us`, `en-gb-x-rp` and `en-gb`.
 
 ```python
 >>> from scriptconv_copyleft.espeak_corrections import correct, respell
