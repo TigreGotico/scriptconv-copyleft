@@ -53,9 +53,17 @@ install their engines on Python 3.12 and older only: misaki declares
 them. espeak-ng misreads some text, and the package
 `scriptconv_copyleft.espeak_corrections` holds the corrections. The backend
 never applies them. A caller puts them around the backend: `respell` before
-it and `correct` after it. An option of the text frontend of scriptconv that
-does this is planned (TigreGotico/scriptconv#608), and no released version has
-it. The package has two functions. `respell` spells the text so that espeak-ng reads it right, and
+it and `correct` after it. The text frontend of scriptconv does this when it is
+asked to, from version 0.0.4a260 on:
+
+```python
+from scriptconv.frontend import FrontendConfig, TextFrontend, espeak_corrections
+from scriptconv.phonemizers import Phonemizer
+
+frontend = TextFrontend(FrontendConfig("fr-FR", Phonemizer.ESPEAK, corrections=espeak_corrections()))
+```
+
+`respell` spells the text so that espeak-ng reads it right, and
 `correct` changes the phonemes after. Both take the name of the espeak-ng
 voice, and they keep to the phonemes that espeak-ng writes for it:
 
