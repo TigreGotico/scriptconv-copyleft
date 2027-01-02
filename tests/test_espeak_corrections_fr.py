@@ -327,7 +327,8 @@ def test_repeated_clitics_take_linear_time(unit):
     assert time.perf_counter() - start < 5
 
 
-@pytest.mark.parametrize("unit", ["ne me ", "les les ", "je ne les ", "peut vraiment ", "est pas ", "le supporter et "])
+@pytest.mark.parametrize("unit", ["ne me ", "les les ", "je ne les ", "peut vraiment ", "est pas ", "le supporter et ",
+                                  "les petites dents ", "qui émergent ", "en plus d'un "])
 def test_a_long_row_of_the_words_of_a_rule_takes_linear_time(unit):
     def seconds(count: int) -> float:
         return min(timeit.repeat(lambda: respell_french(unit * count), number=1, repeat=3))
