@@ -30,9 +30,12 @@ from typing import Any, Callable, Dict, FrozenSet, List, NamedTuple, Optional, T
 _WORD = r"[^\W\d_]+"
 _VOWEL = r"(?=[aâàäeéèêëiîïoôöuûùüyœæh])"
 # The words that take no liaison though they start with a vowel sound, and every h that is not in _MUTE_H.
-_MUTE_H = (r"(?:hab[ei]\w*|haleines?|harmoni\w*|hebdo\w*|hectares?|hélic\w*|herb\w*|hérit\w*|hésit\w*|heur\w+|"
-           r"hirondelles?|histo\w+|hiver\w*|hommages?|hommes?|honnêt\w*|honneurs?|honor\w*|hôpita\w*|horaires?|"
-           r"horizon\w*|horlog\w*|horr\w+|hôt\w+|huiles?|huîtres?|huma\w+|humeurs?|humid\w*|humour|hymnes?)\b")
+_MUTE_H = (r"(?:hab[ei]\w*|haleines?|hallucin\w*|hameçons?|harmoni\w*|hebdo\w*|hect[ao]\w*|hél(?:ic|i[ou])\w*|"
+           r"hell[éè]n\w*|helv[éè]t\w*|hém[aio]\w*|hépat\w*|herb\w*|hér(?:édi|és|éti|it)\w*|herm\w*|héroï\w*|"
+           r"hésit\w*|hétéro\w*|heur(?!t)\w*|hexa\w*|hibern\w*|hibiscus|hilar\w*|hipp(?:iq|o)\w*|hirondelles?|"
+           r"hirsut\w*|hispan\w*|histo\w+|hiver\w*|holo\w*|hom(?:[éio]|m[ae])\w*|honn[êe]\w*|honor\w*|hôpita\w*|"
+           r"hor(?:ai|iz|l|mo|o|r|t)\w*|hosp\w*|host\w*|hôt\w+|huil\w*|huissi\w*|huîtr\w*|"
+           r"hum(?:ain|an[eio]|b|eu|i[dl]|o|u)\w*|hy(?!ènes?\b|stéros?\b)\w+)\b")
 _NO_LINK = (r"(?!(?:et|ou|où|oui|onz\w+|un|une|à|au|aux|en|est|a|ont|avait|était|égal\w*|"
             r"yaourts?|yachts?|yoga|yens?|ouistitis?|ululement)\b)")
 _LINK_WORD = "(?=" + _MUTE_H + r"|" + _NO_LINK + r"[aâàäeéèêëiîïoôöuûùüœæ]\w)"
@@ -53,6 +56,9 @@ _UNIT = (r"(?:heures|minutes|secondes|jours|semaines|ans|années|euros|dollars|f
          r"centimètres|millimètres|grammes|kilos|kilogrammes|litres|degrés|pour cents|personnes|fois)")
 _NUMBER_WORD = (r"(?:zéro|une?|deux|trois|quatre|cinq|six|sept|huit|neuf|dix|onze|douze|treize|quatorze|quinze|"
                 r"seize|vingts?|trente|quarante|cinquante|soixante|cents?|mille)")
+# A quantity after "en plus de": "en plus de six ans", "en plus d'une heure", "en plus d'une centaine".
+_MORE_THAN = (r"\s*(?:(?:\d+|(?!une?\b)" + _NUMBER_WORD + r"|quelques)\b|une?\s+(?:heure|minute|seconde|jour|semaine|mois|an|"
+              r"année|siècle|million|milliard|[^\W\d_]+aine)\b)")
 # The words after a number that it does not count.
 _AFTER_NUMBER = (r"(?=\s+(?:et|à|au|aux|en|y|ici|aussi|avec|après|avant|environ|est|était|avril|août|octobre|hier|encore|"
                  r"ensemble|aujourd|autour|[^\W\d_]*(?:[^\W\d_]ent|ont))\b(?!-))")
@@ -79,10 +85,13 @@ _BETWEEN = (r"(?:-(?:t-)?(?:je|tu|il|elle|on|nous|vous|ils|elles))?\s+"
 _NOUN_OR_VERB = r"(?P<stem>scann|corn|box|support|report|manag|driv|deal)er\b"
 # After "le", these show the noun: "je veux le scanner du bureau". In "le scanner de suite" it is the verb.
 _OF_THE_NOUN = r"\s+(?:d(?:e(?!\s+(?:suite|nouveau|près|force)\b)|u|es)\b|d['’]|est\b|qui\b)"
-# The words of the thread sense of "fils": "les fils électriques", "des fils de fer".
-_THREADS = (r"(?=\s+(?:électri\w*|conducteurs?|barbelés?|téléphoniques?|dentaires?|métalliques?|dénudés?|"
-            r"d['’](?:acier|or|argent|araignée|alimentation)|"
-            r"de\s+(?:fer|soie|laine|coton|cuivre|nylon|lin|pêche|couleur|trame|chaîne)|du\s+téléphone)\b)")
+# The words after "fils" that show threads: "les fils électriques", "des fils de fer", "les fils de cette affaire".
+_THREAD_WORDS = (r"\s+(?:électri\w*|conducteurs?|barbelés?|téléphoniques?|dentaires?|métalliques?|dénudés?|"
+                 r"d['’](?:acier|or|argent|alimentation)|de\s+(?:fer|soie|laine|coton|cuivre|nylon|lin|pêche|couleur|trame)|"
+                 r"(?:du|des|d['’]une?|de\s+(?:la|ma|ta|sa|cette|ce|cet|mon|ton|son|notre|votre|leur|ces|ses)|de(?=\s+l['’])|d(?=['’]))"
+                 r"(?:\s+|\s*l?['’])(?:affaire|intrigue|histoire|énigme|enquête|récit|dialogue|conversation|discussion|"
+                 r"pensée|araignée|toile|trame|chaîne|tissu|tapis|franges?|marionnettes?|pantin|téléphone|lampe|circuit|"
+                 r"réseau|prise|moteur|haut-parleurs?|écouteurs?|vierge))\b")
 _EAST_BEFORE = r"(?:\b(?:de|à|vers|dans|depuis|pour|par|jusqu['’]à|plein|côté|c['’]est|c['’]était)\s+)"
 # The words that show the verb after "le nord": all but an end, a mark, "de" and a link word.
 _VERB_AFTER_EAST = r"(?!\s*(?:$|[.,;:!?)]|(?:du|des|de|et|ou|à)\b|d['’]))"
@@ -91,9 +100,14 @@ _SIDES = (r"(?:côte|côté|rive|façade|aile|banlieue|zone|région|partie|quart
 # These are often the subject of the verb: "la sortie est de l'autre côté", "la direction est de la responsabilité du maire".
 _OPENINGS = r"(?:direction|sortie|porte|entrée|plein|plin|mur|tribune|voie|bloc|tour|terminal|gare)"
 _END_OF_PHRASE = (r"(?:$|[.,;:!?)]|(?:de\s+|d['’])(?-i:[A-ZÀ-Ý])|(?:et|ou)\s+(?:nord|sud|ouest)\b)")
+# What follows "du", "des" and "de la" after the verb: "ce quartier est du genre calme", "cette région est des plus belles",
+# "la façade est du XVIIIe siècle".
+_NOT_A_PLACE = (r"(?:plus|moins|mieux|mêmes?|part|sorte|autre|genre|type|style|domaine|ressort|responsabilité|compétence|"
+                r"taille|hauteur|couleur|début|milieu|[xvi]+e)\b")
 # After a side stands an end or the place it belongs to. "La zone est de 10 km" and "la côte est de la même hauteur"
 # have the verb.
-_END_OF_SIDE = r"(?=\s*(?:" + _END_OF_PHRASE + r"|(?:du|des)\s|de\s+(?:la\s+|l['’])(?!plus|même|part|sorte|autre)))"
+_END_OF_SIDE = (r"(?=\s*(?:" + _END_OF_PHRASE + r"|(?:du|des)\s+(?!" + _NOT_A_PLACE + r")|"
+                r"de\s+(?:la\s+|l['’])(?!" + _NOT_A_PLACE + ")))")
 _NOT_A_TITLE = "".join(rf"(?<!\b{w}\s)" for w in ("Où", "Qui", "Il", "Elle", "On", "Que", "Tout", "Comment", "Dieu", "Ce", "Quel", "Quelle"))
 
 
@@ -171,6 +185,20 @@ def _drop_ent_after_noun(match: "re.Match[str]") -> str:
     return article + noun + (clitics or "") + _mute_ent(match, verb)
 
 
+# A plural subject of the verb, with no noun in the singular masculine and no "être" between: "les histoires d'espoir
+# émergent". After "qui" stands the verb too.
+_VERB_BEFORE = _keep_case(
+    r"(?:\bqui\s+(?:" + _FEW_CLITICS + r")?|\b(?:ils|elles)\s+|\b(?:les|des|ces|mes|tes|ses|nos|vos|leurs|aux|deux|trois|quatre|"
+    r"certaine?s|plusieurs|quelques)\s+(?:(?!(?:[dlqu]+['’])?(?:une?|le|ce|cet|au|du|est|es|suis|sont|étai\w+|été|être|fut|ser\w+|très|si|trop|"
+    r"assez|aussi)\b)[\w'’-]+\s+){1,8})$")
+
+
+def _adjective_in_ent(match: "re.Match[str]") -> str:
+    """"émergeant" for the adjective "émergent", or the verb as it is."""
+    before = match.string[max(match.start() - 120, 0):match.start()]
+    return match.group() if _VERB_BEFORE.search(before) else match.group(1) + "eant"
+
+
 def _infinitive(match: "re.Match[str]") -> str:
     """The verb of :data:`_NOUN_OR_VERB` with the ending é, or the noun as it is."""
     before = match.group()[:match.start("stem") - match.start()]
@@ -183,12 +211,6 @@ def _infinitive(match: "re.Match[str]") -> str:
     return before + ("dil" if stem.lower() == "deal" else stem) + "é"
 
 
-def _second_infinitive(match: "re.Match[str]") -> str:
-    """The same after "et", when the word before it is one of these infinitives."""
-    return _infinitive(match) if _INFINITIVE_BEFORE.search(match.string[max(match.start() - 40, 0):match.start()]) else match.group()
-
-
-_INFINITIVE_BEFORE = _keep_case(r"\ble\s+(?:scann|corn|box|support|report)é$")
 _INVERTED = _keep_case(r"-(?:ils?|elles?)\b")
 _STARTS_WITH_VOWEL = _keep_case(_VOWEL)
 _NOUN_GOES_ON = _keep_case(_OF_THE_NOUN)
@@ -241,8 +263,6 @@ _CONTEXT_RULES: Tuple[Tuple["re.Pattern[str]", Union[str, Callable], str], ...] 
     (_keep_case(r"\bun" + _AFTER_ONE), "hun", "OQLF 23131; Delattre 28"),
     # In a date "un" counts no noun either: "le vingt et un avril". "Un avril pluvieux" has the article, which links.
     (_keep_case(r"(?<=-et-)un(?=\s+(?:avril|août|octobre)\b)"), "hun", "OQLF 23131"),
-    # Liaison obligatoire of a numeral with its noun: "cent ans". "pour cent" and "cent un" make none.
-    (_keep_case(r"(?<!pour )(?<!pour\u00a0)\b(cent)\s+" + _LINK_WORD), r"\1 t", "OQLF 23549; Martinon 364"),
     # "neuf" sounds [nœv] before "heures", "ans", "hommes" and "autres" only, and espeak-ng knows two of them, from the
     # plural spelling only.
     (_keep_case(r"\bdix-neuf\s+(heure|an|homme|autre)(?:s?(?=\s+" + _VOWEL + r")|(?=s?\b))"), r"diz-nœuve \1", "OQLF 23136"),
@@ -250,6 +270,9 @@ _CONTEXT_RULES: Tuple[Tuple["re.Pattern[str]", Union[str, Callable], str], ...] 
     (_keep_case(r"\bneuf\s+(heure|an|homme|autre)(?:s?(?=\s+" + _VOWEL + r")|(?=s?\b))"), r"nœuve \1", "OQLF 23136"),
     # A counted unit links to nothing in speech: "deux heures et demie", "cinq euros à payer".
     (_keep_case(r"\b(" + _NUMBER_WORD + r"\s+" + _UNIT[:-1] + r"))(?=\s+" + _VOWEL + ")"), lambda m: m.group(1)[:-1], "Martinon 380; Delattre 33"),
+    # Liaison obligatoire of a numeral with its noun: "cent ans", "cent habitants". The final e makes the t sound, and the
+    # noun stays as it is for the rules and the table below. "pour cent" and "cent un" make none, and so does "cent héros".
+    (_keep_case(r"(?<!pour )(?<!pour\u00a0)\b(cent)\s+" + _LINK_WORD), r"\1e ", "OQLF 23549; Martinon 364"),
     # Liaison interdite after the pronoun "on" that follows its verb: "a-t-on un plan".
     (_keep_case(r"(?<=-)on(?=\s+" + _VOWEL + ")"), "onh", "Delattre 32"),
     # Nor after "en" and "les" that follow an order: "prends-en un", "va-t'en au lit", "prends-les avec toi".
@@ -374,13 +397,14 @@ _CONTEXT_RULES: Tuple[Tuple["re.Pattern[str]", Union[str, Callable], str], ...] 
     # "elles nous content", "les clients affluent". espeak-ng sees the verb only next to ils and elles.
     (_keep_case(r"\b((?:ils|elles)\s+(?:" + _CLITICS + ")?)" + _VERB_OR_ADJECTIVE + r"\b"), _drop_ent, "Wikt président; Wikt content"),
     (_keep_case(r"\b((?:ils|elles)\s+(?:" + _CLITICS + r")?)convient\b"), r"\1convie", "Wikt convient"),
-    (_keep_case(r"\b((?:les|des|ces|mes|tes|ses|nos|vos|leurs)\s+)([^\W\d_]+[sx]\s+)(" + _FEW_CLITICS + ")?"
+    (_keep_case(r"\b((?:les|des|ces|mes|tes|ses|nos|vos|leurs)\s+(?:[^\W\d_]+[sx]\s+)?)([^\W\d_]+[sx]\s+)(" + _FEW_CLITICS + ")?"
                 + _VERB_OR_ADJECTIVE + r"\b"), _drop_ent_after_noun, "Wikt président; Wikt content; OQLF 23550; Delattre 31"),
     # Before "-ils" and "-elles" it is the verb, and its t sounds: "pourquoi affluent-ils".
     (_keep_case("()" + _VERB_OR_ADJECTIVE + r"(?=-(?:ils?|elles?)\b)"), _drop_ent, "OQLF 22513; Delattre 32"),
-    # The adjectives of that list which espeak-ng reads as a verb everywhere.
-    (_keep_case(r"(?<!ils )(?<!elles )\b(néglig|émerg)ent\b"), r"\1eant", "Wikt négligent; Wikt émergent"),
-    (_keep_case(r"(?<!ils )(?<!elles )\b(coïncid)ent\b"), r"\1ant", "Wikt coïncident"),
+    # espeak-ng reads three of them as a verb everywhere. The adjective stands with a noun in the singular or after "être":
+    # "un pays émergent". A plural subject, or "qui", shows the verb: "des voix qui émergent".
+    (_keep_case(r"\b(néglig|émerg)ent\b"), _adjective_in_ent, "Wikt négligent; Wikt émergent"),
+    (_keep_case(r"\b((?:une?|le|du|au|ce)\s+[^\W\d_]+\s+coïncid)ent\b"), r"\1ant", "Wikt coïncident"),
     # est, the point of the compass: [ɛst], and not the verb [ɛ].
     (_keep_case(r"(" + _EAST_BEFORE + r"l['’])est\b(?!-)"), r"\1este", "Wikt est"),
     (re.compile(r"\b([lL]['’])Est\b(?!-)"), r"\1este", "Wikt est"),
@@ -409,21 +433,24 @@ _CONTEXT_RULES: Tuple[Tuple["re.Pattern[str]", Union[str, Callable], str], ...] 
     (_keep_case(r"(\b(?:nord|sud|ouest)\s*(?:,|et|ou)\s+)est\b(?=\s*(?:$|[.,;:!?)]|(?:et|ou|à)\b))"), r"\1este", "Wikt est"),
     (_keep_case(r"\best(?=\s*(?:,|et|ou)\s+(?:nord|sud|ouest)\b)"), "este", "Wikt est"),
     (_keep_case(r"((?:^|:)\W{0,5})est(?=\s*(?:$|[.,;!?)]))"), r"\1este", "Wikt est"),
-    # os: [ɔs] in the singular, [o] in the plural.
-    (_keep_case(r"\b((?:des|les|mes|tes|ses|nos|vos|leurs|ces|aux|deux|trois|quelques|aux|vieux|gros|petits)\s+)os\b"),
-     r"\1eaux", "OQLF 23067; Wikt os"),
+    # os: [ɔs] in the singular, [o] in the plural. "Un gros os" is one, and "de gros os" are more.
+    (_keep_case(r"\b((?:(?:des|les|mes|tes|ses|nos|vos|leurs|ces|aux|deux|trois|quelques)\s+(?:(?:vieux|gros)\s+)?|"
+                r"de\s+(?:vieux|gros)\s+|petits\s+))os\b"), r"\1eaux", "OQLF 23067; Wikt os"),
     # fils, the sons: after a possessive or a number, or with "de" and no word of thread after it. Else threads.
-    (_keep_case(r"\b((?:mes|tes|ses|nos|vos|leurs|deux|trois|quatre)\s+)fils\b(?!" + _THREADS[3:-1] + r")"), r"\1fisse", "Wikt fils"),
-    (_keep_case(r"\b((?:les|ces|aux)\s+)fils(?!" + _THREADS[3:-1] + r")(?=\s+(?:d(?:e|u|es)\b|d['’]|et\s+(?:les\s+)?filles))"),
+    (_keep_case(r"\b((?:mes|tes|ses|nos|vos|leurs|deux|trois|quatre)\s+)fils\b(?!" + _THREAD_WORDS + r")"), r"\1fisse", "Wikt fils"),
+    (_keep_case(r"\b((?:les|ces|aux)\s+)fils(?!" + _THREAD_WORDS + r")(?=\s+(?:d(?:e|u|es)\b|d['’]|et\s+(?:les\s+)?filles))"),
      r"\1fisse", "Wikt fils"),
-    # plus: the s sounds for more, at the end of a group or between two numbers.
+    # plus: the s sounds between two numbers, and where "plus" means more at the end of a group or with "le": "j'en ai le
+    # plus", "le plus de livres". The second one of "de plus en plus" is [ply], and "en plus de six ans" means more than six.
     (_keep_case(r"\b(" + _NUMBER_WORD + r"\s+)plus(?=\s+" + _NUMBER_WORD + r"\b)"), r"\1plusse", "OQLF 23066"),
     (_keep_case(r"^(\s*)plus(?=\s+(?!une?\b)" + _NUMBER_WORD + r"\b)"), r"\1plusse", "OQLF 23066"),
-    (_keep_case(r"\b((?:en|au|de|le|et|ou)\s+)plus(?=\s*(?:$|[.,;:!?…)»\"]))"), r"\1plusse", "OQLF 23066"),
+    (_keep_case(r"(?<!\bplus\s)\b((?:en|au|de|le|et|ou)\s+)plus(?=\s*(?:$|[.,;:!?…)»\"]))"), r"\1plusse",
+     "OQLF 23066; Wikt plus; Wikt en plus; Wikt de plus; Wikt au plus; Wikt tout au plus"),
     # "Elle en veut plus": more. With "ne" it is no more: "elle n'en veut plus".
     (_keep_case(r"(?<!n['’])(?<!ne )(?<!n['’]y )\b(en\s+(?:veut|veux|voulons|voulez|veulent|voudrais|faut|faudra|faudrait|"
                 r"prends|prend|donne|mets|met|mange|demande)\s+)plus(?=\s*(?:$|[.,;:!?…)»\"]))"), r"\1plusse", "OQLF 23066"),
-    (_keep_case(r"(?<!plus )\b((?:en|au|le)\s+)plus(?=\s+d(?:e\b|es\b|u\b|['’]))"), r"\1plusse", "OQLF 23066"),
+    (_keep_case(r"(?<!\bplus\s)\b(en\s+)plus(?=\s+(?:de\b|du\b|des\b|d['’])(?!" + _MORE_THAN + "))"), r"\1plusse", "Wikt en plus de"),
+    (_keep_case(r"\b((?:au|le)\s+)plus(?=\s+(?:de\b|du\b|des\b|d['’]))"), r"\1plusse", "Wikt plus; Wikt au plus"),
     # vis: a screw, or a form of vivre and voir.
     (_keep_case(_SUBJECT_AND_CLITICS + r"vis\b|\b(?P<article>(?:une|des|les|ces|cette|de)\s+)vis\b(?!-)"),
      lambda m: m.group("article") + "visse" if m.group("article") else m.group(), "Wikt vis"),
@@ -436,8 +463,6 @@ _CONTEXT_RULES: Tuple[Tuple["re.Pattern[str]", Union[str, Callable], str], ...] 
     (_keep_case(r"(?:\b(?:" + _CAN + "|(?P<want>" + _WANT + "))" + _BETWEEN + "(?:" + _FEW_CLITICS + r")?|\b(?:de|à|me|te|se)\s+le\s+)"
                 + _NOUN_OR_VERB), _infinitive,
      "Wikt scanner; Wikt boxer; Wikt corner; Wikt supporter; Wikt reporter; Wikt manager; Wikt driver; Wikt dealer"),
-    # And the second infinitive of two: "il faut le scanner et le reporter".
-    (_keep_case(r"(?<=é)\s+(?:et|ou)\s+le\s+" + _NOUN_OR_VERB), _second_infinitive, "Wikt supporter; Wikt reporter"),
     (_keep_case(r"\b((?:les?\s+|la\s+|l['’]y\s+)(?<!le )scann)er\b"), r"\1é", "Wikt scanner"),
     (_keep_case(r"\b((?:un|le|du|au|ce|mon|ton|son)\s+(?:scann|corn|box))er\b"), r"\1èr", "Wikt scanner; Wikt corner; Wikt boxer"),
     # A supporter, a reporter: nouns in [ɛʁ]. "le supporter" is most often the verb with its pronoun.
@@ -684,7 +709,7 @@ def respell_french(text: str) -> str:
     >>> respell_french("Allez-y, j'ai mal au dos.")
     "Allez-zy, j'ai mal au dau."
     >>> respell_french("Ont-ils cent ans ?")
-    'Ont-il cent tans ?'
+    'Ont-il cente ans ?'
     >>> respell_french("Il est vingt et une heures trente.")
     'Il est vingt-et-une heures trente.'
     """
