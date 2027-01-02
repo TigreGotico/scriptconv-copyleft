@@ -61,7 +61,8 @@ _NUMBER_WORD = (r"(?:zéro|une?|deux|trois|quatre|cinq|six|sept|huit|neuf|dix|on
 # A quantity after "en plus de": "en plus de six ans", "en plus d'une heure", "en plus d'une centaine".
 _MORE_THAN = (r"\s*(?:(?:\d+|(?!une?\b)" + _NUMBER_WORD
               + r"|quelques)\b|une?\s+(?:heure|minute|seconde|jour|semaine|mois|an|"
-              r"année|siècle|million|milliard|[^\W\d_]+aine)\b)")
+              r"année|siècle|million|milliard|(?:cent|diz|douz|huit|quinz|vingt|trent|quarant|cinquant|soixant)aine)"
+              r"\b)")
 # The words after a number that it does not count.
 _AFTER_NUMBER = (r"(?=\s+(?:et|à|au|aux|en|y|ici|aussi|avec|après|avant|environ|est|était|avril|août|octobre|hier|"
                  r"encore|ensemble|aujourd|autour|[^\W\d_]*(?:[^\W\d_]ent|ont))\b(?!-))")
@@ -81,7 +82,7 @@ _CLITICS = _CLITIC + "+"
 _FEW_CLITICS = _CLITIC + "{1,6}"
 _SUBJECT_AND_CLITICS = r"\b(?:je|tu|ne|qui)\s+" + _FEW_CLITICS
 # The verbs that an infinitive follows, with the words that can stand between.
-_CAN = (r"(?:vais|vas|(?<!où\s)va|vont|all(?:ons|ez|ais|ait|aient|er)|ir(?:ai|as|a|ons|ez|ont)|p(?:eux|eut|euvent)|"
+_CAN = (r"(?:vais|vas|va|vont|all(?:ons|ez|ais|ait|aient|er)|ir(?:ai|as|a|ons|ez|ont)|p(?:eux|eut|euvent)|"
         r"pouv\w+|pourr\w+|d(?:ois|oit|oivent)|dev(?:ons|ez|oir|ais|ait|ions|iez|aient|r\w+)|os(?:e|es|ent|er|ez)|"
         r"sa(?:is|it|vez|urais|voir))")
 _WANT = r"(?:v(?:eux|eut|eulent)|voul\w+|voudr\w+|fau(?:t|dra|drait)|fallait)"
@@ -95,9 +96,9 @@ _OF_THE_NOUN = r"\s+(?:d(?:e(?!\s+(?:suite|nouveau|près|force)\b)|u|es)\b|d['�
 # The words after "fils" that show threads: "les fils électriques", "des fils de fer", "les fils de cette affaire".
 _THREAD_WORDS = (r"\s+(?:électri\w*|conducteurs?|barbelés?|téléphoniques?|dentaires?|métalliques?|dénudés?|"
                  r"d['’](?:acier|or|argent|alimentation)|de\s+(?:fer|soie|laine|coton|cuivre|nylon|lin|pêche|couleur|"
-                 r"trame)|(?:du|des|d['’]une?|de\s+(?:la|ma|ta|sa|cette|ce|cet|mon|ton|son|notre|votre|leur|ces|ses)|"
-                 r"de(?=\s+l['’])|d(?=['’]))(?:\s+|\s*l?['’])(?:affaire|intrigue|histoire|énigme|enquête|récit|"
-                 r"dialogue|conversation|discussion|pensée|araignée|toile|trame|chaîne|tissu|tapis|franges?|"
+                 r"trame|chaîne)|(?:du|des|d['’]une?|de\s+(?:la|ma|ta|sa|cette|ce|cet|mon|ton|son|notre|votre|leur|"
+                 r"ces|ses)|de(?=\s+l['’])|d(?=['’]))(?:\s+|\s*l?['’])(?:affaire|intrigue|histoire|énigme|enquête|"
+                 r"récit|dialogue|conversation|discussion|pensée|araignée|toile|trame|chaîne|tissu|tapis|franges?|"
                  r"marionnettes?|pantin|téléphone|lampe|circuit|réseau|prise|moteur|haut-parleurs?|écouteurs?|vierge))"
                  r"\b")
 _EAST_BEFORE = r"(?:\b(?:de|à|vers|dans|depuis|pour|par|jusqu['’]à|plein|côté|c['’]est|c['’]était)\s+)"
@@ -206,16 +207,35 @@ _VERB_BEFORE = _keep_case(
     r"être|fut|ser\w+|très|si|trop|assez|aussi)\b)[\w'’-]+\s+){1,8})$")
 
 
+# "Négliger" has an object. With none after it, "négligent" belongs to the noun in the singular before it: "des cas de
+# comportement négligent".
+_OF_ONE = _keep_case(r"\b(?:de\s+|d['’])[^\W\d_]+(?<![sx])\s+$")
+_NEGLECTED = _keep_case(r"\s+(?:(?:pas|plus|jamais|souvent|parfois|trop|encore|toujours|aussi|donc|[^\W\d_]+ment)\s+)*"
+                        r"(?:(?:les?|la|une?|des?|du|leurs?|ce|cet|cette|ces|mon|ma|mes|ton|ta|tes|son|sa|ses|notre|"
+                        r"nos|votre|vos|tout|toute|tous|toutes|certaine?s|plusieurs)\b|[ld]['’])")
+
+
 def _adjective_in_ent(match: "re.Match[str]") -> str:
     """"émergeant" for the adjective "émergent", or the verb as it is."""
     before = match.string[max(match.start() - 120, 0):match.start()]
-    return match.group() if _VERB_BEFORE.search(before) else match.group(1) + "eant"
+    verb = _VERB_BEFORE.search(before)
+    if verb and match.group(1).lower() == "néglig" and _OF_ONE.search(before):
+        verb = _NEGLECTED.match(match.string, match.end())
+    return match.group() if verb else match.group(1) + "eant"
+
+
+# A question with its subject after the verb: "comment va le boxer", "que veut le manager". "Comment pouvoir le boxer"
+# and "comment faut-il le boxer" have the infinitive.
+_QUESTION_WORD = _keep_case(r"\b(?:où|comment|que|quand|combien|pourquoi)\s+$")
+_VERB_AND_LE = _keep_case(r"(?!fa(?:u|ll)|\w+(?:er|oir)\b)[\w\s]+\ble\s+$")
 
 
 def _infinitive(match: "re.Match[str]") -> str:
     """The verb of :data:`_NOUN_OR_VERB` with the ending é, or the noun as it is."""
     before = match.group()[:match.start("stem") - match.start()]
     stem = match.group("stem")
+    if _QUESTION_WORD.search(match.string[max(match.start() - 20, 0):match.start()]) and _VERB_AND_LE.match(before):
+        return match.group() if stem.lower() in ("manag", "driv", "deal") else before + stem + "èr"
     if re.search(r"\ble\s+$", before, re.IGNORECASE) and stem.lower() not in ("support", "report"):
         if _NOUN_GOES_ON.match(match.string, match.end()):
             return match.group()
@@ -477,9 +497,9 @@ _HOMOGRAPH_RULES: _Rules = (
     # "Ben oui" is "eh bien, oui" said fast, and Ben is a first name.
     (re.compile(r"\bben\b|(?<![^\s\"«(—–])Ben(?=\s+(?:oui|non|ouais|si|voyons|quoi|dis|ça|alors|tiens|voilà)\b)"),
      "bain", "Wikt ben"),
-    # pressent: "il pressent" is pressentir, "ils pressent" is presser.
-    (_keep_case(r"\b((?:il|elle|on|qui(?!\s+se\b))\s+(?:" + _CLITICS + r")?)pressent\b"), r"\1préssan",
-     "Wikt pressent"),
+    # pressent: "il pressent" is pressentir, "ils pressent" and "ceux qui se pressent" are presser.
+    (_keep_case(r"\b((?:il|elle|on|qui(?!\s+(?:ne\s+)?s(?:e\b|['’])))\s+(?:" + _CLITICS + r")?)pressent\b"),
+     r"\1préssan", "Wikt pressent"),
     # "marc de café" is [maʁ], and the name Marc is [maʁk].
     (re.compile(r"\bmarc\b"), "mar", "OQLF 24045"),
     # "sens dessus dessous" is [sɑ̃], and "é" before "je" is open: "dussé-je", "puissé-je".

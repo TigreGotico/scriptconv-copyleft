@@ -911,6 +911,7 @@ def test_a_verb_that_is_also_an_adjective_follows_the_rules_of_a_verb(text, expe
     ("Je ne les vis pas", "ʒə nə le vi pa"), ("Tu ne les vis pas", "ty nə le vi pa"), ("Je vous les vis faire", "ʒə vu le vi fɛʁ"),
     ("Moi qui les vis partir", "mwa ki le vi paʁtiʁ"), ("les vis", "le vis"), ("Je vois les vis", "ʒə vwa le vis"),
     ("Il ne le pressent pas", "il nə lə pʁesɑ̃ pa"), ("les gens qui se pressent", "le ʒɑ̃ ki sə pʁɛs"),
+    ("les gens qui ne se pressent pas", "le ʒɑ̃ ki nə sə pʁɛs pa"), ("la foule de ceux qui s'y pressent", "la ful də sø ki si pʁɛs"),
     ("Personne n'en fait.", "pɛʁsɔn nɑ̃ fɛ"), ("Je crois qu'en fait, il dort", "ʒə kʁwa kɑ̃ fɛt il dɔʁ"),
     ("Je vous les lis.", "ʒə vu le li"), ("Je vous le lis.", "ʒə vu lə li"), ("Je ne les lis pas.", "ʒə nə le li pa"), ("Des lis blancs.", "de lis blɑ̃"),
 ])
@@ -929,6 +930,11 @@ def test_a_verb_is_found_through_its_pronouns(text, expected):
     ("le scanner est disponible", "lə skanɛʁ ɛ disponibl"), ("Il passe le scanner", "il pas lə skanɛʁ"), ("Je veux le scanner du bureau", "ʒə vø lə skanɛʁ dy byʁo"),
     ("Le boxer aboie", "lə boksɛʁ abwa"), ("Je veux le manager", "ʒə vø lə manadʒœʁ"), ("Où va le boxer ?", "u va lə boksɛʁ"), ("le reporter est là", "lə ʁəpɔʁtɛʁ ɛ la"),
     ("Le boxer et le reporter", "lə boksɛʁ e lə ʁəpɔʁtɛʁ"),
+    # The subject comes after the verb in a question.
+    ("Comment va le boxer ?", "kɔmɑ̃ va lə boksɛʁ"), ("Que veut le boxer ?", "kə vø lə boksɛʁ"), ("Que veut le supporter ?", "kə vø lə sypɔʁtɛʁ"),
+    ("Comment va le manager ?", "kɔmɑ̃ va lə manadʒœʁ"),
+    ("Comment peux-tu le boxer ?", "kɔmɑ̃ pøty lə bokse"), ("Comment pouvoir le scanner ?", "kɔmɑ̃ puvwaʁ lə skane"),
+    ("Qui veut le boxer ?", "ki vø lə bokse"),
 ])
 def test_an_infinitive_is_no_noun_in_er(text, expected):
     """The Wiktionnaire has both words in each entry: scanner, boxer, corner, manager, driver, supporter, reporter."""
@@ -973,9 +979,9 @@ def test_cent_links_to_a_mute_h_and_to_no_aspirated_one(text, expected):
 @pytest.mark.parametrize("text, expected", [
     # OQLF 23066: the second "plus" of "de plus en plus" is [ply].
     ("J'en veux de plus en plus.", "ʒɑ̃ vø də plyz ɑ̃ ply"), ("de plus en plus de gens", "də plyz ɑ̃ ply də ʒɑ̃"),
-    ("en plus de six ans", "ɑ̃ ply də siz ɑ̃"), ("en plus d'une heure", "ɑ̃ ply dyn œʁ"),
+    ("en plus de six ans", "ɑ̃ ply də siz ɑ̃"), ("en plus d'une heure", "ɑ̃ ply dyn œʁ"), ("en plus d'une centaine", "ɑ̃ ply dyn sɑ̃tɛn"),
     # Wiktionnaire, en plus de: [ɑ̃ plys də], and plus, "superlatif de beaucoup": [plys].
-    ("en plus de l'anglais", "ɑ̃ plys də lɑ̃ɡlɛ"), ("en plus d'un chapeau", "ɑ̃ plys dœ̃ ʃapo"),
+    ("en plus de l'anglais", "ɑ̃ plys də lɑ̃ɡlɛ"), ("en plus d'un chapeau", "ɑ̃ plys dœ̃ ʃapo"), ("en plus d'une fontaine", "ɑ̃ plys dyn fɔ̃tɛn"),
     ("le plus de livres", "lə plys də livʁ"), ("C'est lui qui travaille le plus.", "sɛ lyi ki tʁavaj lə plys"),
     ("tout au plus", "tut o plys"), ("un jour de plus", "œ̃ ʒuʁ də plys"),
 ])
@@ -989,12 +995,13 @@ def test_plus_follows_its_phrase(text, expected):
     ("les histoires d'espoir émergent souvent", "lez istwaʁ dɛspwaʁ emɛʁʒ suvɑ̃"),
     ("commencement et fin coïncident", "kɔmɑ̃smɑ̃ e fɛ̃ kɔɛ̃sid"),
     ("un pays émergent", "œ̃ pɛi emɛʁʒɑ̃"), ("les dangers d'un pays émergent", "le dɑ̃ʒe dœ̃ pɛi emɛʁʒɑ̃"),
-    ("Tu es négligent", "ty ɛ neɡliʒɑ̃"),
+    ("Tu es négligent", "ty ɛ neɡliʒɑ̃"), ("des cas de comportement négligent", "de ka də kɔ̃pɔʁtəmɑ̃ neɡliʒɑ̃"),
+    ("les employés de bureau négligent souvent leur santé", "lez ɑ̃plwaje də byʁo neɡliʒ suvɑ̃ lœʁ sɑ̃te"),
     ("un gros os", "œ̃ ɡʁoz ɔs"), ("le vieux os", "lə vjøz ɔs"), ("de vieux os", "də vjøz o"), ("les gros os", "le ɡʁoz o"),
     ("Le quartier est du genre calme", "lə kaʁtje ɛ dy ʒɑ̃ʁ kalm"), ("Cette région est des plus belles", "sɛt ʁeʒjɔ̃ ɛ de ply bɛl"),
     ("la côte est des États-Unis", "la kot ɛst dez etazyni"), ("la région est du Québec", "la ʁeʒjɔ̃ ɛst dy kebɛk"),
     ("démêler les fils de cette affaire", "demɛle le fil də sɛt afɛʁ"), ("les fils de l'araignée", "le fil də laʁɛnje"),
-    ("les fils d'une intrigue", "le fil dyn ɛ̃tʁiɡ"), ("les fils du roi", "le fis dy ʁwa"), ("les fils de Jacob", "le fis də ʒakɔb"),
+    ("les fils d'une intrigue", "le fil dyn ɛ̃tʁiɡ"), ("les fils de chaîne", "le fil də ʃɛn"), ("les fils du roi", "le fis dy ʁwa"), ("les fils de Jacob", "le fis də ʒakɔb"),
 ])
 def test_a_right_reading_stays_right(text, expected):
     assert phonemes(text) == expected
