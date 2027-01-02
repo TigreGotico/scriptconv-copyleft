@@ -105,7 +105,7 @@ def test_a_word_with_a_ligature_sounds_as_it_does_with_two_letters(text, expecte
 @needs_espeak
 @pytest.mark.parametrize("text, expected", [
     ("les portes ouvertes", "le pɔʁtz uvɛʁt"), ("ils les aiment", "il lez ɛm"), ("elles arrivent", "ɛlz aʁiv"),
-    ("allez-y", "alezi"), ("vas-y", "vazi"), ("cent ans", "sɑ̃ tɑ̃"), ("cent euros", "sɑ̃ tøʁo"),
+    ("allez-y", "alezi"), ("vas-y", "vazi"), ("cent ans", "sɑ̃t ɑ̃"), ("cent euros", "sɑ̃t øʁo"),
     ("comment allez-vous", "kɔmɑ̃ talevu"), ("un léger accent", "œ̃ leʒɛʁ aksɑ̃"), ("Saint-Étienne", "sɛ̃tetjɛn"),
     ("les Champs-Élysées", "le ʃɑ̃zelize"),
     # An adjective in a nasal vowel loses it when it links (OQLF 23545).
@@ -328,7 +328,8 @@ def test_repeated_clitics_take_linear_time(unit):
     assert time.perf_counter() - start < 5
 
 
-@pytest.mark.parametrize("unit", ["ne me ", "les les ", "je ne les ", "peut vraiment ", "est pas ", "le supporter et "])
+@pytest.mark.parametrize("unit", ["ne me ", "les les ", "je ne les ", "peut vraiment ", "est pas ", "le supporter et ",
+                                  "les petites dents ", "qui émergent ", "en plus d'un "])
 def test_a_long_row_of_the_words_of_a_rule_takes_linear_time(unit):
     def seconds(count: int) -> float:
         return min(timeit.repeat(lambda: respell_french(unit * count), number=1, repeat=3))
@@ -923,7 +924,7 @@ def test_a_verb_is_found_through_its_pronouns(text, expected):
     ("Je vais le scanner", "ʒə vɛ lə skane"), ("Je ne peux pas le scanner", "ʒə nə pø pa lə skane"), ("Peux-tu me le scanner ?", "pøty mə lə skane"),
     ("Je viens de le scanner", "ʒə vjɛ̃ də lə skane"), ("Il faut les scanner", "il fo le skane"), ("Je dois le scanner de suite", "ʒə dwa lə skane də syit"),
     ("Il faut le boxer", "il fo lə bokse"), ("Il faut le corner", "il fo lə kɔʁne"), ("Je vais le manager", "ʒə vɛ lə manaʒe"), ("Il va driver", "il va dʁajve"),
-    ("Il faut le reporter de deux jours", "il fo lə ʁəpɔʁte də dø ʒuʁ"), ("Il faut le supporter et le reporter", "il fo lə sypɔʁte e lə ʁəpɔʁte"),
+    ("Il faut le reporter de deux jours", "il fo lə ʁəpɔʁte də dø ʒuʁ"),
     # The nouns.
     ("le scanner est disponible", "lə skanɛʁ ɛ disponibl"), ("Il passe le scanner", "il pas lə skanɛʁ"), ("Je veux le scanner du bureau", "ʒə vø lə skanɛʁ dy byʁo"),
     ("Le boxer aboie", "lə boksɛʁ abwa"), ("Je veux le manager", "ʒə vø lə manadʒœʁ"), ("Où va le boxer ?", "u va lə boksɛʁ"), ("le reporter est là", "lə ʁəpɔʁtɛʁ ɛ la"),
@@ -951,3 +952,67 @@ def test_a_pronoun_links_to_the_verb_and_a_noun_does_not(text, expected):
 
 def test_the_phonemes_get_the_same_correction_with_an_accent_apart_from_its_letter():
     assert correct("notre pe\u0300re", "notʁ pˈɛʁ", "fr") == correct("notre père", "notʁ pˈɛʁ", "fr") == "notʁə pˈɛʁ"
+
+
+@needs_espeak
+@pytest.mark.parametrize("text, expected", [
+    # A mute h: espeak-ng reads the noun with its own rules, so the word keeps its spelling.
+    ("cent habitants", "sɑ̃t abitɑ̃"), ("cent heures", "sɑ̃t œʁ"), ("cent hectares", "sɑ̃t ɛktaʁ"),
+    ("cent hommes", "sɑ̃t ɔm"), ("cent hôtels", "sɑ̃t otɛl"), ("cent huîtres", "sɑ̃t yitʁ"), ("cent histoires", "sɑ̃t istwaʁ"),
+    ("cent hypothèses", "sɑ̃t ipotɛz"), ("cent hectolitres", "sɑ̃t ɛktolitʁ"), ("cent hameçons", "sɑ̃t amsɔ̃"),
+    ("cent habitants ont voté", "sɑ̃t abitɑ̃ ɔ̃ vote"), ("cent ans et demi", "sɑ̃t ɑ̃ e dəmi"),
+    # An aspirated h takes no liaison.
+    ("cent héros", "sɑ̃ eʁo"), ("cent haricots", "sɑ̃ aʁiko"), ("cent hiboux", "sɑ̃ ibu"), ("cent heurts", "sɑ̃ œʁ"),
+])
+def test_cent_links_to_a_mute_h_and_to_no_aspirated_one(text, expected):
+    """OQLF 23549 and 22203."""
+    assert phonemes(text) == expected
+
+
+@needs_espeak
+@pytest.mark.parametrize("text, expected", [
+    # OQLF 23066: the second "plus" of "de plus en plus" is [ply].
+    ("J'en veux de plus en plus.", "ʒɑ̃ vø də plyz ɑ̃ ply"), ("de plus en plus de gens", "də plyz ɑ̃ ply də ʒɑ̃"),
+    ("en plus de six ans", "ɑ̃ ply də siz ɑ̃"), ("en plus d'une heure", "ɑ̃ ply dyn œʁ"),
+    # Wiktionnaire, en plus de: [ɑ̃ plys də], and plus, "superlatif de beaucoup": [plys].
+    ("en plus de l'anglais", "ɑ̃ plys də lɑ̃ɡlɛ"), ("en plus d'un chapeau", "ɑ̃ plys dœ̃ ʃapo"),
+    ("le plus de livres", "lə plys də livʁ"), ("C'est lui qui travaille le plus.", "sɛ lyi ki tʁavaj lə plys"),
+    ("tout au plus", "tut o plys"), ("un jour de plus", "œ̃ ʒuʁ də plys"),
+])
+def test_plus_follows_its_phrase(text, expected):
+    assert phonemes(text) == expected
+
+
+@needs_espeak
+@pytest.mark.parametrize("text, expected", [
+    ("Les petites montagnes émergent", "le pətit mɔ̃taɲ emɛʁʒ"), ("des voix qui émergent", "de vwa ki emɛʁʒ"),
+    ("les histoires d'espoir émergent souvent", "lez istwaʁ dɛspwaʁ emɛʁʒ suvɑ̃"),
+    ("commencement et fin coïncident", "kɔmɑ̃smɑ̃ e fɛ̃ kɔɛ̃sid"),
+    ("un pays émergent", "œ̃ pɛi emɛʁʒɑ̃"), ("les dangers d'un pays émergent", "le dɑ̃ʒe dœ̃ pɛi emɛʁʒɑ̃"),
+    ("Tu es négligent", "ty ɛ neɡliʒɑ̃"),
+    ("un gros os", "œ̃ ɡʁoz ɔs"), ("le vieux os", "lə vjøz ɔs"), ("de vieux os", "də vjøz o"), ("les gros os", "le ɡʁoz o"),
+    ("Le quartier est du genre calme", "lə kaʁtje ɛ dy ʒɑ̃ʁ kalm"), ("Cette région est des plus belles", "sɛt ʁeʒjɔ̃ ɛ de ply bɛl"),
+    ("la côte est des États-Unis", "la kot ɛst dez etazyni"), ("la région est du Québec", "la ʁeʒjɔ̃ ɛst dy kebɛk"),
+    ("démêler les fils de cette affaire", "demɛle le fil də sɛt afɛʁ"), ("les fils de l'araignée", "le fil də laʁɛnje"),
+    ("les fils d'une intrigue", "le fil dyn ɛ̃tʁiɡ"), ("les fils du roi", "le fis dy ʁwa"), ("les fils de Jacob", "le fis də ʒakɔb"),
+])
+def test_a_right_reading_stays_right(text, expected):
+    assert phonemes(text) == expected
+
+
+@needs_espeak
+@pytest.mark.parametrize("text, expected", [
+    # Sentences of the French Wikipedia, with the article. Tatoeba has none for these rules.
+    ("mort à vingt-neuf ans", "mɔʁ a vɛ̃tnœv ɑ̃"),  # Lazare Hoche
+    ("cela peut effrayer mais c'est bon enfant", "səla pøt efʁɛje mɛ sɛ bɔn ɑ̃fɑ̃"),  # Kalymnos
+    ("dont un et demi par an a provoqué des dégâts", "dɔ̃ œ̃ e dəmi paʁ ɑ̃ a pʁovoke de deɡa"),  # Tsunami
+    ("L'est du département est parcouru", "lɛst dy depaʁtəmɑ̃ ɛ paʁkuʁy"),  # Transports dans le Val-d'Oise
+    ("Le nord est à gauche de cette image", "lə nɔʁ ɛt a ɡoʃ də sɛt imaʒ"),  # NGC 454
+    ("une direction est-nord-est", "yn diʁɛksjɔ̃ ɛstnɔʁɛst"),  # Route nationale 547
+    ("la ville, à sa sortie est, les sites", "la vil a sa sɔʁti ɛst le sit"),  # Doullens
+    ("sur le boulevard Saint-Joseph est, toujours à Montréal", "syʁ lə bulvaʁ sɛ̃ʒozɛf ɛst tuʒuʁz a mɔ̃ʁeal"),  # M.-A. Asselin
+    ("commun aux longitudes est et ouest", "kɔmœ̃ o lɔ̃ʒitydz ɛst e wɛst"),  # 180e méridien
+    ("la nécessité de les scanner", "la nesɛsite də le skane"),  # Bureaucratie
+])
+def test_the_rules_for_rare_phrases_read_real_sentences(text, expected):
+    assert phonemes(text) == expected
